@@ -22,7 +22,7 @@
                 "type": "minecraft:match_block",
                 "blocks": "stonercraft:hemp_plant",
                 "state": {
-                  "stage": "ripe"
+                  "age": "7"
                 }
               },
               "modifier": {
@@ -59,7 +59,7 @@
             "type": "minecraft:match_block",
             "blocks": "stonercraft:hemp_plant",
             "state": {
-              "stage": "ripe"
+              "age": "7"
             }
           }
         ]

@@ -62,9 +62,9 @@ public class ModModelProvider extends FabricModelProvider {
         }
 
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block).with(
-                PropertyDispatch.initial(HempPlantBlock.STAGE, HempPlantBlock.HALF).generate(
-                        (HempGrowthStage stage, DoubleBlockHalf half) ->
-                                (half == DoubleBlockHalf.LOWER ? lower : upper).get(stage))
+                PropertyDispatch.initial(HempPlantBlock.AGE, HempPlantBlock.HALF).generate(
+                        (Integer age, DoubleBlockHalf half) ->
+                                (half == DoubleBlockHalf.LOWER ? lower : upper).get(HempGrowthStage.byAge(age)))
         ));
     }
 

@@ -33,6 +33,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -46,7 +47,8 @@ import org.jspecify.annotations.Nullable;
  * entity and drops the loot; the upper half mirrors its stage. Breaking either half removes both.
  */
 public class HempPlantBlock extends VegetationBlock implements BonemealableBlock, EntityBlock {
-    public static final EnumProperty<HempGrowthStage> STAGE = EnumProperty.create("stage", HempGrowthStage.class);
+    // A vanilla age property (one value per growth stage), so tools like Jade can read the progress
+    public static final IntegerProperty AGE = BlockStateProperties.AGE_7;
     public static final EnumProperty<DoubleBlockHalf> HALF = BlockStateProperties.DOUBLE_BLOCK_HALF;
 
     // Sky light follows the time of day, so the plant rests at night unless a light source helps
@@ -60,13 +62,13 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
     public HempPlantBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any()
-                .setValue(STAGE, HempGrowthStage.GERMINATION)
+                .setValue(AGE, HempGrowthStage.GERMINATION.age())
                 .setValue(HALF, DoubleBlockHalf.LOWER));
     }
 
     private Function<BlockState, VoxelShape> makeShapes() {
         return getShapeForEachState(state -> {
-            int height = state.getValue(STAGE).height();
+            int height = stageOf(state).height();
             return switch (state.getValue(HALF)) {
                 case LOWER -> Block.column(SHAPE_WIDTH, 0.0, Math.min(16, height));
                 case UPPER -> Block.column(SHAPE_WIDTH, 0.0, Math.max(0, height - 16));
@@ -98,7 +100,7 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
     protected BlockState updateShape(
             BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos,
             Direction directionToNeighbour, BlockPos neighbourPos, BlockState neighbourState, RandomSource random) {
-        if (state.getValue(STAGE).isDouble()) {
+        if (stageOf(state).isDouble()) {
             boolean lower = isLower(state);
             Direction towardsPartner = lower ? Direction.UP : Direction.DOWN;
             if (directionToNeighbour == towardsPartner
@@ -111,7 +113,7 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
 
     @Override
     protected boolean isRandomlyTicking(BlockState state) {
-        return isLower(state) && !state.getValue(STAGE).isRipe();
+        return isLower(state) && !stageOf(state).isRipe();
     }
 
     @Override
@@ -127,14 +129,14 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
 
         // A plant without room to grow up keeps collecting progress and moves on once there is space
         int progress = plant.recordTick(points, lit, hydrated);
-        if (progress >= state.getValue(STAGE).growthPoints() && canAdvance(level, pos, state)) {
+        if (progress >= stageOf(state).growthPoints() && canAdvance(level, pos, state)) {
             advanceStage(level, pos, state);
         }
     }
 
     /** Whether the plant (given by its lower half) can move to the next stage right now. */
     private boolean canAdvance(LevelReader level, BlockPos lowerPos, BlockState lowerState) {
-        HempGrowthStage stage = lowerState.getValue(STAGE);
+        HempGrowthStage stage = stageOf(lowerState);
         if (stage.isRipe()) {
             return false;
         }
@@ -152,8 +154,8 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
 
     /** Moves the plant to its next stage, grows the upper half if needed, and resets the stage progress. */
     private void advanceStage(Level level, BlockPos lowerPos, BlockState lowerState) {
-        HempGrowthStage next = lowerState.getValue(STAGE).next();
-        BlockState newLower = lowerState.setValue(STAGE, next);
+        HempGrowthStage next = stageOf(lowerState).next();
+        BlockState newLower = lowerState.setValue(AGE, next.age());
 
         level.setBlock(lowerPos, newLower, Block.UPDATE_CLIENTS);
         if (next.isDouble()) {
@@ -164,6 +166,10 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
         if (plant != null) {
             plant.resetProgress();
         }
+    }
+
+    private static HempGrowthStage stageOf(BlockState state) {
+        return HempGrowthStage.byAge(state.getValue(AGE));
     }
 
     private static boolean isLower(BlockState state) {
@@ -235,6 +241,6 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(STAGE, HALF);
+        builder.add(AGE, HALF);
     }
 }

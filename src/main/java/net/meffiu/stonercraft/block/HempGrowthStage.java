@@ -4,7 +4,7 @@ import net.minecraft.util.StringRepresentable;
 
 /**
  * Growth stages of a cultivated hemp plant, with the growth points each stage needs
- * before the plant moves on.
+ * before the plant moves on. The block stores a stage as its age (the declaration order).
  *
  * Timing: a random tick hits a block about every 1365 game ticks (randomTickSpeed 3),
  * light >= 9 lasts roughly 58% of a day and hydrated farmland gives 3 points per lit tick,
@@ -30,6 +30,14 @@ public enum HempGrowthStage implements StringRepresentable {
         this.serializedName = serializedName;
         this.growthPoints = growthPoints;
         this.height = height;
+    }
+
+    public static HempGrowthStage byAge(int age) {
+        return VALUES[age];
+    }
+
+    public int age() {
+        return ordinal();
     }
 
     /** Points needed to leave this stage. */

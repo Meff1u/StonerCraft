@@ -53,7 +53,7 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
         LootItemCondition.Builder isRipe = MatchBlock.blockMatches(
                 blocks,
                 ModBlocks.HEMP_PLANT,
-                StatePropertiesPredicate.Builder.properties().hasProperty(HempPlantBlock.STAGE, HempGrowthStage.RIPE)
+                StatePropertiesPredicate.Builder.properties().hasProperty(HempPlantBlock.AGE, HempGrowthStage.RIPE.age())
         );
         LootTable.Builder table = LootTable.lootTable()
                 .withPool(LootPool.lootPool()
