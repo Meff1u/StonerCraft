@@ -24,6 +24,8 @@ public class ModCreativeTabs {
                 output.accept(ModBlocks.WILD_HEMP);
                 output.accept(ModItems.HEMP_SEEDS);
                 output.accept(ModItems.HEMP_FLOWER);
+                output.accept(ModItems.DRIED_HEMP_FLOWER);
+                output.accept(ModBlocks.DRYING_RACK);
                 output.accept(ModItems.JOINT);
             })
             .build();

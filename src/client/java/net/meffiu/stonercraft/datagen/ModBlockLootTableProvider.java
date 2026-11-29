@@ -30,6 +30,7 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
     public void generate() {
         generateWildHemp();
         generateHempPlant();
+        dropSelf(ModBlocks.DRYING_RACK);
     }
 
     // Shears keep the plant itself, otherwise it gives 1-2 seeds and maybe a flower

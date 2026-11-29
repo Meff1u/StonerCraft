@@ -45,6 +45,17 @@ public class ModBlocks {
                     .pushReaction(PushReaction.POPPED)
     );
 
+    public static final Block DRYING_RACK = registerWithItem(
+            "drying_rack",
+            DryingRackBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .strength(1.0f)
+                    .sound(SoundType.WOOD)
+                    .noOcclusion()
+                    .ignitedByLava()
+    );
+
     private static Block register(String name, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties properties) {
         ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, StonerCraft.id(name));
         return Registry.register(BuiltInRegistries.BLOCK, key, factory.apply(properties.setId(key)));

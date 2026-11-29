@@ -21,6 +21,8 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
         translations.add(ModBlocks.HEMP_PLANT, "Konopia");
         translations.add(ModItems.HEMP_SEEDS, "Nasiona konopi");
         translations.add(ModItems.HEMP_FLOWER, "Kwiat konopi");
+        translations.add(ModItems.DRIED_HEMP_FLOWER, "Suszony kwiat konopi");
+        translations.add(ModBlocks.DRYING_RACK, "Stojak do suszenia");
         translations.add(ModItems.JOINT, "Joint");
     }
 }

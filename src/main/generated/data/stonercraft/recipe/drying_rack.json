@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "S": "minecraft:stick",
+    "s": "minecraft:string"
+  },
+  "pattern": [
+    "SsS",
+    "S S"
+  ],
+  "result": {
+    "id": "stonercraft:drying_rack"
+  }
+}

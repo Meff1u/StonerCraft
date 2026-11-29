@@ -1,6 +1,8 @@
 {
+  "block.stonercraft.drying_rack": "Stojak do suszenia",
   "block.stonercraft.hemp_plant": "Konopia",
   "block.stonercraft.wild_hemp": "Dzika konopia",
+  "item.stonercraft.dried_hemp_flower": "Suszony kwiat konopi",
   "item.stonercraft.hemp_flower": "Kwiat konopi",
   "item.stonercraft.hemp_seeds": "Nasiona konopi",
   "item.stonercraft.joint": "Joint",

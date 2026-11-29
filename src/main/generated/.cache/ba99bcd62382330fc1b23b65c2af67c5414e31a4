@@ -1,3 +1,4 @@
 // 26.3	-999999999-01-01T00:00:00	StonerCraft/Tags for minecraft:block
 6e66f277fbee87ebd02e318b957f47148b9c284e data/minecraft/tags/block/crops.json
 6e66f277fbee87ebd02e318b957f47148b9c284e data/minecraft/tags/block/maintains_farmland.json
+b26921a994b692c114b81dc1cd8f69e85537aa8e data/minecraft/tags/block/mineable/axe.json

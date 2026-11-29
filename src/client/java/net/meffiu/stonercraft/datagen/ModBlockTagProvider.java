@@ -23,5 +23,7 @@ public class ModBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
         // Without this, farmland under the plant dries out and turns back into dirt
         builder(BlockTags.MAINTAINS_FARMLAND).add(hempPlant);
         builder(BlockTags.CROPS).add(hempPlant);
+
+        builder(BlockTags.MINEABLE_WITH_AXE).add(BuiltInRegistries.BLOCK.getResourceKey(ModBlocks.DRYING_RACK).orElseThrow());
     }
 }

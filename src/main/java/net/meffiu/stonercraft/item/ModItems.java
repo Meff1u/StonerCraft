@@ -14,6 +14,11 @@ import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntPr
 
 public class ModItems {
     public static final Item HEMP_FLOWER = register("hemp_flower", Item::new, new Item.Properties());
+    public static final Item DRIED_HEMP_FLOWER = register(
+            "dried_hemp_flower",
+            Item::new,
+            new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW)
+    );
     public static final Item JOINT = register("joint", Item::new, new Item.Properties());
     // Planting seeds places the hemp plant block, like wheat seeds
     public static final Item HEMP_SEEDS = register(

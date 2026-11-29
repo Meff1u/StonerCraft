@@ -21,6 +21,8 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         translations.add(ModBlocks.HEMP_PLANT, "Hemp Plant");
         translations.add(ModItems.HEMP_SEEDS, "Hemp Seeds");
         translations.add(ModItems.HEMP_FLOWER, "Hemp Flower");
+        translations.add(ModItems.DRIED_HEMP_FLOWER, "Dried Hemp Flower");
+        translations.add(ModBlocks.DRYING_RACK, "Drying Rack");
         translations.add(ModItems.JOINT, "Joint");
     }
 }

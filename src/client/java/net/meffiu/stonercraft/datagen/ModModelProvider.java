@@ -2,9 +2,11 @@ package net.meffiu.stonercraft.datagen;
 
 import java.util.EnumMap;
 import java.util.Map;
+import java.util.Optional;
 
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.meffiu.stonercraft.StonerCraft;
 import net.meffiu.stonercraft.block.HempGrowthStage;
 import net.meffiu.stonercraft.block.HempPlantBlock;
 import net.meffiu.stonercraft.block.ModBlocks;
@@ -14,12 +16,18 @@ import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
+import net.minecraft.client.data.models.model.ModelTemplate;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TextureMapping;
+import net.minecraft.client.data.models.model.TextureSlot;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 
 public class ModModelProvider extends FabricModelProvider {
+    private static final ModelTemplate DRYING_RACK_TEMPLATE = new ModelTemplate(
+            Optional.of(StonerCraft.id("block/template_drying_rack")), Optional.empty(), TextureSlot.TEXTURE);
+
     public ModModelProvider(FabricPackOutput output) {
         super(output);
     }
@@ -28,11 +36,13 @@ public class ModModelProvider extends FabricModelProvider {
     public void generateBlockStateModels(BlockModelGenerators blockModels) {
         blockModels.createCrossBlockWithDefaultItem(ModBlocks.WILD_HEMP, BlockModelGenerators.PlantType.NOT_TINTED);
         createHempPlant(blockModels);
+        createDryingRack(blockModels);
     }
 
     @Override
     public void generateItemModels(ItemModelGenerators itemModels) {
         itemModels.generateFlatItem(ModItems.HEMP_FLOWER, ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.DRIED_HEMP_FLOWER, ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.JOINT, ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.HEMP_SEEDS, ModelTemplates.FLAT_ITEM);
     }
@@ -56,6 +66,15 @@ public class ModModelProvider extends FabricModelProvider {
                         (HempGrowthStage stage, DoubleBlockHalf half) ->
                                 (half == DoubleBlockHalf.LOWER ? lower : upper).get(stage))
         ));
+    }
+
+    // The frame geometry lives in the hand-written template; datagen only fills in the texture
+    private static void createDryingRack(BlockModelGenerators blockModels) {
+        Block block = ModBlocks.DRYING_RACK;
+        Identifier model = DRYING_RACK_TEMPLATE.create(block, TextureMapping.defaultTexture(block), blockModels.modelOutput);
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block, BlockModelGenerators.plainVariant(model))
+                .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
+        blockModels.registerSimpleItemModel(block, model);
     }
 
     private static MultiVariant createCross(BlockModelGenerators blockModels, Block block, String suffix) {

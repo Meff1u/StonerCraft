@@ -12,6 +12,8 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 public class ModBlockEntities {
     public static final BlockEntityType<HempPlantBlockEntity> HEMP_PLANT =
             register("hemp_plant", HempPlantBlockEntity::new, ModBlocks.HEMP_PLANT);
+    public static final BlockEntityType<DryingRackBlockEntity> DRYING_RACK =
+            register("drying_rack", DryingRackBlockEntity::new, ModBlocks.DRYING_RACK);
 
     private static <T extends BlockEntity> BlockEntityType<T> register(
             String name, FabricBlockEntityTypeBuilder.Factory<? extends T> factory, Block... blocks) {
