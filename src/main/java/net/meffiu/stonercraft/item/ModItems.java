@@ -3,15 +3,24 @@ package net.meffiu.stonercraft.item;
 import java.util.function.Function;
 
 import net.meffiu.stonercraft.StonerCraft;
+import net.meffiu.stonercraft.block.ModBlocks;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 public class ModItems {
     public static final Item HEMP_FLOWER = register("hemp_flower", Item::new, new Item.Properties());
     public static final Item JOINT = register("joint", Item::new, new Item.Properties());
+    // Planting seeds places the hemp plant block, like wheat seeds
+    public static final Item HEMP_SEEDS = register(
+            "hemp_seeds",
+            properties -> new BlockItem(ModBlocks.HEMP_PLANT, properties),
+            new Item.Properties().useItemDescriptionPrefix().compostable(ContextIntProviders.COMPOSTABLE_LOW)
+    );
 
     private static Item register(String name, Function<Item.Properties, Item> factory, Item.Properties properties) {
         ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, StonerCraft.id(name));

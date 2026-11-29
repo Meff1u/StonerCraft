@@ -22,6 +22,7 @@ public class ModCreativeTabs {
             .title(Component.translatable(STONERCRAFT_TAB_TITLE))
             .displayItems((parameters, output) -> {
                 output.accept(ModBlocks.WILD_HEMP);
+                output.accept(ModItems.HEMP_SEEDS);
                 output.accept(ModItems.HEMP_FLOWER);
                 output.accept(ModItems.JOINT);
             })

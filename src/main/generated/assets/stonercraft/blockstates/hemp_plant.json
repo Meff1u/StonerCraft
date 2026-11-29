@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "stage=flowering_early": {
+      "model": "stonercraft:block/hemp_plant_flowering_early"
+    },
+    "stage=flowering_late": {
+      "model": "stonercraft:block/hemp_plant_flowering_late"
+    },
+    "stage=germination": {
+      "model": "stonercraft:block/hemp_plant_germination"
+    },
+    "stage=pre_flower": {
+      "model": "stonercraft:block/hemp_plant_pre_flower"
+    },
+    "stage=ripe": {
+      "model": "stonercraft:block/hemp_plant_ripe"
+    },
+    "stage=seedling": {
+      "model": "stonercraft:block/hemp_plant_seedling"
+    },
+    "stage=vegetative_early": {
+      "model": "stonercraft:block/hemp_plant_vegetative_early"
+    },
+    "stage=vegetative_late": {
+      "model": "stonercraft:block/hemp_plant_vegetative_late"
+    }
+  }
+}

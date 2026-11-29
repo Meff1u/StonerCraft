@@ -1,5 +1,8 @@
 {
   "type": "minecraft:block",
+  "modifier": {
+    "type": "minecraft:explosion_decay"
+  },
   "pools": [
     {
       "entries": [
@@ -12,21 +15,33 @@
               "name": "stonercraft:wild_hemp"
             },
             {
-              "type": "minecraft:item",
-              "modifier": [
+              "type": "minecraft:group",
+              "children": [
                 {
-                  "type": "minecraft:set_count",
-                  "count": {
-                    "type": "minecraft:uniform",
-                    "max": 3,
-                    "min": 1
-                  }
+                  "type": "minecraft:item",
+                  "modifier": {
+                    "type": "minecraft:set_count",
+                    "count": {
+                      "type": "minecraft:uniform",
+                      "max": 2,
+                      "min": 1
+                    }
+                  },
+                  "name": "stonercraft:hemp_seeds"
                 },
                 {
-                  "type": "minecraft:explosion_decay"
+                  "type": "minecraft:item",
+                  "modifier": {
+                    "type": "minecraft:set_count",
+                    "count": {
+                      "type": "minecraft:uniform",
+                      "max": 1,
+                      "min": 0
+                    }
+                  },
+                  "name": "stonercraft:hemp_flower"
                 }
-              ],
-              "name": "stonercraft:hemp_flower"
+              ]
             }
           ]
         }

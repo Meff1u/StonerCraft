@@ -1,0 +1,27 @@
+package net.meffiu.stonercraft.datagen;
+
+import java.util.concurrent.CompletableFuture;
+
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
+import net.meffiu.stonercraft.block.ModBlocks;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.block.Block;
+
+public class ModBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
+    public ModBlockTagProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+        super(output, registries);
+    }
+
+    @Override
+    protected void addTags(HolderLookup.Provider registries) {
+        ResourceKey<Block> hempPlant = BuiltInRegistries.BLOCK.getResourceKey(ModBlocks.HEMP_PLANT).orElseThrow();
+
+        // Without this, farmland under the plant dries out and turns back into dirt
+        builder(BlockTags.MAINTAINS_FARMLAND).add(hempPlant);
+        builder(BlockTags.CROPS).add(hempPlant);
+    }
+}
