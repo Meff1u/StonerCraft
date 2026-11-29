@@ -4,6 +4,7 @@ import net.fabricmc.api.ModInitializer;
 import net.meffiu.stonercraft.block.ModBlocks;
 import net.meffiu.stonercraft.item.ModCreativeTabs;
 import net.meffiu.stonercraft.item.ModItems;
+import net.meffiu.stonercraft.worldgen.ModWorldGen;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -17,6 +18,7 @@ public class StonerCraft implements ModInitializer {
         ModItems.initialize();
         ModBlocks.initialize();
         ModCreativeTabs.initialize();
+        ModWorldGen.initialize();
     }
 
     public static Identifier id(String path) {
