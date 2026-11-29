@@ -6,5 +6,9 @@
   "item.stonercraft.hemp_flower": "Hemp Flower",
   "item.stonercraft.hemp_seeds": "Hemp Seeds",
   "item.stonercraft.joint": "Joint",
-  "itemGroup.stonercraft": "StonerCraft"
+  "itemGroup.stonercraft": "StonerCraft",
+  "quality.stonercraft.high": "Premium",
+  "quality.stonercraft.low": "Common",
+  "quality.stonercraft.medium": "Fine",
+  "tooltip.stonercraft.quality": "Quality: %s"
 }

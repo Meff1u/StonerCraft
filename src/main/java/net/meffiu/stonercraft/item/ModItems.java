@@ -13,11 +13,18 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 public class ModItems {
-    public static final Item HEMP_FLOWER = register("hemp_flower", Item::new, new Item.Properties());
+    // Flowers default to low quality, so wild hemp loot needs no extra loot function
+    public static final Item HEMP_FLOWER = register(
+            "hemp_flower",
+            Item::new,
+            new Item.Properties().component(ModDataComponents.HEMP_QUALITY, HempQuality.LOW)
+    );
     public static final Item DRIED_HEMP_FLOWER = register(
             "dried_hemp_flower",
             Item::new,
-            new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW)
+            new Item.Properties()
+                    .component(ModDataComponents.HEMP_QUALITY, HempQuality.LOW)
+                    .compostable(ContextIntProviders.COMPOSTABLE_LOW)
     );
     public static final Item JOINT = register("joint", Item::new, new Item.Properties());
     // Planting seeds places the hemp plant block, like wheat seeds

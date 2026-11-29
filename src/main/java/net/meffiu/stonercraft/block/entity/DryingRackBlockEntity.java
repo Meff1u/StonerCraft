@@ -58,7 +58,7 @@ public class DryingRackBlockEntity extends BlockEntity implements Clearable {
         for (int slot = 0; slot < SLOTS; slot++) {
             ItemStack stack = rack.items.get(slot);
             if (canDry(stack) && ++rack.dryingProgress[slot] >= DRYING_TIME) {
-                // transmuteCopy keeps data components, so future quality carries over to the dried flower
+                // transmuteCopy keeps data components, so the quality carries over to the dried flower
                 rack.items.set(slot, stack.transmuteCopy(ModItems.DRIED_HEMP_FLOWER));
                 rack.dryingProgress[slot] = 0;
                 finished = true;

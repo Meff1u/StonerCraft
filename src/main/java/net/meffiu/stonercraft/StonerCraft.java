@@ -4,6 +4,7 @@ import net.fabricmc.api.ModInitializer;
 import net.meffiu.stonercraft.block.ModBlocks;
 import net.meffiu.stonercraft.block.entity.ModBlockEntities;
 import net.meffiu.stonercraft.item.ModCreativeTabs;
+import net.meffiu.stonercraft.item.ModDataComponents;
 import net.meffiu.stonercraft.item.ModItems;
 import net.meffiu.stonercraft.worldgen.ModWorldGen;
 import net.minecraft.resources.Identifier;
@@ -16,6 +17,7 @@ public class StonerCraft implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        ModDataComponents.initialize();
         ModItems.initialize();
         ModBlocks.initialize();
         ModBlockEntities.initialize();

@@ -5,6 +5,7 @@ import java.util.concurrent.CompletableFuture;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 import net.meffiu.stonercraft.block.ModBlocks;
+import net.meffiu.stonercraft.item.HempQuality;
 import net.meffiu.stonercraft.item.ModCreativeTabs;
 import net.meffiu.stonercraft.item.ModItems;
 import net.minecraft.core.HolderLookup;
@@ -24,5 +25,9 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
         translations.add(ModItems.DRIED_HEMP_FLOWER, "Suszony kwiat konopi");
         translations.add(ModBlocks.DRYING_RACK, "Stojak do suszenia");
         translations.add(ModItems.JOINT, "Joint");
+        translations.add(HempQuality.TOOLTIP_KEY, "Jakość: %s");
+        translations.add(HempQuality.LOW.translationKey(), "Zwykła");
+        translations.add(HempQuality.MEDIUM.translationKey(), "Dobra");
+        translations.add(HempQuality.HIGH.translationKey(), "Wyborowa");
     }
 }

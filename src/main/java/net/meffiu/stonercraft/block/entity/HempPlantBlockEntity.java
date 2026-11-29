@@ -1,6 +1,9 @@
 package net.meffiu.stonercraft.block.entity;
 
+import net.meffiu.stonercraft.item.HempQuality;
+import net.meffiu.stonercraft.item.ModDataComponents;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
@@ -8,7 +11,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 
 /**
  * Growth progress of the current stage and care statistics of a hemp plant.
- * The care stats are counted over the whole life of the plant and will drive harvest quality.
+ * The care stats are counted over the whole life of the plant and decide the harvest quality.
  */
 public class HempPlantBlockEntity extends BlockEntity {
     private int progress;
@@ -39,16 +42,11 @@ public class HempPlantBlockEntity extends BlockEntity {
         setChanged();
     }
 
-    public int getTotalTicks() {
-        return totalTicks;
-    }
-
-    public int getLitTicks() {
-        return litTicks;
-    }
-
-    public int getHydratedTicks() {
-        return hydratedTicks;
+    // Exposed as a component so the harvest loot table can copy it onto the flowers
+    @Override
+    protected void collectImplicitComponents(DataComponentMap.Builder components) {
+        super.collectImplicitComponents(components);
+        components.set(ModDataComponents.HEMP_QUALITY, HempQuality.fromCare(totalTicks, litTicks, hydratedTicks));
     }
 
     @Override

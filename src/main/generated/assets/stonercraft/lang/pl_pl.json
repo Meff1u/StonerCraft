@@ -6,5 +6,9 @@
   "item.stonercraft.hemp_flower": "Kwiat konopi",
   "item.stonercraft.hemp_seeds": "Nasiona konopi",
   "item.stonercraft.joint": "Joint",
-  "itemGroup.stonercraft": "StonerCraft"
+  "itemGroup.stonercraft": "StonerCraft",
+  "quality.stonercraft.high": "Premium",
+  "quality.stonercraft.low": "Zwykła",
+  "quality.stonercraft.medium": "Dobra",
+  "tooltip.stonercraft.quality": "Jakość: %s"
 }
