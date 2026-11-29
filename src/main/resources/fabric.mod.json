@@ -1,40 +1,35 @@
 {
-	"schemaVersion": 1,
-	"id": "stonercraft",
-	"version": "${version}",
-	"name": "StonerCraft",
-	"description": "A simple mod that allows you to create cool items from hemp!",
-	"authors": [
-		"Meffiu"
-	],
-	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
-	},
-	"license": "MIT",
-	"icon": "assets/stonercraft/icon.png",
-	"environment": "*",
-	"entrypoints": {
-		"main": [
-			"net.meffiu.stonercraft.StonerCraft"
-		],
-		"client": [
-			"net.meffiu.stonercraft.StonerCraftClient"
-		],
-		"fabric-datagen": [
-			"net.meffiu.stonercraft.StonerCraftDataGenerator"
-		]
-	},
-	"mixins": [
-		"stonercraft.mixins.json"
-	],
-	"depends": {
-		"fabricloader": ">=0.16.7",
-		"minecraft": "~1.20.1",
-		"java": ">=17",
-		"fabric-api": "*"
-	},
-	"suggests": {
-		"another-mod": "*"
-	}
+    "schemaVersion": 1,
+    "id": "stonercraft",
+    "version": "${version}",
+    "name": "StonerCraft",
+    "description": "Grow, harvest and smoke hemp. Find wild hemp in the world, collect its flowers and roll your first joint.",
+    "authors": [
+        "Meffiu"
+    ],
+    "contact": {
+        "homepage": "https://github.com/Meff1u/StonerCraft",
+        "sources": "https://github.com/Meff1u/StonerCraft",
+        "issues": "https://github.com/Meff1u/StonerCraft/issues"
+    },
+    "license": "MIT",
+    "icon": "assets/stonercraft/icon.png",
+    "environment": "*",
+    "entrypoints": {
+        "main": [
+            "net.meffiu.stonercraft.StonerCraft"
+        ],
+        "client": [
+            "net.meffiu.stonercraft.client.StonerCraftClient"
+        ],
+        "fabric-datagen": [
+            "net.meffiu.stonercraft.datagen.StonerCraftDataGenerator"
+        ]
+    },
+    "depends": {
+        "fabricloader": ">=0.20.1",
+        "minecraft": "~26.3",
+        "java": ">=25",
+        "fabric-api": "*"
+    }
 }
