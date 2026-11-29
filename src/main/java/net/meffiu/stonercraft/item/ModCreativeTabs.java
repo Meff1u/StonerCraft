@@ -1,0 +1,33 @@
+package net.meffiu.stonercraft.item;
+
+import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
+import net.meffiu.stonercraft.StonerCraft;
+import net.meffiu.stonercraft.block.ModBlocks;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
+
+public class ModCreativeTabs {
+    public static final String STONERCRAFT_TAB_TITLE = "itemGroup.stonercraft";
+
+    public static final ResourceKey<CreativeModeTab> STONERCRAFT_TAB_KEY =
+            ResourceKey.create(Registries.CREATIVE_MODE_TAB, StonerCraft.id("stonercraft"));
+
+    public static final CreativeModeTab STONERCRAFT_TAB = FabricCreativeModeTab.builder()
+            .icon(() -> new ItemStack(ModItems.HEMP_FLOWER))
+            .title(Component.translatable(STONERCRAFT_TAB_TITLE))
+            .displayItems((parameters, output) -> {
+                output.accept(ModBlocks.WILD_HEMP);
+                output.accept(ModItems.HEMP_FLOWER);
+                output.accept(ModItems.JOINT);
+            })
+            .build();
+
+    public static void initialize() {
+        Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, STONERCRAFT_TAB_KEY, STONERCRAFT_TAB);
+    }
+}

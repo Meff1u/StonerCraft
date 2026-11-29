@@ -1,28 +1,24 @@
 package net.meffiu.stonercraft.item;
 
-import net.fabricmc.fabric.api.item.v1.FabricItemSettings;
-import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroupEntries;
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import java.util.function.Function;
+
 import net.meffiu.stonercraft.StonerCraft;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemGroups;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
-import net.minecraft.util.Identifier;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.Item;
 
 public class ModItems {
-    public static final Item JOINT = registerItem("joint", new Item(new FabricItemSettings()));
+    public static final Item HEMP_FLOWER = register("hemp_flower", Item::new, new Item.Properties());
+    public static final Item JOINT = register("joint", Item::new, new Item.Properties());
 
-    private static void addItemsToIngredientTabItemGroup(FabricItemGroupEntries entries) {
-        entries.add(JOINT);
+    private static Item register(String name, Function<Item.Properties, Item> factory, Item.Properties properties) {
+        ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, StonerCraft.id(name));
+        Item item = factory.apply(properties.setId(key));
+        return Registry.register(BuiltInRegistries.ITEM, key, item);
     }
 
-    private static Item registerItem(String name, Item item) {
-        return Registry.register(Registries.ITEM, new Identifier(StonerCraft.MOD_ID, name), item);
-    }
-    public static void registerModItems() {
-        StonerCraft.LOGGER.info("Registering mod items for " + StonerCraft.MOD_ID);
-
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.INGREDIENTS).register(ModItems::addItemsToIngredientTabItemGroup);
+    public static void initialize() {
     }
 }

@@ -1,25 +1,25 @@
 package net.meffiu.stonercraft;
 
 import net.fabricmc.api.ModInitializer;
-
-import net.meffiu.stonercraft.item.ModItemGroups;
+import net.meffiu.stonercraft.block.ModBlocks;
+import net.meffiu.stonercraft.item.ModCreativeTabs;
 import net.meffiu.stonercraft.item.ModItems;
+import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public class StonerCraft implements ModInitializer {
-	public static final String MOD_ID = "stonercraft";
-	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
+    public static final String MOD_ID = "stonercraft";
+    public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
-	@Override
-	public void onInitialize() {
-		LOGGER.info("Initializing StonerCraft");
+    @Override
+    public void onInitialize() {
+        ModItems.initialize();
+        ModBlocks.initialize();
+        ModCreativeTabs.initialize();
+    }
 
-		// Register item groups
-		ModItemGroups.registerItemGroups();
-
-		// Register mod items
-		ModItems.registerModItems();
-
-	}
+    public static Identifier id(String path) {
+        return Identifier.fromNamespaceAndPath(MOD_ID, path);
+    }
 }

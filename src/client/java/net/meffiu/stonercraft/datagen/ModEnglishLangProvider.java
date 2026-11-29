@@ -1,0 +1,24 @@
+package net.meffiu.stonercraft.datagen;
+
+import java.util.concurrent.CompletableFuture;
+
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
+import net.meffiu.stonercraft.block.ModBlocks;
+import net.meffiu.stonercraft.item.ModCreativeTabs;
+import net.meffiu.stonercraft.item.ModItems;
+import net.minecraft.core.HolderLookup;
+
+public class ModEnglishLangProvider extends FabricLanguageProvider {
+    public ModEnglishLangProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+        super(output, "en_us", registries);
+    }
+
+    @Override
+    public void generateTranslations(HolderLookup.Provider registries, TranslationBuilder translations) {
+        translations.add(ModCreativeTabs.STONERCRAFT_TAB_TITLE, "StonerCraft");
+        translations.add(ModBlocks.WILD_HEMP, "Wild Hemp");
+        translations.add(ModItems.HEMP_FLOWER, "Hemp Flower");
+        translations.add(ModItems.JOINT, "Joint");
+    }
+}
