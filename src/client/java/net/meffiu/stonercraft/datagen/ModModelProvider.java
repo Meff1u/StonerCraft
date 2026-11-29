@@ -1,5 +1,8 @@
 package net.meffiu.stonercraft.datagen;
 
+import java.util.EnumMap;
+import java.util.Map;
+
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.meffiu.stonercraft.block.HempGrowthStage;
@@ -8,11 +11,13 @@ import net.meffiu.stonercraft.block.ModBlocks;
 import net.meffiu.stonercraft.item.ModItems;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
+import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 
 public class ModModelProvider extends FabricModelProvider {
     public ModModelProvider(FabricPackOutput output) {
@@ -32,16 +37,30 @@ public class ModModelProvider extends FabricModelProvider {
         itemModels.generateFlatItem(ModItems.HEMP_SEEDS, ModelTemplates.FLAT_ITEM);
     }
 
-    // One cross model per growth stage: block/hemp_plant_<stage>
+    // Cross models: block/hemp_plant_<stage> for the lower half, block/hemp_plant_<stage>_top for the
+    // upper half of two-block stages. An upper half never exists in one-block stages, but the
+    // dispatch must cover every state, so it reuses the lower model there.
     private static void createHempPlant(BlockModelGenerators blockModels) {
         Block block = ModBlocks.HEMP_PLANT;
+        Map<HempGrowthStage, MultiVariant> lower = new EnumMap<>(HempGrowthStage.class);
+        Map<HempGrowthStage, MultiVariant> upper = new EnumMap<>(HempGrowthStage.class);
+        for (HempGrowthStage stage : HempGrowthStage.values()) {
+            String suffix = "_" + stage.getSerializedName();
+            MultiVariant lowerModel = createCross(blockModels, block, suffix);
+            lower.put(stage, lowerModel);
+            upper.put(stage, stage.isDouble() ? createCross(blockModels, block, suffix + "_top") : lowerModel);
+        }
+
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block).with(
-                PropertyDispatch.initial(HempPlantBlock.STAGE).generate((HempGrowthStage stage) -> {
-                    String suffix = "_" + stage.getSerializedName();
-                    TextureMapping texture = TextureMapping.cross(TextureMapping.getBlockTexture(block, suffix));
-                    return BlockModelGenerators.plainVariant(BlockModelGenerators.PlantType.NOT_TINTED.getCross()
-                            .createWithSuffix(block, suffix, texture, blockModels.modelOutput));
-                })
+                PropertyDispatch.initial(HempPlantBlock.STAGE, HempPlantBlock.HALF).generate(
+                        (HempGrowthStage stage, DoubleBlockHalf half) ->
+                                (half == DoubleBlockHalf.LOWER ? lower : upper).get(stage))
         ));
+    }
+
+    private static MultiVariant createCross(BlockModelGenerators blockModels, Block block, String suffix) {
+        TextureMapping texture = TextureMapping.cross(TextureMapping.getBlockTexture(block, suffix));
+        return BlockModelGenerators.plainVariant(BlockModelGenerators.PlantType.NOT_TINTED.getCross()
+                .createWithSuffix(block, suffix, texture, blockModels.modelOutput));
     }
 }

@@ -14,11 +14,11 @@ public enum HempGrowthStage implements StringRepresentable {
     GERMINATION("germination", 3, 4),
     SEEDLING("seedling", 6, 6),
     VEGETATIVE_EARLY("vegetative_early", 9, 9),
-    VEGETATIVE_LATE("vegetative_late", 9, 12),
-    PRE_FLOWER("pre_flower", 9, 14),
-    FLOWERING_EARLY("flowering_early", 12, 15),
-    FLOWERING_LATE("flowering_late", 12, 16),
-    RIPE("ripe", 0, 16);
+    VEGETATIVE_LATE("vegetative_late", 9, 22),
+    PRE_FLOWER("pre_flower", 9, 26),
+    FLOWERING_EARLY("flowering_early", 12, 28),
+    FLOWERING_LATE("flowering_late", 12, 30),
+    RIPE("ripe", 0, 30);
 
     private static final HempGrowthStage[] VALUES = values();
 
@@ -37,9 +37,14 @@ public enum HempGrowthStage implements StringRepresentable {
         return growthPoints;
     }
 
-    /** Height of the outline shape in pixels. */
+    /** Total height of the plant's outline shape in pixels, above 16 for two-block stages. */
     public int height() {
         return height;
+    }
+
+    /** From late vegetation on the plant is two blocks tall. */
+    public boolean isDouble() {
+        return ordinal() >= VEGETATIVE_LATE.ordinal();
     }
 
     public boolean isRipe() {

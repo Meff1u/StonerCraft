@@ -5,6 +5,13 @@
   },
   "pools": [
     {
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "stonercraft:hemp_plant",
+        "state": {
+          "half": "lower"
+        }
+      },
       "entries": [
         {
           "type": "minecraft:alternatives",
@@ -39,11 +46,23 @@
     },
     {
       "condition": {
-        "type": "minecraft:match_block",
-        "blocks": "stonercraft:hemp_plant",
-        "state": {
-          "stage": "ripe"
-        }
+        "type": "minecraft:all_of",
+        "terms": [
+          {
+            "type": "minecraft:match_block",
+            "blocks": "stonercraft:hemp_plant",
+            "state": {
+              "half": "lower"
+            }
+          },
+          {
+            "type": "minecraft:match_block",
+            "blocks": "stonercraft:hemp_plant",
+            "state": {
+              "stage": "ripe"
+            }
+          }
+        ]
       },
       "entries": [
         {

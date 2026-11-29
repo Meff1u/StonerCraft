@@ -1,28 +1,52 @@
 {
   "variants": {
-    "stage=flowering_early": {
+    "half=lower,stage=flowering_early": {
       "model": "stonercraft:block/hemp_plant_flowering_early"
     },
-    "stage=flowering_late": {
+    "half=lower,stage=flowering_late": {
       "model": "stonercraft:block/hemp_plant_flowering_late"
     },
-    "stage=germination": {
+    "half=lower,stage=germination": {
       "model": "stonercraft:block/hemp_plant_germination"
     },
-    "stage=pre_flower": {
+    "half=lower,stage=pre_flower": {
       "model": "stonercraft:block/hemp_plant_pre_flower"
     },
-    "stage=ripe": {
+    "half=lower,stage=ripe": {
       "model": "stonercraft:block/hemp_plant_ripe"
     },
-    "stage=seedling": {
+    "half=lower,stage=seedling": {
       "model": "stonercraft:block/hemp_plant_seedling"
     },
-    "stage=vegetative_early": {
+    "half=lower,stage=vegetative_early": {
       "model": "stonercraft:block/hemp_plant_vegetative_early"
     },
-    "stage=vegetative_late": {
+    "half=lower,stage=vegetative_late": {
       "model": "stonercraft:block/hemp_plant_vegetative_late"
+    },
+    "half=upper,stage=flowering_early": {
+      "model": "stonercraft:block/hemp_plant_flowering_early_top"
+    },
+    "half=upper,stage=flowering_late": {
+      "model": "stonercraft:block/hemp_plant_flowering_late_top"
+    },
+    "half=upper,stage=germination": {
+      "model": "stonercraft:block/hemp_plant_germination"
+    },
+    "half=upper,stage=pre_flower": {
+      "model": "stonercraft:block/hemp_plant_pre_flower_top"
+    },
+    "half=upper,stage=ripe": {
+      "model": "stonercraft:block/hemp_plant_ripe_top"
+    },
+    "half=upper,stage=seedling": {
+      "model": "stonercraft:block/hemp_plant_seedling"
+    },
+    "half=upper,stage=vegetative_early": {
+      "model": "stonercraft:block/hemp_plant_vegetative_early"
+    },
+    "half=upper,stage=vegetative_late": {
+      "model": "stonercraft:block/hemp_plant_vegetative_late_top"
     }
   }
 }

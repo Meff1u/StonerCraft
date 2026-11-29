@@ -11,6 +11,7 @@ import net.meffiu.stonercraft.item.ModItems;
 import net.minecraft.advancements.predicates.StatePropertiesPredicate;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.EntryGroup;
@@ -40,8 +41,14 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
         add(ModBlocks.WILD_HEMP, applyExplosionDecay(ModBlocks.WILD_HEMP, table));
     }
 
-    // A ripe plant gives flowers and new seeds, an unripe one only returns its seed
+    // A ripe plant gives flowers and new seeds, an unripe one only returns its seed.
+    // Only the lower half drops, so a two-block plant is harvested once.
     private void generateHempPlant() {
+        LootItemCondition.Builder isLower = MatchBlock.blockMatches(
+                blocks,
+                ModBlocks.HEMP_PLANT,
+                StatePropertiesPredicate.Builder.properties().hasProperty(HempPlantBlock.HALF, DoubleBlockHalf.LOWER)
+        );
         LootItemCondition.Builder isRipe = MatchBlock.blockMatches(
                 blocks,
                 ModBlocks.HEMP_PLANT,
@@ -49,9 +56,11 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
         );
         LootTable.Builder table = LootTable.lootTable()
                 .withPool(LootPool.lootPool()
+                        .when(isLower)
                         .add(countedItem(ModItems.HEMP_SEEDS, 1, 2).when(isRipe)
                                 .otherwise(LootItem.lootTableItem(ModItems.HEMP_SEEDS))))
                 .withPool(LootPool.lootPool()
+                        .when(isLower)
                         .when(isRipe)
                         .add(countedItem(ModItems.HEMP_FLOWER, 2, 4)));
         add(ModBlocks.HEMP_PLANT, applyExplosionDecay(ModBlocks.HEMP_PLANT, table));

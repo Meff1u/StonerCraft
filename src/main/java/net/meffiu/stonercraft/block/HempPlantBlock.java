@@ -1,28 +1,37 @@
 package net.meffiu.stonercraft.block;
 
+import java.util.function.Function;
+
 import net.meffiu.stonercraft.block.entity.HempPlantBlockEntity;
 import net.meffiu.stonercraft.block.entity.ModBlockEntities;
 import net.meffiu.stonercraft.item.ModItems;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.InsideBlockEffectApplier;
 import net.minecraft.world.entity.monster.Ravager;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.FarmlandBlock;
+import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.VegetationBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -32,28 +41,42 @@ import org.jspecify.annotations.Nullable;
 /**
  * Cultivated hemp. Grows through {@link HempGrowthStage}s on random ticks, collecting growth
  * points from light and water. Bad conditions only slow it down or pause it, it never dies.
+ *
+ * From late vegetation the plant is two blocks tall. The lower half ticks, holds the block
+ * entity and drops the loot; the upper half mirrors its stage. Breaking either half removes both.
  */
 public class HempPlantBlock extends VegetationBlock implements BonemealableBlock, EntityBlock {
     public static final EnumProperty<HempGrowthStage> STAGE = EnumProperty.create("stage", HempGrowthStage.class);
+    public static final EnumProperty<DoubleBlockHalf> HALF = BlockStateProperties.DOUBLE_BLOCK_HALF;
 
     // Sky light follows the time of day, so the plant rests at night unless a light source helps
     private static final int MIN_LIGHT = 9;
     private static final int HYDRATED_POINTS = 3;
     private static final int DRY_POINTS = 1;
+    private static final double SHAPE_WIDTH = 12.0;
 
-    private static final VoxelShape[] SHAPES = Block.boxes(
-            HempGrowthStage.values().length - 1,
-            i -> Block.column(12.0, 0.0, HempGrowthStage.values()[i].height())
-    );
+    private final Function<BlockState, VoxelShape> shapes = makeShapes();
 
     public HempPlantBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(STAGE, HempGrowthStage.GERMINATION));
+        registerDefaultState(stateDefinition.any()
+                .setValue(STAGE, HempGrowthStage.GERMINATION)
+                .setValue(HALF, DoubleBlockHalf.LOWER));
+    }
+
+    private Function<BlockState, VoxelShape> makeShapes() {
+        return getShapeForEachState(state -> {
+            int height = state.getValue(STAGE).height();
+            return switch (state.getValue(HALF)) {
+                case LOWER -> Block.column(SHAPE_WIDTH, 0.0, Math.min(16, height));
+                case UPPER -> Block.column(SHAPE_WIDTH, 0.0, Math.max(0, height - 16));
+            };
+        });
     }
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return SHAPES[state.getValue(STAGE).ordinal()];
+        return shapes.apply(state);
     }
 
     @Override
@@ -62,8 +85,33 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
     }
 
     @Override
+    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+        if (isLower(state)) {
+            return super.canSurvive(state, level, pos);
+        }
+        return isLower(level.getBlockState(pos.below()));
+    }
+
+    // Same rule as DoublePlantBlock: a half without its partner turns into air. That destroys the
+    // block with drops, and since only the lower half has loot, the harvest drops exactly once.
+    @Override
+    protected BlockState updateShape(
+            BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos,
+            Direction directionToNeighbour, BlockPos neighbourPos, BlockState neighbourState, RandomSource random) {
+        if (state.getValue(STAGE).isDouble()) {
+            boolean lower = isLower(state);
+            Direction towardsPartner = lower ? Direction.UP : Direction.DOWN;
+            if (directionToNeighbour == towardsPartner
+                    && !(neighbourState.is(this) && neighbourState.getValue(HALF) != state.getValue(HALF))) {
+                return Blocks.AIR.defaultBlockState();
+            }
+        }
+        return super.updateShape(state, level, ticks, pos, directionToNeighbour, neighbourPos, neighbourState, random);
+    }
+
+    @Override
     protected boolean isRandomlyTicking(BlockState state) {
-        return !state.getValue(STAGE).isRipe();
+        return isLower(state) && !state.getValue(STAGE).isRipe();
     }
 
     @Override
@@ -77,24 +125,54 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
         boolean hydrated = level.getBlockState(pos.below()).getValueOrElse(FarmlandBlock.MOISTURE, 0) > 0;
         int points = lit ? (hydrated ? HYDRATED_POINTS : DRY_POINTS) : 0;
 
+        // A plant without room to grow up keeps collecting progress and moves on once there is space
         int progress = plant.recordTick(points, lit, hydrated);
-        if (progress >= state.getValue(STAGE).growthPoints()) {
+        if (progress >= state.getValue(STAGE).growthPoints() && canAdvance(level, pos, state)) {
             advanceStage(level, pos, state);
         }
     }
 
-    /** Moves the plant to its next stage and starts the progress of that stage from zero. */
-    private void advanceStage(Level level, BlockPos pos, BlockState state) {
-        HempGrowthStage stage = state.getValue(STAGE);
+    /** Whether the plant (given by its lower half) can move to the next stage right now. */
+    private boolean canAdvance(LevelReader level, BlockPos lowerPos, BlockState lowerState) {
+        HempGrowthStage stage = lowerState.getValue(STAGE);
         if (stage.isRipe()) {
-            return;
+            return false;
+        }
+        if (!stage.next().isDouble()) {
+            return true;
         }
 
-        level.setBlock(pos, state.setValue(STAGE, stage.next()), Block.UPDATE_CLIENTS);
-        HempPlantBlockEntity plant = getBlockEntity(level, pos);
+        BlockPos upperPos = lowerPos.above();
+        if (!level.isInsideBuildHeight(upperPos)) {
+            return false;
+        }
+        BlockState above = level.getBlockState(upperPos);
+        return above.isAir() || above.is(this);
+    }
+
+    /** Moves the plant to its next stage, grows the upper half if needed, and resets the stage progress. */
+    private void advanceStage(Level level, BlockPos lowerPos, BlockState lowerState) {
+        HempGrowthStage next = lowerState.getValue(STAGE).next();
+        BlockState newLower = lowerState.setValue(STAGE, next);
+
+        level.setBlock(lowerPos, newLower, Block.UPDATE_CLIENTS);
+        if (next.isDouble()) {
+            level.setBlockAndUpdate(lowerPos.above(), newLower.setValue(HALF, DoubleBlockHalf.UPPER));
+        }
+
+        HempPlantBlockEntity plant = getBlockEntity(level, lowerPos);
         if (plant != null) {
             plant.resetProgress();
         }
+    }
+
+    private static boolean isLower(BlockState state) {
+        return state.getBlock() instanceof HempPlantBlock && state.getValue(HALF) == DoubleBlockHalf.LOWER;
+    }
+
+    /** Position of the lower half of the plant this half belongs to. */
+    private static BlockPos lowerPos(BlockPos pos, BlockState state) {
+        return isLower(state) ? pos : pos.below();
     }
 
     private static @Nullable HempPlantBlockEntity getBlockEntity(BlockGetter level, BlockPos pos) {
@@ -103,12 +181,14 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
 
     @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return new HempPlantBlockEntity(pos, state);
+        return isLower(state) ? new HempPlantBlockEntity(pos, state) : null;
     }
 
     @Override
     public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, BonemealSource source) {
-        return !state.getValue(STAGE).isRipe();
+        BlockPos lower = lowerPos(pos, state);
+        BlockState lowerState = level.getBlockState(lower);
+        return isLower(lowerState) && canAdvance(level, lower, lowerState);
     }
 
     @Override
@@ -118,7 +198,25 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
 
     @Override
     public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
-        advanceStage(level, pos, state);
+        BlockPos lower = lowerPos(pos, state);
+        BlockState lowerState = level.getBlockState(lower);
+        if (isLower(lowerState) && canAdvance(level, lower, lowerState)) {
+            advanceStage(level, lower, lowerState);
+        }
+    }
+
+    // In creative the lower half must vanish without dropping the harvest (as in DoublePlantBlock)
+    @Override
+    public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+        if (!level.isClientSide() && player.preventsBlockDrops() && !isLower(state)) {
+            BlockPos lower = pos.below();
+            BlockState lowerState = level.getBlockState(lower);
+            if (isLower(lowerState)) {
+                level.setBlock(lower, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL | Block.UPDATE_SUPPRESS_DROPS);
+                level.levelEvent(player, LevelEvent.PARTICLES_AND_SOUND_DESTROY_BLOCK, lower, Block.getId(lowerState));
+            }
+        }
+        return super.playerWillDestroy(level, pos, state, player);
     }
 
     @Override
@@ -137,6 +235,6 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(STAGE);
+        builder.add(STAGE, HALF);
     }
 }
