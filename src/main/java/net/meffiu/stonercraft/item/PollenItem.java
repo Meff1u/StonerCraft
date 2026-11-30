@@ -2,9 +2,7 @@ package net.meffiu.stonercraft.item;
 
 import java.util.function.Consumer;
 
-import net.meffiu.stonercraft.block.HempPlantBlock;
-import net.meffiu.stonercraft.block.entity.HempPlantBlockEntity;
-import net.meffiu.stonercraft.block.entity.ModBlockEntities;
+import net.meffiu.stonercraft.block.entity.HempPlantHolder;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -20,12 +18,11 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Pollinates a flowering hemp plant (either half) with the pollen's strain. The ripe plant then
+ * Pollinates a flowering hemp plant (either half, or in a growbox) with the pollen's strain. The ripe plant then
  * gives more seeds, fathered by that strain; pollinating again replaces the earlier pollen.
  */
 public class PollenItem extends Item {
@@ -38,12 +35,12 @@ public class PollenItem extends Item {
     @Override
     public InteractionResult useOn(UseOnContext context) {
         Level level = context.getLevel();
-        BlockState clicked = level.getBlockState(context.getClickedPos());
-        if (!(clicked.getBlock() instanceof HempPlantBlock)) {
+        HempPlantHolder holder = HempPlantHolder.find(level, context.getClickedPos());
+        if (holder == null) {
             return InteractionResult.PASS;
         }
         Player player = context.getPlayer();
-        if (!HempPlantBlock.stageOf(clicked).isBlooming()) {
+        if (!holder.stage().isBlooming()) {
             if (!level.isClientSide() && player != null) {
                 player.sendOverlayMessage(Component.translatable(HempPollen.NOT_FLOWERING_KEY));
             }
@@ -53,12 +50,8 @@ public class PollenItem extends Item {
             return InteractionResult.SUCCESS;
         }
 
-        HempPlantBlockEntity plant = ModBlockEntities.HEMP_PLANT.getBlockEntity(level, HempPlantBlock.lowerPos(context.getClickedPos(), clicked));
-        if (plant == null) {
-            return InteractionResult.PASS;
-        }
         ItemStack stack = context.getItemInHand();
-        plant.pollinate(stack.getOrDefault(ModDataComponents.HEMP_STRAIN, HempStrain.DEFAULT));
+        holder.plantData().pollinate(stack.getOrDefault(ModDataComponents.HEMP_STRAIN, HempStrain.DEFAULT));
         stack.causeUseVibration(player, GameEvent.ITEM_INTERACT_FINISH);
         stack.shrink(1);
 

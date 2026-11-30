@@ -7,7 +7,8 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.meffiu.stonercraft.block.HempPlantBlock;
-import net.meffiu.stonercraft.block.entity.HempPlantBlockEntity;
+import net.meffiu.stonercraft.block.entity.HempPlantData;
+import net.meffiu.stonercraft.block.entity.HempPlantHolder;
 import net.meffiu.stonercraft.item.Fertilizer;
 import net.meffiu.stonercraft.item.HempStrain;
 import net.meffiu.stonercraft.item.ModDataComponents;
@@ -23,11 +24,12 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Turns the base drop of a harvested hemp plant into its real harvest, reading the plant's block entity.
+ * Turns the base drop of a harvested hemp plant into its real harvest, reading the plant's block entity
+ * (a {@link HempPlantHolder}: the plant itself, or a growbox harvesting through this loot table).
  *
- * Flowers: the strain's yield bonus, one flower per fertilizer, the quality from the care and the
- * plant's father. Seeds: the plant's father; a ripe pollinated plant gives more seeds instead,
- * fathered by the pollen (and gives one flower less, those buds went to seed).
+ * Flowers: the strain's yield bonus, one flower per fertilizer, the holder's own bonus, the quality
+ * from the care and the plant's father. Seeds: the plant's father; a ripe pollinated plant gives more
+ * seeds instead, fathered by the pollen (and gives one flower less, those buds went to seed).
  */
 public class HempHarvestFunction extends LootItemConditionalFunction {
     public static final MapCodec<HempHarvestFunction> MAP_CODEC = RecordCodecBuilder.mapCodec(
@@ -70,8 +72,9 @@ public class HempHarvestFunction extends LootItemConditionalFunction {
         }
         HempStrain mother = state.getValue(HempPlantBlock.STRAIN);
         boolean ripe = HempPlantBlock.stageOf(state).isRipe();
-        HempPlantBlockEntity plant = context.getOptional(LootContextParams.BLOCK_ENTITY) instanceof HempPlantBlockEntity found
+        HempPlantHolder holder = context.getOptional(LootContextParams.BLOCK_ENTITY) instanceof HempPlantHolder found
                 ? found : null;
+        HempPlantData plant = holder != null ? holder.plantData() : null;
         HempStrain pollen = ripe && plant != null ? plant.getPollen() : null;
         HempStrain father = plant != null ? plant.getFather() : null;
 
@@ -87,7 +90,10 @@ public class HempHarvestFunction extends LootItemConditionalFunction {
                 int bonus = mother.flowerYieldBonus();
                 if (plant != null) {
                     bonus += plant.fedFertilizers().size() * Fertilizer.BONUS_FLOWERS;
-                    stack.set(ModDataComponents.HEMP_QUALITY, plant.expectedQuality());
+                    stack.set(ModDataComponents.HEMP_QUALITY, holder.expectedQuality());
+                    if (ripe) {
+                        bonus += holder.bonusFlowers();
+                    }
                 }
                 if (pollen != null) {
                     bonus -= POLLINATED_FLOWER_PENALTY;

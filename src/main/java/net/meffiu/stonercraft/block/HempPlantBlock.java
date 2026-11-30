@@ -190,7 +190,7 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
         if (stageOf(lowerState).isRipe()) {
             return null;
         }
-        if (plant.getProgress() >= requiredPoints(lowerState, plant) && !canAdvance(level, lowerPos, lowerState)) {
+        if (plant.plantData().getProgress() >= requiredPoints(lowerState, plant) && !canAdvance(level, lowerPos, lowerState)) {
             return GrowthPause.NO_ROOM;
         }
         return GrowthLight.of(level, lowerPos).canGrow() ? null : GrowthPause.TOO_DARK;
@@ -226,13 +226,13 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
 
         HempPlantBlockEntity plant = getBlockEntity(level, lowerPos);
         if (plant != null) {
-            plant.resetProgress(carriedProgress);
+            plant.plantData().resetProgress(carriedProgress);
         }
     }
 
     private static int requiredPoints(BlockState state, HempPlantBlockEntity plant) {
-        float floweringSpeed = HempStrain.floweringSpeed(state.getValue(STRAIN), plant.getFather());
-        return stageOf(state).requiredPoints(floweringSpeed, plant.fedFertilizers());
+        float floweringSpeed = HempStrain.floweringSpeed(state.getValue(STRAIN), plant.plantData().getFather());
+        return stageOf(state).requiredPoints(floweringSpeed, plant.plantData().fedFertilizers());
     }
 
     public static HempGrowthStage stageOf(BlockState state) {
@@ -263,7 +263,7 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
             return HempPollen.NOT_FLOWERING_KEY;
         }
         HempPlantBlockEntity plant = getBlockEntity(level, lowerPos(pos, state));
-        return plant == null || plant.getPollenTaken() >= HempPollen.POLLEN_PER_PLANT ? HempPollen.PLANT_EXHAUSTED_KEY : null;
+        return plant == null || plant.plantData().getPollenTaken() >= HempPollen.POLLEN_PER_PLANT ? HempPollen.PLANT_EXHAUSTED_KEY : null;
     }
 
     // Pollen carries only the mother, so a hybrid's pollen is its mother strain
@@ -271,7 +271,7 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
     public HempStrain takePollen(ServerLevel level, BlockPos pos, BlockState state) {
         HempPlantBlockEntity plant = getBlockEntity(level, lowerPos(pos, state));
         if (plant != null) {
-            plant.takePollen();
+            plant.plantData().takePollen();
         }
         return state.getValue(STRAIN);
     }
@@ -331,8 +331,8 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
         ItemStack seeds = new ItemStack(ModItems.HEMP_SEEDS);
         seeds.set(ModDataComponents.HEMP_STRAIN, state.getValue(STRAIN));
         HempPlantBlockEntity plant = getBlockEntity(level, lowerPos(pos, state));
-        if (plant != null && plant.getFather() != null) {
-            seeds.set(ModDataComponents.HEMP_FATHER, plant.getFather());
+        if (plant != null && plant.plantData().getFather() != null) {
+            seeds.set(ModDataComponents.HEMP_FATHER, plant.plantData().getFather());
         }
         return seeds;
     }

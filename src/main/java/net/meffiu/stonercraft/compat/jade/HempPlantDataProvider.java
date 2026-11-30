@@ -7,6 +7,7 @@ import java.util.Set;
 import net.meffiu.stonercraft.block.GrowthLight;
 import net.meffiu.stonercraft.block.HempPlantBlock;
 import net.meffiu.stonercraft.block.entity.HempPlantBlockEntity;
+import net.meffiu.stonercraft.block.entity.HempPlantData;
 import net.meffiu.stonercraft.item.Fertilizer;
 import net.meffiu.stonercraft.item.HempQuality;
 import net.meffiu.stonercraft.item.HempStrain;
@@ -49,11 +50,12 @@ public enum HempPlantDataProvider implements StreamServerDataProvider<BlockAcces
                 || !(level.getBlockEntity(lowerPos) instanceof HempPlantBlockEntity plant)) {
             return null;
         }
-        return new Data(plant.getProgress(), plant.expectedQuality(),
+        HempPlantData data = plant.plantData();
+        return new Data(data.getProgress(), plant.expectedQuality(),
                 Optional.ofNullable(block.growthPause(level, lowerPos, lowerState, plant)), GrowthLight.of(level, lowerPos),
-                plant.getTotalTicks(), plant.getGoodLightTicks(), plant.getHydratedTicks(),
-                plant.isFed(Fertilizer.GROWTH), plant.isFed(Fertilizer.BLOOM),
-                Optional.ofNullable(plant.getFather()), Optional.ofNullable(plant.getPollen()), plant.getPollenTaken());
+                data.getTotalTicks(), data.getGoodLightTicks(), data.getHydratedTicks(),
+                data.isFed(Fertilizer.GROWTH), data.isFed(Fertilizer.BLOOM),
+                Optional.ofNullable(data.getFather()), Optional.ofNullable(data.getPollen()), data.getPollenTaken());
     }
 
     @Override
