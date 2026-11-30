@@ -54,7 +54,12 @@ public enum HempStrain implements StringRepresentable, TooltipProvider {
         return floweringSpeed;
     }
 
-    /** Flowers added to (or taken from) a ripe harvest. */
+    /** Flowering speed of a plant: a hybrid flowers halfway between its parents. */
+    public static float floweringSpeed(HempStrain mother, @Nullable HempStrain father) {
+        return father == null ? mother.floweringSpeed : (mother.floweringSpeed + father.floweringSpeed) / 2;
+    }
+
+    /** Flowers added to (or taken from) a ripe harvest; a hybrid yields like its mother. */
     public int flowerYieldBonus() {
         return flowerYieldBonus;
     }

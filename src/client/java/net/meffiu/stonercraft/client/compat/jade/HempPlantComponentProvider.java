@@ -65,7 +65,7 @@ public enum HempPlantComponentProvider implements IBlockComponentProvider {
             int progress = data.map(HempPlantDataProvider.Data::progress).orElse(0);
             Set<Fertilizer> fed = data.map(HempPlantDataProvider.Data::fed).orElse(Set.of());
             // Rounded down, so only a ripe plant shows 100%
-            int percent = (int) (stage.overallProgress(strain, fed, progress) * 100);
+            int percent = (int) (stage.overallProgress(HempStrain.floweringSpeed(strain, father), fed, progress) * 100);
             tooltip.add(Component.translatable(GROWTH_KEY, theme.info(percent + "%"), stageName));
         }
 

@@ -187,7 +187,8 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
     }
 
     private static int requiredPoints(BlockState state, HempPlantBlockEntity plant) {
-        return stageOf(state).requiredPoints(state.getValue(STRAIN), plant.fedFertilizers());
+        float floweringSpeed = HempStrain.floweringSpeed(state.getValue(STRAIN), plant.getFather());
+        return stageOf(state).requiredPoints(floweringSpeed, plant.fedFertilizers());
     }
 
     public static HempGrowthStage stageOf(BlockState state) {
