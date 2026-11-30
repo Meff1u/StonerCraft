@@ -2,7 +2,7 @@ package net.meffiu.stonercraft.client.compat.jade;
 
 import java.util.Optional;
 import net.meffiu.stonercraft.block.entity.AbstractDryingBlockEntity;
-import net.meffiu.stonercraft.block.entity.ElectricDryerBlockEntity;
+import net.meffiu.stonercraft.block.entity.AbstractElectricDryingBlockEntity;
 import net.meffiu.stonercraft.compat.jade.DryingDataProvider;
 import net.meffiu.stonercraft.compat.jade.StonerCraftJadePlugin;
 import net.minecraft.network.chat.Component;
@@ -49,11 +49,11 @@ public enum DryingComponentProvider implements IBlockComponentProvider {
             }
 
             Component status;
-            if (AbstractDryingBlockEntity.canDry(stack)) {
+            if (dryer.canProcess(stack)) {
                 anyDrying = true;
                 int index = slot;
                 int progress = data.map(d -> d.progress().get(index)).orElseGet(() -> dryer.getDryingProgress(index));
-                int percent = progress * 100 / dryer.dryingTime();
+                int percent = progress * 100 / dryer.processingTime(stack);
                 status = Component.translatable(DRYING_KEY, theme.info(percent + "%"));
             } else {
                 status = theme.success(Component.translatable(DRIED_KEY));
@@ -67,7 +67,7 @@ public enum DryingComponentProvider implements IBlockComponentProvider {
         }
 
         if (anyDrying && data.map(DryingDataProvider.Data::paused).orElseGet(dryer::isDryingPaused)) {
-            String key = dryer instanceof ElectricDryerBlockEntity ? NO_POWER_KEY : RAIN_KEY;
+            String key = dryer instanceof AbstractElectricDryingBlockEntity ? NO_POWER_KEY : RAIN_KEY;
             tooltip.add(theme.warning(Component.translatable(key)));
         }
     }

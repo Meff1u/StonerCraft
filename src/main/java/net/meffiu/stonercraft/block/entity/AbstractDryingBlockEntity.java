@@ -27,8 +27,8 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
 /**
- * A block that dries flowers in slots, one flower each. Fresh flowers dry after {@link #dryingTime()}
- * ticks and then stay until they are taken. A pause never loses progress.
+ * A block that processes flowers in slots, one flower each. By default fresh flowers dry after
+ * {@link #dryingTime()} ticks; a finished one stays until it is taken. A pause never loses progress.
  */
 public abstract class AbstractDryingBlockEntity extends BlockEntity implements Clearable {
     // The client learns the progress in this many steps per flower, enough for a gradual colour change
@@ -51,24 +51,39 @@ public abstract class AbstractDryingBlockEntity extends BlockEntity implements C
     /** Whether something outside currently stops the drying. */
     public abstract boolean isDryingPaused();
 
+    /** Whether the stack is a fresh flower. */
     public static boolean canDry(ItemStack stack) {
         return stack.is(ModItems.HEMP_FLOWER);
     }
 
-    /** Advances every fresh flower by one tick. */
+    /** Whether this block still has work to do on the stack. */
+    public boolean canProcess(ItemStack stack) {
+        return canDry(stack);
+    }
+
+    /** Ticks needed to finish a stack that {@link #canProcess} accepts. */
+    public int processingTime(ItemStack stack) {
+        return dryingTime();
+    }
+
+    protected ItemStack finish(ItemStack stack) {
+        // transmuteCopy keeps data components, so strain and quality carry over to the dried flower
+        return stack.transmuteCopy(ModItems.DRIED_HEMP_FLOWER);
+    }
+
+    /** Advances every unfinished flower by one tick. */
     protected void dryOneTick(Level level, BlockPos pos, BlockState state) {
-        int time = dryingTime();
         boolean finished = false;
         boolean stepReached = false;
         for (int slot = 0; slot < items.size(); slot++) {
             ItemStack stack = items.get(slot);
-            if (!canDry(stack)) {
+            if (!canProcess(stack)) {
                 continue;
             }
+            int time = processingTime(stack);
             int progress = ++dryingProgress[slot];
             if (progress >= time) {
-                // transmuteCopy keeps data components, so strain and quality carry over to the dried flower
-                items.set(slot, stack.transmuteCopy(ModItems.DRIED_HEMP_FLOWER));
+                items.set(slot, finish(stack));
                 dryingProgress[slot] = 0;
                 finished = true;
             } else if (progress % (time / SYNC_STEPS) == 0) {
@@ -86,14 +101,21 @@ public abstract class AbstractDryingBlockEntity extends BlockEntity implements C
         }
     }
 
-    /** Drying progress of a fresh flower in the slot, from 0 to {@link #dryingTime()}. On the client it lags behind by up to one sync step. */
+    /** Progress of the flower in the slot, from 0 to its {@link #processingTime}. On the client it lags behind by up to one sync step. */
     public int getDryingProgress(int slot) {
         return dryingProgress[slot];
     }
 
-    /** Percent of the fresh flower closest to being dried. */
+    /** Percent of the unfinished flower closest to being done. */
     public int getBestDryingPercent() {
-        return Arrays.stream(dryingProgress).max().orElse(0) * 100 / dryingTime();
+        int best = 0;
+        for (int slot = 0; slot < items.size(); slot++) {
+            ItemStack stack = items.get(slot);
+            if (canProcess(stack)) {
+                best = Math.max(best, dryingProgress[slot] * 100 / processingTime(stack));
+            }
+        }
+        return best;
     }
 
     /** Puts one flower from the stack in the first free slot. Returns false when every slot is taken. */
@@ -112,7 +134,7 @@ public abstract class AbstractDryingBlockEntity extends BlockEntity implements C
         return false;
     }
 
-    /** Takes one flower out: a dried one if there is any, otherwise the last added fresh one. */
+    /** Takes one flower out: a finished one if there is any, otherwise the one in the last filled slot. */
     public ItemStack takeFlower(@Nullable LivingEntity source) {
         int slot = findDriedSlot();
         if (slot < 0) {
@@ -149,13 +171,13 @@ public abstract class AbstractDryingBlockEntity extends BlockEntity implements C
     }
 
     public boolean hasDryingFlowers() {
-        return items.stream().anyMatch(AbstractDryingBlockEntity::canDry);
+        return items.stream().anyMatch(this::canProcess);
     }
 
     private int findDriedSlot() {
         for (int slot = 0; slot < items.size(); slot++) {
             ItemStack stack = items.get(slot);
-            if (!stack.isEmpty() && !canDry(stack)) {
+            if (!stack.isEmpty() && !canProcess(stack)) {
                 return slot;
             }
         }

@@ -46,7 +46,7 @@ public abstract class AbstractDryingBlock extends BaseEntityBlock {
     @Override
     protected InteractionResult useItemOn(
             ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
-        if (!AbstractDryingBlockEntity.canDry(stack) || !(level.getBlockEntity(pos) instanceof AbstractDryingBlockEntity dryer)) {
+        if (!(level.getBlockEntity(pos) instanceof AbstractDryingBlockEntity dryer) || !dryer.canProcess(stack)) {
             return InteractionResult.TRY_WITH_EMPTY_HAND;
         }
 
