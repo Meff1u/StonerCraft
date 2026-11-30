@@ -3,13 +3,16 @@ package net.meffiu.stonercraft.datagen;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import java.util.TreeMap;
 import java.util.concurrent.CompletableFuture;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.meffiu.stonercraft.block.BongBlock;
 import net.meffiu.stonercraft.block.HempGrowthStage;
 import net.meffiu.stonercraft.block.ModBlocks;
 import net.meffiu.stonercraft.block.entity.BongBlockEntity;
@@ -19,25 +22,35 @@ import net.meffiu.stonercraft.block.entity.DryingRackBlockEntity;
 import net.meffiu.stonercraft.block.entity.ElectricDryerBlockEntity;
 import net.meffiu.stonercraft.block.entity.GrowboxBlockEntity;
 import net.meffiu.stonercraft.client.compat.jei.JeiTexts;
+import net.meffiu.stonercraft.client.effect.HighVisuals;
+import net.meffiu.stonercraft.effect.CouchLockEffect;
+import net.meffiu.stonercraft.effect.HighEffects;
+import net.meffiu.stonercraft.effect.ModEffects;
+import net.meffiu.stonercraft.effect.Smoking;
 import net.meffiu.stonercraft.item.Fertilizer;
 import net.meffiu.stonercraft.item.HempPollen;
 import net.meffiu.stonercraft.item.HempQuality;
 import net.meffiu.stonercraft.item.HempStrain;
+import net.meffiu.stonercraft.item.JointItem;
+import net.meffiu.stonercraft.item.LitJointItem;
 import net.meffiu.stonercraft.item.ModItems;
 import net.meffiu.stonercraft.item.RollingPaperItem;
 import net.meffiu.stonercraft.item.VaporizerItem;
 import net.meffiu.stonercraft.loot.HempHarvestFunction;
 import net.meffiu.stonercraft.loot.ModChestLoot;
 import net.meffiu.stonercraft.worldgen.ModWorldGen;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 
 /**
- * Data for the website (site/) that only exists in code: processes, wild hemp biomes, chest loot and hemp stats.
+ * Data for the website (site/) that only exists in code: processes, wild hemp biomes, chest loot, hemp stats
+ * and smoking with its effects.
  * Written to src/main/generated/wiki/ and left out of the jar. Processes mirror the JEI plugin
  * (client/compat/jei/StonerCraftJeiPlugin): a new JEI category or recipe belongs here too.
  */
@@ -54,7 +67,8 @@ public class ModWikiDataProvider implements DataProvider {
                 save(cache, "processes", processes()),
                 save(cache, "worldgen", worldgen()),
                 save(cache, "chest_loot", chestLoot()),
-                save(cache, "hemp", hemp()));
+                save(cache, "hemp", hemp()),
+                save(cache, "smoking", smoking()));
     }
 
     private CompletableFuture<?> save(CachedOutput cache, String name, JsonElement json) {
@@ -112,9 +126,14 @@ public class ModWikiDataProvider implements DataProvider {
                 0, 0, note(JeiTexts.CROSS),
                 note(JeiTexts.CROSS_YIELD, HempHarvestFunction.POLLINATED_SEEDS_MIN, HempHarvestFunction.POLLINATED_SEEDS_MAX)));
 
+        JsonObject joint = process("smoking", null, List.of(),
+                List.of(stack(ModItems.JOINT)), List.of(), 0, 0);
+        joint.addProperty("puffs", JointItem.MAX_PUFFS);
+        processes.add(joint);
         JsonObject bong = process("smoking", null, List.of(ModBlocks.BONG),
                 List.of(stack(ModItems.DRIED_HEMP_FLOWER)), List.of(), 0, 0);
-        bong.addProperty("puffs", BongBlockEntity.HITS_PER_FLOWER);
+        bong.addProperty("hits", BongBlockEntity.HITS_PER_FLOWER);
+        bong.addProperty("puffsPerHit", BongBlockEntity.PUFFS_PER_HIT);
         processes.add(bong);
         JsonObject vaporizer = process("smoking", null, List.of(ModItems.VAPORIZER),
                 List.of(stack(ModItems.DRIED_HEMP_FLOWER)), List.of(), 0, 0);
@@ -281,6 +300,121 @@ public class ModWikiDataProvider implements DataProvider {
         pollen.addProperty("brushTicks", HempPollen.BRUSH_TICKS);
         hemp.add("pollen", pollen);
         return hemp;
+    }
+
+    // --- Smoking and effects ---
+
+    private static JsonObject smoking() {
+        JsonObject smoking = new JsonObject();
+
+        JsonObject puff = new JsonObject();
+        puff.addProperty("ticks", HighEffects.TICKS_PER_PUFF);
+        puff.addProperty("premiumTicks", HighEffects.TICKS_PER_PUFF_HIGH);
+        puff.addProperty("maxTicks", HighEffects.MAX_TICKS);
+        puff.addProperty("curedDurationMultiplier", HighEffects.CURED_DURATION_MULTIPLIER);
+        smoking.add("puff", puff);
+
+        List<JsonObject> qualities = new ArrayList<>();
+        for (HempQuality quality : HempQuality.values()) {
+            JsonObject entry = new JsonObject();
+            entry.addProperty("name", quality.getSerializedName());
+            entry.addProperty("nameKey", quality.translationKey());
+            entry.addProperty("maxLevel", HighEffects.maxAmplifier(quality) + 1);
+            entry.addProperty("coughChance", switch (quality) {
+                case LOW -> Smoking.COUGH_CHANCE_LOW;
+                case MEDIUM -> Smoking.COUGH_CHANCE_MEDIUM;
+                case HIGH -> Smoking.COUGH_CHANCE_HIGH;
+            });
+            qualities.add(entry);
+        }
+        smoking.add("qualities", array(qualities));
+        smoking.addProperty("curedCoughMultiplier", Smoking.COUGH_MULTIPLIER_CURED);
+
+        JsonObject rolling = new JsonObject();
+        rolling.addProperty("ticks", RollingPaperItem.ROLL_TICKS);
+        smoking.add("rolling", rolling);
+
+        JsonObject joint = new JsonObject();
+        joint.addProperty("puffs", JointItem.MAX_PUFFS);
+        joint.addProperty("puffTicks", LitJointItem.PUFF_TICKS);
+        joint.addProperty("cooldownTicks", LitJointItem.PUFF_COOLDOWN);
+        joint.addProperty("burnOutTicks", LitJointItem.BURN_OUT_TICKS);
+        smoking.add("joint", joint);
+
+        JsonObject bong = new JsonObject();
+        bong.addProperty("hits", BongBlockEntity.HITS_PER_FLOWER);
+        bong.addProperty("puffsPerHit", BongBlockEntity.PUFFS_PER_HIT);
+        bong.addProperty("inhaleTicks", BongBlockEntity.INHALE_TICKS);
+        bong.addProperty("hitsUntilDirty", BongBlockEntity.HITS_UNTIL_DIRTY);
+        bong.addProperty("coughMultiplier", BongBlockEntity.COUGH_CHANCE_MULTIPLIER);
+        bong.addProperty("dirtyCoughMultiplier", BongBlockEntity.COUGH_CHANCE_MULTIPLIER_DIRTY);
+        bong.addProperty("burnOutTicks", BongBlock.BURN_OUT_TICKS);
+        smoking.add("bong", bong);
+
+        JsonObject vaporizer = new JsonObject();
+        vaporizer.addProperty("puffs", VaporizerItem.PUFFS_PER_FLOWER);
+        vaporizer.addProperty("puffTicks", VaporizerItem.PUFF_TICKS);
+        vaporizer.addProperty("capacity", VaporizerItem.CAPACITY);
+        vaporizer.addProperty("energyPerPuff", VaporizerItem.ENERGY_PER_PUFF);
+        vaporizer.addProperty("batteryPuffs", VaporizerItem.CAPACITY / VaporizerItem.ENERGY_PER_PUFF);
+        smoking.add("vaporizer", vaporizer);
+
+        JsonObject visuals = new JsonObject();
+        visuals.addProperty("fadeInTicks", ModEffects.BLEND_IN_TICKS);
+        visuals.addProperty("fadeOutTicks", ModEffects.BLEND_OUT_TICKS);
+        visuals.addProperty("tripNightVision", HighVisuals.TRIP_NIGHT_VISION);
+        smoking.add("visuals", visuals);
+
+        JsonObject extras = new JsonObject();
+        extras.addProperty("mellowExhaustionReduction", ModEffects.MELLOW_EXHAUSTION_REDUCTION);
+        extras.addProperty("munchiesSaturationBonus", ModEffects.MUNCHIES_SATURATION_BONUS);
+        extras.addProperty("couchLockHeal", CouchLockEffect.HEAL_AMOUNT);
+        JsonArray intervals = new JsonArray();
+        for (int interval : CouchLockEffect.HEAL_INTERVALS) {
+            intervals.add(interval);
+        }
+        extras.add("couchLockHealTicks", intervals);
+        smoking.add("extras", extras);
+
+        List<JsonObject> effects = new ArrayList<>();
+        for (HempStrain strain : HempStrain.values()) {
+            effects.add(effect(HighEffects.effectOf(strain), strain));
+        }
+        effects.add(effect(ModEffects.MUNCHIES, null));
+        smoking.add("effects", array(effects));
+        return smoking;
+    }
+
+    /** An effect with its attribute modifiers at every level a flower can reach. */
+    private static JsonObject effect(Holder<MobEffect> holder, HempStrain strain) {
+        MobEffect effect = holder.value();
+        JsonObject entry = new JsonObject();
+        entry.addProperty("id", BuiltInRegistries.MOB_EFFECT.getKey(effect).toString());
+        entry.addProperty("nameKey", effect.getDescriptionId());
+        entry.addProperty("color", String.format("#%06X", effect.getColor()));
+        if (strain != null) {
+            entry.addProperty("strain", strain.getSerializedName());
+        }
+        // Munchies never builds past level I
+        int levels = strain == null ? 1 : HighEffects.maxAmplifier(HempQuality.HIGH) + 1;
+        entry.addProperty("levels", levels);
+
+        // Sorted, so the file does not change between runs
+        Map<String, JsonObject> modifiers = new TreeMap<>();
+        for (int amplifier = 0; amplifier < levels; amplifier++) {
+            effect.createModifiers(amplifier, (attribute, modifier) -> {
+                JsonObject json = modifiers.computeIfAbsent(attribute.value().getDescriptionId(), key -> {
+                    JsonObject created = new JsonObject();
+                    created.addProperty("attribute", key);
+                    created.addProperty("operation", modifier.operation().id());
+                    created.add("amounts", new JsonArray());
+                    return created;
+                });
+                json.getAsJsonArray("amounts").add(modifier.amount());
+            });
+        }
+        entry.add("modifiers", array(List.copyOf(modifiers.values())));
+        return entry;
     }
 
     private static JsonArray array(List<JsonObject> values) {

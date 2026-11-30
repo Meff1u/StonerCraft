@@ -31,8 +31,8 @@ public class ModEffects {
     // Munchies: extra share of a food's saturation, applied in FoodPropertiesMixin
     public static final float MUNCHIES_SATURATION_BONUS = 0.5f;
     // Client visuals fade in over 3 s and out over the last 10 s (vanilla blend, like Darkness)
-    private static final int BLEND_IN_TICKS = 3 * 20;
-    private static final int BLEND_OUT_TICKS = 10 * 20;
+    public static final int BLEND_IN_TICKS = 3 * 20;
+    public static final int BLEND_OUT_TICKS = 10 * 20;
 
     public static final Holder<MobEffect> MELLOW = register("mellow", new HighEffect(0xF2D04B)
             .addAttributeModifier(Attributes.LUCK, StonerCraft.id("effect.mellow"), MELLOW_LUCK, Operation.ADD_VALUE)

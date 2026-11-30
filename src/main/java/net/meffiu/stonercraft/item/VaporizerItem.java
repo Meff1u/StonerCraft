@@ -49,7 +49,7 @@ public class VaporizerItem extends Item implements SimpleEnergyItem {
     public static final String EMPTY_CHAMBER_MESSAGE_KEY = "message.stonercraft.vaporizer_empty_chamber";
     public static final String BATTERY_EMPTY_MESSAGE_KEY = "message.stonercraft.vaporizer_battery_empty";
 
-    private static final int PUFF_TICKS = 24;
+    public static final int PUFF_TICKS = 24;
     private static final int PUFF_COOLDOWN = 20;
     private static final int HEAT_INTERVAL = 6;
     private static final int VAPOR_PARTICLES = 6;

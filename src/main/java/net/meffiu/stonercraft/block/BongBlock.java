@@ -57,7 +57,7 @@ public class BongBlock extends BaseEntityBlock {
     public static final int LIT_LIGHT = 3;
 
     // A lit bowl nobody smokes goes out, like a joint, and keeps what is left in it
-    private static final int BURN_OUT_TICKS = 30 * 20;
+    public static final int BURN_OUT_TICKS = 30 * 20;
 
     // Matches models/block/template_bong.json in its north orientation (bowl toward -Z)
     private static final Map<Direction, VoxelShape> SHAPES = Shapes.rotateHorizontal(Shapes.or(

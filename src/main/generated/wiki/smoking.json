@@ -1,0 +1,204 @@
+{
+  "bong": {
+    "burnOutTicks": 600,
+    "coughMultiplier": 1.5,
+    "dirtyCoughMultiplier": 2.0,
+    "hits": 3,
+    "hitsUntilDirty": 6,
+    "inhaleTicks": 40,
+    "puffsPerHit": 2
+  },
+  "curedCoughMultiplier": 0.5,
+  "effects": [
+    {
+      "color": "#F2D04B",
+      "id": "stonercraft:mellow",
+      "levels": 3,
+      "modifiers": [
+        {
+          "amounts": [
+            1.0,
+            2.0,
+            3.0
+          ],
+          "attribute": "attribute.name.luck",
+          "operation": 0
+        }
+      ],
+      "nameKey": "effect.stonercraft.mellow",
+      "strain": "plains"
+    },
+    {
+      "color": "#8E5BB5",
+      "id": "stonercraft:couch_lock",
+      "levels": 3,
+      "modifiers": [
+        {
+          "amounts": [
+            2.0,
+            4.0,
+            6.0
+          ],
+          "attribute": "attribute.name.armor",
+          "operation": 0
+        },
+        {
+          "amounts": [
+            0.2,
+            0.4,
+            0.6000000000000001
+          ],
+          "attribute": "attribute.name.knockback_resistance",
+          "operation": 0
+        },
+        {
+          "amounts": [
+            -0.1,
+            -0.2,
+            -0.30000000000000004
+          ],
+          "attribute": "attribute.name.movement_speed",
+          "operation": 2
+        }
+      ],
+      "nameKey": "effect.stonercraft.couch_lock",
+      "strain": "highland"
+    },
+    {
+      "color": "#F07A3A",
+      "id": "stonercraft:rush",
+      "levels": 3,
+      "modifiers": [
+        {
+          "amounts": [
+            0.1,
+            0.2,
+            0.30000000000000004
+          ],
+          "attribute": "attribute.name.block_break_speed",
+          "operation": 1
+        },
+        {
+          "amounts": [
+            0.05,
+            0.1,
+            0.15000000000000002
+          ],
+          "attribute": "attribute.name.jump_strength",
+          "operation": 0
+        },
+        {
+          "amounts": [
+            0.1,
+            0.2,
+            0.30000000000000004
+          ],
+          "attribute": "attribute.name.movement_speed",
+          "operation": 2
+        },
+        {
+          "amounts": [
+            0.5,
+            1.0,
+            1.5
+          ],
+          "attribute": "attribute.name.safe_fall_distance",
+          "operation": 0
+        }
+      ],
+      "nameKey": "effect.stonercraft.rush",
+      "strain": "savanna"
+    },
+    {
+      "color": "#3FC9B8",
+      "id": "stonercraft:trip",
+      "levels": 3,
+      "modifiers": [
+        {
+          "amounts": [
+            -0.1,
+            -0.2,
+            -0.30000000000000004
+          ],
+          "attribute": "attribute.name.gravity",
+          "operation": 1
+        },
+        {
+          "amounts": [
+            1.0,
+            2.0,
+            3.0
+          ],
+          "attribute": "attribute.name.safe_fall_distance",
+          "operation": 0
+        }
+      ],
+      "nameKey": "effect.stonercraft.trip",
+      "strain": "jungle"
+    },
+    {
+      "color": "#B5774A",
+      "id": "stonercraft:munchies",
+      "levels": 1,
+      "modifiers": [],
+      "nameKey": "effect.stonercraft.munchies"
+    }
+  ],
+  "extras": {
+    "couchLockHeal": 1.0,
+    "couchLockHealTicks": [
+      120,
+      80,
+      40
+    ],
+    "mellowExhaustionReduction": 0.15,
+    "munchiesSaturationBonus": 0.5
+  },
+  "joint": {
+    "burnOutTicks": 600,
+    "cooldownTicks": 20,
+    "puffTicks": 24,
+    "puffs": 4
+  },
+  "puff": {
+    "curedDurationMultiplier": 1.25,
+    "maxTicks": 4800,
+    "premiumTicks": 900,
+    "ticks": 600
+  },
+  "qualities": [
+    {
+      "coughChance": 0.4,
+      "maxLevel": 1,
+      "name": "low",
+      "nameKey": "quality.stonercraft.low"
+    },
+    {
+      "coughChance": 0.2,
+      "maxLevel": 2,
+      "name": "medium",
+      "nameKey": "quality.stonercraft.medium"
+    },
+    {
+      "coughChance": 0.05,
+      "maxLevel": 3,
+      "name": "high",
+      "nameKey": "quality.stonercraft.high"
+    }
+  ],
+  "rolling": {
+    "ticks": 30
+  },
+  "vaporizer": {
+    "batteryPuffs": 40,
+    "capacity": 8000,
+    "energyPerPuff": 200,
+    "puffTicks": 24,
+    "puffs": 6
+  },
+  "visuals": {
+    "fadeInTicks": 60,
+    "fadeOutTicks": 200,
+    "tripNightVision": 0.6
+  }
+}

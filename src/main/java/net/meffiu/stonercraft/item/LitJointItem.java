@@ -25,9 +25,9 @@ import org.jspecify.annotations.Nullable;
 
 /** A burning joint: hold use to take a puff, it goes out on its own if left alone. */
 public class LitJointItem extends Item {
-    private static final int PUFF_TICKS = 24;
-    private static final int PUFF_COOLDOWN = 20;
-    private static final int BURN_OUT_TICKS = 30 * 20;
+    public static final int PUFF_TICKS = 24;
+    public static final int PUFF_COOLDOWN = 20;
+    public static final int BURN_OUT_TICKS = 30 * 20;
     private static final int IDLE_SMOKE_INTERVAL = 10;
     private static final int INHALE_INTERVAL = 6;
     private static final int EXHALE_PARTICLES = 10;

@@ -36,17 +36,17 @@ import org.slf4j.Logger;
  * the lit bong: the client repeats the use every few ticks, so a hit is a run of uses without gaps.
  */
 public class BongBlockEntity extends BlockEntity {
-    public static final int HITS_PER_FLOWER = 2;
+    public static final int HITS_PER_FLOWER = 3;
     // A hit is as strong as this many joint puffs
-    private static final int PUFFS_PER_HIT = 2;
-    private static final int INHALE_TICKS = 40;
+    public static final int PUFFS_PER_HIT = 2;
+    public static final int INHALE_TICKS = 40;
     // The client repeats use every 4 ticks; a longer gap means the player let go
     private static final int MAX_INHALE_GAP = 6;
     private static final int HIT_COOLDOWN = 20;
     // Dirty water makes grey smoke and more coughing, but never a weaker effect
-    private static final int HITS_UNTIL_DIRTY = 6;
-    private static final float COUGH_CHANCE_MULTIPLIER = 1.5f;
-    private static final float COUGH_CHANCE_MULTIPLIER_DIRTY = 2.0f;
+    public static final int HITS_UNTIL_DIRTY = 6;
+    public static final float COUGH_CHANCE_MULTIPLIER = 1.5f;
+    public static final float COUGH_CHANCE_MULTIPLIER_DIRTY = 2.0f;
     private static final int EXHALE_PARTICLES = 24;
     private static final int COUGH_PARTICLES = 32;
 

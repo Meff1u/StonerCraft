@@ -14,10 +14,10 @@ import net.minecraft.world.entity.LivingEntity;
  * the effect the smoker already has, so mixing joints or switching to a bong just stacks.
  */
 public final class HighEffects {
-    private static final int TICKS_PER_PUFF = 30 * 20;
-    private static final int TICKS_PER_PUFF_HIGH = 45 * 20;
-    private static final int MAX_TICKS = 4 * 60 * 20;
-    private static final float CURED_DURATION_MULTIPLIER = 1.25f;
+    public static final int TICKS_PER_PUFF = 30 * 20;
+    public static final int TICKS_PER_PUFF_HIGH = 45 * 20;
+    public static final int MAX_TICKS = 4 * 60 * 20;
+    public static final float CURED_DURATION_MULTIPLIER = 1.25f;
 
     private HighEffects() {
     }
@@ -64,7 +64,7 @@ public final class HighEffects {
     }
 
     /** Quality caps the level: common I, fine II, premium III. */
-    private static int maxAmplifier(HempQuality quality) {
+    public static int maxAmplifier(HempQuality quality) {
         return switch (quality) {
             case LOW -> 0;
             case MEDIUM -> 1;

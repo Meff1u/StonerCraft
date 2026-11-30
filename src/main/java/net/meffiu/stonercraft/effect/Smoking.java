@@ -17,10 +17,10 @@ import net.minecraft.world.phys.Vec3;
 /** Smoke and coughing around a smoker, shared by joints and the bong. */
 public final class Smoking {
     // Harsher smoke from worse flowers
-    private static final float COUGH_CHANCE_LOW = 0.4f;
-    private static final float COUGH_CHANCE_MEDIUM = 0.2f;
-    private static final float COUGH_CHANCE_HIGH = 0.05f;
-    private static final float COUGH_MULTIPLIER_CURED = 0.5f;
+    public static final float COUGH_CHANCE_LOW = 0.4f;
+    public static final float COUGH_CHANCE_MEDIUM = 0.2f;
+    public static final float COUGH_CHANCE_HIGH = 0.05f;
+    public static final float COUGH_MULTIPLIER_CURED = 0.5f;
 
     private Smoking() {
     }

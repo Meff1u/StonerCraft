@@ -36,7 +36,7 @@ public final class HighVisuals {
     private static final double COUCH_LOCK_RATE_MIN = 6.0;
     private static final double COUCH_LOCK_RATE_MAX = 40.0;
     // Trip: weaker than vanilla Night Vision (1.0)
-    private static final float TRIP_NIGHT_VISION = 0.6f;
+    public static final float TRIP_NIGHT_VISION = 0.6f;
     private static final float TRIP_PARTICLE_CHANCE = 0.6f;
     private static final double TRIP_PARTICLE_MIN_DISTANCE = 1.5;
     private static final double TRIP_PARTICLE_MAX_DISTANCE = 3.5;

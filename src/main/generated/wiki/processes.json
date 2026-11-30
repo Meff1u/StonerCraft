@@ -332,12 +332,26 @@
     "energyPerTick": 0,
     "inputs": [
       {
+        "id": "stonercraft:joint"
+      }
+    ],
+    "notes": [],
+    "outputs": [],
+    "puffs": 4,
+    "stations": []
+  },
+  {
+    "type": "smoking",
+    "energyPerTick": 0,
+    "hits": 3,
+    "inputs": [
+      {
         "id": "stonercraft:dried_hemp_flower"
       }
     ],
     "notes": [],
     "outputs": [],
-    "puffs": 2,
+    "puffsPerHit": 2,
     "stations": [
       "stonercraft:bong"
     ]

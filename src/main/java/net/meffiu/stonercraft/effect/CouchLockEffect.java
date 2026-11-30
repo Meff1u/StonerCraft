@@ -6,8 +6,8 @@ import net.minecraft.world.entity.LivingEntity;
 /** Slows the smoker down but lets the body recover: half a heart every few seconds. */
 public class CouchLockEffect extends HighEffect {
     // Ticks between heals for levels I, II and III
-    private static final int[] HEAL_INTERVALS = {120, 80, 40};
-    private static final float HEAL_AMOUNT = 1.0f;
+    public static final int[] HEAL_INTERVALS = {120, 80, 40};
+    public static final float HEAL_AMOUNT = 1.0f;
 
     public CouchLockEffect(int color) {
         super(color);
