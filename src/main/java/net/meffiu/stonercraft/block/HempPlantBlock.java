@@ -65,7 +65,7 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
     public static final EnumProperty<HempStrain> STRAIN = WildHempBlock.STRAIN;
 
     private static final int HYDRATED_POINTS = 3;
-    private static final int LED_BONUS_POINTS = 1;
+    public static final int LED_BONUS_POINTS = 1;
     public static final int LED_SPEED_PERCENT = 100 * LED_BONUS_POINTS / HYDRATED_POINTS;
     private static final int DRY_POINTS = 1;
     private static final double SHAPE_WIDTH = 12.0;

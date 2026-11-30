@@ -2,6 +2,7 @@ package net.meffiu.stonercraft.datagen;
 
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -13,9 +14,14 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.meffiu.stonercraft.block.BongBlock;
+import net.meffiu.stonercraft.block.GrowLampBlock;
+import net.meffiu.stonercraft.block.GrowPotBlock;
 import net.meffiu.stonercraft.block.HempGrowthStage;
+import net.meffiu.stonercraft.block.HempPlantBlock;
+import net.meffiu.stonercraft.block.LedGrowPanelBlock;
 import net.meffiu.stonercraft.block.ModBlocks;
 import net.meffiu.stonercraft.block.entity.BongBlockEntity;
+import net.meffiu.stonercraft.block.entity.ChargerBlockEntity;
 import net.meffiu.stonercraft.block.entity.ClimateCabinetBlockEntity;
 import net.meffiu.stonercraft.block.entity.CuringJarBlockEntity;
 import net.meffiu.stonercraft.block.entity.DryingRackBlockEntity;
@@ -36,8 +42,10 @@ import net.meffiu.stonercraft.item.LitJointItem;
 import net.meffiu.stonercraft.item.ModItems;
 import net.meffiu.stonercraft.item.RollingPaperItem;
 import net.meffiu.stonercraft.item.VaporizerItem;
+import net.meffiu.stonercraft.item.WateringCanItem;
 import net.meffiu.stonercraft.loot.HempHarvestFunction;
 import net.meffiu.stonercraft.loot.ModChestLoot;
+import net.meffiu.stonercraft.power.PowerInput;
 import net.meffiu.stonercraft.worldgen.ModWorldGen;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -49,8 +57,8 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 
 /**
- * Data for the website (site/) that only exists in code: processes, wild hemp biomes, chest loot, hemp stats
- * and smoking with its effects.
+ * Data for the website (site/) that only exists in code: processes, wild hemp biomes, chest loot, hemp stats,
+ * smoking with its effects and the equipment.
  * Written to src/main/generated/wiki/ and left out of the jar. Processes mirror the JEI plugin
  * (client/compat/jei/StonerCraftJeiPlugin): a new JEI category or recipe belongs here too.
  */
@@ -68,7 +76,8 @@ public class ModWikiDataProvider implements DataProvider {
                 save(cache, "worldgen", worldgen()),
                 save(cache, "chest_loot", chestLoot()),
                 save(cache, "hemp", hemp()),
-                save(cache, "smoking", smoking()));
+                save(cache, "smoking", smoking()),
+                save(cache, "equipment", equipment()));
     }
 
     private CompletableFuture<?> save(CachedOutput cache, String name, JsonElement json) {
@@ -415,6 +424,128 @@ public class ModWikiDataProvider implements DataProvider {
         }
         entry.add("modifiers", array(List.copyOf(modifiers.values())));
         return entry;
+    }
+
+    // --- Equipment ---
+
+    // A random tick at the default speed (3) hits a block once in this many game ticks on average
+    private static final double RANDOM_TICK_INTERVAL = 4096.0 / 3;
+
+    private static JsonObject equipment() {
+        JsonObject equipment = new JsonObject();
+
+        JsonObject quality = new JsonObject();
+        quality.addProperty("fineMinHydrated", HempQuality.MEDIUM_MIN_HYDRATED);
+        quality.addProperty("premiumMinHydrated", HempQuality.HIGH_MIN_HYDRATED);
+        quality.addProperty("premiumMinLit", HempQuality.HIGH_MIN_LIT);
+        quality.addProperty("premiumMinTicks", HempQuality.HIGH_MIN_TICKS);
+        equipment.add("quality", quality);
+
+        JsonObject fertilizer = new JsonObject();
+        fertilizer.addProperty("bonusFlowers", Fertilizer.BONUS_FLOWERS);
+        fertilizer.addProperty("pointsReduction", 1 - Fertilizer.THRESHOLD_MULTIPLIER);
+        equipment.add("fertilizer", fertilizer);
+
+        JsonObject growPot = new JsonObject();
+        growPot.addProperty("waterLevels", GrowPotBlock.MAX_WATER);
+        growPot.addProperty("ticksPerLevel", GrowPotBlock.TICKS_PER_LEVEL);
+        equipment.add("growPot", growPot);
+
+        JsonObject wateringCan = new JsonObject();
+        wateringCan.addProperty("uses", WateringCanItem.CAPACITY);
+        equipment.add("wateringCan", wateringCan);
+
+        JsonObject power = new JsonObject();
+        power.addProperty("buffer", PowerInput.CAPACITY);
+        power.addProperty("maxInsert", PowerInput.MAX_INSERT);
+        equipment.add("power", power);
+
+        List<JsonObject> lamps = new ArrayList<>();
+        for (Block block : ModBlocks.GROW_LAMPS) {
+            GrowLampBlock.Tier tier = ((GrowLampBlock) block).tier();
+            JsonObject entry = new JsonObject();
+            entry.addProperty("id", id(block));
+            entry.addProperty("width", tier.width());
+            entry.addProperty("height", tier.height());
+            entry.addProperty("energyPerTick", tier.energyPerTick());
+            lamps.add(entry);
+        }
+        equipment.add("lamps", array(lamps));
+
+        JsonObject ledPanel = new JsonObject();
+        ledPanel.addProperty("width", LedGrowPanelBlock.WIDTH);
+        ledPanel.addProperty("height", LedGrowPanelBlock.HEIGHT);
+        ledPanel.addProperty("energyPerTick", LedGrowPanelBlock.ENERGY_PER_TICK);
+        ledPanel.addProperty("bonusPoints", HempPlantBlock.LED_BONUS_POINTS);
+        ledPanel.addProperty("speedBonus", HempPlantBlock.LED_SPEED_PERCENT / 100.0);
+        equipment.add("ledPanel", ledPanel);
+
+        equipment.add("growbox", growbox());
+
+        JsonObject dryingRack = new JsonObject();
+        dryingRack.addProperty("slots", DryingRackBlockEntity.SLOTS);
+        dryingRack.addProperty("time", DryingRackBlockEntity.DRYING_TIME);
+        equipment.add("dryingRack", dryingRack);
+
+        JsonObject curingJar = new JsonObject();
+        curingJar.addProperty("capacity", CuringJarBlockEntity.CAPACITY);
+        curingJar.addProperty("time", CuringJarBlockEntity.CURING_TIME);
+        equipment.add("curingJar", curingJar);
+
+        JsonObject electricDryer = new JsonObject();
+        electricDryer.addProperty("slots", ElectricDryerBlockEntity.SLOTS);
+        electricDryer.addProperty("time", ElectricDryerBlockEntity.DRYING_TIME);
+        electricDryer.addProperty("energyPerTick", ElectricDryerBlockEntity.ENERGY_PER_TICK);
+        equipment.add("electricDryer", electricDryer);
+
+        JsonObject climateCabinet = new JsonObject();
+        climateCabinet.addProperty("slots", ClimateCabinetBlockEntity.SLOTS);
+        climateCabinet.addProperty("freshTime", ClimateCabinetBlockEntity.DRYING_TIME);
+        climateCabinet.addProperty("driedTime", ClimateCabinetBlockEntity.CURING_TIME);
+        climateCabinet.addProperty("energyPerTick", ClimateCabinetBlockEntity.ENERGY_PER_TICK);
+        equipment.add("climateCabinet", climateCabinet);
+
+        JsonObject charger = new JsonObject();
+        charger.addProperty("rate", ChargerBlockEntity.CHARGE_RATE);
+        charger.addProperty("vaporizerTime", VaporizerItem.CAPACITY / ChargerBlockEntity.CHARGE_RATE);
+        equipment.add("charger", charger);
+        return equipment;
+    }
+
+    private static JsonObject growbox() {
+        JsonObject growbox = new JsonObject();
+        // One decimal: it compares against an average of random ticks
+        growbox.addProperty("speed", Math.round(10 * RANDOM_TICK_INTERVAL / GrowboxBlockEntity.GROWTH_INTERVAL) / 10.0);
+        growbox.addProperty("waterLevels", GrowboxBlockEntity.MAX_WATER);
+        growbox.addProperty("bucketLevels", GrowboxBlockEntity.BUCKET_LEVELS);
+        growbox.addProperty("ticksPerLevel", GrowboxBlockEntity.TICKS_PER_LEVEL);
+        growbox.addProperty("energyPerTick", GrowboxBlockEntity.ENERGY_PER_TICK);
+        growbox.addProperty("bonusFlowers", GrowboxBlockEntity.BONUS_FLOWERS);
+        growbox.addProperty("outputSlots", GrowboxBlockEntity.OUTPUT_SLOTS);
+
+        // Game ticks from planting to harvest, with power and water all the way
+        List<JsonObject> times = new ArrayList<>();
+        for (HempStrain strain : HempStrain.values()) {
+            JsonObject entry = new JsonObject();
+            entry.addProperty("strain", strain.getSerializedName());
+            entry.addProperty("nameKey", strain.translationKey());
+            entry.addProperty("time", growboxTime(strain, Set.of()));
+            entry.addProperty("fertilizedTime", growboxTime(strain, EnumSet.allOf(Fertilizer.class)));
+            times.add(entry);
+        }
+        growbox.add("times", array(times));
+        return growbox;
+    }
+
+    // The growbox does not carry points over to the next stage, so each stage rounds up on its own
+    private static int growboxTime(HempStrain strain, Set<Fertilizer> fed) {
+        int growthTicks = 0;
+        for (HempGrowthStage stage : HempGrowthStage.values()) {
+            if (!stage.isRipe()) {
+                growthTicks += Math.ceilDiv(stage.requiredPoints(strain.floweringSpeed(), fed), GrowboxBlockEntity.GROWTH_POINTS);
+            }
+        }
+        return growthTicks * GrowboxBlockEntity.GROWTH_INTERVAL;
     }
 
     private static JsonArray array(List<JsonObject> values) {

@@ -1,0 +1,108 @@
+{
+  "charger": {
+    "rate": 32,
+    "vaporizerTime": 250
+  },
+  "climateCabinet": {
+    "driedTime": 24000,
+    "energyPerTick": 8,
+    "freshTime": 36000,
+    "slots": 16
+  },
+  "curingJar": {
+    "capacity": 16,
+    "time": 48000
+  },
+  "dryingRack": {
+    "slots": 4,
+    "time": 24000
+  },
+  "electricDryer": {
+    "energyPerTick": 8,
+    "slots": 8,
+    "time": 8000
+  },
+  "fertilizer": {
+    "bonusFlowers": 1,
+    "pointsReduction": 0.19999999
+  },
+  "growPot": {
+    "ticksPerLevel": 3,
+    "waterLevels": 4
+  },
+  "growbox": {
+    "bonusFlowers": 1,
+    "bucketLevels": 4,
+    "energyPerTick": 16,
+    "outputSlots": 6,
+    "speed": 1.6,
+    "ticksPerLevel": 3,
+    "times": [
+      {
+        "fertilizedTime": 17000,
+        "nameKey": "strain.stonercraft.plains",
+        "strain": "plains",
+        "time": 17000
+      },
+      {
+        "fertilizedTime": 15300,
+        "nameKey": "strain.stonercraft.highland",
+        "strain": "highland",
+        "time": 17000
+      },
+      {
+        "fertilizedTime": 17000,
+        "nameKey": "strain.stonercraft.savanna",
+        "strain": "savanna",
+        "time": 18700
+      },
+      {
+        "fertilizedTime": 18700,
+        "nameKey": "strain.stonercraft.jungle",
+        "strain": "jungle",
+        "time": 20400
+      }
+    ],
+    "waterLevels": 8
+  },
+  "lamps": [
+    {
+      "energyPerTick": 1,
+      "height": 3,
+      "id": "stonercraft:copper_grow_lamp",
+      "width": 3
+    },
+    {
+      "energyPerTick": 2,
+      "height": 4,
+      "id": "stonercraft:iron_grow_lamp",
+      "width": 5
+    },
+    {
+      "energyPerTick": 4,
+      "height": 5,
+      "id": "stonercraft:golden_grow_lamp",
+      "width": 7
+    }
+  ],
+  "ledPanel": {
+    "bonusPoints": 1,
+    "energyPerTick": 8,
+    "height": 4,
+    "speedBonus": 0.33,
+    "width": 5
+  },
+  "power": {
+    "buffer": 1000,
+    "maxInsert": 32
+  },
+  "quality": {
+    "fineMinHydrated": 75,
+    "premiumMinHydrated": 90,
+    "premiumMinLit": 80,
+    "premiumMinTicks": 15
+  },
+  "wateringCan": {
+    "uses": 16
+  }
+}
