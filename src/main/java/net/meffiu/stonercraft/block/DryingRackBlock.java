@@ -5,6 +5,7 @@ import net.meffiu.stonercraft.block.entity.DryingRackBlockEntity;
 import net.meffiu.stonercraft.block.entity.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -36,10 +37,13 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * A wooden frame with a string between two posts. Right-click with a fresh flower hangs it,
- * right-click with anything else takes one off. No GUI: the flowers are rendered on the string.
+ * right-click with anything else takes a dried one off; a fresh one comes off only when sneaking.
+ * No GUI: the flowers are rendered on the string.
  */
 public class DryingRackBlock extends BaseEntityBlock {
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
+    public static final String PROGRESS_KEY = "message.stonercraft.drying_progress";
+    public static final String PAUSED_KEY = "message.stonercraft.drying_progress_paused";
 
     // Matches models/block/template_drying_rack.json in its north orientation (string along the X axis)
     private static final Map<Direction, VoxelShape> SHAPES = Shapes.rotateHorizontal(Shapes.or(
@@ -77,6 +81,15 @@ public class DryingRackBlock extends BaseEntityBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
         if (!(level.getBlockEntity(pos) instanceof DryingRackBlockEntity rack) || rack.isEmpty()) {
             return InteractionResult.PASS;
+        }
+
+        // Taking a fresh flower loses its progress, so that needs sneaking
+        if (!rack.hasDriedFlowers() && !player.isSecondaryUseActive()) {
+            if (!level.isClientSide()) {
+                String key = rack.isDryingPaused() ? PAUSED_KEY : PROGRESS_KEY;
+                player.sendOverlayMessage(Component.translatable(key, rack.getBestDryingPercent()));
+            }
+            return InteractionResult.SUCCESS;
         }
 
         if (level instanceof ServerLevel) {

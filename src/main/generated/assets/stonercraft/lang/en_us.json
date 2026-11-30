@@ -56,6 +56,8 @@
   "light.stonercraft.sun": "Sunlight (growth + quality)",
   "light.stonercraft.weak": "Weak (growth only)",
   "message.stonercraft.bong_needs_water": "Fill the bong with a water bottle first",
+  "message.stonercraft.drying_progress": "Drying: %s%% (sneak to take it off early)",
+  "message.stonercraft.drying_progress_paused": "Drying paused by rain or snow: %s%% (sneak to take it off early)",
   "message.stonercraft.fertilizer.already_fed": "This plant already got this fertilizer",
   "message.stonercraft.fertilizer.wrong_stage.bloom": "Bloom fertilizer works from pre-flowering to late flowering",
   "message.stonercraft.fertilizer.wrong_stage.growth": "Grow fertilizer works from germination to late vegetation",

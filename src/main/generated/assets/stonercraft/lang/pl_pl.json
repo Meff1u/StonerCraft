@@ -56,6 +56,8 @@
   "light.stonercraft.sun": "Słońce (wzrost + jakość)",
   "light.stonercraft.weak": "Słabe (tylko wzrost)",
   "message.stonercraft.bong_needs_water": "Najpierw napełnij bongo butelką wody",
+  "message.stonercraft.drying_progress": "Suszenie: %s%% (kucnij, aby zdjąć przed czasem)",
+  "message.stonercraft.drying_progress_paused": "Opady wstrzymują suszenie: %s%% (kucnij, aby zdjąć przed czasem)",
   "message.stonercraft.fertilizer.already_fed": "Ta roślina dostała już ten nawóz",
   "message.stonercraft.fertilizer.wrong_stage.bloom": "Nawóz kwitnieniowy działa od przedkwitnienia do późnego kwitnienia",
   "message.stonercraft.fertilizer.wrong_stage.growth": "Nawóz wzrostowy działa od kiełkowania do późnej wegetacji",

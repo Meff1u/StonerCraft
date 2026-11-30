@@ -5,6 +5,7 @@ import java.util.concurrent.CompletableFuture;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 import net.meffiu.stonercraft.block.BongBlock;
+import net.meffiu.stonercraft.block.DryingRackBlock;
 import net.meffiu.stonercraft.block.GrowthLight;
 import net.meffiu.stonercraft.block.HempGrowthStage;
 import net.meffiu.stonercraft.block.HempPlantBlock;
@@ -36,6 +37,8 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         translations.add(ModItems.HEMP_FLOWER, "Hemp Flower");
         translations.add(ModItems.DRIED_HEMP_FLOWER, "Dried Hemp Flower");
         translations.add(ModBlocks.DRYING_RACK, "Drying Rack");
+        translations.add(DryingRackBlock.PROGRESS_KEY, "Drying: %s%% (sneak to take it off early)");
+        translations.add(DryingRackBlock.PAUSED_KEY, "Drying paused by rain or snow: %s%% (sneak to take it off early)");
         translations.add(ModBlocks.COPPER_GROW_LAMP, "Copper Grow Lamp");
         translations.add(ModBlocks.IRON_GROW_LAMP, "Iron Grow Lamp");
         translations.add(ModBlocks.GOLDEN_GROW_LAMP, "Golden Grow Lamp");

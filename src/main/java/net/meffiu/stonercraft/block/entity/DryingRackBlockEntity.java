@@ -94,6 +94,11 @@ public class DryingRackBlockEntity extends BlockEntity implements Clearable {
         return dryingProgress[slot];
     }
 
+    /** Percent of the fresh flower closest to being dried. */
+    public int getBestDryingPercent() {
+        return Arrays.stream(dryingProgress).max().orElse(0) * 100 / DRYING_TIME;
+    }
+
     /** Hangs one flower from the stack in the first free slot. Returns false when the rack is full. */
     public boolean hangFlower(@Nullable LivingEntity source, ItemStack stack) {
         for (int slot = 0; slot < SLOTS; slot++) {

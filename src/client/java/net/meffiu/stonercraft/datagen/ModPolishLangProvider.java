@@ -5,6 +5,7 @@ import java.util.concurrent.CompletableFuture;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 import net.meffiu.stonercraft.block.BongBlock;
+import net.meffiu.stonercraft.block.DryingRackBlock;
 import net.meffiu.stonercraft.block.GrowthLight;
 import net.meffiu.stonercraft.block.HempGrowthStage;
 import net.meffiu.stonercraft.block.HempPlantBlock;
@@ -36,6 +37,8 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
         translations.add(ModItems.HEMP_FLOWER, "Kwiat konopi");
         translations.add(ModItems.DRIED_HEMP_FLOWER, "Suszony kwiat konopi");
         translations.add(ModBlocks.DRYING_RACK, "Stojak do suszenia");
+        translations.add(DryingRackBlock.PROGRESS_KEY, "Suszenie: %s%% (kucnij, aby zdjąć przed czasem)");
+        translations.add(DryingRackBlock.PAUSED_KEY, "Opady wstrzymują suszenie: %s%% (kucnij, aby zdjąć przed czasem)");
         translations.add(ModBlocks.COPPER_GROW_LAMP, "Miedziana lampa do uprawy");
         translations.add(ModBlocks.IRON_GROW_LAMP, "Żelazna lampa do uprawy");
         translations.add(ModBlocks.GOLDEN_GROW_LAMP, "Złota lampa do uprawy");
