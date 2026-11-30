@@ -2,7 +2,9 @@ package net.meffiu.stonercraft.effect;
 
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.meffiu.stonercraft.item.HempQuality;
+import net.meffiu.stonercraft.item.ModDataComponents;
 import net.meffiu.stonercraft.network.CoughPayload;
+import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -18,16 +20,19 @@ public final class Smoking {
     private static final float COUGH_CHANCE_LOW = 0.4f;
     private static final float COUGH_CHANCE_MEDIUM = 0.2f;
     private static final float COUGH_CHANCE_HIGH = 0.05f;
+    private static final float COUGH_MULTIPLIER_CURED = 0.5f;
 
     private Smoking() {
     }
 
-    public static float coughChance(HempQuality quality) {
-        return switch (quality) {
+    /** Chance to cough on a puff of this flower or joint. */
+    public static float coughChance(DataComponentGetter flower) {
+        float chance = switch (flower.getOrDefault(ModDataComponents.HEMP_QUALITY, HempQuality.LOW)) {
             case LOW -> COUGH_CHANCE_LOW;
             case MEDIUM -> COUGH_CHANCE_MEDIUM;
             case HIGH -> COUGH_CHANCE_HIGH;
         };
+        return flower.get(ModDataComponents.HEMP_CURED) != null ? chance * COUGH_MULTIPLIER_CURED : chance;
     }
 
     /** Blows {@code count} smoke particles out of the mouth; a cough spreads them wider. */

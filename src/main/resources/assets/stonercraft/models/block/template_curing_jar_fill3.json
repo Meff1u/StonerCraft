@@ -1,0 +1,67 @@
+{
+    "textures": {
+        "particle": "#flower"
+    },
+    "elements": [
+        {
+            "name": "flowers",
+            "from": [
+                4.5,
+                0.5,
+                4.5
+            ],
+            "to": [
+                11.5,
+                9.5,
+                11.5
+            ],
+            "faces": {
+                "north": {
+                    "uv": [
+                        0,
+                        7,
+                        7,
+                        16
+                    ],
+                    "texture": "#flower"
+                },
+                "south": {
+                    "uv": [
+                        0,
+                        7,
+                        7,
+                        16
+                    ],
+                    "texture": "#flower"
+                },
+                "east": {
+                    "uv": [
+                        0,
+                        7,
+                        7,
+                        16
+                    ],
+                    "texture": "#flower"
+                },
+                "west": {
+                    "uv": [
+                        0,
+                        7,
+                        7,
+                        16
+                    ],
+                    "texture": "#flower"
+                },
+                "up": {
+                    "uv": [
+                        0,
+                        0,
+                        7,
+                        7
+                    ],
+                    "texture": "#flower"
+                }
+            }
+        }
+    ]
+}

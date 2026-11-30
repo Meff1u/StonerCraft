@@ -11,6 +11,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Recipe;
 
@@ -41,6 +42,16 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .pattern("GGG")
                         .define('G', Items.GLASS)
                         .define('N', Items.IRON_NUGGET)
+                        .unlockedBy(getHasName(ModItems.DRIED_HEMP_FLOWER), has(ModItems.DRIED_HEMP_FLOWER))
+                        .save(output);
+
+                // A glass jar with a wooden lid
+                shaped(RecipeCategory.DECORATIONS, ModBlocks.CURING_JAR)
+                        .pattern(" S ")
+                        .pattern("G G")
+                        .pattern("GGG")
+                        .define('S', ItemTags.WOODEN_SLABS)
+                        .define('G', Items.GLASS)
                         .unlockedBy(getHasName(ModItems.DRIED_HEMP_FLOWER), has(ModItems.DRIED_HEMP_FLOWER))
                         .save(output);
 

@@ -5,16 +5,19 @@ import java.util.concurrent.CompletableFuture;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 import net.meffiu.stonercraft.block.BongBlock;
+import net.meffiu.stonercraft.block.CuringJarBlock;
 import net.meffiu.stonercraft.block.DryingRackBlock;
 import net.meffiu.stonercraft.block.GrowthLight;
 import net.meffiu.stonercraft.block.HempGrowthStage;
 import net.meffiu.stonercraft.block.HempPlantBlock;
 import net.meffiu.stonercraft.block.ModBlocks;
 import net.meffiu.stonercraft.client.compat.jade.BongComponentProvider;
+import net.meffiu.stonercraft.client.compat.jade.CuringJarComponentProvider;
 import net.meffiu.stonercraft.client.compat.jade.DryingRackComponentProvider;
 import net.meffiu.stonercraft.client.compat.jade.HempPlantComponentProvider;
 import net.meffiu.stonercraft.effect.ModEffects;
 import net.meffiu.stonercraft.item.Fertilizer;
+import net.meffiu.stonercraft.item.HempCured;
 import net.meffiu.stonercraft.item.HempQuality;
 import net.meffiu.stonercraft.item.HempStrain;
 import net.meffiu.stonercraft.item.JointItem;
@@ -39,6 +42,11 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         translations.add(ModBlocks.DRYING_RACK, "Drying Rack");
         translations.add(DryingRackBlock.PROGRESS_KEY, "Drying: %s%% (sneak to take it off early)");
         translations.add(DryingRackBlock.PAUSED_KEY, "Drying paused by rain or snow: %s%% (sneak to take it off early)");
+        translations.add(ModBlocks.CURING_JAR, "Curing Jar");
+        translations.add(CuringJarBlock.DIFFERENT_FLOWER_KEY, "The jar holds a different flower");
+        translations.add(CuringJarBlock.PROGRESS_KEY, "Curing: %s%% (sneak to open it early)");
+        translations.add(HempCured.TOOLTIP_KEY, "Cured");
+        translations.add(CuringJarComponentProvider.CURING_KEY, "Curing: %s");
         translations.add(ModBlocks.COPPER_GROW_LAMP, "Copper Grow Lamp");
         translations.add(ModBlocks.IRON_GROW_LAMP, "Iron Grow Lamp");
         translations.add(ModBlocks.GOLDEN_GROW_LAMP, "Golden Grow Lamp");
@@ -108,5 +116,6 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         translations.add("config.jade.plugin_stonercraft.wild_hemp", "Wild Hemp");
         translations.add("config.jade.plugin_stonercraft.drying_rack", "Drying Rack");
         translations.add("config.jade.plugin_stonercraft.bong", "Bong");
+        translations.add("config.jade.plugin_stonercraft.curing_jar", "Curing Jar");
     }
 }

@@ -1,0 +1,6 @@
+{
+  "parent": "stonercraft:block/template_curing_jar_label",
+  "textures": {
+    "label": "stonercraft:block/curing_jar_label"
+  }
+}

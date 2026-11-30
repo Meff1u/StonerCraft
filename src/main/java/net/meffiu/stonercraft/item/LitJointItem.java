@@ -83,10 +83,9 @@ public class LitJointItem extends Item {
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity user) {
         int puffs = JointItem.puffs(stack);
         if (level instanceof ServerLevel serverLevel) {
-            HempQuality quality = stack.getOrDefault(ModDataComponents.HEMP_QUALITY, HempQuality.LOW);
-            HighEffects.applyPuff(user, stack.getOrDefault(ModDataComponents.HEMP_STRAIN, HempStrain.DEFAULT), quality);
+            HighEffects.applyPuff(user, stack);
             // Coughing only on the first puff
-            boolean cough = puffs == 0 && serverLevel.getRandom().nextFloat() < Smoking.coughChance(quality);
+            boolean cough = puffs == 0 && serverLevel.getRandom().nextFloat() < Smoking.coughChance(stack);
             Smoking.exhale(serverLevel, user, cough ? COUGH_PARTICLES : EXHALE_PARTICLES, cough);
             if (cough) {
                 Smoking.cough(serverLevel, user);

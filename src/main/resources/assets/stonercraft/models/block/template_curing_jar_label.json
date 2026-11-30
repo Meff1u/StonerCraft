@@ -1,0 +1,58 @@
+{
+    "textures": {
+        "particle": "#label"
+    },
+    "elements": [
+        {
+            "name": "label",
+            "from": [
+                3.95,
+                3,
+                3.95
+            ],
+            "to": [
+                12.05,
+                7,
+                12.05
+            ],
+            "faces": {
+                "north": {
+                    "uv": [
+                        0,
+                        0,
+                        8,
+                        4
+                    ],
+                    "texture": "#label"
+                },
+                "south": {
+                    "uv": [
+                        0,
+                        0,
+                        8,
+                        4
+                    ],
+                    "texture": "#label"
+                },
+                "east": {
+                    "uv": [
+                        0,
+                        0,
+                        8,
+                        4
+                    ],
+                    "texture": "#label"
+                },
+                "west": {
+                    "uv": [
+                        0,
+                        0,
+                        8,
+                        4
+                    ],
+                    "texture": "#label"
+                }
+            }
+        }
+    ]
+}

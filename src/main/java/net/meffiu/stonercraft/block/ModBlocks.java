@@ -78,6 +78,17 @@ public class ModBlocks {
                     .pushReaction(PushReaction.POPPED)
     );
 
+    public static final Block CURING_JAR = registerWithItem(
+            "curing_jar",
+            CuringJarBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.NONE)
+                    .strength(0.3f)
+                    .sound(SoundType.GLASS)
+                    .noOcclusion()
+                    .pushReaction(PushReaction.POPPED)
+    );
+
     public static final String GROW_LAMP_REDSTONE_KEY = "tooltip.stonercraft.grow_lamp.redstone";
     public static final String GROW_LAMP_REACH_KEY = "tooltip.stonercraft.grow_lamp.reach";
 

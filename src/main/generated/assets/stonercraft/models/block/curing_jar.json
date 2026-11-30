@@ -1,0 +1,7 @@
+{
+  "parent": "stonercraft:block/template_curing_jar",
+  "textures": {
+    "glass": "stonercraft:block/curing_jar_glass",
+    "lid": "stonercraft:block/curing_jar_lid"
+  }
+}

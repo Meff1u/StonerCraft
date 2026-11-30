@@ -41,6 +41,7 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
         generateHempPlant();
         dropSelf(ModBlocks.DRYING_RACK);
         dropSelf(ModBlocks.BONG);
+        dropSelf(ModBlocks.CURING_JAR);
         ModBlocks.GROW_LAMPS.forEach(this::dropSelf);
     }
 

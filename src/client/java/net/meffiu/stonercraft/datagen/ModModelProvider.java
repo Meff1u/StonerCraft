@@ -11,6 +11,7 @@ import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.meffiu.stonercraft.StonerCraft;
 import net.meffiu.stonercraft.block.BongBlock;
+import net.meffiu.stonercraft.block.CuringJarBlock;
 import net.meffiu.stonercraft.block.GrowLampBlock;
 import net.meffiu.stonercraft.block.HempGrowthStage;
 import net.meffiu.stonercraft.block.HempPlantBlock;
@@ -67,6 +68,13 @@ public class ModModelProvider extends FabricModelProvider {
     private static final Map<BongBlock.Bowl, ModelTemplate> BONG_LOAD_TEMPLATES = new EnumMap<>(Map.of(
             BongBlock.Bowl.PACKED, new ModelTemplate(Optional.of(StonerCraft.id("block/template_bong_load_packed")), Optional.empty(), LOAD),
             BongBlock.Bowl.LIT, new ModelTemplate(Optional.of(StonerCraft.id("block/template_bong_load_lit")), Optional.empty(), LOAD)));
+    private static final TextureSlot LID = TextureSlot.create("lid");
+    private static final TextureSlot FLOWER = TextureSlot.create("flower");
+    private static final TextureSlot LABEL = TextureSlot.create("label");
+    private static final ModelTemplate CURING_JAR_TEMPLATE = new ModelTemplate(
+            Optional.of(StonerCraft.id("block/template_curing_jar")), Optional.empty(), GLASS, LID);
+    private static final ModelTemplate CURING_JAR_LABEL_TEMPLATE = new ModelTemplate(
+            Optional.of(StonerCraft.id("block/template_curing_jar_label")), Optional.empty(), LABEL);
     // EnumMaps keep the generated blockstate in a stable order
     private static final Map<Direction, VariantMutator> HORIZONTAL_ROTATION = new EnumMap<>(Map.of(
             Direction.NORTH, BlockModelGenerators.NOP,
@@ -84,6 +92,7 @@ public class ModModelProvider extends FabricModelProvider {
         createHempPlant(blockModels);
         createDryingRack(blockModels);
         createBong(blockModels);
+        createCuringJar(blockModels);
         ModBlocks.GROW_LAMPS.forEach(lamp -> createGrowLamp(blockModels, lamp));
     }
 
@@ -208,6 +217,32 @@ public class ModModelProvider extends FabricModelProvider {
 
         blockModels.blockStateOutput.accept(generator);
         blockModels.registerSimpleItemModel(block, body);
+    }
+
+    // Multipart: the empty jar, the flowers up to the fill level, and a label once they are cured
+    private static void createCuringJar(BlockModelGenerators blockModels) {
+        Block block = ModBlocks.CURING_JAR;
+        TextureMapping jarTextures = new TextureMapping()
+                .put(GLASS, TextureMapping.getBlockTexture(block, "_glass"))
+                .put(LID, TextureMapping.getBlockTexture(block, "_lid"));
+        Identifier jar = CURING_JAR_TEMPLATE.create(block, jarTextures, blockModels.modelOutput);
+        MultiPartGenerator generator = MultiPartGenerator.multiPart(block).with(BlockModelGenerators.plainVariant(jar));
+
+        for (int fill = 1; fill <= 3; fill++) {
+            String suffix = "_fill" + fill;
+            ModelTemplate template = new ModelTemplate(
+                    Optional.of(StonerCraft.id("block/template_curing_jar" + suffix)), Optional.empty(), FLOWER);
+            Identifier model = template.createWithSuffix(block, suffix,
+                    TextureMapping.singleSlot(FLOWER, TextureMapping.getBlockTexture(block, "_flower")), blockModels.modelOutput);
+            generator.with(BlockModelGenerators.condition().term(CuringJarBlock.FILL, fill), BlockModelGenerators.plainVariant(model));
+        }
+
+        Identifier label = CURING_JAR_LABEL_TEMPLATE.createWithSuffix(block, "_label",
+                TextureMapping.singleSlot(LABEL, TextureMapping.getBlockTexture(block, "_label")), blockModels.modelOutput);
+        generator.with(BlockModelGenerators.condition().term(CuringJarBlock.CURED, true), BlockModelGenerators.plainVariant(label));
+
+        blockModels.blockStateOutput.accept(generator);
+        blockModels.registerSimpleItemModel(block, jar);
     }
 
     // Hanging and standing geometry, each with a dark and a glowing panel; the item shows it switched on.

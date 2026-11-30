@@ -5,16 +5,19 @@ import java.util.concurrent.CompletableFuture;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 import net.meffiu.stonercraft.block.BongBlock;
+import net.meffiu.stonercraft.block.CuringJarBlock;
 import net.meffiu.stonercraft.block.DryingRackBlock;
 import net.meffiu.stonercraft.block.GrowthLight;
 import net.meffiu.stonercraft.block.HempGrowthStage;
 import net.meffiu.stonercraft.block.HempPlantBlock;
 import net.meffiu.stonercraft.block.ModBlocks;
 import net.meffiu.stonercraft.client.compat.jade.BongComponentProvider;
+import net.meffiu.stonercraft.client.compat.jade.CuringJarComponentProvider;
 import net.meffiu.stonercraft.client.compat.jade.DryingRackComponentProvider;
 import net.meffiu.stonercraft.client.compat.jade.HempPlantComponentProvider;
 import net.meffiu.stonercraft.effect.ModEffects;
 import net.meffiu.stonercraft.item.Fertilizer;
+import net.meffiu.stonercraft.item.HempCured;
 import net.meffiu.stonercraft.item.HempQuality;
 import net.meffiu.stonercraft.item.HempStrain;
 import net.meffiu.stonercraft.item.JointItem;
@@ -39,6 +42,11 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
         translations.add(ModBlocks.DRYING_RACK, "Stojak do suszenia");
         translations.add(DryingRackBlock.PROGRESS_KEY, "Suszenie: %s%% (kucnij, aby zdjąć przed czasem)");
         translations.add(DryingRackBlock.PAUSED_KEY, "Opady wstrzymują suszenie: %s%% (kucnij, aby zdjąć przed czasem)");
+        translations.add(ModBlocks.CURING_JAR, "Słoik do leżakowania");
+        translations.add(CuringJarBlock.DIFFERENT_FLOWER_KEY, "W słoiku leży już inny susz");
+        translations.add(CuringJarBlock.PROGRESS_KEY, "Leżakowanie: %s%% (kucnij, aby otworzyć przed czasem)");
+        translations.add(HempCured.TOOLTIP_KEY, "Leżakowany");
+        translations.add(CuringJarComponentProvider.CURING_KEY, "Leżakowanie: %s");
         translations.add(ModBlocks.COPPER_GROW_LAMP, "Miedziana lampa do uprawy");
         translations.add(ModBlocks.IRON_GROW_LAMP, "Żelazna lampa do uprawy");
         translations.add(ModBlocks.GOLDEN_GROW_LAMP, "Złota lampa do uprawy");
@@ -109,5 +117,6 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
         translations.add("config.jade.plugin_stonercraft.wild_hemp", "Dzika konopia");
         translations.add("config.jade.plugin_stonercraft.drying_rack", "Stojak do suszenia");
         translations.add("config.jade.plugin_stonercraft.bong", "Bongo");
+        translations.add("config.jade.plugin_stonercraft.curing_jar", "Słoik do leżakowania");
     }
 }

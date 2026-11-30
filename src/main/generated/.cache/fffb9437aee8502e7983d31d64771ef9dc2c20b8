@@ -1,6 +1,7 @@
 // 26.3	-999999999-01-01T00:00:00	StonerCraft/Recipes
 6c385a8b069ac023dbb707a6cc11ccf99634819e data/stonercraft/advancement/recipes/decorations/bong.json
 9af90991c6dc2f6a4a034df4dd5dae40fa6a8e23 data/stonercraft/advancement/recipes/decorations/copper_grow_lamp.json
+8754e39e09c8ed16290698d656e51a57b8c300bc data/stonercraft/advancement/recipes/decorations/curing_jar.json
 878ae7dce97fcb1caea923fcad0ef58d658ce7d2 data/stonercraft/advancement/recipes/decorations/drying_rack.json
 8c375dd50491c78207a27311d8d27b3a85a0cd56 data/stonercraft/advancement/recipes/decorations/golden_grow_lamp.json
 cd3689eaeb892481bc104dd1c51d643d7350a0f8 data/stonercraft/advancement/recipes/decorations/iron_grow_lamp.json
@@ -10,6 +11,7 @@ cfa5b9702154bd016f68eb30388c94826c4a7917 data/stonercraft/advancement/recipes/mi
 75963c1336a000f3074d5d4e9e5d1801b1619e31 data/stonercraft/recipe/bloom_fertilizer.json
 c9c662c8bcc1b7b55a3956bbd30894e5bacc56ed data/stonercraft/recipe/bong.json
 00b58432c1f72b24534e8daf619176b801ed5e8c data/stonercraft/recipe/copper_grow_lamp.json
+b2f5d96054549598d6420a35994b5608d93a8f75 data/stonercraft/recipe/curing_jar.json
 f7275eea1e24f51300e22696200de9be6ea97556 data/stonercraft/recipe/drying_rack.json
 bd28da40cb8d548a96e100c1004c711768116b9f data/stonercraft/recipe/golden_grow_lamp.json
 328381a0a3d1f5581898f444dc1691af03b2f229 data/stonercraft/recipe/grow_fertilizer.json

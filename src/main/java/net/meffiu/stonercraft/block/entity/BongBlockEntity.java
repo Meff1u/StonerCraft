@@ -5,9 +5,6 @@ import java.util.UUID;
 import net.meffiu.stonercraft.block.BongBlock;
 import net.meffiu.stonercraft.effect.HighEffects;
 import net.meffiu.stonercraft.effect.Smoking;
-import net.meffiu.stonercraft.item.HempQuality;
-import net.meffiu.stonercraft.item.HempStrain;
-import net.meffiu.stonercraft.item.ModDataComponents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ParticleTypes;
@@ -135,16 +132,14 @@ public class BongBlockEntity extends BlockEntity {
     }
 
     private void finishHit(ServerLevel level, Player player, long now) {
-        HempStrain strain = load.getOrDefault(ModDataComponents.HEMP_STRAIN, HempStrain.DEFAULT);
-        HempQuality quality = load.getOrDefault(ModDataComponents.HEMP_QUALITY, HempQuality.LOW);
         for (int i = 0; i < PUFFS_PER_HIT; i++) {
-            HighEffects.applyPuff(player, strain, quality);
+            HighEffects.applyPuff(player, load);
         }
 
         // Bong smoke is harsh: a chance to cough on every hit, not only the first
         boolean dirty = isWaterDirty();
         float coughMultiplier = dirty ? COUGH_CHANCE_MULTIPLIER_DIRTY : COUGH_CHANCE_MULTIPLIER;
-        boolean cough = level.getRandom().nextFloat() < Smoking.coughChance(quality) * coughMultiplier;
+        boolean cough = level.getRandom().nextFloat() < Smoking.coughChance(load) * coughMultiplier;
         Smoking.exhale(level, player, cough ? COUGH_PARTICLES : EXHALE_PARTICLES, cough, smokeParticle(dirty));
         Vec3 mouth = Smoking.mouth(player);
         level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, mouth.x, mouth.y, mouth.z, 2, 0.1, 0.05, 0.1, 0.005);

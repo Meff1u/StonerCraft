@@ -26,6 +26,15 @@ public class ModDataComponents {
                     .networkSynchronized(HempQuality.STREAM_CODEC)
                     .build()
     );
+    // No default: only flowers out of a curing jar have it
+    public static final DataComponentType<HempCured> HEMP_CURED = Registry.register(
+            BuiltInRegistries.DATA_COMPONENT_TYPE,
+            StonerCraft.id("hemp_cured"),
+            DataComponentType.<HempCured>builder()
+                    .persistent(HempCured.CODEC)
+                    .networkSynchronized(HempCured.STREAM_CODEC)
+                    .build()
+    );
 
     // Puffs already taken from a joint, kept when it goes out so it can be relit
     public static final DataComponentType<Integer> JOINT_PUFFS = Registry.register(
@@ -50,5 +59,6 @@ public class ModDataComponents {
         // Strain above quality in the tooltip
         ItemComponentTooltipProviderRegistry.addLast(HEMP_STRAIN);
         ItemComponentTooltipProviderRegistry.addLast(HEMP_QUALITY);
+        ItemComponentTooltipProviderRegistry.addLast(HEMP_CURED);
     }
 }

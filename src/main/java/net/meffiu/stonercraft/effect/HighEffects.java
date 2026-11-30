@@ -2,7 +2,9 @@ package net.meffiu.stonercraft.effect;
 
 import net.meffiu.stonercraft.item.HempQuality;
 import net.meffiu.stonercraft.item.HempStrain;
+import net.meffiu.stonercraft.item.ModDataComponents;
 import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
@@ -15,12 +17,19 @@ public final class HighEffects {
     private static final int TICKS_PER_PUFF = 30 * 20;
     private static final int TICKS_PER_PUFF_HIGH = 45 * 20;
     private static final int MAX_TICKS = 4 * 60 * 20;
+    private static final float CURED_DURATION_MULTIPLIER = 1.25f;
 
     private HighEffects() {
     }
 
-    public static void applyPuff(LivingEntity user, HempStrain strain, HempQuality quality) {
+    /** One puff of a flower or joint; strain, quality and curing come from its components. */
+    public static void applyPuff(LivingEntity user, DataComponentGetter flower) {
+        HempStrain strain = flower.getOrDefault(ModDataComponents.HEMP_STRAIN, HempStrain.DEFAULT);
+        HempQuality quality = flower.getOrDefault(ModDataComponents.HEMP_QUALITY, HempQuality.LOW);
         int ticks = quality == HempQuality.HIGH ? TICKS_PER_PUFF_HIGH : TICKS_PER_PUFF;
+        if (flower.get(ModDataComponents.HEMP_CURED) != null) {
+            ticks = Math.round(ticks * CURED_DURATION_MULTIPLIER);
+        }
         build(user, effectOf(strain), maxAmplifier(quality), ticks);
         build(user, ModEffects.MUNCHIES, 0, ticks);
     }

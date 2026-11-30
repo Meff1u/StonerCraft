@@ -1,0 +1,41 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "stonercraft:block/curing_jar"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/curing_jar_fill1"
+      },
+      "when": {
+        "fill": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/curing_jar_fill2"
+      },
+      "when": {
+        "fill": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/curing_jar_fill3"
+      },
+      "when": {
+        "fill": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/curing_jar_label"
+      },
+      "when": {
+        "cured": "true"
+      }
+    }
+  ]
+}
