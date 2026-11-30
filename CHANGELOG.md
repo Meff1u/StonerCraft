@@ -1,0 +1,48 @@
+# Changelog
+
+All notable changes to StonerCraft are listed here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions are written as `<mod version>+<Minecraft version>`.
+
+## [Unreleased]
+
+## [0.4.0+26.3] - 2026-11-30
+
+### Added
+- Grow lamps, an LED grow panel and a growbox. Electric equipment runs on a redstone signal or on energy from other mods.
+- Grow pot, watering can, and growth and bloom fertilizers, which can also be found in some chests.
+- Curing jar for smoother cured hemp, and an electric dryer.
+- Hemp pollen for crossbreeding, with 12 hybrids.
+- Battery vaporizer and charger.
+- The wandering trader sells hemp seeds.
+
+### Changed
+- Premium quality now needs a grow pot or a growbox.
+- Taking unfinished flowers off the drying rack now requires sneaking.
+
+## [0.3.0+26.3] - 2026-11-30
+
+### Added
+- Four hemp strains (plains, highland, savanna and jungle), each with its own look and wild biomes.
+- Rolling paper and hand-rolled joints that you light and smoke.
+- Bong.
+- A different effect for every strain, plus munchies, with screen visuals that follow the vanilla accessibility sliders.
+- Jade support for plant growth and drying progress.
+- Flowers on the drying rack change colour as they dry.
+
+## [0.2.0+26.3] - 2026-11-29
+
+### Added
+- Wild hemp grows in the world.
+- Hemp seeds and a hemp plant with growth stages, two blocks tall when mature.
+- Drying rack and dried hemp flower.
+- Three quality levels (Common, Fine, Premium) based on how well the plant was cared for.
+
+## [0.1.0+26.3] - 2026-11-29
+
+### Added
+- First version for Minecraft 26.3: wild hemp, hemp flower, joint and a StonerCraft creative tab.
+- English and Polish translations.
+
+[Unreleased]: https://github.com/Meff1u/StonerCraft/compare/v0.4.0+26.3...HEAD
+[0.4.0+26.3]: https://github.com/Meff1u/StonerCraft/compare/v0.3.0+26.3...v0.4.0+26.3
+[0.3.0+26.3]: https://github.com/Meff1u/StonerCraft/compare/v0.2.0+26.3...v0.3.0+26.3
+[0.2.0+26.3]: https://github.com/Meff1u/StonerCraft/releases/tag/v0.2.0+26.3
