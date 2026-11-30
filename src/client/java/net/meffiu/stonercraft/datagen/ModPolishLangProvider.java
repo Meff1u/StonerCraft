@@ -11,6 +11,7 @@ import net.meffiu.stonercraft.client.compat.jade.DryingRackComponentProvider;
 import net.meffiu.stonercraft.client.compat.jade.HempPlantComponentProvider;
 import net.meffiu.stonercraft.item.HempQuality;
 import net.meffiu.stonercraft.item.HempStrain;
+import net.meffiu.stonercraft.item.JointItem;
 import net.meffiu.stonercraft.item.ModCreativeTabs;
 import net.meffiu.stonercraft.item.ModItems;
 import net.meffiu.stonercraft.item.RollingPaperItem;
@@ -31,6 +32,9 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
         translations.add(ModItems.DRIED_HEMP_FLOWER, "Suszony kwiat konopi");
         translations.add(ModBlocks.DRYING_RACK, "Stojak do suszenia");
         translations.add(ModItems.JOINT, "Joint");
+        translations.add(ModItems.LIT_JOINT, "Zapalony joint");
+        translations.add(JointItem.TOOLTIP_KEY, "Odpal krzesiwem w drugiej ręce albo od ognia");
+        translations.add(JointItem.PUFFS_LEFT_KEY, "Zostało buchów: %s/%s");
         translations.add(ModItems.ROLLING_PAPER, "Bibułka");
         translations.add(RollingPaperItem.TOOLTIP_KEY, "Przytrzymaj PPM z suszem konopi w drugiej ręce");
         translations.add(RollingPaperItem.NEEDS_DRYING_KEY, "Ten kwiat jest jeszcze świeży, najpierw go wysusz");

@@ -64,6 +64,7 @@ public class ModModelProvider extends FabricModelProvider {
                 strain -> ItemModelUtils.plainModel(flatStrainModel(itemModels, ModItems.HEMP_SEEDS, strain)));
         itemModels.generateFlatItem(ModItems.ROLLING_PAPER, ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.JOINT, ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.LIT_JOINT, ModelTemplates.FLAT_ITEM);
     }
 
     // Each strain item looks like its strain: a select on the hemp_strain component, plains as fallback

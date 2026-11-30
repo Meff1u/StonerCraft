@@ -1,10 +1,13 @@
 package net.meffiu.stonercraft.item;
 
+import com.mojang.serialization.Codec;
 import net.fabricmc.fabric.api.item.v1.ItemComponentTooltipProviderRegistry;
 import net.meffiu.stonercraft.StonerCraft;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.util.ExtraCodecs;
 
 public class ModDataComponents {
     public static final DataComponentType<HempStrain> HEMP_STRAIN = Registry.register(
@@ -21,6 +24,25 @@ public class ModDataComponents {
             DataComponentType.<HempQuality>builder()
                     .persistent(HempQuality.CODEC)
                     .networkSynchronized(HempQuality.STREAM_CODEC)
+                    .build()
+    );
+
+    // Puffs already taken from a joint, kept when it goes out so it can be relit
+    public static final DataComponentType<Integer> JOINT_PUFFS = Registry.register(
+            BuiltInRegistries.DATA_COMPONENT_TYPE,
+            StonerCraft.id("joint_puffs"),
+            DataComponentType.<Integer>builder()
+                    .persistent(ExtraCodecs.NON_NEGATIVE_INT)
+                    .networkSynchronized(ByteBufCodecs.VAR_INT)
+                    .build()
+    );
+    // Game time of lighting or the last puff; a lit joint goes out when it is too old
+    public static final DataComponentType<Long> LAST_PUFF = Registry.register(
+            BuiltInRegistries.DATA_COMPONENT_TYPE,
+            StonerCraft.id("last_puff"),
+            DataComponentType.<Long>builder()
+                    .persistent(Codec.LONG)
+                    .networkSynchronized(ByteBufCodecs.VAR_LONG)
                     .build()
     );
 

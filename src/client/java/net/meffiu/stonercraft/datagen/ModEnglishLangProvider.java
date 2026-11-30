@@ -11,6 +11,7 @@ import net.meffiu.stonercraft.client.compat.jade.DryingRackComponentProvider;
 import net.meffiu.stonercraft.client.compat.jade.HempPlantComponentProvider;
 import net.meffiu.stonercraft.item.HempQuality;
 import net.meffiu.stonercraft.item.HempStrain;
+import net.meffiu.stonercraft.item.JointItem;
 import net.meffiu.stonercraft.item.ModCreativeTabs;
 import net.meffiu.stonercraft.item.ModItems;
 import net.meffiu.stonercraft.item.RollingPaperItem;
@@ -31,6 +32,9 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         translations.add(ModItems.DRIED_HEMP_FLOWER, "Dried Hemp Flower");
         translations.add(ModBlocks.DRYING_RACK, "Drying Rack");
         translations.add(ModItems.JOINT, "Joint");
+        translations.add(ModItems.LIT_JOINT, "Lit Joint");
+        translations.add(JointItem.TOOLTIP_KEY, "Light with flint and steel in the other hand, or from fire");
+        translations.add(JointItem.PUFFS_LEFT_KEY, "Puffs left: %s/%s");
         translations.add(ModItems.ROLLING_PAPER, "Rolling Paper");
         translations.add(RollingPaperItem.TOOLTIP_KEY, "Hold use with dried hemp flower in the other hand");
         translations.add(RollingPaperItem.NEEDS_DRYING_KEY, "This flower is still fresh, dry it first");

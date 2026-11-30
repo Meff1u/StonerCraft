@@ -29,6 +29,7 @@ public class ModCreativeTabs {
                 output.accept(ModBlocks.DRYING_RACK);
                 output.accept(ModItems.ROLLING_PAPER);
                 output.accept(ModItems.JOINT);
+                output.accept(ModItems.LIT_JOINT);
             })
             .build();
 

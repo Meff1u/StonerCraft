@@ -6,6 +6,7 @@ import net.meffiu.stonercraft.block.entity.ModBlockEntities;
 import net.meffiu.stonercraft.item.ModCreativeTabs;
 import net.meffiu.stonercraft.item.ModDataComponents;
 import net.meffiu.stonercraft.item.ModItems;
+import net.meffiu.stonercraft.network.ModNetworking;
 import net.meffiu.stonercraft.worldgen.ModWorldGen;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
@@ -23,6 +24,7 @@ public class StonerCraft implements ModInitializer {
         ModBlockEntities.initialize();
         ModCreativeTabs.initialize();
         ModWorldGen.initialize();
+        ModNetworking.initialize();
     }
 
     public static Identifier id(String path) {

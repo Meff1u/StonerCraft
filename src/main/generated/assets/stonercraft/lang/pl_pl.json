@@ -20,6 +20,7 @@
   "item.stonercraft.hemp_flower": "Kwiat konopi",
   "item.stonercraft.hemp_seeds": "Nasiona konopi",
   "item.stonercraft.joint": "Joint",
+  "item.stonercraft.lit_joint": "Zapalony joint",
   "item.stonercraft.rolling_paper": "Bibułka",
   "itemGroup.stonercraft": "StonerCraft",
   "jade.stonercraft.dried": "Wysuszony",
@@ -35,6 +36,8 @@
   "strain.stonercraft.jungle": "Jungle Haze",
   "strain.stonercraft.plains": "Plains Gold",
   "strain.stonercraft.savanna": "Savanna Sun",
+  "tooltip.stonercraft.joint": "Odpal krzesiwem w drugiej ręce albo od ognia",
+  "tooltip.stonercraft.joint_puffs_left": "Zostało buchów: %s/%s",
   "tooltip.stonercraft.quality": "Jakość: %s",
   "tooltip.stonercraft.rolling_paper": "Przytrzymaj PPM z suszem konopi w drugiej ręce",
   "tooltip.stonercraft.strain": "Odmiana: %s"

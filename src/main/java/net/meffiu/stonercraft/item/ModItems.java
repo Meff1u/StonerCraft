@@ -33,10 +33,21 @@ public class ModItems {
     // One joint item: what it was rolled from lives in the components
     public static final Item JOINT = register(
             "joint",
-            Item::new,
+            JointItem::new,
             new Item.Properties()
                     .component(ModDataComponents.HEMP_STRAIN, HempStrain.DEFAULT)
                     .component(ModDataComponents.HEMP_QUALITY, HempQuality.LOW)
+                    .component(ModDataComponents.JOINT_PUFFS, 0)
+    );
+    // Same defaults as the joint, so lighting and going out keep only what differs
+    public static final Item LIT_JOINT = register(
+            "lit_joint",
+            LitJointItem::new,
+            new Item.Properties()
+                    .stacksTo(1)
+                    .component(ModDataComponents.HEMP_STRAIN, HempStrain.DEFAULT)
+                    .component(ModDataComponents.HEMP_QUALITY, HempQuality.LOW)
+                    .component(ModDataComponents.JOINT_PUFFS, 0)
     );
     // Planting seeds places the hemp plant block, like wheat seeds
     public static final Item HEMP_SEEDS = register(

@@ -20,6 +20,7 @@
   "item.stonercraft.hemp_flower": "Hemp Flower",
   "item.stonercraft.hemp_seeds": "Hemp Seeds",
   "item.stonercraft.joint": "Joint",
+  "item.stonercraft.lit_joint": "Lit Joint",
   "item.stonercraft.rolling_paper": "Rolling Paper",
   "itemGroup.stonercraft": "StonerCraft",
   "jade.stonercraft.dried": "Dried",
@@ -35,6 +36,8 @@
   "strain.stonercraft.jungle": "Jungle Haze",
   "strain.stonercraft.plains": "Plains Gold",
   "strain.stonercraft.savanna": "Savanna Sun",
+  "tooltip.stonercraft.joint": "Light with flint and steel in the other hand, or from fire",
+  "tooltip.stonercraft.joint_puffs_left": "Puffs left: %s/%s",
   "tooltip.stonercraft.quality": "Quality: %s",
   "tooltip.stonercraft.rolling_paper": "Hold use with dried hemp flower in the other hand",
   "tooltip.stonercraft.strain": "Strain: %s"
