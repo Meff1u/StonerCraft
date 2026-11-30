@@ -9,6 +9,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import team.reborn.energy.api.EnergyStorage;
 
 public class ModBlockEntities {
     public static final BlockEntityType<HempPlantBlockEntity> HEMP_PLANT =
@@ -22,6 +23,8 @@ public class ModBlockEntities {
 
     public static final BlockEntityType<GrowPotBlockEntity> GROW_POT =
             register("grow_pot", GrowPotBlockEntity::new, ModBlocks.GROW_POT);
+    public static final BlockEntityType<GrowLampBlockEntity> GROW_LAMP =
+            register("grow_lamp", GrowLampBlockEntity::new, ModBlocks.GROW_LAMPS.toArray(Block[]::new));
 
     private static <T extends BlockEntity> BlockEntityType<T> register(
             String name, FabricBlockEntityTypeBuilder.Factory<? extends T> factory, Block... blocks) {
@@ -34,5 +37,6 @@ public class ModBlockEntities {
 
     public static void initialize() {
         FluidStorage.SIDED.registerForBlockEntity((pot, side) -> pot.waterInput(), GROW_POT);
+        EnergyStorage.SIDED.registerForBlockEntity((lamp, side) -> lamp.energyStorage(), GROW_LAMP);
     }
 }

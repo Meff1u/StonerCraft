@@ -99,7 +99,7 @@ public class ModBlocks {
                     .noOcclusion()
     );
 
-    public static final String GROW_LAMP_REDSTONE_KEY = "tooltip.stonercraft.grow_lamp.redstone";
+    public static final String GROW_LAMP_POWER_KEY = "tooltip.stonercraft.grow_lamp.power";
     public static final String GROW_LAMP_REACH_KEY = "tooltip.stonercraft.grow_lamp.reach";
 
     public static final Block COPPER_GROW_LAMP = registerGrowLamp("copper_grow_lamp", GrowLampBlock.Tier.COPPER, MapColor.COLOR_ORANGE);
@@ -111,7 +111,7 @@ public class ModBlocks {
         // The reach differs between tiers and cannot be seen on the block, so the item says it
         ItemLore lore = new ItemLore(List.of(
                 tooltipLine(Component.translatable(GROW_LAMP_REACH_KEY, tier.width(), tier.width(), tier.height())),
-                tooltipLine(Component.translatable(GROW_LAMP_REDSTONE_KEY))));
+                tooltipLine(Component.translatable(GROW_LAMP_POWER_KEY, tier.energyPerTick()))));
         return registerWithItem(
                 name,
                 properties -> new GrowLampBlock(tier, properties),

@@ -42,6 +42,10 @@ dependencies {
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
+    // Energy from other mods (E); bundled so players don't install anything extra
+    implementation "teamreborn:energy:${project.tr_energy_version}"
+    include "teamreborn:energy:${project.tr_energy_version}"
+
     // Optional integration: compiled against, loaded only when the player has Jade installed
     compileOnly "maven.modrinth:jade:${project.jade_version}"
 
@@ -49,6 +53,7 @@ dependencies {
     localRuntime "maven.modrinth:jade:${project.jade_version}"
     localRuntime "maven.modrinth:jei:${project.jei_version}"
     localRuntime "maven.modrinth:mezzconfig:${project.mezzconfig_version}"
+    localRuntime "maven.modrinth:techreborn:${project.techreborn_version}"
 }
 
 processResources {
