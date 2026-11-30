@@ -1,15 +1,12 @@
 package net.meffiu.stonercraft.item;
 
 import java.util.function.Consumer;
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.meffiu.stonercraft.effect.HighEffects;
-import net.meffiu.stonercraft.network.CoughPayload;
+import net.meffiu.stonercraft.effect.Smoking;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
@@ -33,10 +30,8 @@ public class LitJointItem extends Item {
     private static final int BURN_OUT_TICKS = 30 * 20;
     private static final int IDLE_SMOKE_INTERVAL = 10;
     private static final int INHALE_INTERVAL = 6;
-    // Coughing only on the first puff; harsher smoke from worse flowers
-    private static final float COUGH_CHANCE_LOW = 0.4f;
-    private static final float COUGH_CHANCE_MEDIUM = 0.2f;
-    private static final float COUGH_CHANCE_HIGH = 0.05f;
+    private static final int EXHALE_PARTICLES = 10;
+    private static final int COUGH_PARTICLES = 16;
 
     public LitJointItem(Properties properties) {
         super(properties);
@@ -69,7 +64,7 @@ public class LitJointItem extends Item {
         if (!(level instanceof ServerLevel serverLevel) || ticksRemaining % INHALE_INTERVAL != 0) {
             return;
         }
-        Vec3 tip = mouth(user).add(user.getLookAngle().scale(0.2));
+        Vec3 tip = Smoking.mouth(user).add(user.getLookAngle().scale(0.2));
         serverLevel.sendParticles(ParticleTypes.SMOKE, tip.x, tip.y, tip.z, 1, 0.02, 0.02, 0.02, 0.005);
         serverLevel.playSound(null, user.getX(), user.getY(), user.getZ(),
                 SoundEvents.CAMPFIRE_CRACKLE, user.getSoundSource(), 0.4f, 1.4f + serverLevel.getRandom().nextFloat() * 0.3f);
@@ -78,7 +73,7 @@ public class LitJointItem extends Item {
     @Override
     public boolean releaseUsing(ItemStack stack, Level level, LivingEntity user, int remainingTime) {
         if (level instanceof ServerLevel serverLevel) {
-            Vec3 mouth = mouth(user);
+            Vec3 mouth = Smoking.mouth(user);
             serverLevel.sendParticles(ParticleTypes.SMOKE, mouth.x, mouth.y, mouth.z, 3, 0.05, 0.05, 0.05, 0.01);
         }
         return false;
@@ -90,10 +85,11 @@ public class LitJointItem extends Item {
         if (level instanceof ServerLevel serverLevel) {
             HempQuality quality = stack.getOrDefault(ModDataComponents.HEMP_QUALITY, HempQuality.LOW);
             HighEffects.applyPuff(user, stack.getOrDefault(ModDataComponents.HEMP_STRAIN, HempStrain.DEFAULT), quality);
-            boolean cough = puffs == 0 && serverLevel.getRandom().nextFloat() < coughChance(quality);
-            exhale(serverLevel, user, cough);
+            // Coughing only on the first puff
+            boolean cough = puffs == 0 && serverLevel.getRandom().nextFloat() < Smoking.coughChance(quality);
+            Smoking.exhale(serverLevel, user, cough ? COUGH_PARTICLES : EXHALE_PARTICLES, cough);
             if (cough) {
-                cough(serverLevel, user);
+                Smoking.cough(serverLevel, user);
             }
         }
         if (user instanceof Player player) {
@@ -177,44 +173,9 @@ public class LitJointItem extends Item {
         }
     }
 
-    private static void exhale(ServerLevel level, LivingEntity user, boolean cough) {
-        RandomSource random = level.getRandom();
-        Vec3 mouth = mouth(user);
-        Vec3 look = user.getLookAngle();
-        float spread = cough ? 0.5f : 0.2f;
-        int count = cough ? 16 : 10;
-        // Count 0 makes the offsets a direction, so each particle drifts out of the mouth
-        for (int i = 0; i < count; i++) {
-            Vec3 dir = look.add((random.nextFloat() - 0.5f) * spread, (random.nextFloat() - 0.3f) * spread, (random.nextFloat() - 0.5f) * spread);
-            level.sendParticles(ParticleTypes.WHITE_SMOKE, mouth.x, mouth.y, mouth.z, 0, dir.x, dir.y, dir.z, 0.04 + random.nextFloat() * 0.04);
-        }
-        level.playSound(null, user.getX(), user.getY(), user.getZ(),
-                SoundEvents.FIRE_EXTINGUISH, user.getSoundSource(), 0.15f, 0.5f + random.nextFloat() * 0.2f);
-    }
-
-    private static void cough(ServerLevel level, LivingEntity user) {
-        level.playSound(null, user.getX(), user.getY(), user.getZ(),
-                SoundEvents.PANDA_SNEEZE, user.getSoundSource(), 0.8f, 0.7f + level.getRandom().nextFloat() * 0.15f);
-        if (user instanceof ServerPlayer player) {
-            ServerPlayNetworking.send(player, CoughPayload.INSTANCE);
-        }
-    }
-
     /** @param except a player whose client already played it, as {@link Level#playSound} skips them */
     private static void playExtinguish(Level level, Entity holder, @Nullable Player except) {
         level.playSound(except, holder.getX(), holder.getY(), holder.getZ(),
                 SoundEvents.FIRE_EXTINGUISH, holder.getSoundSource(), 0.4f, 1.6f);
-    }
-
-    private static float coughChance(HempQuality quality) {
-        return switch (quality) {
-            case LOW -> COUGH_CHANCE_LOW;
-            case MEDIUM -> COUGH_CHANCE_MEDIUM;
-            case HIGH -> COUGH_CHANCE_HIGH;
-        };
-    }
-
-    private static Vec3 mouth(LivingEntity user) {
-        return user.getEyePosition().add(user.getLookAngle().scale(0.3)).add(0.0, -0.1, 0.0);
     }
 }
