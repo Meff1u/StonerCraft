@@ -20,12 +20,14 @@
   "item.stonercraft.hemp_flower": "Kwiat konopi",
   "item.stonercraft.hemp_seeds": "Nasiona konopi",
   "item.stonercraft.joint": "Joint",
+  "item.stonercraft.rolling_paper": "Bibułka",
   "itemGroup.stonercraft": "StonerCraft",
   "jade.stonercraft.dried": "Wysuszony",
   "jade.stonercraft.drying": "Suszenie: %s",
   "jade.stonercraft.drying_paused": "Suszenie wstrzymane: opady",
   "jade.stonercraft.expected_quality": "Przewidywana jakość: %s",
   "jade.stonercraft.growth": "Wzrost: %s (%s)",
+  "message.stonercraft.flower_needs_drying": "Ten kwiat jest jeszcze świeży, najpierw go wysusz",
   "quality.stonercraft.high": "Premium",
   "quality.stonercraft.low": "Zwykła",
   "quality.stonercraft.medium": "Dobra",
@@ -34,5 +36,6 @@
   "strain.stonercraft.plains": "Plains Gold",
   "strain.stonercraft.savanna": "Savanna Sun",
   "tooltip.stonercraft.quality": "Jakość: %s",
+  "tooltip.stonercraft.rolling_paper": "Przytrzymaj PPM z suszem konopi w drugiej ręce",
   "tooltip.stonercraft.strain": "Odmiana: %s"
 }

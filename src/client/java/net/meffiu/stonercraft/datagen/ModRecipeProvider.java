@@ -5,6 +5,7 @@ import java.util.concurrent.CompletableFuture;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.meffiu.stonercraft.block.ModBlocks;
+import net.meffiu.stonercraft.item.ModItems;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeCategory;
@@ -31,6 +32,11 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .define('S', Items.STICK)
                         .define('s', Items.STRING)
                         .unlockedBy(getHasName(Items.STRING), has(Items.STRING))
+                        .save(output);
+
+                shapeless(RecipeCategory.MISC, ModItems.ROLLING_PAPER, 3)
+                        .requires(Items.PAPER)
+                        .unlockedBy(getHasName(Items.PAPER), has(Items.PAPER))
                         .save(output);
             }
         };

@@ -29,7 +29,15 @@ public class ModItems {
                     .component(ModDataComponents.HEMP_QUALITY, HempQuality.LOW)
                     .compostable(ContextIntProviders.COMPOSTABLE_LOW)
     );
-    public static final Item JOINT = register("joint", Item::new, new Item.Properties());
+    public static final Item ROLLING_PAPER = register("rolling_paper", RollingPaperItem::new, new Item.Properties());
+    // One joint item: what it was rolled from lives in the components
+    public static final Item JOINT = register(
+            "joint",
+            Item::new,
+            new Item.Properties()
+                    .component(ModDataComponents.HEMP_STRAIN, HempStrain.DEFAULT)
+                    .component(ModDataComponents.HEMP_QUALITY, HempQuality.LOW)
+    );
     // Planting seeds places the hemp plant block, like wheat seeds
     public static final Item HEMP_SEEDS = register(
             "hemp_seeds",

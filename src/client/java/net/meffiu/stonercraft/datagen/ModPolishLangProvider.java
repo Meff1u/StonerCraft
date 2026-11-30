@@ -13,6 +13,7 @@ import net.meffiu.stonercraft.item.HempQuality;
 import net.meffiu.stonercraft.item.HempStrain;
 import net.meffiu.stonercraft.item.ModCreativeTabs;
 import net.meffiu.stonercraft.item.ModItems;
+import net.meffiu.stonercraft.item.RollingPaperItem;
 import net.minecraft.core.HolderLookup;
 
 public class ModPolishLangProvider extends FabricLanguageProvider {
@@ -30,6 +31,9 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
         translations.add(ModItems.DRIED_HEMP_FLOWER, "Suszony kwiat konopi");
         translations.add(ModBlocks.DRYING_RACK, "Stojak do suszenia");
         translations.add(ModItems.JOINT, "Joint");
+        translations.add(ModItems.ROLLING_PAPER, "Bibułka");
+        translations.add(RollingPaperItem.TOOLTIP_KEY, "Przytrzymaj PPM z suszem konopi w drugiej ręce");
+        translations.add(RollingPaperItem.NEEDS_DRYING_KEY, "Ten kwiat jest jeszcze świeży, najpierw go wysusz");
         translations.add(HempStrain.TOOLTIP_KEY, "Odmiana: %s");
         // Strain names stay in English, like real strain names in Polish
         translations.add(HempStrain.PLAINS.translationKey(), "Plains Gold");

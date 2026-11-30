@@ -20,12 +20,14 @@
   "item.stonercraft.hemp_flower": "Hemp Flower",
   "item.stonercraft.hemp_seeds": "Hemp Seeds",
   "item.stonercraft.joint": "Joint",
+  "item.stonercraft.rolling_paper": "Rolling Paper",
   "itemGroup.stonercraft": "StonerCraft",
   "jade.stonercraft.dried": "Dried",
   "jade.stonercraft.drying": "Drying: %s",
   "jade.stonercraft.drying_paused": "Drying paused: rain or snow",
   "jade.stonercraft.expected_quality": "Expected quality: %s",
   "jade.stonercraft.growth": "Growth: %s (%s)",
+  "message.stonercraft.flower_needs_drying": "This flower is still fresh, dry it first",
   "quality.stonercraft.high": "Premium",
   "quality.stonercraft.low": "Common",
   "quality.stonercraft.medium": "Fine",
@@ -34,5 +36,6 @@
   "strain.stonercraft.plains": "Plains Gold",
   "strain.stonercraft.savanna": "Savanna Sun",
   "tooltip.stonercraft.quality": "Quality: %s",
+  "tooltip.stonercraft.rolling_paper": "Hold use with dried hemp flower in the other hand",
   "tooltip.stonercraft.strain": "Strain: %s"
 }

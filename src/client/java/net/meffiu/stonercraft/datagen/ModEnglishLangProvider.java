@@ -13,6 +13,7 @@ import net.meffiu.stonercraft.item.HempQuality;
 import net.meffiu.stonercraft.item.HempStrain;
 import net.meffiu.stonercraft.item.ModCreativeTabs;
 import net.meffiu.stonercraft.item.ModItems;
+import net.meffiu.stonercraft.item.RollingPaperItem;
 import net.minecraft.core.HolderLookup;
 
 public class ModEnglishLangProvider extends FabricLanguageProvider {
@@ -30,6 +31,9 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         translations.add(ModItems.DRIED_HEMP_FLOWER, "Dried Hemp Flower");
         translations.add(ModBlocks.DRYING_RACK, "Drying Rack");
         translations.add(ModItems.JOINT, "Joint");
+        translations.add(ModItems.ROLLING_PAPER, "Rolling Paper");
+        translations.add(RollingPaperItem.TOOLTIP_KEY, "Hold use with dried hemp flower in the other hand");
+        translations.add(RollingPaperItem.NEEDS_DRYING_KEY, "This flower is still fresh, dry it first");
         translations.add(HempStrain.TOOLTIP_KEY, "Strain: %s");
         translations.add(HempStrain.PLAINS.translationKey(), "Plains Gold");
         translations.add(HempStrain.HIGHLAND.translationKey(), "Highland Kush");
