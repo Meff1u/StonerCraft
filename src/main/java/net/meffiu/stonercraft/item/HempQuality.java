@@ -24,12 +24,12 @@ public enum HempQuality implements StringRepresentable, TooltipProvider {
     public static final String TOOLTIP_KEY = "tooltip.stonercraft.quality";
 
     // Shares of the recorded random ticks, in percent
-    private static final int MEDIUM_MIN_HYDRATED = 75;
-    private static final int HIGH_MIN_HYDRATED = 90;
+    public static final int MEDIUM_MIN_HYDRATED = 75;
+    public static final int HIGH_MIN_HYDRATED = 90;
     // Only sun and grow lamps count, so an open field without a lamp stays around 58%
-    private static final int HIGH_MIN_LIT = 80;
+    public static final int HIGH_MIN_LIT = 80;
     // Rushing a plant with bone meal leaves too few ticks to earn the top tier
-    private static final int HIGH_MIN_TICKS = 15;
+    public static final int HIGH_MIN_TICKS = 15;
 
     public static final Codec<HempQuality> CODEC = StringRepresentable.fromEnum(HempQuality::values);
     private static final IntFunction<HempQuality> BY_ID =

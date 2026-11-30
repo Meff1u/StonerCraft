@@ -73,10 +73,13 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         translations.add(HempPlantBlock.GrowthPause.NO_ROOM.translationKey(), "Growth paused: no room above");
         translations.add(HempPlantComponentProvider.GROWTH_KEY, "Growth: %s (%s)");
         translations.add(HempPlantComponentProvider.EXPECTED_QUALITY_KEY, "Expected quality: %s");
-        translations.add(GrowthLight.SUN.translationKey(), "Sunlight");
-        translations.add(GrowthLight.LAMP.translationKey(), "Grow lamp");
-        translations.add(GrowthLight.WEAK.translationKey(), "Weak (no quality bonus)");
+        translations.add(GrowthLight.SUN.translationKey(), "Sunlight (growth + quality)");
+        translations.add(GrowthLight.LAMP.translationKey(), "Grow lamp (growth + quality)");
+        translations.add(GrowthLight.WEAK.translationKey(), "Weak (growth only)");
         translations.add(HempPlantComponentProvider.LIGHT_KEY, "Light: %s");
+        translations.add(HempPlantComponentProvider.GOOD_LIGHT_SHARE_KEY, "Good light: %s (%s from %s)");
+        translations.add(HempPlantComponentProvider.HYDRATED_SHARE_KEY, "Watered: %s (%s from %s)");
+        translations.add(HempPlantComponentProvider.CHECKS_KEY, "Growth checks: %s (Premium from %s)");
         translations.add(DryingRackComponentProvider.DRYING_KEY, "Drying: %s");
         translations.add(DryingRackComponentProvider.DRIED_KEY, "Dried");
         translations.add(DryingRackComponentProvider.PAUSED_KEY, "Drying paused: rain or snow");

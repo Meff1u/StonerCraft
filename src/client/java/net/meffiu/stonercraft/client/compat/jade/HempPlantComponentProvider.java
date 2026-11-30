@@ -19,7 +19,8 @@ import snownee.jade.api.config.IPluginConfig;
 import snownee.jade.api.theme.IThemeHelper;
 
 /**
- * Strain, growth and care of a hemp plant. Replaces Jade's crop progress line, which only counts
+ * Strain, growth and care of a hemp plant, with the care numbers behind the quality while Jade's
+ * details key is held. Replaces Jade's crop progress line, which only counts
  * stages. The exact progress, quality and pause need Jade on the server and are skipped without it.
  */
 public enum HempPlantComponentProvider implements IBlockComponentProvider {
@@ -28,6 +29,9 @@ public enum HempPlantComponentProvider implements IBlockComponentProvider {
     public static final String GROWTH_KEY = "jade.stonercraft.growth";
     public static final String EXPECTED_QUALITY_KEY = "jade.stonercraft.expected_quality";
     public static final String LIGHT_KEY = "jade.stonercraft.light";
+    public static final String GOOD_LIGHT_SHARE_KEY = "jade.stonercraft.good_light_share";
+    public static final String HYDRATED_SHARE_KEY = "jade.stonercraft.hydrated_share";
+    public static final String CHECKS_KEY = "jade.stonercraft.growth_checks";
     private static final String MATURE_KEY = "tooltip.jade.crop_mature";
 
     @Override
@@ -63,7 +67,36 @@ public enum HempPlantComponentProvider implements IBlockComponentProvider {
                 tooltip.add(Component.translatable(LIGHT_KEY, light.isGood() ? theme.success(lightName) : theme.warning(lightName)));
             }
             plant.pause().ifPresent(pause -> tooltip.add(theme.warning(Component.translatable(pause.translationKey()))));
+            if (accessor.showDetails()) {
+                appendCare(tooltip, plant);
+            }
         });
+    }
+
+    // Each line shows where the plant stands and what the next quality tier asks for
+    private static void appendCare(ITooltip tooltip, HempPlantDataProvider.Data plant) {
+        int total = plant.totalTicks();
+        if (total > 0) {
+            int light = plant.goodLightTicks() * 100 / total;
+            int water = plant.hydratedTicks() * 100 / total;
+            boolean needsMedium = water < HempQuality.MEDIUM_MIN_HYDRATED;
+            tooltip.add(careLine(GOOD_LIGHT_SHARE_KEY, light, HempQuality.HIGH_MIN_LIT, HempQuality.HIGH));
+            tooltip.add(careLine(HYDRATED_SHARE_KEY, water,
+                    needsMedium ? HempQuality.MEDIUM_MIN_HYDRATED : HempQuality.HIGH_MIN_HYDRATED,
+                    needsMedium ? HempQuality.MEDIUM : HempQuality.HIGH));
+        }
+        IThemeHelper theme = IThemeHelper.get();
+        Component checks = total >= HempQuality.HIGH_MIN_TICKS
+                ? theme.success(Component.literal(String.valueOf(total)))
+                : theme.warning(Component.literal(String.valueOf(total)));
+        tooltip.add(Component.translatable(CHECKS_KEY, checks, HempQuality.HIGH_MIN_TICKS));
+    }
+
+    private static Component careLine(String key, int percent, int needed, HempQuality tier) {
+        IThemeHelper theme = IThemeHelper.get();
+        Component share = Component.literal(percent + "%");
+        return Component.translatable(key, percent >= needed ? theme.success(share) : theme.warning(share),
+                tier.displayName(), needed + "%");
     }
 
     @Override

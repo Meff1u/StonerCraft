@@ -42,6 +42,19 @@ public class HempPlantBlockEntity extends BlockEntity {
         return progress;
     }
 
+    /** Random ticks recorded so far, and how many of them had good light and water. */
+    public int getTotalTicks() {
+        return totalTicks;
+    }
+
+    public int getGoodLightTicks() {
+        return goodLightTicks;
+    }
+
+    public int getHydratedTicks() {
+        return hydratedTicks;
+    }
+
     /** The quality the flowers would have if the plant were harvested with its care so far. */
     public HempQuality expectedQuality() {
         return HempQuality.fromCare(totalTicks, goodLightTicks, hydratedTicks);

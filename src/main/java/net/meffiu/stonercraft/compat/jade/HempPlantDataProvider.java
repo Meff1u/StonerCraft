@@ -16,7 +16,7 @@ import org.jspecify.annotations.Nullable;
 import snownee.jade.api.BlockAccessor;
 import snownee.jade.api.StreamServerDataProvider;
 
-/** Sends the hemp plant's stage progress, expected quality, light and growth pause, checked on the server. */
+/** Sends the hemp plant's stage progress, expected quality, care, light and growth pause, checked on the server. */
 public enum HempPlantDataProvider implements StreamServerDataProvider<BlockAccessor, HempPlantDataProvider.Data> {
     INSTANCE;
 
@@ -25,6 +25,9 @@ public enum HempPlantDataProvider implements StreamServerDataProvider<BlockAcces
             HempQuality.STREAM_CODEC, Data::expectedQuality,
             ByteBufCodecs.optional(ByteBufCodecs.idMapper(i -> HempPlantBlock.GrowthPause.values()[i], Enum::ordinal)), Data::pause,
             ByteBufCodecs.idMapper(i -> GrowthLight.values()[i], Enum::ordinal), Data::light,
+            ByteBufCodecs.VAR_INT, Data::totalTicks,
+            ByteBufCodecs.VAR_INT, Data::goodLightTicks,
+            ByteBufCodecs.VAR_INT, Data::hydratedTicks,
             Data::new);
 
     @Override
@@ -38,7 +41,8 @@ public enum HempPlantDataProvider implements StreamServerDataProvider<BlockAcces
         }
         int progress = plant.getProgress();
         return new Data(progress, plant.expectedQuality(),
-                Optional.ofNullable(block.growthPause(level, lowerPos, lowerState, progress)), GrowthLight.of(level, lowerPos));
+                Optional.ofNullable(block.growthPause(level, lowerPos, lowerState, progress)), GrowthLight.of(level, lowerPos),
+                plant.getTotalTicks(), plant.getGoodLightTicks(), plant.getHydratedTicks());
     }
 
     @Override
@@ -52,6 +56,6 @@ public enum HempPlantDataProvider implements StreamServerDataProvider<BlockAcces
     }
 
     public record Data(int progress, HempQuality expectedQuality, Optional<HempPlantBlock.GrowthPause> pause,
-            GrowthLight light) {
+            GrowthLight light, int totalTicks, int goodLightTicks, int hydratedTicks) {
     }
 }

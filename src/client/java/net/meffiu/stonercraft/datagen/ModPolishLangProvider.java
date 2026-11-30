@@ -74,10 +74,13 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
         translations.add(HempPlantBlock.GrowthPause.NO_ROOM.translationKey(), "Wzrost wstrzymany: brak miejsca nad rośliną");
         translations.add(HempPlantComponentProvider.GROWTH_KEY, "Wzrost: %s (%s)");
         translations.add(HempPlantComponentProvider.EXPECTED_QUALITY_KEY, "Przewidywana jakość: %s");
-        translations.add(GrowthLight.SUN.translationKey(), "Słońce");
-        translations.add(GrowthLight.LAMP.translationKey(), "Lampa");
-        translations.add(GrowthLight.WEAK.translationKey(), "Słabe (nie liczy się do jakości)");
+        translations.add(GrowthLight.SUN.translationKey(), "Słońce (wzrost + jakość)");
+        translations.add(GrowthLight.LAMP.translationKey(), "Lampa (wzrost + jakość)");
+        translations.add(GrowthLight.WEAK.translationKey(), "Słabe (tylko wzrost)");
         translations.add(HempPlantComponentProvider.LIGHT_KEY, "Światło: %s");
+        translations.add(HempPlantComponentProvider.GOOD_LIGHT_SHARE_KEY, "Dobre światło: %s (%s od %s)");
+        translations.add(HempPlantComponentProvider.HYDRATED_SHARE_KEY, "Nawodnienie: %s (%s od %s)");
+        translations.add(HempPlantComponentProvider.CHECKS_KEY, "Obserwacje: %s (Premium od %s)");
         translations.add(DryingRackComponentProvider.DRYING_KEY, "Suszenie: %s");
         translations.add(DryingRackComponentProvider.DRIED_KEY, "Wysuszony");
         translations.add(DryingRackComponentProvider.PAUSED_KEY, "Suszenie wstrzymane: opady");
