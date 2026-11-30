@@ -130,7 +130,7 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
             return;
         }
 
-        boolean lit = level.getMaxLocalRawBrightness(pos) >= MIN_LIGHT;
+        boolean lit = isLitEnough(level, pos);
         boolean hydrated = level.getBlockState(pos.below()).getValueOrElse(FarmlandBlock.MOISTURE, 0) > 0;
         int points = lit ? (hydrated ? HYDRATED_POINTS : DRY_POINTS) : 0;
 
@@ -139,6 +139,21 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
         if (progress >= requiredPoints(state) && canAdvance(level, pos, state)) {
             advanceStage(level, pos, state);
         }
+    }
+
+    /** Why the plant (given by its lower half) is not growing right now, or null when it grows. */
+    public @Nullable GrowthPause growthPause(LevelReader level, BlockPos lowerPos, BlockState lowerState, int progress) {
+        if (stageOf(lowerState).isRipe()) {
+            return null;
+        }
+        if (progress >= requiredPoints(lowerState) && !canAdvance(level, lowerPos, lowerState)) {
+            return GrowthPause.NO_ROOM;
+        }
+        return isLitEnough(level, lowerPos) ? null : GrowthPause.TOO_DARK;
+    }
+
+    private static boolean isLitEnough(LevelReader level, BlockPos pos) {
+        return level.getMaxLocalRawBrightness(pos) >= MIN_LIGHT;
     }
 
     /** Whether the plant (given by its lower half) can move to the next stage right now. */
@@ -175,16 +190,11 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
         }
     }
 
-    /** Points the plant needs to leave its current stage; the strain speeds up or slows down flowering. */
     private static int requiredPoints(BlockState state) {
-        HempGrowthStage stage = stageOf(state);
-        if (!stage.isFlowering()) {
-            return stage.growthPoints();
-        }
-        return Math.max(1, Math.round(stage.growthPoints() / state.getValue(STRAIN).floweringSpeed()));
+        return stageOf(state).requiredPoints(state.getValue(STRAIN));
     }
 
-    private static HempGrowthStage stageOf(BlockState state) {
+    public static HempGrowthStage stageOf(BlockState state) {
         return HempGrowthStage.byAge(state.getValue(AGE));
     }
 
@@ -193,7 +203,7 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
     }
 
     /** Position of the lower half of the plant this half belongs to. */
-    private static BlockPos lowerPos(BlockPos pos, BlockState state) {
+    public static BlockPos lowerPos(BlockPos pos, BlockState state) {
         return isLower(state) ? pos : pos.below();
     }
 
@@ -266,5 +276,20 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(AGE, HALF, STRAIN);
+    }
+
+    public enum GrowthPause {
+        TOO_DARK("too_dark"),
+        NO_ROOM("no_room");
+
+        private final String name;
+
+        GrowthPause(String name) {
+            this.name = name;
+        }
+
+        public String translationKey() {
+            return "growth_pause.stonercraft." + name;
+        }
     }
 }

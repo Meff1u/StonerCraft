@@ -24,6 +24,10 @@
         ],
         "fabric-datagen": [
             "net.meffiu.stonercraft.datagen.StonerCraftDataGenerator"
+        ],
+        "jade": [
+            "net.meffiu.stonercraft.compat.jade.StonerCraftJadePlugin",
+            "net.meffiu.stonercraft.client.compat.jade.StonerCraftJadeClientPlugin"
         ]
     },
     "depends": {

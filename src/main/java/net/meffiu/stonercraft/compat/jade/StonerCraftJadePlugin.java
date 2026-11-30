@@ -1,0 +1,25 @@
+package net.meffiu.stonercraft.compat.jade;
+
+import net.meffiu.stonercraft.StonerCraft;
+import net.meffiu.stonercraft.block.HempPlantBlock;
+import net.meffiu.stonercraft.block.entity.DryingRackBlockEntity;
+import net.minecraft.resources.Identifier;
+import snownee.jade.api.IWailaCommonRegistration;
+import snownee.jade.api.IWailaPlugin;
+
+/**
+ * Optional Jade integration, loaded through the "jade" entrypoint only when Jade is installed.
+ * This half sends server-side data; the tooltips live in the client plugin.
+ */
+public class StonerCraftJadePlugin implements IWailaPlugin {
+    public static final Identifier HEMP_PLANT = StonerCraft.id("hemp_plant");
+    public static final Identifier WILD_HEMP = StonerCraft.id("wild_hemp");
+    public static final Identifier DRYING_RACK = StonerCraft.id("drying_rack");
+
+    @Override
+    public void register(IWailaCommonRegistration registration) {
+        // Registered for the block, not the block entity, so the upper half (without one) gets data too
+        registration.registerBlockDataProvider(HempPlantDataProvider.INSTANCE, HempPlantBlock.class);
+        registration.registerBlockDataProvider(DryingRackDataProvider.INSTANCE, DryingRackBlockEntity.class);
+    }
+}

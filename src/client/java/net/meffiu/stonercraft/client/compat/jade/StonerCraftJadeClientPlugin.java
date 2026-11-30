@@ -1,0 +1,20 @@
+package net.meffiu.stonercraft.client.compat.jade;
+
+import net.meffiu.stonercraft.block.DryingRackBlock;
+import net.meffiu.stonercraft.block.HempPlantBlock;
+import net.meffiu.stonercraft.block.WildHempBlock;
+import snownee.jade.api.IWailaClientRegistration;
+import snownee.jade.api.IWailaPlugin;
+
+/** Client half of the optional Jade integration: the tooltip lines. Data comes from the common plugin. */
+public class StonerCraftJadeClientPlugin implements IWailaPlugin {
+    // Jade runs providers in priority order; ours must come after its crop progress line to replace it
+    static final int PRIORITY = 1000;
+
+    @Override
+    public void registerClient(IWailaClientRegistration registration) {
+        registration.registerBlockComponent(HempPlantComponentProvider.INSTANCE, HempPlantBlock.class);
+        registration.registerBlockComponent(WildHempComponentProvider.INSTANCE, WildHempBlock.class);
+        registration.registerBlockComponent(DryingRackComponentProvider.INSTANCE, DryingRackBlock.class);
+    }
+}

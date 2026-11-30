@@ -61,10 +61,14 @@ public enum HempStrain implements StringRepresentable, TooltipProvider {
         return "strain.stonercraft." + serializedName;
     }
 
+    /** The name in this strain's own colour. */
+    public Component displayName() {
+        return Component.translatable(translationKey()).withStyle(color);
+    }
+
     @Override
     public void addToTooltip(Item.TooltipContext context, Consumer<Component> consumer, TooltipFlag flag, DataComponentGetter components) {
-        Component name = Component.translatable(translationKey()).withStyle(color);
-        consumer.accept(Component.translatable(TOOLTIP_KEY, name).withStyle(ChatFormatting.GRAY));
+        consumer.accept(Component.translatable(TOOLTIP_KEY, displayName()).withStyle(ChatFormatting.GRAY));
     }
 
     @Override

@@ -4,7 +4,11 @@ import java.util.concurrent.CompletableFuture;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
+import net.meffiu.stonercraft.block.HempGrowthStage;
+import net.meffiu.stonercraft.block.HempPlantBlock;
 import net.meffiu.stonercraft.block.ModBlocks;
+import net.meffiu.stonercraft.client.compat.jade.DryingRackComponentProvider;
+import net.meffiu.stonercraft.client.compat.jade.HempPlantComponentProvider;
 import net.meffiu.stonercraft.item.HempQuality;
 import net.meffiu.stonercraft.item.HempStrain;
 import net.meffiu.stonercraft.item.ModCreativeTabs;
@@ -36,5 +40,25 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
         translations.add(HempQuality.LOW.translationKey(), "Zwykła");
         translations.add(HempQuality.MEDIUM.translationKey(), "Dobra");
         translations.add(HempQuality.HIGH.translationKey(), "Premium");
+        translations.add(HempGrowthStage.GERMINATION.translationKey(), "Kiełkowanie");
+        translations.add(HempGrowthStage.SEEDLING.translationKey(), "Siewka");
+        translations.add(HempGrowthStage.VEGETATIVE_EARLY.translationKey(), "Wczesna wegetacja");
+        translations.add(HempGrowthStage.VEGETATIVE_LATE.translationKey(), "Późna wegetacja");
+        translations.add(HempGrowthStage.PRE_FLOWER.translationKey(), "Przedkwitnienie");
+        translations.add(HempGrowthStage.FLOWERING_EARLY.translationKey(), "Wczesne kwitnienie");
+        translations.add(HempGrowthStage.FLOWERING_LATE.translationKey(), "Późne kwitnienie");
+        translations.add(HempGrowthStage.RIPE.translationKey(), "Dojrzała");
+        translations.add(HempPlantBlock.GrowthPause.TOO_DARK.translationKey(), "Wzrost wstrzymany: za ciemno");
+        translations.add(HempPlantBlock.GrowthPause.NO_ROOM.translationKey(), "Wzrost wstrzymany: brak miejsca nad rośliną");
+        translations.add(HempPlantComponentProvider.GROWTH_KEY, "Wzrost: %s (%s)");
+        translations.add(HempPlantComponentProvider.EXPECTED_QUALITY_KEY, "Przewidywana jakość: %s");
+        translations.add(DryingRackComponentProvider.DRYING_KEY, "Suszenie: %s");
+        translations.add(DryingRackComponentProvider.DRIED_KEY, "Wysuszony");
+        translations.add(DryingRackComponentProvider.PAUSED_KEY, "Suszenie wstrzymane: opady");
+        // Names of the plugin options in the Jade settings
+        translations.add("config.jade.plugin_stonercraft", "StonerCraft");
+        translations.add("config.jade.plugin_stonercraft.hemp_plant", "Konopia");
+        translations.add("config.jade.plugin_stonercraft.wild_hemp", "Dzika konopia");
+        translations.add("config.jade.plugin_stonercraft.drying_rack", "Stojak do suszenia");
     }
 }

@@ -37,6 +37,16 @@ public class HempPlantBlockEntity extends BlockEntity {
         return progress;
     }
 
+    /** Growth points collected in the current stage. */
+    public int getProgress() {
+        return progress;
+    }
+
+    /** The quality the flowers would have if the plant were harvested with its care so far. */
+    public HempQuality expectedQuality() {
+        return HempQuality.fromCare(totalTicks, litTicks, hydratedTicks);
+    }
+
     public void resetProgress() {
         progress = 0;
         setChanged();
@@ -46,7 +56,7 @@ public class HempPlantBlockEntity extends BlockEntity {
     @Override
     protected void collectImplicitComponents(DataComponentMap.Builder components) {
         super.collectImplicitComponents(components);
-        components.set(ModDataComponents.HEMP_QUALITY, HempQuality.fromCare(totalTicks, litTicks, hydratedTicks));
+        components.set(ModDataComponents.HEMP_QUALITY, expectedQuality());
     }
 
     @Override

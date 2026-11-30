@@ -42,6 +42,9 @@ dependencies {
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
+    // Optional integration: compiled against, loaded only when the player has Jade installed
+    compileOnly "maven.modrinth:jade:${project.jade_version}"
+
     // Testing aids only, not dependencies of the mod
     localRuntime "maven.modrinth:jade:${project.jade_version}"
     localRuntime "maven.modrinth:jei:${project.jei_version}"

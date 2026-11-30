@@ -1,5 +1,6 @@
 package net.meffiu.stonercraft.block;
 
+import net.meffiu.stonercraft.item.HempStrain;
 import net.minecraft.util.StringRepresentable;
 
 /**
@@ -40,9 +41,33 @@ public enum HempGrowthStage implements StringRepresentable {
         return ordinal();
     }
 
-    /** Points needed to leave this stage. */
-    public int growthPoints() {
-        return growthPoints;
+    /** Points needed to leave this stage for the given strain, which speeds up or slows down flowering. */
+    public int requiredPoints(HempStrain strain) {
+        if (!isFlowering()) {
+            return growthPoints;
+        }
+        return Math.max(1, Math.round(growthPoints / strain.floweringSpeed()));
+    }
+
+    /** Share of the plant's whole life cycle already grown, from 0 to 1, given the progress within this stage. */
+    public float overallProgress(HempStrain strain, int stageProgress) {
+        if (isRipe()) {
+            return 1.0f;
+        }
+        int done = Math.min(stageProgress, requiredPoints(strain));
+        int total = 0;
+        for (HempGrowthStage stage : VALUES) {
+            int points = stage.requiredPoints(strain);
+            if (stage.ordinal() < ordinal()) {
+                done += points;
+            }
+            total += points;
+        }
+        return (float) done / total;
+    }
+
+    public String translationKey() {
+        return "block.stonercraft.hemp_plant.stage." + serializedName;
     }
 
     /** Total height of the plant's outline shape in pixels, above 16 for two-block stages. */

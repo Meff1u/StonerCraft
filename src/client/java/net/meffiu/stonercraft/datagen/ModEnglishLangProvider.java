@@ -4,7 +4,11 @@ import java.util.concurrent.CompletableFuture;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
+import net.meffiu.stonercraft.block.HempGrowthStage;
+import net.meffiu.stonercraft.block.HempPlantBlock;
 import net.meffiu.stonercraft.block.ModBlocks;
+import net.meffiu.stonercraft.client.compat.jade.DryingRackComponentProvider;
+import net.meffiu.stonercraft.client.compat.jade.HempPlantComponentProvider;
 import net.meffiu.stonercraft.item.HempQuality;
 import net.meffiu.stonercraft.item.HempStrain;
 import net.meffiu.stonercraft.item.ModCreativeTabs;
@@ -35,5 +39,25 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         translations.add(HempQuality.LOW.translationKey(), "Common");
         translations.add(HempQuality.MEDIUM.translationKey(), "Fine");
         translations.add(HempQuality.HIGH.translationKey(), "Premium");
+        translations.add(HempGrowthStage.GERMINATION.translationKey(), "Germination");
+        translations.add(HempGrowthStage.SEEDLING.translationKey(), "Seedling");
+        translations.add(HempGrowthStage.VEGETATIVE_EARLY.translationKey(), "Early Vegetation");
+        translations.add(HempGrowthStage.VEGETATIVE_LATE.translationKey(), "Late Vegetation");
+        translations.add(HempGrowthStage.PRE_FLOWER.translationKey(), "Pre-Flowering");
+        translations.add(HempGrowthStage.FLOWERING_EARLY.translationKey(), "Early Flowering");
+        translations.add(HempGrowthStage.FLOWERING_LATE.translationKey(), "Late Flowering");
+        translations.add(HempGrowthStage.RIPE.translationKey(), "Ripe");
+        translations.add(HempPlantBlock.GrowthPause.TOO_DARK.translationKey(), "Growth paused: too dark");
+        translations.add(HempPlantBlock.GrowthPause.NO_ROOM.translationKey(), "Growth paused: no room above");
+        translations.add(HempPlantComponentProvider.GROWTH_KEY, "Growth: %s (%s)");
+        translations.add(HempPlantComponentProvider.EXPECTED_QUALITY_KEY, "Expected quality: %s");
+        translations.add(DryingRackComponentProvider.DRYING_KEY, "Drying: %s");
+        translations.add(DryingRackComponentProvider.DRIED_KEY, "Dried");
+        translations.add(DryingRackComponentProvider.PAUSED_KEY, "Drying paused: rain or snow");
+        // Names of the plugin options in the Jade settings
+        translations.add("config.jade.plugin_stonercraft", "StonerCraft");
+        translations.add("config.jade.plugin_stonercraft.hemp_plant", "Hemp Plant");
+        translations.add("config.jade.plugin_stonercraft.wild_hemp", "Wild Hemp");
+        translations.add("config.jade.plugin_stonercraft.drying_rack", "Drying Rack");
     }
 }

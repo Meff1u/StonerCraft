@@ -1,0 +1,53 @@
+package net.meffiu.stonercraft.compat.jade;
+
+import java.util.Optional;
+import net.meffiu.stonercraft.block.HempPlantBlock;
+import net.meffiu.stonercraft.block.entity.HempPlantBlockEntity;
+import net.meffiu.stonercraft.item.HempQuality;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+import org.jspecify.annotations.Nullable;
+import snownee.jade.api.BlockAccessor;
+import snownee.jade.api.StreamServerDataProvider;
+
+/** Sends the hemp plant's stage progress, expected quality and growth pause, which only the server knows. */
+public enum HempPlantDataProvider implements StreamServerDataProvider<BlockAccessor, HempPlantDataProvider.Data> {
+    INSTANCE;
+
+    private static final StreamCodec<RegistryFriendlyByteBuf, Data> STREAM_CODEC = StreamCodec.composite(
+            ByteBufCodecs.VAR_INT, Data::progress,
+            HempQuality.STREAM_CODEC, Data::expectedQuality,
+            ByteBufCodecs.optional(ByteBufCodecs.idMapper(i -> HempPlantBlock.GrowthPause.values()[i], Enum::ordinal)), Data::pause,
+            Data::new);
+
+    @Override
+    public @Nullable Data streamData(BlockAccessor accessor) {
+        Level level = accessor.getLevel();
+        BlockPos lowerPos = HempPlantBlock.lowerPos(accessor.getPosition(), accessor.getBlockState());
+        BlockState lowerState = level.getBlockState(lowerPos);
+        if (!(lowerState.getBlock() instanceof HempPlantBlock block)
+                || !(level.getBlockEntity(lowerPos) instanceof HempPlantBlockEntity plant)) {
+            return null;
+        }
+        int progress = plant.getProgress();
+        return new Data(progress, plant.expectedQuality(), Optional.ofNullable(block.growthPause(level, lowerPos, lowerState, progress)));
+    }
+
+    @Override
+    public StreamCodec<RegistryFriendlyByteBuf, Data> streamCodec() {
+        return STREAM_CODEC;
+    }
+
+    @Override
+    public Identifier getUid() {
+        return StonerCraftJadePlugin.HEMP_PLANT;
+    }
+
+    public record Data(int progress, HempQuality expectedQuality, Optional<HempPlantBlock.GrowthPause> pause) {
+    }
+}
