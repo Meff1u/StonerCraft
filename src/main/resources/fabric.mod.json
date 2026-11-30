@@ -3,7 +3,7 @@
     "id": "stonercraft",
     "version": "${version}",
     "name": "StonerCraft",
-    "description": "Grow, harvest and smoke hemp. Find wild hemp in the world, collect its flowers and roll your first joint.",
+    "description": "Grow hemp from wild seeds to premium harvest: strains, crossbreeding, drying, curing, grow equipment, and effects worth feeling.",
     "authors": [
         "Meffiu"
     ],
@@ -46,5 +46,9 @@
         "java": ">=25",
         "fabric-api": "*",
         "team_reborn_energy": ">=5.0.0"
+    },
+    "suggests": {
+        "jade": "*",
+        "jei": "*"
     }
 }
