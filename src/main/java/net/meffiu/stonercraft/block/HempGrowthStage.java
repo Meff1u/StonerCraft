@@ -1,5 +1,8 @@
 package net.meffiu.stonercraft.block;
 
+import java.util.Set;
+
+import net.meffiu.stonercraft.item.Fertilizer;
 import net.meffiu.stonercraft.item.HempStrain;
 import net.minecraft.util.StringRepresentable;
 
@@ -41,23 +44,28 @@ public enum HempGrowthStage implements StringRepresentable {
         return ordinal();
     }
 
-    /** Points needed to leave this stage for the given strain, which speeds up or slows down flowering. */
-    public int requiredPoints(HempStrain strain) {
-        if (!isFlowering()) {
-            return growthPoints;
+    /**
+     * Points needed to leave this stage. The strain speeds up or slows down flowering,
+     * and the fertilizer of this stage's group (if the plant got it) lowers the threshold.
+     */
+    public int requiredPoints(HempStrain strain, Set<Fertilizer> fed) {
+        float points = isFlowering() ? growthPoints / strain.floweringSpeed() : growthPoints;
+        Fertilizer fertilizer = Fertilizer.forStage(this);
+        if (fertilizer != null && fed.contains(fertilizer)) {
+            points *= Fertilizer.THRESHOLD_MULTIPLIER;
         }
-        return Math.max(1, Math.round(growthPoints / strain.floweringSpeed()));
+        return isRipe() ? 0 : Math.max(1, Math.round(points));
     }
 
     /** Share of the plant's whole life cycle already grown, from 0 to 1, given the progress within this stage. */
-    public float overallProgress(HempStrain strain, int stageProgress) {
+    public float overallProgress(HempStrain strain, Set<Fertilizer> fed, int stageProgress) {
         if (isRipe()) {
             return 1.0f;
         }
-        int done = Math.min(stageProgress, requiredPoints(strain));
+        int done = Math.min(stageProgress, requiredPoints(strain, fed));
         int total = 0;
         for (HempGrowthStage stage : VALUES) {
-            int points = stage.requiredPoints(strain);
+            int points = stage.requiredPoints(strain, fed);
             if (stage.ordinal() < ordinal()) {
                 done += points;
             }

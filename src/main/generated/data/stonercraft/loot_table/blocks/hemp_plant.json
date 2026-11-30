@@ -108,13 +108,6 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "condition": {
-            "type": "minecraft:match_block",
-            "blocks": "stonercraft:hemp_plant",
-            "state": {
-              "strain": "plains"
-            }
-          },
           "modifier": [
             {
               "type": "minecraft:set_count",
@@ -125,95 +118,7 @@
               }
             },
             {
-              "type": "minecraft:copy_components",
-              "include": [
-                "stonercraft:hemp_quality"
-              ],
-              "source": "block_entity"
-            }
-          ],
-          "name": "stonercraft:hemp_flower"
-        },
-        {
-          "type": "minecraft:item",
-          "condition": {
-            "type": "minecraft:match_block",
-            "blocks": "stonercraft:hemp_plant",
-            "state": {
-              "strain": "highland"
-            }
-          },
-          "modifier": [
-            {
-              "type": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 3,
-                "min": 1
-              }
-            },
-            {
-              "type": "minecraft:copy_components",
-              "include": [
-                "stonercraft:hemp_quality"
-              ],
-              "source": "block_entity"
-            }
-          ],
-          "name": "stonercraft:hemp_flower"
-        },
-        {
-          "type": "minecraft:item",
-          "condition": {
-            "type": "minecraft:match_block",
-            "blocks": "stonercraft:hemp_plant",
-            "state": {
-              "strain": "savanna"
-            }
-          },
-          "modifier": [
-            {
-              "type": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 5,
-                "min": 3
-              }
-            },
-            {
-              "type": "minecraft:copy_components",
-              "include": [
-                "stonercraft:hemp_quality"
-              ],
-              "source": "block_entity"
-            }
-          ],
-          "name": "stonercraft:hemp_flower"
-        },
-        {
-          "type": "minecraft:item",
-          "condition": {
-            "type": "minecraft:match_block",
-            "blocks": "stonercraft:hemp_plant",
-            "state": {
-              "strain": "jungle"
-            }
-          },
-          "modifier": [
-            {
-              "type": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 4,
-                "min": 2
-              }
-            },
-            {
-              "type": "minecraft:copy_components",
-              "include": [
-                "stonercraft:hemp_quality"
-              ],
-              "source": "block_entity"
+              "type": "stonercraft:hemp_harvest"
             }
           ],
           "name": "stonercraft:hemp_flower"

@@ -134,17 +134,17 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
 
         // A plant without room to grow up keeps collecting progress and moves on once there is space
         int progress = plant.recordTick(points, light.isGood(), hydrated);
-        if (progress >= requiredPoints(state) && canAdvance(level, pos, state)) {
+        if (progress >= requiredPoints(state, plant) && canAdvance(level, pos, state)) {
             advanceStage(level, pos, state);
         }
     }
 
     /** Why the plant (given by its lower half) is not growing right now, or null when it grows. */
-    public @Nullable GrowthPause growthPause(LevelReader level, BlockPos lowerPos, BlockState lowerState, int progress) {
+    public @Nullable GrowthPause growthPause(LevelReader level, BlockPos lowerPos, BlockState lowerState, HempPlantBlockEntity plant) {
         if (stageOf(lowerState).isRipe()) {
             return null;
         }
-        if (progress >= requiredPoints(lowerState) && !canAdvance(level, lowerPos, lowerState)) {
+        if (plant.getProgress() >= requiredPoints(lowerState, plant) && !canAdvance(level, lowerPos, lowerState)) {
             return GrowthPause.NO_ROOM;
         }
         return GrowthLight.of(level, lowerPos).canGrow() ? null : GrowthPause.TOO_DARK;
@@ -184,8 +184,8 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
         }
     }
 
-    private static int requiredPoints(BlockState state) {
-        return stageOf(state).requiredPoints(state.getValue(STRAIN));
+    private static int requiredPoints(BlockState state, HempPlantBlockEntity plant) {
+        return stageOf(state).requiredPoints(state.getValue(STRAIN), plant.fedFertilizers());
     }
 
     public static HempGrowthStage stageOf(BlockState state) {

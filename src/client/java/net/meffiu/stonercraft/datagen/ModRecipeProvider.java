@@ -76,6 +76,19 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(Items.GLOWSTONE), has(Items.GLOWSTONE))
                         .save(output);
 
+                // Bone meal with kelp (nitrogen) for vegetation, with charcoal (potash from ash) for flowering
+                shapeless(RecipeCategory.MISC, ModItems.GROW_FERTILIZER, 2)
+                        .requires(Items.BONE_MEAL)
+                        .requires(Items.DRIED_KELP)
+                        .unlockedBy(getHasName(ModItems.HEMP_SEEDS), has(ModItems.HEMP_SEEDS))
+                        .save(output);
+
+                shapeless(RecipeCategory.MISC, ModItems.BLOOM_FERTILIZER, 2)
+                        .requires(Items.BONE_MEAL)
+                        .requires(Items.CHARCOAL)
+                        .unlockedBy(getHasName(ModItems.HEMP_SEEDS), has(ModItems.HEMP_SEEDS))
+                        .save(output);
+
                 shapeless(RecipeCategory.MISC, ModItems.ROLLING_PAPER, 3)
                         .requires(Items.PAPER)
                         .unlockedBy(getHasName(Items.PAPER), has(Items.PAPER))

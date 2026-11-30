@@ -26,6 +26,8 @@ public class ModCreativeTabs {
                 acceptStrains(output, ModItems.HEMP_SEEDS);
                 output.accept(ModItems.HEMP_FLOWER);
                 output.accept(ModItems.DRIED_HEMP_FLOWER);
+                output.accept(ModItems.GROW_FERTILIZER);
+                output.accept(ModItems.BLOOM_FERTILIZER);
                 ModBlocks.GROW_LAMPS.forEach(output::accept);
                 output.accept(ModBlocks.DRYING_RACK);
                 output.accept(ModItems.ROLLING_PAPER);

@@ -49,6 +49,10 @@ public class ModItems {
                     .component(ModDataComponents.HEMP_QUALITY, HempQuality.LOW)
                     .component(ModDataComponents.JOINT_PUFFS, 0)
     );
+    public static final Item GROW_FERTILIZER = register(
+            "grow_fertilizer", properties -> new FertilizerItem(Fertilizer.GROWTH, properties), new Item.Properties());
+    public static final Item BLOOM_FERTILIZER = register(
+            "bloom_fertilizer", properties -> new FertilizerItem(Fertilizer.BLOOM, properties), new Item.Properties());
     // Planting seeds places the hemp plant block, like wheat seeds
     public static final Item HEMP_SEEDS = register(
             "hemp_seeds",

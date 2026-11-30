@@ -1,11 +1,14 @@
 package net.meffiu.stonercraft.client.compat.jade;
 
 import java.util.Optional;
+import java.util.Set;
+
 import net.meffiu.stonercraft.block.GrowthLight;
 import net.meffiu.stonercraft.block.HempGrowthStage;
 import net.meffiu.stonercraft.block.HempPlantBlock;
 import net.meffiu.stonercraft.compat.jade.HempPlantDataProvider;
 import net.meffiu.stonercraft.compat.jade.StonerCraftJadePlugin;
+import net.meffiu.stonercraft.item.Fertilizer;
 import net.meffiu.stonercraft.item.HempQuality;
 import net.meffiu.stonercraft.item.HempStrain;
 import net.minecraft.network.chat.Component;
@@ -32,6 +35,9 @@ public enum HempPlantComponentProvider implements IBlockComponentProvider {
     public static final String GOOD_LIGHT_SHARE_KEY = "jade.stonercraft.good_light_share";
     public static final String HYDRATED_SHARE_KEY = "jade.stonercraft.hydrated_share";
     public static final String CHECKS_KEY = "jade.stonercraft.growth_checks";
+    public static final String FERTILIZER_KEY = "jade.stonercraft.fertilizer";
+    private static final String FED_MARK = " ✔";
+    private static final String NOT_FED_MARK = " ✘";
     private static final String MATURE_KEY = "tooltip.jade.crop_mature";
 
     @Override
@@ -51,8 +57,9 @@ public enum HempPlantComponentProvider implements IBlockComponentProvider {
             tooltip.add(Component.translatable(GROWTH_KEY, theme.success(Component.translatable(MATURE_KEY)), stageName));
         } else {
             int progress = data.map(HempPlantDataProvider.Data::progress).orElse(0);
+            Set<Fertilizer> fed = data.map(HempPlantDataProvider.Data::fed).orElse(Set.of());
             // Rounded down, so only a ripe plant shows 100%
-            int percent = (int) (stage.overallProgress(strain, progress) * 100);
+            int percent = (int) (stage.overallProgress(strain, fed, progress) * 100);
             tooltip.add(Component.translatable(GROWTH_KEY, theme.info(percent + "%"), stageName));
         }
 
@@ -67,10 +74,18 @@ public enum HempPlantComponentProvider implements IBlockComponentProvider {
                 tooltip.add(Component.translatable(LIGHT_KEY, light.isGood() ? theme.success(lightName) : theme.warning(lightName)));
             }
             plant.pause().ifPresent(pause -> tooltip.add(theme.warning(Component.translatable(pause.translationKey()))));
+            tooltip.add(Component.translatable(FERTILIZER_KEY,
+                    fertilizerMark(Fertilizer.GROWTH, plant.fedGrowth()), fertilizerMark(Fertilizer.BLOOM, plant.fedBloom())));
             if (accessor.showDetails()) {
                 appendCare(tooltip, plant);
             }
         });
+    }
+
+    private static Component fertilizerMark(Fertilizer fertilizer, boolean fed) {
+        IThemeHelper theme = IThemeHelper.get();
+        Component mark = Component.translatable(fertilizer.translationKey()).append(fed ? FED_MARK : NOT_FED_MARK);
+        return fed ? theme.success(mark) : theme.info(mark);
     }
 
     // Each line shows where the plant stands and what the next quality tier asks for

@@ -11,6 +11,7 @@ import net.meffiu.stonercraft.block.WildHempBlock;
 import net.meffiu.stonercraft.item.HempStrain;
 import net.meffiu.stonercraft.item.ModDataComponents;
 import net.meffiu.stonercraft.item.ModItems;
+import net.meffiu.stonercraft.loot.HempHarvestFunction;
 import net.minecraft.advancements.predicates.StatePropertiesPredicate;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.world.item.Item;
@@ -20,10 +21,8 @@ import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.EntryGroup;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
-import net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction;
 import net.minecraft.world.level.storage.loot.functions.SetComponentsFunction;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
-import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.MatchBlock;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
@@ -56,7 +55,8 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
     }
 
     // A ripe plant gives flowers and new seeds, an unripe one only returns its seed.
-    // Only the lower half drops, so a two-block plant is harvested once. The strain changes the flower count.
+    // Only the lower half drops, so a two-block plant is harvested once. The harvest function adds
+    // the strain and fertilizer bonuses to the base flower count and sets the quality.
     private void generateHempPlant() {
         LootItemCondition.Builder isLower = MatchBlock.blockMatches(
                 blocks,
@@ -70,14 +70,8 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
         );
         LootPool.Builder flowers = LootPool.lootPool()
                 .when(isLower)
-                .when(isRipe);
-        for (HempStrain strain : HempStrain.values()) {
-            int bonus = strain.flowerYieldBonus();
-            flowers.add(countedItem(ModItems.HEMP_FLOWER, FLOWERS_MIN + bonus, FLOWERS_MAX + bonus)
-                    .when(hasStrain(ModBlocks.HEMP_PLANT, strain))
-                    .apply(CopyComponentsFunction.copyComponentsFromBlockEntity(LootContextParams.BLOCK_ENTITY)
-                            .include(ModDataComponents.HEMP_QUALITY)));
-        }
+                .when(isRipe)
+                .add(countedItem(ModItems.HEMP_FLOWER, FLOWERS_MIN, FLOWERS_MAX).apply(HempHarvestFunction.harvest()));
 
         LootTable.Builder table = LootTable.lootTable()
                 .withPool(LootPool.lootPool()

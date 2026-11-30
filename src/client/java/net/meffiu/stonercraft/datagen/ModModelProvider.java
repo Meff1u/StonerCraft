@@ -96,6 +96,8 @@ public class ModModelProvider extends FabricModelProvider {
                 strain -> ItemModelUtils.plainModel(flatStrainModel(itemModels, ModItems.DRIED_HEMP_FLOWER, strain)));
         strainSelect(itemModels.itemModelOutput, ModItems.HEMP_SEEDS,
                 strain -> ItemModelUtils.plainModel(flatStrainModel(itemModels, ModItems.HEMP_SEEDS, strain)));
+        itemModels.generateFlatItem(ModItems.GROW_FERTILIZER, ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.BLOOM_FERTILIZER, ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.ROLLING_PAPER, ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.JOINT, ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.LIT_JOINT, ModelTemplates.FLAT_ITEM);

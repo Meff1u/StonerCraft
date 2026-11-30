@@ -1,16 +1,18 @@
 package net.meffiu.stonercraft.block.entity;
 
+import java.util.EnumSet;
+import java.util.Set;
+
+import net.meffiu.stonercraft.item.Fertilizer;
 import net.meffiu.stonercraft.item.HempQuality;
-import net.meffiu.stonercraft.item.ModDataComponents;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
 /**
- * Growth progress of the current stage and care statistics of a hemp plant.
+ * Growth progress of the current stage, care statistics and fertilizers of a hemp plant.
  * The care stats are counted over the whole life of the plant and decide the harvest quality.
  */
 public class HempPlantBlockEntity extends BlockEntity {
@@ -18,6 +20,8 @@ public class HempPlantBlockEntity extends BlockEntity {
     private int totalTicks;
     private int goodLightTicks;
     private int hydratedTicks;
+    private boolean fedGrowth;
+    private boolean fedBloom;
 
     public HempPlantBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.HEMP_PLANT, pos, state);
@@ -65,11 +69,29 @@ public class HempPlantBlockEntity extends BlockEntity {
         setChanged();
     }
 
-    // Exposed as a component so the harvest loot table can copy it onto the flowers
-    @Override
-    protected void collectImplicitComponents(DataComponentMap.Builder components) {
-        super.collectImplicitComponents(components);
-        components.set(ModDataComponents.HEMP_QUALITY, expectedQuality());
+    public boolean isFed(Fertilizer fertilizer) {
+        return switch (fertilizer) {
+            case GROWTH -> fedGrowth;
+            case BLOOM -> fedBloom;
+        };
+    }
+
+    public void feed(Fertilizer fertilizer) {
+        switch (fertilizer) {
+            case GROWTH -> fedGrowth = true;
+            case BLOOM -> fedBloom = true;
+        }
+        setChanged();
+    }
+
+    public Set<Fertilizer> fedFertilizers() {
+        Set<Fertilizer> fed = EnumSet.noneOf(Fertilizer.class);
+        for (Fertilizer fertilizer : Fertilizer.values()) {
+            if (isFed(fertilizer)) {
+                fed.add(fertilizer);
+            }
+        }
+        return fed;
     }
 
     @Override
@@ -79,6 +101,8 @@ public class HempPlantBlockEntity extends BlockEntity {
         output.putInt("total_ticks", totalTicks);
         output.putInt("lit_ticks", goodLightTicks);
         output.putInt("hydrated_ticks", hydratedTicks);
+        output.putBoolean("fed_growth", fedGrowth);
+        output.putBoolean("fed_bloom", fedBloom);
     }
 
     @Override
@@ -88,5 +112,7 @@ public class HempPlantBlockEntity extends BlockEntity {
         totalTicks = input.getIntOr("total_ticks", 0);
         goodLightTicks = input.getIntOr("lit_ticks", 0);
         hydratedTicks = input.getIntOr("hydrated_ticks", 0);
+        fedGrowth = input.getBooleanOr("fed_growth", false);
+        fedBloom = input.getBooleanOr("fed_bloom", false);
     }
 }
