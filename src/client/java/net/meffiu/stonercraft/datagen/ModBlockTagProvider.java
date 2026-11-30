@@ -27,6 +27,7 @@ public class ModBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
         for (Block lamp : ModBlocks.GROW_LAMPS) {
             builder(BlockTags.MINEABLE_WITH_PICKAXE).add(BuiltInRegistries.BLOCK.getResourceKey(lamp).orElseThrow());
         }
+        builder(BlockTags.MINEABLE_WITH_PICKAXE).add(BuiltInRegistries.BLOCK.getResourceKey(ModBlocks.LED_GROW_PANEL).orElseThrow());
         builder(BlockTags.MINEABLE_WITH_PICKAXE).add(BuiltInRegistries.BLOCK.getResourceKey(ModBlocks.GROW_POT).orElseThrow());
         builder(BlockTags.MINEABLE_WITH_PICKAXE).add(BuiltInRegistries.BLOCK.getResourceKey(ModBlocks.CHARGER).orElseThrow());
         builder(BlockTags.MINEABLE_WITH_PICKAXE).add(BuiltInRegistries.BLOCK.getResourceKey(ModBlocks.ELECTRIC_DRYER).orElseThrow());

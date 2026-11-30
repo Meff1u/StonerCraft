@@ -69,6 +69,8 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         translations.add(ModBlocks.COPPER_GROW_LAMP, "Copper Grow Lamp");
         translations.add(ModBlocks.IRON_GROW_LAMP, "Iron Grow Lamp");
         translations.add(ModBlocks.GOLDEN_GROW_LAMP, "Golden Grow Lamp");
+        translations.add(ModBlocks.LED_GROW_PANEL, "LED Grow Panel");
+        translations.add(ModBlocks.LED_GROWTH_KEY, "Plants below grow %s%% faster");
         translations.add(ModBlocks.GROW_LAMP_REACH_KEY, "Covers %s×%s, up to %s blocks above a plant's base");
         translations.add(ModBlocks.POWER_TOOLTIP_KEY, "Powered by redstone or %s E/t");
         translations.add(ModBlocks.ELECTRIC_DRYER, "Electric Dryer");
@@ -142,6 +144,7 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         translations.add(HempPlantBlock.GrowthPause.NO_ROOM.translationKey(), "Growth paused: no room above");
         translations.add(HempPlantComponentProvider.GROWTH_KEY, "Growth: %s (%s)");
         translations.add(HempPlantComponentProvider.EXPECTED_QUALITY_KEY, "Expected quality: %s");
+        translations.add(GrowthLight.LED.translationKey(), "LED panel (+33%% growth, quality)");
         translations.add(GrowthLight.SUN.translationKey(), "Sunlight (growth + quality)");
         translations.add(GrowthLight.LAMP.translationKey(), "Grow lamp (growth + quality)");
         translations.add(GrowthLight.WEAK.translationKey(), "Weak (growth only)");

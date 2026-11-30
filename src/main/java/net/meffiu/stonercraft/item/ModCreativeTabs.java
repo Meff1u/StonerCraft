@@ -32,6 +32,7 @@ public class ModCreativeTabs {
                 output.accept(ModItems.GROW_FERTILIZER);
                 output.accept(ModItems.BLOOM_FERTILIZER);
                 ModBlocks.GROW_LAMPS.forEach(output::accept);
+                output.accept(ModBlocks.LED_GROW_PANEL);
                 output.accept(ModBlocks.GROW_POT);
                 output.accept(ModItems.WATERING_CAN);
                 output.accept(ModBlocks.DRYING_RACK);

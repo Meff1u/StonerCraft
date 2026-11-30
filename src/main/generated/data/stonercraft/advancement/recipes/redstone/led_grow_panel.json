@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_golden_grow_lamp": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stonercraft:golden_grow_lamp"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "stonercraft:led_grow_panel"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_golden_grow_lamp"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "stonercraft:led_grow_panel"
+    ]
+  }
+}

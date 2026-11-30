@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "A": "minecraft:amethyst_shard",
+    "C": "minecraft:comparator",
+    "G": "minecraft:glass",
+    "I": "minecraft:iron_ingot",
+    "L": "stonercraft:golden_grow_lamp"
+  },
+  "pattern": [
+    "IAI",
+    "CLC",
+    "GGG"
+  ],
+  "result": {
+    "id": "stonercraft:led_grow_panel"
+  }
+}

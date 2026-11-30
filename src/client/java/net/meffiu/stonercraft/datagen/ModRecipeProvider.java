@@ -116,6 +116,19 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(Items.GLOWSTONE), has(Items.GLOWSTONE))
                         .save(output);
 
+                // The golden lamp rebuilt: driver comparators, an amethyst spectrum filter, a wide glass face
+                shaped(RecipeCategory.REDSTONE, ModBlocks.LED_GROW_PANEL)
+                        .pattern("IAI")
+                        .pattern("CLC")
+                        .pattern("GGG")
+                        .define('I', Items.IRON_INGOT)
+                        .define('A', Items.AMETHYST_SHARD)
+                        .define('C', Items.COMPARATOR)
+                        .define('L', ModBlocks.GOLDEN_GROW_LAMP)
+                        .define('G', Items.GLASS)
+                        .unlockedBy(getHasName(ModBlocks.GOLDEN_GROW_LAMP), has(ModBlocks.GOLDEN_GROW_LAMP))
+                        .save(output);
+
                 // A pen with a copper mouthpiece, a glass window over the chamber and a redstone heater
                 shaped(RecipeCategory.TOOLS, ModItems.VAPORIZER)
                         .pattern(" G ")

@@ -133,6 +133,24 @@ public class ModBlocks {
     public static final Block GOLDEN_GROW_LAMP = registerGrowLamp("golden_grow_lamp", GrowLampBlock.Tier.GOLDEN, MapColor.GOLD);
     public static final List<Block> GROW_LAMPS = List.of(COPPER_GROW_LAMP, IRON_GROW_LAMP, GOLDEN_GROW_LAMP);
 
+    public static final String LED_GROWTH_KEY = "tooltip.stonercraft.led_grow_panel.growth";
+
+    public static final Block LED_GROW_PANEL = registerWithItem(
+            "led_grow_panel",
+            LedGrowPanelBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .strength(1.5f)
+                    .sound(SoundType.METAL)
+                    .noOcclusion()
+                    .lightLevel(state -> state.getValue(ElectricLight.LIT) ? ElectricLight.LIGHT : 0)
+                    .pushReaction(PushReaction.POPPED),
+            item -> item.component(DataComponents.LORE, new ItemLore(List.of(
+                    tooltipLine(Component.translatable(
+                            GROW_LAMP_REACH_KEY, LedGrowPanelBlock.WIDTH, LedGrowPanelBlock.WIDTH, LedGrowPanelBlock.HEIGHT)),
+                    tooltipLine(Component.translatable(LED_GROWTH_KEY, HempPlantBlock.LED_SPEED_PERCENT)),
+                    tooltipLine(Component.translatable(POWER_TOOLTIP_KEY, LedGrowPanelBlock.ENERGY_PER_TICK))))));
+
     private static Block registerGrowLamp(String name, GrowLampBlock.Tier tier, MapColor color) {
         // The reach differs between tiers and cannot be seen on the block, so the item says it
         ItemLore lore = new ItemLore(List.of(
@@ -146,7 +164,7 @@ public class ModBlocks {
                         .strength(1.5f)
                         .sound(SoundType.LANTERN)
                         .noOcclusion()
-                        .lightLevel(state -> state.getValue(GrowLampBlock.LIT) ? GrowLampBlock.LIGHT : 0)
+                        .lightLevel(state -> state.getValue(ElectricLight.LIT) ? ElectricLight.LIGHT : 0)
                         .pushReaction(PushReaction.POPPED),
                 item -> item.component(DataComponents.LORE, lore));
     }

@@ -69,6 +69,8 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
         translations.add(ModBlocks.COPPER_GROW_LAMP, "Miedziana lampa do uprawy");
         translations.add(ModBlocks.IRON_GROW_LAMP, "Żelazna lampa do uprawy");
         translations.add(ModBlocks.GOLDEN_GROW_LAMP, "Złota lampa do uprawy");
+        translations.add(ModBlocks.LED_GROW_PANEL, "Panel LED do uprawy");
+        translations.add(ModBlocks.LED_GROWTH_KEY, "Rośliny pod nim rosną o %s%% szybciej");
         translations.add(ModBlocks.GROW_LAMP_REACH_KEY, "Zasięg %s×%s, do %s bloków nad dołem rośliny");
         translations.add(ModBlocks.POWER_TOOLTIP_KEY, "Zasilanie: redstone albo %s E/t");
         translations.add(ModBlocks.ELECTRIC_DRYER, "Suszarka elektryczna");
@@ -143,6 +145,7 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
         translations.add(HempPlantBlock.GrowthPause.NO_ROOM.translationKey(), "Wzrost wstrzymany: brak miejsca nad rośliną");
         translations.add(HempPlantComponentProvider.GROWTH_KEY, "Wzrost: %s (%s)");
         translations.add(HempPlantComponentProvider.EXPECTED_QUALITY_KEY, "Przewidywana jakość: %s");
+        translations.add(GrowthLight.LED.translationKey(), "Panel LED (+33%% wzrostu + jakość)");
         translations.add(GrowthLight.SUN.translationKey(), "Słońce (wzrost + jakość)");
         translations.add(GrowthLight.LAMP.translationKey(), "Lampa (wzrost + jakość)");
         translations.add(GrowthLight.WEAK.translationKey(), "Słabe (tylko wzrost)");

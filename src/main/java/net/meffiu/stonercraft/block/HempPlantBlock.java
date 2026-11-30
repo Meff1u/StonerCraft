@@ -65,6 +65,8 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
     public static final EnumProperty<HempStrain> STRAIN = WildHempBlock.STRAIN;
 
     private static final int HYDRATED_POINTS = 3;
+    private static final int LED_BONUS_POINTS = 1;
+    public static final int LED_SPEED_PERCENT = 100 * LED_BONUS_POINTS / HYDRATED_POINTS;
     private static final int DRY_POINTS = 1;
     private static final double SHAPE_WIDTH = 12.0;
 
@@ -143,14 +145,21 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
         boolean hydrated = potWater > 0 || soil.getValueOrElse(FarmlandBlock.MOISTURE, 0) > 0;
         int points = light.canGrow() ? (hydrated ? HYDRATED_POINTS : DRY_POINTS) : 0;
 
+        if (light == GrowthLight.LED) {
+            points += LED_BONUS_POINTS;
+        }
+
         // A plant without room to grow up keeps collecting progress and moves on once there is space
         int progress = plant.recordTick(points, light.isGood(), hydrated, soil.getBlock() instanceof GrowPotBlock);
         // The plant only drinks while it grows
         if (potWater > 0 && light.canGrow() && plant.drinkFromPot(GrowPotBlock.TICKS_PER_LEVEL)) {
             level.setBlockAndUpdate(soilPos, soil.setValue(GrowPotBlock.WATER, potWater - 1));
         }
-        if (progress >= requiredPoints(state, plant) && canAdvance(level, pos, state)) {
-            advanceStage(level, pos, state);
+        int surplus = progress - requiredPoints(state, plant);
+        if (surplus >= 0 && canAdvance(level, pos, state)) {
+            // Without carrying the surplus over, most of the LED bonus would be lost between stages.
+            // Capped below one tick, so a plant that waited for room does not bank progress.
+            advanceStage(level, pos, state, light == GrowthLight.LED ? Math.min(surplus, points - 1) : 0);
         }
     }
 
@@ -205,8 +214,8 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
         return above.isAir() || above.is(this);
     }
 
-    /** Moves the plant to its next stage, grows the upper half if needed, and resets the stage progress. */
-    private void advanceStage(Level level, BlockPos lowerPos, BlockState lowerState) {
+    /** Moves the plant to its next stage, grows the upper half if needed, and restarts the stage progress. */
+    private void advanceStage(Level level, BlockPos lowerPos, BlockState lowerState, int carriedProgress) {
         HempGrowthStage next = stageOf(lowerState).next();
         BlockState newLower = lowerState.setValue(AGE, next.age());
 
@@ -217,7 +226,7 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
 
         HempPlantBlockEntity plant = getBlockEntity(level, lowerPos);
         if (plant != null) {
-            plant.resetProgress();
+            plant.resetProgress(carriedProgress);
         }
     }
 
@@ -290,7 +299,7 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
         BlockPos lower = lowerPos(pos, state);
         BlockState lowerState = level.getBlockState(lower);
         if (isLower(lowerState) && canAdvance(level, lower, lowerState)) {
-            advanceStage(level, lower, lowerState);
+            advanceStage(level, lower, lowerState, 0);
         }
     }
 

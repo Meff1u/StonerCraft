@@ -1,0 +1,7 @@
+{
+  "parent": "stonercraft:block/template_led_grow_panel",
+  "textures": {
+    "casing": "stonercraft:block/led_grow_panel_casing",
+    "diodes": "stonercraft:block/led_grow_panel_diodes"
+  }
+}

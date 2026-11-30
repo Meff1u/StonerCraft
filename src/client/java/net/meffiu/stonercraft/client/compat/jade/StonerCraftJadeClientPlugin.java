@@ -8,6 +8,7 @@ import net.meffiu.stonercraft.block.ElectricDryerBlock;
 import net.meffiu.stonercraft.block.GrowLampBlock;
 import net.meffiu.stonercraft.block.GrowPotBlock;
 import net.meffiu.stonercraft.block.HempPlantBlock;
+import net.meffiu.stonercraft.block.LedGrowPanelBlock;
 import net.meffiu.stonercraft.block.WildHempBlock;
 import snownee.jade.api.IWailaClientRegistration;
 import snownee.jade.api.IWailaPlugin;
@@ -26,6 +27,7 @@ public class StonerCraftJadeClientPlugin implements IWailaPlugin {
         registration.registerBlockComponent(CuringJarComponentProvider.INSTANCE, CuringJarBlock.class);
         registration.registerBlockComponent(GrowPotComponentProvider.INSTANCE, GrowPotBlock.class);
         registration.registerBlockComponent(PowerComponentProvider.INSTANCE, GrowLampBlock.class);
+        registration.registerBlockComponent(PowerComponentProvider.INSTANCE, LedGrowPanelBlock.class);
         registration.registerBlockComponent(PowerComponentProvider.INSTANCE, ChargerBlock.class);
         registration.registerBlockComponent(PowerComponentProvider.INSTANCE, ElectricDryerBlock.class);
         registration.registerBlockComponent(ChargerComponentProvider.INSTANCE, ChargerBlock.class);

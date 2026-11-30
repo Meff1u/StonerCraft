@@ -1,6 +1,6 @@
 package net.meffiu.stonercraft.block.entity;
 
-import net.meffiu.stonercraft.block.GrowLampBlock;
+import net.meffiu.stonercraft.block.ElectricLight;
 import net.meffiu.stonercraft.power.PowerInput;
 import net.meffiu.stonercraft.power.Powered;
 import net.minecraft.core.BlockPos;
@@ -13,7 +13,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
 import team.reborn.energy.api.EnergyStorage;
 
-/** Keeps a grow lamp lit from a redstone signal or from energy piped in by other mods. */
+/** Keeps a grow lamp or LED panel lit from a redstone signal or from energy piped in by other mods. */
 public class GrowLampBlockEntity extends BlockEntity implements Powered {
     private final PowerInput power = new PowerInput(this::setChanged);
     // Not saved: read from the world on the first tick, then kept up to date by neighbour changes
@@ -40,12 +40,12 @@ public class GrowLampBlockEntity extends BlockEntity implements Powered {
             redstone = level.hasNeighborSignal(pos);
         }
         long stored = power.amount();
-        boolean lit = power.draw(redstone, ((GrowLampBlock) state.getBlock()).tier().energyPerTick());
+        boolean lit = power.draw(redstone, ((ElectricLight) state.getBlock()).energyPerTick());
         if (power.amount() != stored) {
             setChanged();
         }
-        if (state.getValue(GrowLampBlock.LIT) != lit) {
-            level.setBlock(pos, state.setValue(GrowLampBlock.LIT, lit), Block.UPDATE_CLIENTS);
+        if (state.getValue(ElectricLight.LIT) != lit) {
+            level.setBlock(pos, state.setValue(ElectricLight.LIT, lit), Block.UPDATE_CLIENTS);
         }
     }
 

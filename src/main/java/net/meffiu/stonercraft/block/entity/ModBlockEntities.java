@@ -1,5 +1,7 @@
 package net.meffiu.stonercraft.block.entity;
 
+import java.util.stream.Stream;
+
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
 import net.meffiu.stonercraft.StonerCraft;
@@ -24,7 +26,8 @@ public class ModBlockEntities {
     public static final BlockEntityType<GrowPotBlockEntity> GROW_POT =
             register("grow_pot", GrowPotBlockEntity::new, ModBlocks.GROW_POT);
     public static final BlockEntityType<GrowLampBlockEntity> GROW_LAMP =
-            register("grow_lamp", GrowLampBlockEntity::new, ModBlocks.GROW_LAMPS.toArray(Block[]::new));
+            register("grow_lamp", GrowLampBlockEntity::new,
+                    Stream.concat(ModBlocks.GROW_LAMPS.stream(), Stream.of(ModBlocks.LED_GROW_PANEL)).toArray(Block[]::new));
     public static final BlockEntityType<ChargerBlockEntity> CHARGER =
             register("charger", ChargerBlockEntity::new, ModBlocks.CHARGER);
     public static final BlockEntityType<ElectricDryerBlockEntity> ELECTRIC_DRYER =

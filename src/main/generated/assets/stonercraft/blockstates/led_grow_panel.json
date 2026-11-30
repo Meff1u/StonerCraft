@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "stonercraft:block/led_grow_panel"
+    },
+    "lit=true": {
+      "model": "stonercraft:block/led_grow_panel_lit"
+    }
+  }
+}

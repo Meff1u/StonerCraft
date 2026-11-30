@@ -13,6 +13,7 @@ import net.meffiu.stonercraft.StonerCraft;
 import net.meffiu.stonercraft.block.BongBlock;
 import net.meffiu.stonercraft.block.ChargerBlock;
 import net.meffiu.stonercraft.block.CuringJarBlock;
+import net.meffiu.stonercraft.block.ElectricLight;
 import net.meffiu.stonercraft.block.ElectricDryerBlock;
 import net.meffiu.stonercraft.block.GrowLampBlock;
 import net.meffiu.stonercraft.block.GrowPotBlock;
@@ -59,6 +60,13 @@ public class ModModelProvider extends FabricModelProvider {
             Optional.of(StonerCraft.id("block/template_grow_lamp")), Optional.empty(), METAL, TOP, PANEL);
     private static final ModelTemplate GROW_LAMP_HANGING_TEMPLATE = new ModelTemplate(
             Optional.of(StonerCraft.id("block/template_grow_lamp_hanging")), Optional.empty(), METAL, TOP, PANEL);
+
+    private static final TextureSlot CASING = TextureSlot.create("casing");
+    private static final TextureSlot DIODES = TextureSlot.create("diodes");
+    private static final ModelTemplate LED_PANEL_TEMPLATE = new ModelTemplate(
+            Optional.of(StonerCraft.id("block/template_led_grow_panel")), Optional.empty(), CASING, DIODES);
+    private static final ModelTemplate LED_PANEL_ITEM_TEMPLATE = new ModelTemplate(
+            Optional.of(StonerCraft.id("block/template_led_grow_panel_item")), Optional.empty(), CASING, DIODES);
 
     private static final TextureSlot GLASS = TextureSlot.create("glass");
     private static final TextureSlot WATER = TextureSlot.create("water");
@@ -124,6 +132,7 @@ public class ModModelProvider extends FabricModelProvider {
         createCharger(blockModels);
         createElectricDryer(blockModels);
         ModBlocks.GROW_LAMPS.forEach(lamp -> createGrowLamp(blockModels, lamp));
+        createLedGrowPanel(blockModels);
     }
 
     @Override
@@ -384,7 +393,7 @@ public class ModModelProvider extends FabricModelProvider {
         Identifier hangingLit = growLampModel(blockModels, block, GROW_LAMP_HANGING_TEMPLATE, "_hanging_lit", "_lit");
 
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block).with(
-                PropertyDispatch.initial(GrowLampBlock.HANGING, GrowLampBlock.LIT).generate(
+                PropertyDispatch.initial(GrowLampBlock.HANGING, ElectricLight.LIT).generate(
                         (Boolean isHanging, Boolean lit) -> BlockModelGenerators.plainVariant(
                                 isHanging ? (lit ? hangingLit : hanging) : (lit ? standingLit : standing)))));
         blockModels.registerSimpleItemModel(block, standingLit);
@@ -397,6 +406,25 @@ public class ModModelProvider extends FabricModelProvider {
                 .put(TOP, TextureMapping.getBlockTexture(block, "_top"))
                 .put(PANEL, new Material(StonerCraft.id("block/grow_lamp_panel" + panel)));
         return template.createWithSuffix(block, suffix, textures, blockModels.modelOutput);
+    }
+
+    // The item has its own model with the lit diodes on top, as the inventory view never shows the underside
+    private static void createLedGrowPanel(BlockModelGenerators blockModels) {
+        Block block = ModBlocks.LED_GROW_PANEL;
+        TextureMapping lit = ledPanelTextures(block, "_diodes_lit");
+        Identifier offModel = LED_PANEL_TEMPLATE.create(block, ledPanelTextures(block, "_diodes"), blockModels.modelOutput);
+        Identifier litModel = LED_PANEL_TEMPLATE.createWithSuffix(block, "_lit", lit, blockModels.modelOutput);
+
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block).with(
+                PropertyDispatch.initial(ElectricLight.LIT).generate(
+                        isLit -> BlockModelGenerators.plainVariant(isLit ? litModel : offModel))));
+        blockModels.registerSimpleItemModel(block, LED_PANEL_ITEM_TEMPLATE.createWithSuffix(block, "_item", lit, blockModels.modelOutput));
+    }
+
+    private static TextureMapping ledPanelTextures(Block block, String diodes) {
+        return new TextureMapping()
+                .put(CASING, TextureMapping.getBlockTexture(block, "_casing"))
+                .put(DIODES, TextureMapping.getBlockTexture(block, diodes));
     }
 
     private static MultiVariant createCross(BlockModelGenerators blockModels, Block block, String suffix) {

@@ -93,8 +93,9 @@ public class HempPlantBlockEntity extends BlockEntity {
         return potted || level != null && level.getBlockState(worldPosition.below()).getBlock() instanceof GrowPotBlock;
     }
 
-    public void resetProgress() {
-        progress = 0;
+    /** Starts a new stage with the points carried over from the last one. */
+    public void resetProgress(int carried) {
+        progress = carried;
         setChanged();
     }
 
