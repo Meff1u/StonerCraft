@@ -1,0 +1,15 @@
+{
+    "required": true,
+    "package": "net.meffiu.stonercraft.mixin.client",
+    "compatibilityLevel": "JAVA_25",
+    "client": [
+        "AbstractClientPlayerMixin",
+        "FrontendRenderPassMixin",
+        "GameRendererMixin",
+        "LightmapRenderStateExtractorMixin",
+        "MouseHandlerMixin"
+    ],
+    "injectors": {
+        "defaultRequire": 1
+    }
+}

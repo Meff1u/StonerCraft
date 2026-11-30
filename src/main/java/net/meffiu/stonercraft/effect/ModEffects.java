@@ -30,27 +30,34 @@ public class ModEffects {
     private static final double TRIP_SAFE_FALL = 1.0;
     // Munchies: extra share of a food's saturation, applied in FoodPropertiesMixin
     public static final float MUNCHIES_SATURATION_BONUS = 0.5f;
+    // Client visuals fade in over 3 s and out over the last 10 s (vanilla blend, like Darkness)
+    private static final int BLEND_IN_TICKS = 3 * 20;
+    private static final int BLEND_OUT_TICKS = 10 * 20;
 
     public static final Holder<MobEffect> MELLOW = register("mellow", new HighEffect(0xF2D04B)
-            .addAttributeModifier(Attributes.LUCK, StonerCraft.id("effect.mellow"), MELLOW_LUCK, Operation.ADD_VALUE));
+            .addAttributeModifier(Attributes.LUCK, StonerCraft.id("effect.mellow"), MELLOW_LUCK, Operation.ADD_VALUE)
+            .setBlendDuration(BLEND_IN_TICKS, BLEND_OUT_TICKS, BLEND_OUT_TICKS));
 
     public static final Holder<MobEffect> COUCH_LOCK = register("couch_lock", new CouchLockEffect(0x8E5BB5)
             .addAttributeModifier(Attributes.MOVEMENT_SPEED, StonerCraft.id("effect.couch_lock"),
                     COUCH_LOCK_SPEED, Operation.ADD_MULTIPLIED_TOTAL)
             .addAttributeModifier(Attributes.KNOCKBACK_RESISTANCE, StonerCraft.id("effect.couch_lock"),
                     COUCH_LOCK_KNOCKBACK_RESISTANCE, Operation.ADD_VALUE)
-            .addAttributeModifier(Attributes.ARMOR, StonerCraft.id("effect.couch_lock"), COUCH_LOCK_ARMOR, Operation.ADD_VALUE));
+            .addAttributeModifier(Attributes.ARMOR, StonerCraft.id("effect.couch_lock"), COUCH_LOCK_ARMOR, Operation.ADD_VALUE)
+            .setBlendDuration(BLEND_IN_TICKS, BLEND_OUT_TICKS, BLEND_OUT_TICKS));
 
     public static final Holder<MobEffect> RUSH = register("rush", new HighEffect(0xF07A3A)
             .addAttributeModifier(Attributes.MOVEMENT_SPEED, StonerCraft.id("effect.rush"), RUSH_SPEED, Operation.ADD_MULTIPLIED_TOTAL)
             .addAttributeModifier(Attributes.BLOCK_BREAK_SPEED, StonerCraft.id("effect.rush"),
                     RUSH_BREAK_SPEED, Operation.ADD_MULTIPLIED_BASE)
             .addAttributeModifier(Attributes.JUMP_STRENGTH, StonerCraft.id("effect.rush"), RUSH_JUMP, Operation.ADD_VALUE)
-            .addAttributeModifier(Attributes.SAFE_FALL_DISTANCE, StonerCraft.id("effect.rush"), RUSH_SAFE_FALL, Operation.ADD_VALUE));
+            .addAttributeModifier(Attributes.SAFE_FALL_DISTANCE, StonerCraft.id("effect.rush"), RUSH_SAFE_FALL, Operation.ADD_VALUE)
+            .setBlendDuration(BLEND_IN_TICKS, BLEND_OUT_TICKS, BLEND_OUT_TICKS));
 
     public static final Holder<MobEffect> TRIP = register("trip", new HighEffect(0x3FC9B8)
             .addAttributeModifier(Attributes.GRAVITY, StonerCraft.id("effect.trip"), TRIP_GRAVITY, Operation.ADD_MULTIPLIED_BASE)
-            .addAttributeModifier(Attributes.SAFE_FALL_DISTANCE, StonerCraft.id("effect.trip"), TRIP_SAFE_FALL, Operation.ADD_VALUE));
+            .addAttributeModifier(Attributes.SAFE_FALL_DISTANCE, StonerCraft.id("effect.trip"), TRIP_SAFE_FALL, Operation.ADD_VALUE)
+            .setBlendDuration(BLEND_IN_TICKS, BLEND_OUT_TICKS, BLEND_OUT_TICKS));
 
     public static final Holder<MobEffect> MUNCHIES = register("munchies", new HighEffect(0xB5774A));
 

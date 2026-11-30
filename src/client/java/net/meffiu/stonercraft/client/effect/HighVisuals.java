@@ -1,0 +1,154 @@
+package net.meffiu.stonercraft.client.effect;
+
+import java.util.List;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.meffiu.stonercraft.effect.ModEffects;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.core.Holder;
+import net.minecraft.core.particles.ColorParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * Client-side strength of each strain effect: level (eased, so I to II isn't a jump) times the
+ * vanilla blend factor (fade in and out). Screen effects also follow the Distortion Effects slider.
+ */
+public final class HighVisuals {
+    public static final int MELLOW = 0;
+    public static final int COUCH_LOCK = 1;
+    public static final int RUSH = 2;
+    public static final int TRIP = 3;
+
+    private static final List<Holder<MobEffect>> EFFECTS = List.of(
+            ModEffects.MELLOW, ModEffects.COUCH_LOCK, ModEffects.RUSH, ModEffects.TRIP);
+    private static final float[] LEVEL_STRENGTH = {0.4f, 0.7f, 1.0f};
+    private static final float LEVEL_EASE_PER_TICK = 0.02f;
+
+    // Rush: slow FOV "heartbeat"
+    private static final float RUSH_FOV_PULSE = 0.03f;
+    private static final float RUSH_FOV_PULSE_HZ = 0.7f;
+    // Couch-lock: mouse turning follows the hand with a lag (response rate per second)
+    private static final double COUCH_LOCK_RATE_MIN = 6.0;
+    private static final double COUCH_LOCK_RATE_MAX = 40.0;
+    // Trip: weaker than vanilla Night Vision (1.0)
+    private static final float TRIP_NIGHT_VISION = 0.6f;
+    private static final float TRIP_PARTICLE_CHANCE = 0.6f;
+    private static final double TRIP_PARTICLE_MIN_DISTANCE = 1.5;
+    private static final double TRIP_PARTICLE_MAX_DISTANCE = 3.5;
+
+    private static final float[] level = new float[EFFECTS.size()];
+    private static final float[] levelO = new float[EFFECTS.size()];
+    private static final RandomSource random = RandomSource.create();
+    private static double turnSpeedX;
+    private static double turnSpeedY;
+
+    private HighVisuals() {
+    }
+
+    public static void initialize() {
+        ClientTickEvents.END_CLIENT_TICK.register(HighVisuals::tick);
+    }
+
+    private static void tick(Minecraft minecraft) {
+        LocalPlayer player = minecraft.player;
+        for (int i = 0; i < EFFECTS.size(); i++) {
+            levelO[i] = level[i];
+            MobEffectInstance instance = player == null ? null : player.getEffect(EFFECTS.get(i));
+            if (instance == null) {
+                level[i] = 0.0f;
+                continue;
+            }
+            float target = LEVEL_STRENGTH[Math.min(instance.getAmplifier(), LEVEL_STRENGTH.length - 1)];
+            if (level[i] == 0.0f) {
+                // A fresh effect fades in through the blend factor, so its level starts right away
+                level[i] = target;
+                levelO[i] = target;
+            } else {
+                level[i] += Mth.clamp(target - level[i], -LEVEL_EASE_PER_TICK, LEVEL_EASE_PER_TICK);
+            }
+        }
+        if (player != null && !minecraft.isPaused()) {
+            spawnTripParticles(minecraft, player);
+        }
+    }
+
+    /** Level times blend, without accessibility scaling. */
+    public static float strength(int effect, float partialTicks) {
+        LocalPlayer player = Minecraft.getInstance().player;
+        if (player == null || level[effect] == 0.0f) {
+            return 0.0f;
+        }
+        return Mth.lerp(partialTicks, levelO[effect], level[effect])
+                * player.getEffectBlendFactor(EFFECTS.get(effect), partialTicks);
+    }
+
+    /** Strength for anything that moves or tints the screen, scaled by Distortion Effects. */
+    public static float screenStrength(int effect, float partialTicks) {
+        return strength(effect, partialTicks) * Minecraft.getInstance().options.screenEffectScale().get().floatValue();
+    }
+
+    public static float time(float partialTicks) {
+        LocalPlayer player = Minecraft.getInstance().player;
+        return player == null ? 0.0f : (player.tickCount + partialTicks) / 20.0f;
+    }
+
+    /** FOV multiplier for Rush; fovEffectScale is the FOV Effects slider. */
+    public static float fovModifier(float fovEffectScale) {
+        float rush = strength(RUSH, 1.0f);
+        if (rush == 0.0f) {
+            return 1.0f;
+        }
+        float pulse = Mth.sin(time(1.0f) * Mth.TWO_PI * RUSH_FOV_PULSE_HZ);
+        return 1.0f + RUSH_FOV_PULSE * rush * pulse * fovEffectScale;
+    }
+
+    /**
+     * Low-pass filter on turning speed (not on the per-frame delta), so it behaves the same at any
+     * frame rate and keeps gliding for a moment after the mouse stops.
+     */
+    public static double[] smoothTurn(double dx, double dy, double seconds) {
+        float couchLock = screenStrength(COUCH_LOCK, 1.0f);
+        if (couchLock == 0.0f || seconds <= 0.0) {
+            turnSpeedX = 0.0;
+            turnSpeedY = 0.0;
+            return new double[] {dx, dy};
+        }
+        double rate = Mth.lerp(couchLock, COUCH_LOCK_RATE_MAX, COUCH_LOCK_RATE_MIN);
+        double alpha = 1.0 - Math.exp(-rate * seconds);
+        turnSpeedX += (dx / seconds - turnSpeedX) * alpha;
+        turnSpeedY += (dy / seconds - turnSpeedY) * alpha;
+        return new double[] {turnSpeedX * seconds, turnSpeedY * seconds};
+    }
+
+    public static float tripNightVision(float partialTicks) {
+        return TRIP_NIGHT_VISION * strength(TRIP, partialTicks);
+    }
+
+    public static boolean anyScreenEffect(float partialTicks) {
+        for (int i = 0; i < EFFECTS.size(); i++) {
+            if (screenStrength(i, partialTicks) > 0.0f) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Colored specks only the tripping player sees: spawned client-side, never sent to others. */
+    private static void spawnTripParticles(Minecraft minecraft, LocalPlayer player) {
+        float trip = screenStrength(TRIP, 1.0f);
+        if (trip == 0.0f || random.nextFloat() >= TRIP_PARTICLE_CHANCE * trip) {
+            return;
+        }
+        Vec3 direction = new Vec3(random.nextGaussian(), random.nextGaussian() * 0.5, random.nextGaussian()).normalize();
+        double distance = Mth.lerp(random.nextDouble(), TRIP_PARTICLE_MIN_DISTANCE, TRIP_PARTICLE_MAX_DISTANCE);
+        Vec3 pos = player.getEyePosition().add(direction.scale(distance));
+        int color = Mth.hsvToArgb(random.nextFloat(), 0.6f, 1.0f, 255);
+        minecraft.level.addParticle(ColorParticleOption.create(ParticleTypes.ENTITY_EFFECT, color),
+                pos.x, pos.y, pos.z, 0.0, 0.02, 0.0);
+    }
+}

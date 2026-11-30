@@ -31,7 +31,11 @@
         ]
     },
     "mixins": [
-        "stonercraft.mixins.json"
+        "stonercraft.mixins.json",
+        {
+            "config": "stonercraft.client.mixins.json",
+            "environment": "client"
+        }
     ],
     "depends": {
         "fabricloader": ">=0.20.1",
