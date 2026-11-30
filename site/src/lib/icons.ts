@@ -1,9 +1,10 @@
-// Item icons rendered at build time from the mod's own item models and textures.
+// Item icons rendered at build time from item models and textures: the mod's own, and vanilla ones from the client jar.
 // Flat items use their layer0 texture; block items with elements get a small isometric render,
 // so icons always match the game without committing pictures of them.
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import sharp from 'sharp';
+import { readVanilla } from './vanillaJar';
 
 const REPO = resolve(process.cwd(), '..');
 const ROOTS = ['src/main/generated/assets', 'src/main/resources/assets'].map((root) => resolve(REPO, root));
@@ -42,23 +43,28 @@ interface Texture {
     data: Buffer;
 }
 
-function findAsset(id: string, folder: string, extension: string): string | null {
+/** The mod's file when it has one (also its additions to the minecraft namespace), else the game's. */
+function readAsset(id: string, folder: string, extension: string): Buffer | null {
     const [ns, path] = id.includes(':') ? id.split(':') : ['minecraft', id];
     for (const root of ROOTS) {
         const file = resolve(root, ns, folder, `${path}${extension}`);
-        if (existsSync(file)) return file;
+        if (existsSync(file)) return readFileSync(file);
     }
-    return null;
+    return ns === 'minecraft' ? readVanilla(`assets/${ns}/${folder}/${path}${extension}`) : null;
 }
 
-/** Follows the parent chain, merging textures; vanilla parents (not in the repo) end it. */
+/** Follows the parent chain, merging textures; code-made parents (builtin/generated) end it. */
 function loadModel(id: string): Model {
-    const file = findAsset(id, 'models', '.json');
+    const file = readAsset(id, 'models', '.json');
     if (!file) return { textures: {} };
-    const json = JSON.parse(readFileSync(file, 'utf8'));
+    const json = JSON.parse(file.toString('utf8'));
     const parent = json.parent ? loadModel(json.parent) : { textures: {} };
+    // A texture is an id or, with render options such as force_translucent, an object holding it.
+    const textures = Object.fromEntries(
+        Object.entries(json.textures ?? {}).map(([key, value]: [string, any]) => [key, value.sprite ?? value]),
+    );
     return {
-        textures: { ...parent.textures, ...json.textures },
+        textures: { ...parent.textures, ...textures },
         elements: json.elements ?? parent.elements,
     };
 }
@@ -74,7 +80,7 @@ const textureCache = new Map<string, Promise<Texture | null>>();
 function loadTexture(id: string): Promise<Texture | null> {
     let cached = textureCache.get(id);
     if (!cached) {
-        const file = findAsset(id, 'textures', '.png');
+        const file = readAsset(id, 'textures', '.png');
         cached = file
             ? sharp(file)
                   .ensureAlpha()
@@ -93,11 +99,11 @@ interface ItemModelRef {
     tints: number[];
 }
 
-/** The item model a stonercraft item renders with; strain-dependent items use the strain's case, by default the first (plains). */
+/** The item model an item renders with; strain-dependent items use the strain's case, by default the first (plains). */
 function itemModelRef(id: string, strain?: string): ItemModelRef | null {
-    const file = findAsset(id, 'items', '.json');
+    const file = readAsset(id, 'items', '.json');
     if (!file) return null;
-    let model = JSON.parse(readFileSync(file, 'utf8')).model;
+    let model = JSON.parse(file.toString('utf8')).model;
     while (model && model.type !== 'minecraft:model') {
         const match = strain && model.cases?.find((c: { when: string }) => c.when === strain);
         model = match?.model ?? model.cases?.[0]?.model ?? model.fallback;
@@ -270,7 +276,7 @@ async function renderElements(model: Model): Promise<Buffer | null> {
 
 const iconCache = new Map<string, Promise<string | null>>();
 
-/** PNG data URI of a stonercraft item icon, or null when the item has no model we can draw. */
+/** PNG data URI of an item icon, or null when the item has no model we can draw. */
 export function renderItemIcon(id: string, strain?: string): Promise<string | null> {
     const key = `${id}|${strain ?? ''}`;
     let cached = iconCache.get(key);
@@ -296,9 +302,9 @@ export function renderItemIcon(id: string, strain?: string): Promise<string | nu
 
 /** Model of the blockstate variant whose properties include all of the given ones. */
 function variantModel(blockId: string, props: Record<string, string>): string | null {
-    const file = findAsset(blockId, 'blockstates', '.json');
+    const file = readAsset(blockId, 'blockstates', '.json');
     if (!file) return null;
-    const variants: Record<string, { model: string } | { model: string }[]> = JSON.parse(readFileSync(file, 'utf8')).variants ?? {};
+    const variants: Record<string, { model: string } | { model: string }[]> = JSON.parse(file.toString('utf8')).variants ?? {};
     for (const [key, value] of Object.entries(variants)) {
         const state = Object.fromEntries(key.split(',').map((pair) => pair.split('=')));
         if (Object.entries(props).every(([name, wanted]) => state[name] === wanted)) {
@@ -325,7 +331,7 @@ export function renderBlockColumn(blockId: string, props: Record<string, string>
             const textureOf = (modelId: string) => {
                 const model = loadModel(modelId);
                 const ref = model.textures.cross ?? model.textures.layer0;
-                return ref ? findAsset(resolveTexture(model, ref) ?? ref, 'textures', '.png') : null;
+                return ref ? readAsset(resolveTexture(model, ref) ?? ref, 'textures', '.png') : null;
             };
             const lower = textureOf(lowerModel);
             if (!lower) return null;

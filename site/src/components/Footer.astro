@@ -1,0 +1,13 @@
+---
+// Starlight's footer plus the note that this fan site, which shows the game's item icons, is not Mojang's.
+import Default from '@astrojs/starlight/components/Footer.astro';
+import { langOf } from '../lib/modData';
+
+const disclaimer = {
+    en: 'Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.',
+    pl: 'To nie jest oficjalny produkt Minecraft. Nie jest zatwierdzony przez Mojang ani Microsoft i nie jest z nimi powiązany.',
+};
+---
+
+<Default><slot /></Default>
+<p class="sc-disclaimer">{disclaimer[langOf(Astro.locals)]}</p>

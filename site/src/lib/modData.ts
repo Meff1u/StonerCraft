@@ -11,7 +11,6 @@ const RELEASES_API = 'https://api.github.com/repos/Meff1u/StonerCraft/releases?p
 // npm scripts run from site/, so the mod repository is one level up.
 const REPO = resolve(process.cwd(), '..');
 const GENERATED = resolve(REPO, 'src/main/generated');
-const PUBLIC = resolve(process.cwd(), 'public');
 
 export type Lang = 'en' | 'pl';
 
@@ -73,18 +72,18 @@ const BLOCK_ICON_STATES: Record<string, Record<string, string>> = {
     'stonercraft:hemp_plant': { age: '7', strain: 'plains' },
 };
 
+/** Item shown for a tag: the first one the game cycles through. */
+const TAG_ICONS: Record<string, string> = {
+    '#minecraft:wooden_slabs': 'minecraft:oak_slab',
+};
+
 /**
- * Mod items are rendered from their item models (see icons.ts), in the strain's look when given. Vanilla items use icons from
- * public/icons/minecraft/<path>.png. Returns null when there is no icon yet, so the slot shows a text fallback.
+ * Items are rendered from their item models (see icons.ts), in the strain's look when given.
+ * Returns null when there is no model to draw, so the slot shows a text fallback.
  */
 export async function iconSrc(id: string, strain?: string): Promise<string | null> {
-    const [ns, path] = id.replace(/^#/, '').split(':');
     if (BLOCK_ICON_STATES[id]) return renderBlockColumn(id, { ...BLOCK_ICON_STATES[id], ...(strain ? { strain } : {}) });
-    if (ns === 'stonercraft') return renderItemIcon(id, strain);
-    if (existsSync(resolve(PUBLIC, `icons/${ns}/${path}.png`))) {
-        return `${import.meta.env.BASE_URL.replace(/\/$/, '')}/icons/${ns}/${path}.png`;
-    }
-    return null;
+    return renderItemIcon(TAG_ICONS[id] ?? id, strain);
 }
 
 // --- Recipes ---

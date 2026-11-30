@@ -20,6 +20,7 @@ export default defineConfig({
             social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/Meff1u/StonerCraft' }],
             editLink: { baseUrl: 'https://github.com/Meff1u/StonerCraft/edit/main/site/' },
             customCss: ['./src/styles/custom.css'],
+            components: { Footer: './src/components/Footer.astro' },
             sidebar: [
                 {
                     label: 'The mod',

@@ -3,7 +3,7 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "sync": "node scripts/sync-mod-assets.mjs",
+    "sync": "node scripts/sync-mod-assets.mjs && node scripts/fetch-minecraft.mjs",
     "predev": "npm run sync",
     "prebuild": "npm run sync",
     "dev": "astro dev",
