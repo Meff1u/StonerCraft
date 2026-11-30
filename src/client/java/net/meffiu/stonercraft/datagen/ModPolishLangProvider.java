@@ -28,6 +28,6 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
         translations.add(HempQuality.TOOLTIP_KEY, "Jakość: %s");
         translations.add(HempQuality.LOW.translationKey(), "Zwykła");
         translations.add(HempQuality.MEDIUM.translationKey(), "Dobra");
-        translations.add(HempQuality.HIGH.translationKey(), "Wyborowa");
+        translations.add(HempQuality.HIGH.translationKey(), "Premium");
     }
 }
