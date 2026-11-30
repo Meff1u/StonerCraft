@@ -1,0 +1,73 @@
+name: Bug report
+description: Something is broken or behaves wrong
+labels: [bug]
+body:
+  - type: checkboxes
+    id: searched
+    attributes:
+      label: Before you start
+      options:
+        - label: I searched the existing issues and did not find this one
+          required: true
+  - type: input
+    id: mod_version
+    attributes:
+      label: StonerCraft version
+      placeholder: 0.4.0+26.3
+    validations:
+      required: true
+  - type: input
+    id: minecraft_version
+    attributes:
+      label: Minecraft version
+      placeholder: "26.3"
+    validations:
+      required: true
+  - type: input
+    id: loader_version
+    attributes:
+      label: Fabric Loader version
+      placeholder: 0.20.1
+    validations:
+      required: true
+  - type: input
+    id: fabric_api_version
+    attributes:
+      label: Fabric API version
+      placeholder: 0.167.0+26.3
+    validations:
+      required: true
+  - type: textarea
+    id: other_mods
+    attributes:
+      label: Other mods
+      description: List the other mods you run, or paste the list from the log. Does the bug happen with only StonerCraft and Fabric API?
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Place ...
+        2. Use ...
+        3. See ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead?
+      description: Screenshots and videos help.
+    validations:
+      required: true
+  - type: input
+    id: log
+    attributes:
+      label: Log or crash report
+      description: Upload logs/latest.log or the crash report to https://mclo.gs and paste the link. Required for crashes.
+      placeholder: https://mclo.gs/...
