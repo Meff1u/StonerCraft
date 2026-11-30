@@ -1,8 +1,49 @@
 {
   "type": "minecraft:block",
-  "modifier": {
-    "type": "minecraft:explosion_decay"
-  },
+  "modifier": [
+    {
+      "type": "minecraft:set_components",
+      "components": {
+        "stonercraft:hemp_strain": "highland"
+      },
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "stonercraft:wild_hemp",
+        "state": {
+          "strain": "highland"
+        }
+      }
+    },
+    {
+      "type": "minecraft:set_components",
+      "components": {
+        "stonercraft:hemp_strain": "savanna"
+      },
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "stonercraft:wild_hemp",
+        "state": {
+          "strain": "savanna"
+        }
+      }
+    },
+    {
+      "type": "minecraft:set_components",
+      "components": {
+        "stonercraft:hemp_strain": "jungle"
+      },
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "stonercraft:wild_hemp",
+        "state": {
+          "strain": "jungle"
+        }
+      }
+    },
+    {
+      "type": "minecraft:explosion_decay"
+    }
+  ],
   "pools": [
     {
       "entries": [

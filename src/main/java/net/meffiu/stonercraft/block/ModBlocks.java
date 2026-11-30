@@ -1,8 +1,11 @@
 package net.meffiu.stonercraft.block;
 
 import java.util.function.Function;
+import java.util.function.UnaryOperator;
 
 import net.meffiu.stonercraft.StonerCraft;
+import net.meffiu.stonercraft.item.HempStrain;
+import net.meffiu.stonercraft.item.ModDataComponents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -29,7 +32,8 @@ public class ModBlocks {
                     .sound(SoundType.GRASS)
                     .offsetType(BlockBehaviour.OffsetType.XZ)
                     .ignitedByLava()
-                    .pushReaction(PushReaction.POPPED)
+                    .pushReaction(PushReaction.POPPED),
+            item -> item.component(ModDataComponents.HEMP_STRAIN, HempStrain.DEFAULT)
     );
 
     // Item is hemp_seeds, registered in ModItems
@@ -62,12 +66,18 @@ public class ModBlocks {
     }
 
     private static Block registerWithItem(String name, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties properties) {
+        return registerWithItem(name, factory, properties, UnaryOperator.identity());
+    }
+
+    private static Block registerWithItem(
+            String name, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties properties,
+            UnaryOperator<Item.Properties> itemProperties) {
         Identifier id = StonerCraft.id(name);
         BlockItemId ids = BlockItemId.create(id, id);
 
         Block block = Registry.register(BuiltInRegistries.BLOCK, ids.block(), factory.apply(properties.setId(ids.block())));
-        Item.Properties itemProperties = new Item.Properties().useBlockDescriptionPrefix().setId(ids.item());
-        Registry.register(BuiltInRegistries.ITEM, ids.item(), new BlockItem(block, itemProperties));
+        Item.Properties item = itemProperties.apply(new Item.Properties().useBlockDescriptionPrefix().setId(ids.item()));
+        Registry.register(BuiltInRegistries.ITEM, ids.item(), new BlockItem(block, item));
         return block;
     }
 

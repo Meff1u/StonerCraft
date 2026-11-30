@@ -55,6 +55,11 @@ public enum HempGrowthStage implements StringRepresentable {
         return ordinal() >= VEGETATIVE_LATE.ordinal();
     }
 
+    /** Flowering stages, the ones a strain's flowering speed applies to. */
+    public boolean isFlowering() {
+        return this == FLOWERING_EARLY || this == FLOWERING_LATE;
+    }
+
     public boolean isRipe() {
         return this == RIPE;
     }

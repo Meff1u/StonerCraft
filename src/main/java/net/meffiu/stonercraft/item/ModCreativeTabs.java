@@ -9,6 +9,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 public class ModCreativeTabs {
@@ -21,14 +22,22 @@ public class ModCreativeTabs {
             .icon(() -> new ItemStack(ModItems.HEMP_FLOWER))
             .title(Component.translatable(STONERCRAFT_TAB_TITLE))
             .displayItems((parameters, output) -> {
-                output.accept(ModBlocks.WILD_HEMP);
-                output.accept(ModItems.HEMP_SEEDS);
+                acceptStrains(output, ModBlocks.WILD_HEMP.asItem());
+                acceptStrains(output, ModItems.HEMP_SEEDS);
                 output.accept(ModItems.HEMP_FLOWER);
                 output.accept(ModItems.DRIED_HEMP_FLOWER);
                 output.accept(ModBlocks.DRYING_RACK);
                 output.accept(ModItems.JOINT);
             })
             .build();
+
+    private static void acceptStrains(CreativeModeTab.Output output, Item item) {
+        for (HempStrain strain : HempStrain.values()) {
+            ItemStack stack = new ItemStack(item);
+            stack.set(ModDataComponents.HEMP_STRAIN, strain);
+            output.accept(stack);
+        }
+    }
 
     public static void initialize() {
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, STONERCRAFT_TAB_KEY, STONERCRAFT_TAB);

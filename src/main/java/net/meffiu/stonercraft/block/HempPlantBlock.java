@@ -4,6 +4,8 @@ import java.util.function.Function;
 
 import net.meffiu.stonercraft.block.entity.HempPlantBlockEntity;
 import net.meffiu.stonercraft.block.entity.ModBlockEntities;
+import net.meffiu.stonercraft.item.HempStrain;
+import net.meffiu.stonercraft.item.ModDataComponents;
 import net.meffiu.stonercraft.item.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -15,6 +17,7 @@ import net.minecraft.world.entity.InsideBlockEffectApplier;
 import net.minecraft.world.entity.monster.Ravager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
@@ -45,11 +48,14 @@ import org.jspecify.annotations.Nullable;
  *
  * From late vegetation the plant is two blocks tall. The lower half ticks, holds the block
  * entity and drops the loot; the upper half mirrors its stage. Breaking either half removes both.
+ *
+ * The strain is a block state (taken from the seeds), so the loot table can scale the harvest by it.
  */
 public class HempPlantBlock extends VegetationBlock implements BonemealableBlock, EntityBlock {
     // A vanilla age property (one value per growth stage), so tools like Jade can read the progress
     public static final IntegerProperty AGE = BlockStateProperties.AGE_7;
     public static final EnumProperty<DoubleBlockHalf> HALF = BlockStateProperties.DOUBLE_BLOCK_HALF;
+    public static final EnumProperty<HempStrain> STRAIN = WildHempBlock.STRAIN;
 
     // Sky light follows the time of day, so the plant rests at night unless a light source helps
     private static final int MIN_LIGHT = 9;
@@ -63,7 +69,8 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
         super(properties);
         registerDefaultState(stateDefinition.any()
                 .setValue(AGE, HempGrowthStage.GERMINATION.age())
-                .setValue(HALF, DoubleBlockHalf.LOWER));
+                .setValue(HALF, DoubleBlockHalf.LOWER)
+                .setValue(STRAIN, HempStrain.DEFAULT));
     }
 
     private Function<BlockState, VoxelShape> makeShapes() {
@@ -129,7 +136,7 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
 
         // A plant without room to grow up keeps collecting progress and moves on once there is space
         int progress = plant.recordTick(points, lit, hydrated);
-        if (progress >= stageOf(state).growthPoints() && canAdvance(level, pos, state)) {
+        if (progress >= requiredPoints(state) && canAdvance(level, pos, state)) {
             advanceStage(level, pos, state);
         }
     }
@@ -168,6 +175,15 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
         }
     }
 
+    /** Points the plant needs to leave its current stage; the strain speeds up or slows down flowering. */
+    private static int requiredPoints(BlockState state) {
+        HempGrowthStage stage = stageOf(state);
+        if (!stage.isFlowering()) {
+            return stage.growthPoints();
+        }
+        return Math.max(1, Math.round(stage.growthPoints() / state.getValue(STRAIN).floweringSpeed()));
+    }
+
     private static HempGrowthStage stageOf(BlockState state) {
         return HempGrowthStage.byAge(state.getValue(AGE));
     }
@@ -188,6 +204,12 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
     @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return isLower(state) ? new HempPlantBlockEntity(pos, state) : null;
+    }
+
+    @Override
+    public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
+        BlockState state = super.getStateForPlacement(context);
+        return state == null ? null : state.setValue(STRAIN, WildHempBlock.strainOf(context.getItemInHand()));
     }
 
     @Override
@@ -236,11 +258,13 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
 
     @Override
     protected ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
-        return new ItemStack(ModItems.HEMP_SEEDS);
+        ItemStack seeds = new ItemStack(ModItems.HEMP_SEEDS);
+        seeds.set(ModDataComponents.HEMP_STRAIN, state.getValue(STRAIN));
+        return seeds;
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(AGE, HALF);
+        builder.add(AGE, HALF, STRAIN);
     }
 }

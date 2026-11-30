@@ -13,16 +13,19 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 public class ModItems {
-    // Flowers default to low quality, so wild hemp loot needs no extra loot function
+    // Flowers default to low quality and the default strain, so items from before 0.3 stack with new ones
     public static final Item HEMP_FLOWER = register(
             "hemp_flower",
             Item::new,
-            new Item.Properties().component(ModDataComponents.HEMP_QUALITY, HempQuality.LOW)
+            new Item.Properties()
+                    .component(ModDataComponents.HEMP_STRAIN, HempStrain.DEFAULT)
+                    .component(ModDataComponents.HEMP_QUALITY, HempQuality.LOW)
     );
     public static final Item DRIED_HEMP_FLOWER = register(
             "dried_hemp_flower",
             Item::new,
             new Item.Properties()
+                    .component(ModDataComponents.HEMP_STRAIN, HempStrain.DEFAULT)
                     .component(ModDataComponents.HEMP_QUALITY, HempQuality.LOW)
                     .compostable(ContextIntProviders.COMPOSTABLE_LOW)
     );
@@ -31,7 +34,10 @@ public class ModItems {
     public static final Item HEMP_SEEDS = register(
             "hemp_seeds",
             properties -> new BlockItem(ModBlocks.HEMP_PLANT, properties),
-            new Item.Properties().useItemDescriptionPrefix().compostable(ContextIntProviders.COMPOSTABLE_LOW)
+            new Item.Properties()
+                    .useItemDescriptionPrefix()
+                    .component(ModDataComponents.HEMP_STRAIN, HempStrain.DEFAULT)
+                    .compostable(ContextIntProviders.COMPOSTABLE_LOW)
     );
 
     private static Item register(String name, Function<Item.Properties, Item> factory, Item.Properties properties) {

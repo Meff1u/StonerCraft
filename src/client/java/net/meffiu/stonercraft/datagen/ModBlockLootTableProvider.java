@@ -7,17 +7,21 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootSubProvider;
 import net.meffiu.stonercraft.block.HempGrowthStage;
 import net.meffiu.stonercraft.block.HempPlantBlock;
 import net.meffiu.stonercraft.block.ModBlocks;
+import net.meffiu.stonercraft.block.WildHempBlock;
+import net.meffiu.stonercraft.item.HempStrain;
 import net.meffiu.stonercraft.item.ModDataComponents;
 import net.meffiu.stonercraft.item.ModItems;
 import net.minecraft.advancements.predicates.StatePropertiesPredicate;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.EntryGroup;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction;
+import net.minecraft.world.level.storage.loot.functions.SetComponentsFunction;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
@@ -25,6 +29,9 @@ import net.minecraft.world.level.storage.loot.predicates.MatchBlock;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
+    private static final int FLOWERS_MIN = 2;
+    private static final int FLOWERS_MAX = 4;
+
     public ModBlockLootTableProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
         super(output, registries);
     }
@@ -36,17 +43,18 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
         dropSelf(ModBlocks.DRYING_RACK);
     }
 
-    // Shears keep the plant itself, otherwise it gives 1-2 seeds and maybe a flower
+    // Shears keep the plant itself, otherwise it gives 1-2 seeds and maybe a flower; every drop keeps the strain
     private void generateWildHemp() {
         LootTable.Builder table = createShearsDispatchTable(ModBlocks.WILD_HEMP, EntryGroup.list(
                 countedItem(ModItems.HEMP_SEEDS, 1, 2),
                 countedItem(ModItems.HEMP_FLOWER, 0, 1)
         ));
+        applyStrain(table, ModBlocks.WILD_HEMP);
         add(ModBlocks.WILD_HEMP, applyExplosionDecay(ModBlocks.WILD_HEMP, table));
     }
 
     // A ripe plant gives flowers and new seeds, an unripe one only returns its seed.
-    // Only the lower half drops, so a two-block plant is harvested once.
+    // Only the lower half drops, so a two-block plant is harvested once. The strain changes the flower count.
     private void generateHempPlant() {
         LootItemCondition.Builder isLower = MatchBlock.blockMatches(
                 blocks,
@@ -58,18 +66,42 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
                 ModBlocks.HEMP_PLANT,
                 StatePropertiesPredicate.Builder.properties().hasProperty(HempPlantBlock.AGE, HempGrowthStage.RIPE.age())
         );
+        LootPool.Builder flowers = LootPool.lootPool()
+                .when(isLower)
+                .when(isRipe);
+        for (HempStrain strain : HempStrain.values()) {
+            int bonus = strain.flowerYieldBonus();
+            flowers.add(countedItem(ModItems.HEMP_FLOWER, FLOWERS_MIN + bonus, FLOWERS_MAX + bonus)
+                    .when(hasStrain(ModBlocks.HEMP_PLANT, strain))
+                    .apply(CopyComponentsFunction.copyComponentsFromBlockEntity(LootContextParams.BLOCK_ENTITY)
+                            .include(ModDataComponents.HEMP_QUALITY)));
+        }
+
         LootTable.Builder table = LootTable.lootTable()
                 .withPool(LootPool.lootPool()
                         .when(isLower)
                         .add(countedItem(ModItems.HEMP_SEEDS, 1, 2).when(isRipe)
                                 .otherwise(LootItem.lootTableItem(ModItems.HEMP_SEEDS))))
-                .withPool(LootPool.lootPool()
-                        .when(isLower)
-                        .when(isRipe)
-                        .add(countedItem(ModItems.HEMP_FLOWER, 2, 4)
-                                .apply(CopyComponentsFunction.copyComponentsFromBlockEntity(LootContextParams.BLOCK_ENTITY)
-                                        .include(ModDataComponents.HEMP_QUALITY))));
+                .withPool(flowers);
+        applyStrain(table, ModBlocks.HEMP_PLANT);
         add(ModBlocks.HEMP_PLANT, applyExplosionDecay(ModBlocks.HEMP_PLANT, table));
+    }
+
+    // Items already default to the default strain, so only the other strains need the component set
+    private void applyStrain(LootTable.Builder table, Block block) {
+        for (HempStrain strain : HempStrain.values()) {
+            if (strain != HempStrain.DEFAULT) {
+                table.apply(SetComponentsFunction.setComponent(ModDataComponents.HEMP_STRAIN, strain).when(hasStrain(block, strain)));
+            }
+        }
+    }
+
+    private LootItemCondition.Builder hasStrain(Block block, HempStrain strain) {
+        return MatchBlock.blockMatches(
+                blocks,
+                block,
+                StatePropertiesPredicate.Builder.properties().hasProperty(WildHempBlock.STRAIN, strain)
+        );
     }
 
     private static LootItem.Builder<?> countedItem(Item item, int min, int max) {

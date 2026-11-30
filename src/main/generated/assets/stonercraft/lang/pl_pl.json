@@ -10,5 +10,10 @@
   "quality.stonercraft.high": "Premium",
   "quality.stonercraft.low": "Zwykła",
   "quality.stonercraft.medium": "Dobra",
-  "tooltip.stonercraft.quality": "Jakość: %s"
+  "strain.stonercraft.highland": "Highland Kush",
+  "strain.stonercraft.jungle": "Jungle Haze",
+  "strain.stonercraft.plains": "Plains Gold",
+  "strain.stonercraft.savanna": "Savanna Sun",
+  "tooltip.stonercraft.quality": "Jakość: %s",
+  "tooltip.stonercraft.strain": "Odmiana: %s"
 }
