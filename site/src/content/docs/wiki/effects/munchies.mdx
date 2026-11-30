@@ -1,0 +1,29 @@
+---
+title: Munchies
+description: Munchies - every smoke makes food more filling.
+effect: stonercraft:munchies
+sidebar:
+  order: 5
+---
+
+import EffectInfobox from '../../../../components/wiki/EffectInfobox.astro';
+import EffectLevels from '../../../../components/wiki/EffectLevels.astro';
+import ItemLink from '../../../../components/wiki/ItemLink.astro';
+import Value from '../../../../components/wiki/Value.astro';
+import PuffTable from '../../../../components/wiki/PuffTable.astro';
+
+<EffectInfobox />
+
+Every strain brings the munchies: food fills you up better, so you eat less often afterwards.
+
+## Levels
+
+<EffectLevels />
+
+The extra saturation only counts when you eat, and like all saturation it cannot go above your hunger level. It does not let you eat with a full hunger bar.
+
+## How to get it
+
+Every puff from a <ItemLink id="stonercraft:joint" />, <ItemLink id="stonercraft:bong" /> or <ItemLink id="stonercraft:vaporizer" /> gives it, whatever the strain. It stays at level I; further puffs only add time, up to <Value of="puff.maxTicks" as="time" />. Drinking milk removes it.
+
+<PuffTable />

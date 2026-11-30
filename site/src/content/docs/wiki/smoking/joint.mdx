@@ -1,0 +1,58 @@
+---
+title: Joint
+description: The joint - lighting it, taking puffs, coughing and what each strain does.
+item: stonercraft:joint
+variants: [stonercraft:lit_joint]
+sidebar:
+  order: 2
+---
+
+import ItemInfobox from '../../../../components/wiki/ItemInfobox.astro';
+import Obtaining from '../../../../components/wiki/Obtaining.astro';
+import UsedIn from '../../../../components/wiki/UsedIn.astro';
+import Value from '../../../../components/wiki/Value.astro';
+import EffectLink from '../../../../components/wiki/EffectLink.astro';
+import StrainEffects from '../../../../components/wiki/StrainEffects.astro';
+import PuffTable from '../../../../components/wiki/PuffTable.astro';
+import CoughTable from '../../../../components/wiki/CoughTable.astro';
+
+<ItemInfobox />
+
+The simplest way to smoke: roll it, light it and take a few puffs wherever you are. An unlit joint and a lit one are the same joint in two states.
+
+## Obtaining
+
+<Obtaining />
+
+## Usage
+
+<UsedIn />
+
+## Mechanics
+
+### Lighting
+
+- Hold flint and steel or a fire charge in the other hand and use the joint. This damages the flint and steel or uses up the fire charge.
+- Or use the joint on fire, lava, a lit campfire or a lit candle (also one on a cake).
+- A joint cannot be lit under water.
+
+### Smoking
+
+- Hold use for <Value of="joint.puffTicks" as="time" /> to take a puff. A joint has <Value of="joint.puffs" /> puffs, shown by the bar under its icon, with a <Value of="joint.cooldownTicks" as="time" /> pause between them.
+- A lit joint goes out after <Value of="joint.burnOutTicks" as="time" /> without a puff, or under water. It keeps the puffs already taken and can be lit again.
+
+### Effects
+
+Every puff gives the effect of the joint's strain and <EffectLink id="stonercraft:munchies" />. A hybrid joint also gives the father's effect, one level weaker (for Common quality it stays at level I but lasts half as long).
+
+<StrainEffects />
+
+Each further puff raises the level by one, up to the limit of the quality, and adds time. Smoking again while the effect lasts, from any source, builds on it. An effect never lasts longer than <Value of="puff.maxTicks" as="time" />.
+
+<PuffTable />
+
+### Coughing
+
+Only the first puff of a joint can make you cough. Coughing jerks the camera and does no damage. Better and cured flowers are smoother:
+
+<CoughTable source="joint" />

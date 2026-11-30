@@ -1,0 +1,33 @@
+---
+title: Trip
+description: Trip, the Jungle Haze effect - floaty jumps, night vision and a moving world.
+effect: stonercraft:trip
+sidebar:
+  order: 4
+---
+
+import EffectInfobox from '../../../../components/wiki/EffectInfobox.astro';
+import EffectLevels from '../../../../components/wiki/EffectLevels.astro';
+import ItemLink from '../../../../components/wiki/ItemLink.astro';
+import Value from '../../../../components/wiki/Value.astro';
+import PuffTable from '../../../../components/wiki/PuffTable.astro';
+
+<EffectInfobox />
+
+The strangest effect, from Jungle Haze. Gravity gets weaker, so jumps and falls feel floaty, you survive longer falls and you see better in the dark.
+
+## Levels
+
+<EffectLevels />
+
+## How to get it
+
+Smoke Jungle Haze in a <ItemLink id="stonercraft:joint" />, <ItemLink id="stonercraft:bong" /> or <ItemLink id="stonercraft:vaporizer" />. Each puff raises the level by one, up to the limit of the quality, and adds time, up to <Value of="puff.maxTicks" as="time" />. Hybrids with Jungle Haze as the mother give it in full; with Jungle Haze as the father they give it one level weaker. Drinking milk removes it.
+
+<PuffTable />
+
+## What you see
+
+The world breathes in slow waves, colors drift and split toward the edges, and colored specks float around you. Only you see the specks. You also get a weak night vision, at most <Value of="visuals.tripNightVision" as="percent" /> of the Night Vision potion.
+
+The visuals grow with the level, fade in over <Value of="visuals.fadeInTicks" as="time" /> and fade out over the last <Value of="visuals.fadeOutTicks" as="time" />. Lowering **Distortion Effects** in the accessibility settings weakens the picture and the specks, but not the night vision.

@@ -1,0 +1,56 @@
+---
+title: Bong
+description: The bong - water, packing, lighting and taking hits.
+item: stonercraft:bong
+sidebar:
+  order: 3
+---
+
+import ItemInfobox from '../../../../components/wiki/ItemInfobox.astro';
+import Obtaining from '../../../../components/wiki/Obtaining.astro';
+import UsedIn from '../../../../components/wiki/UsedIn.astro';
+import Drops from '../../../../components/wiki/Drops.astro';
+import ItemLink from '../../../../components/wiki/ItemLink.astro';
+import Value from '../../../../components/wiki/Value.astro';
+import StrainEffects from '../../../../components/wiki/StrainEffects.astro';
+import CoughTable from '../../../../components/wiki/CoughTable.astro';
+
+<ItemInfobox />
+
+A glass bong that stands on the ground. It takes more preparation than a joint, but each hit is much stronger, it gets more out of a flower and it can be shared.
+
+## Obtaining
+
+<Obtaining />
+
+## Usage
+
+<UsedIn />
+
+## Drops
+
+<Drops />
+
+## Mechanics
+
+### Preparing
+
+1. Use a water bottle on the bong to fill it. You get the empty bottle back.
+2. Use a <ItemLink id="stonercraft:dried_hemp_flower" /> on it to pack the bowl.
+3. Light the bowl with flint and steel or a fire charge. Without water it cannot be lit.
+
+Sneak and use it with an empty hand to take the flower back out, as long as nobody has taken a hit from it.
+
+### Taking a hit
+
+- With an empty hand, hold use on the lit bong for <Value of="bong.inhaleTicks" as="time" />.
+- A flower gives <Value of="bong.hits" /> hits, and each is as strong as <Value of="bong.puffsPerHit" /> joint puffs: the same effects and level limits as a <ItemLink id="stonercraft:joint" />.
+- A lit bowl goes out after <Value of="bong.burnOutTicks" as="time" /> without a hit. The flower stays in it and can be lit again.
+
+<StrainEffects />
+
+### Dirty water and coughing
+
+Every hit can make you cough, more often than a joint. After <Value of="bong.hitsUntilDirty" /> hits the water turns dirty: the smoke is grey and you cough even more, but the effects are not weaker. Use another water bottle to change the water.
+
+<CoughTable source="bong" />

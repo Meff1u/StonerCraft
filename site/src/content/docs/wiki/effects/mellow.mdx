@@ -1,0 +1,33 @@
+---
+title: Mellow
+description: Mellow, the Plains Gold effect - less hunger and a bit of luck.
+effect: stonercraft:mellow
+sidebar:
+  order: 1
+---
+
+import EffectInfobox from '../../../../components/wiki/EffectInfobox.astro';
+import EffectLevels from '../../../../components/wiki/EffectLevels.astro';
+import ItemLink from '../../../../components/wiki/ItemLink.astro';
+import Value from '../../../../components/wiki/Value.astro';
+import PuffTable from '../../../../components/wiki/PuffTable.astro';
+
+<EffectInfobox />
+
+The relaxed effect of Plains Gold. It slows down hunger and gives luck, which helps with fishing and some loot. A good effect for a long, calm day of work.
+
+## Levels
+
+<EffectLevels />
+
+## How to get it
+
+Smoke Plains Gold in a <ItemLink id="stonercraft:joint" />, <ItemLink id="stonercraft:bong" /> or <ItemLink id="stonercraft:vaporizer" />. Each puff raises the level by one, up to the limit of the quality, and adds time, up to <Value of="puff.maxTicks" as="time" />. Hybrids with Plains Gold as the mother give it in full; with Plains Gold as the father they give it one level weaker. Drinking milk removes it.
+
+<PuffTable />
+
+## What you see
+
+A warm golden tint and a soft blur toward the edges of the screen.
+
+The visuals grow with the level, fade in over <Value of="visuals.fadeInTicks" as="time" /> and fade out over the last <Value of="visuals.fadeOutTicks" as="time" />. To weaken them, lower **Distortion Effects** in the accessibility settings.

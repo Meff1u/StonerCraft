@@ -1,0 +1,18 @@
+---
+// A number from the mod inside a sentence: <Value of="joint.puffs" />, as="time" for ticks, as="percent" for shares.
+import { langOf } from '../../lib/modData';
+import { duration, formatNumber, smoking } from '../../lib/wiki';
+
+interface Props {
+    of: string;
+    as?: 'number' | 'time' | 'percent';
+}
+
+const { of, as = 'number' } = Astro.props;
+const lang = langOf(Astro.locals);
+const value = of.split('.').reduce<any>((node, key) => node?.[key], smoking());
+if (typeof value !== 'number') throw new Error(`[wiki] No number at ${of} in the smoking export`);
+const text = as === 'time' ? duration(value, lang) : as === 'percent' ? `${formatNumber(value * 100, lang)}%` : formatNumber(value, lang);
+---
+
+{text}

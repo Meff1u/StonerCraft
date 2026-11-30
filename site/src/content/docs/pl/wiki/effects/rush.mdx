@@ -1,0 +1,33 @@
+---
+title: Pobudzenie
+description: Pobudzenie, efekt Savanna Sun - szybsze chodzenie, kopanie i wyższe skoki.
+effect: stonercraft:rush
+sidebar:
+  order: 3
+---
+
+import EffectInfobox from '../../../../../components/wiki/EffectInfobox.astro';
+import EffectLevels from '../../../../../components/wiki/EffectLevels.astro';
+import ItemLink from '../../../../../components/wiki/ItemLink.astro';
+import Value from '../../../../../components/wiki/Value.astro';
+import PuffTable from '../../../../../components/wiki/PuffTable.astro';
+
+<EffectInfobox />
+
+Energetyczny efekt Savanna Sun. Chodzisz i kopiesz szybciej, skaczesz wyżej i możesz spaść trochę dalej bez szkody.
+
+## Poziomy
+
+<EffectLevels />
+
+## Jak go dostać
+
+Zapal Savanna Sun: <ItemLink id="stonercraft:joint" />, <ItemLink id="stonercraft:bong" /> albo <ItemLink id="stonercraft:vaporizer" />. Każdy buch podnosi poziom o jeden, do limitu jakości, i dodaje czas, najwyżej do <Value of="puff.maxTicks" as="time" />. Hybrydy z matką Savanna Sun dają ten efekt w pełni, a z ojcem Savanna Sun o poziom słabszy. Mleko go usuwa.
+
+<PuffTable />
+
+## Co widać
+
+Żywe kolory o mocniejszym kontraście i powoli pulsujące pole widzenia.
+
+Obraz zmienia się tym mocniej, im wyższy poziom; narasta przez <Value of="visuals.fadeInTicks" as="time" /> i zanika przez ostatnie <Value of="visuals.fadeOutTicks" as="time" />. Kolory osłabisz suwakiem **Efekty zniekształcenia** w ułatwieniach dostępu, a pulsowanie suwakiem **Efekty pola widzenia**.

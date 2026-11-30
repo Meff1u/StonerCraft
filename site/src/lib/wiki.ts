@@ -50,9 +50,13 @@ export function translate(key: string, args: (string | number)[], lang: Lang): s
     });
 }
 
+/** A number with the language's decimal separator, without floating point noise. */
+export const formatNumber = (value: number, lang: Lang) =>
+    value.toLocaleString(lang === 'pl' ? 'pl-PL' : 'en-US', { maximumFractionDigits: 2 });
+
 /** Real time of a number of game ticks, as the JEI plugin writes it ("6 min 40 s"). */
 export function duration(ticks: number, lang: Lang): string {
-    if (ticks < 1200) return translate('jei.stonercraft.time.seconds', [String(Math.round(ticks / 2) / 10)], lang);
+    if (ticks < 1200) return translate('jei.stonercraft.time.seconds', [formatNumber(Math.round(ticks / 2) / 10, lang)], lang);
     if (ticks % 1200 === 0) return translate('jei.stonercraft.time.minutes', [ticks / 1200], lang);
     return translate('jei.stonercraft.time.minutes_seconds', [Math.floor(ticks / 1200), Math.floor((ticks % 1200) / 20)], lang);
 }
@@ -87,6 +91,9 @@ export interface Process {
     anyInput?: boolean;
     puffs?: number;
     energyPerPuff?: number;
+    /** The bong takes hits, each as strong as several joint puffs. */
+    hits?: number;
+    puffsPerHit?: number;
 }
 
 export interface HempStage {
@@ -129,6 +136,68 @@ function exported<T>(name: string): T {
 
 export const processes = () => exported<Process[]>('processes');
 export const hemp = () => exported<HempData>('hemp');
+
+// --- Smoking and effects ---
+
+export interface EffectInfo {
+    id: string;
+    nameKey: string;
+    color: string;
+    /** Absent for the effect every strain gives. */
+    strain?: string;
+    levels: number;
+    /** Attribute modifiers as the game's AttributeModifier.Operation ids; one amount per level. */
+    modifiers: { attribute: string; operation: number; amounts: number[] }[];
+}
+
+export interface SmokingData {
+    puff: { ticks: number; premiumTicks: number; maxTicks: number; curedDurationMultiplier: number };
+    qualities: { name: string; nameKey: string; maxLevel: number; coughChance: number }[];
+    curedCoughMultiplier: number;
+    rolling: Record<string, number>;
+    joint: Record<string, number>;
+    bong: Record<string, number>;
+    vaporizer: Record<string, number>;
+    visuals: Record<string, number>;
+    extras: { mellowExhaustionReduction: number; munchiesSaturationBonus: number; couchLockHeal: number; couchLockHealTicks: number[] };
+    effects: EffectInfo[];
+}
+
+export const smoking = () => exported<SmokingData>('smoking');
+
+export function effectInfo(id: string): EffectInfo {
+    const effect = smoking().effects.find((e) => e.id === id);
+    if (!effect) throw new Error(`[wiki] Unknown effect ${id}`);
+    return effect;
+}
+
+/** The effect's inventory icon as a data URI. */
+export function effectIcon(id: string): string {
+    const [ns, path] = id.split(':');
+    const file = resolve(REPO, `src/main/resources/assets/${ns}/textures/mob_effect/${path}.png`);
+    return `data:image/png;base64,${readFileSync(file).toString('base64')}`;
+}
+
+// Attribute names and modifier lines as the game's own en_us / pl_pl write them (attribute.*)
+const ATTRIBUTE_NAMES: Record<string, [en: string, pl: string]> = {
+    'attribute.name.armor': ['Armor', 'zbroi'],
+    'attribute.name.block_break_speed': ['Block Break Speed', 'szybkości niszczenia bloków'],
+    'attribute.name.gravity': ['Gravity', 'grawitacji'],
+    'attribute.name.jump_strength': ['Jump Strength', 'siły skoku'],
+    'attribute.name.knockback_resistance': ['Knockback Resistance', 'odporności na odrzut'],
+    'attribute.name.luck': ['Luck', 'szczęścia'],
+    'attribute.name.movement_speed': ['Speed', 'szybkości'],
+    'attribute.name.safe_fall_distance': ['Safe Fall Distance', 'wysokości bezpiecznego upadku'],
+};
+
+/** A modifier line as the inventory tooltip shows it, e.g. "+20% Speed" (attribute.modifier.* in the game). */
+export function modifierLine(attribute: string, operation: number, amount: number, lang: Lang): string {
+    const percent = operation !== 0;
+    const value = formatNumber(Math.abs(percent ? amount * 100 : amount), lang);
+    // Polish puts "do"/"od" before the name, except for shares of the total
+    const word = lang === 'pl' && operation !== 2 ? (amount < 0 ? 'od ' : 'do ') : '';
+    return `${amount < 0 ? '-' : '+'}${value}${percent ? '%' : ''} ${word}${named(ATTRIBUTE_NAMES, attribute, lang, 'attribute')}`;
+}
 
 // --- Recipes ---
 
@@ -483,15 +552,16 @@ export function traderName(trade: Pick<Trade, 'trader' | 'level'>, lang: Lang): 
 
 let pageCache: Promise<Map<string, string>> | undefined;
 
-/** URL of the wiki page about a block or item in the given language, or null while it has no page. */
+/** URL of the wiki page about a block, item or effect in the given language, or null while it has no page. */
 export async function pageFor(id: string, lang: Lang): Promise<string | null> {
     pageCache ??= getCollection('docs').then((entries) => {
         const pages = new Map<string, string>();
         for (const entry of entries) {
-            const item = (entry.data as { item?: string }).item;
-            if (!item) continue;
+            const data = entry.data as { item?: string; variants?: string[]; effect?: string };
             const pl = entry.id.startsWith('pl/');
-            pages.set(`${pl ? 'pl' : 'en'}|${item}`, entry.id.replace(/^pl\//, ''));
+            for (const id of [data.item, ...(data.variants ?? []), data.effect]) {
+                if (id) pages.set(`${pl ? 'pl' : 'en'}|${id}`, entry.id.replace(/^pl\//, ''));
+            }
         }
         return pages;
     });

@@ -1,0 +1,42 @@
+---
+// What the effect does at each level: its attribute modifiers plus the parts that live in code.
+import { langOf } from '../../lib/modData';
+import { duration, effectInfo, formatNumber, modifierLine, smoking } from '../../lib/wiki';
+
+const id = (Astro.locals.starlightRoute.entry.data as { effect?: string }).effect!;
+const lang = langOf(Astro.locals);
+const t = Astro.locals.t;
+const effect = effectInfo(id);
+const { extras } = smoking();
+const levels = Array.from({ length: effect.levels }, (_, i) => i);
+const percent = (value: number) => `${formatNumber(value * 100, lang)}%`;
+
+const rows = levels.map((level) => {
+    const lines = effect.modifiers.map((m) => modifierLine(m.attribute, m.operation, m.amounts[level], lang));
+    if (id === 'stonercraft:mellow') {
+        lines.push(t('sc.wiki.effect.lessHunger', { amount: percent(extras.mellowExhaustionReduction * (level + 1)) }));
+    }
+    if (id === 'stonercraft:couch_lock') {
+        lines.push(t('sc.wiki.effect.heals', {
+            hearts: formatNumber(extras.couchLockHeal / 2, lang),
+            time: duration(extras.couchLockHealTicks[level], lang),
+        }));
+    }
+    if (id === 'stonercraft:munchies') {
+        lines.push(t('sc.wiki.effect.saturation', { amount: percent(extras.munchiesSaturationBonus) }));
+    }
+    return { level: ['I', 'II', 'III'][level], lines };
+});
+---
+
+<table class="sc-table sc-levels">
+    <thead><tr><th>{t('sc.wiki.col.level')}</th><th>{t('sc.wiki.col.bonuses')}</th></tr></thead>
+    <tbody>
+        {rows.map((row) => (
+            <tr>
+                <td>{row.level}</td>
+                <td>{row.lines.map((line) => <div>{line}</div>)}</td>
+            </tr>
+        ))}
+    </tbody>
+</table>

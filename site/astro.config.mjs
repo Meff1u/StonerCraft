@@ -41,6 +41,16 @@ export default defineConfig({
                     translations: { pl: 'Rośliny i zbiór' },
                     items: [{ autogenerate: { directory: 'wiki/plants' } }],
                 },
+                {
+                    label: 'Smoking',
+                    translations: { pl: 'Palenie' },
+                    items: [{ autogenerate: { directory: 'wiki/smoking' } }],
+                },
+                {
+                    label: 'Effects',
+                    translations: { pl: 'Efekty' },
+                    items: [{ autogenerate: { directory: 'wiki/effects' } }],
+                },
             ],
         }),
     ],

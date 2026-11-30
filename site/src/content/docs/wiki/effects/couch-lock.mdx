@@ -1,0 +1,33 @@
+---
+title: Couch-Lock
+description: Couch-Lock, the Highland Kush effect - slower, tougher and healing.
+effect: stonercraft:couch_lock
+sidebar:
+  order: 2
+---
+
+import EffectInfobox from '../../../../components/wiki/EffectInfobox.astro';
+import EffectLevels from '../../../../components/wiki/EffectLevels.astro';
+import ItemLink from '../../../../components/wiki/ItemLink.astro';
+import Value from '../../../../components/wiki/Value.astro';
+import PuffTable from '../../../../components/wiki/PuffTable.astro';
+
+<EffectInfobox />
+
+The heavy effect of Highland Kush. You move slower, but you are harder to hurt and push around, and your health slowly comes back.
+
+## Levels
+
+<EffectLevels />
+
+## How to get it
+
+Smoke Highland Kush in a <ItemLink id="stonercraft:joint" />, <ItemLink id="stonercraft:bong" /> or <ItemLink id="stonercraft:vaporizer" />. Each puff raises the level by one, up to the limit of the quality, and adds time, up to <Value of="puff.maxTicks" as="time" />. Hybrids with Highland Kush as the mother give it in full; with Highland Kush as the father they give it one level weaker. Drinking milk removes it.
+
+<PuffTable />
+
+## What you see
+
+The camera lags behind the mouse, heavy eyelids slowly sink and lift, and the edges of the screen darken.
+
+The visuals grow with the level, fade in over <Value of="visuals.fadeInTicks" as="time" /> and fade out over the last <Value of="visuals.fadeOutTicks" as="time" />. To weaken them, lower **Distortion Effects** in the accessibility settings.

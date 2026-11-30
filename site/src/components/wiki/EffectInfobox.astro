@@ -1,0 +1,38 @@
+---
+// The infobox of an effect page, found by the page's `effect` frontmatter.
+import ItemLink from './ItemLink.astro';
+import { langOf } from '../../lib/modData';
+import { effectIcon, effectInfo, hemp, translate } from '../../lib/wiki';
+
+const id = (Astro.locals.starlightRoute.entry.data as { effect?: string }).effect;
+if (!id) throw new Error('[wiki] EffectInfobox on a page without `effect` in its frontmatter');
+const lang = langOf(Astro.locals);
+const t = Astro.locals.t;
+const effect = effectInfo(id);
+const name = translate(effect.nameKey, [], lang);
+const strain = hemp().strains.find((s) => s.name === effect.strain);
+const roman = ['I', 'II', 'III'];
+---
+
+<aside class="sc-infobox not-content" aria-label={name}>
+    <div class="sc-infobox-title" style={`border-bottom: 4px solid ${effect.color}`}>{name}</div>
+    <div class="sc-infobox-picture">
+        <img src={effectIcon(id)} alt={name} width={72} height={72} />
+    </div>
+    <dl>
+        <dt>{t('sc.wiki.infobox.id')}</dt>
+        <dd><code>{id.split(':')[0]}:<wbr />{id.split(':')[1]}</code></dd>
+        <dt>{t('sc.wiki.infobox.type')}</dt>
+        <dd>{t('sc.wiki.infobox.effect')}</dd>
+        <dt>{t('sc.wiki.infobox.from')}</dt>
+        <dd>
+            {strain ? (
+                <ItemLink id="stonercraft:dried_hemp_flower" strain={strain.name}>
+                    <span class="sc-muted">({translate(strain.nameKey, [], lang)})</span>
+                </ItemLink>
+            ) : t('sc.wiki.effect.everyStrain')}
+        </dd>
+        <dt>{t('sc.wiki.infobox.levels')}</dt>
+        <dd>{effect.levels > 1 ? `I-${roman[effect.levels - 1]}` : 'I'}</dd>
+    </dl>
+</aside>

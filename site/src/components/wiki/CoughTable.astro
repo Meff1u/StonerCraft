@@ -1,0 +1,35 @@
+---
+// Chance to cough by quality and curing; the bong also depends on its water.
+import { langOf } from '../../lib/modData';
+import { formatNumber, smoking, translate } from '../../lib/wiki';
+
+interface Props {
+    source: 'joint' | 'bong';
+}
+
+const { source } = Astro.props;
+const lang = langOf(Astro.locals);
+const t = Astro.locals.t;
+const { qualities, curedCoughMultiplier, bong } = smoking();
+const waters = source === 'bong'
+    ? [{ label: t('sc.wiki.cough.clean'), factor: bong.coughMultiplier }, { label: t('sc.wiki.cough.dirty'), factor: bong.dirtyCoughMultiplier }]
+    : [{ label: t('sc.wiki.cough.chance'), factor: 1 }];
+const columns = waters.flatMap((water) => [
+    water,
+    { label: `${water.label}, ${t('sc.wiki.cough.cured')}`, factor: water.factor * curedCoughMultiplier },
+]);
+---
+
+<div class="sc-table-scroll">
+    <table class="sc-table">
+        <thead><tr><th>{t('sc.wiki.col.quality')}</th>{columns.map((column) => <th>{column.label}</th>)}</tr></thead>
+        <tbody>
+            {qualities.map((quality) => (
+                <tr>
+                    <td>{translate(quality.nameKey, [], lang)}</td>
+                    {columns.map((column) => <td>{formatNumber(Math.min(1, quality.coughChance * column.factor) * 100, lang)}%</td>)}
+                </tr>
+            ))}
+        </tbody>
+    </table>
+</div>

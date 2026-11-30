@@ -1,0 +1,33 @@
+---
+title: Rush
+description: Rush, the Savanna Sun effect - faster walking, mining and higher jumps.
+effect: stonercraft:rush
+sidebar:
+  order: 3
+---
+
+import EffectInfobox from '../../../../components/wiki/EffectInfobox.astro';
+import EffectLevels from '../../../../components/wiki/EffectLevels.astro';
+import ItemLink from '../../../../components/wiki/ItemLink.astro';
+import Value from '../../../../components/wiki/Value.astro';
+import PuffTable from '../../../../components/wiki/PuffTable.astro';
+
+<EffectInfobox />
+
+The energetic effect of Savanna Sun. You walk and mine faster, jump higher and can fall a little further without harm.
+
+## Levels
+
+<EffectLevels />
+
+## How to get it
+
+Smoke Savanna Sun in a <ItemLink id="stonercraft:joint" />, <ItemLink id="stonercraft:bong" /> or <ItemLink id="stonercraft:vaporizer" />. Each puff raises the level by one, up to the limit of the quality, and adds time, up to <Value of="puff.maxTicks" as="time" />. Hybrids with Savanna Sun as the mother give it in full; with Savanna Sun as the father they give it one level weaker. Drinking milk removes it.
+
+<PuffTable />
+
+## What you see
+
+Vivid colors with more contrast and a field of view that slowly pulses.
+
+The visuals grow with the level, fade in over <Value of="visuals.fadeInTicks" as="time" /> and fade out over the last <Value of="visuals.fadeOutTicks" as="time" />. To weaken the colors, lower **Distortion Effects** in the accessibility settings; the pulse follows **FOV Effects**.

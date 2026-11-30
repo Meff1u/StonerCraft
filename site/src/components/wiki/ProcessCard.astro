@@ -32,8 +32,10 @@ if (process.strainYieldBonus) {
         .join(', ');
     if (list) lines.push(t('sc.wiki.process.strainBonus', { list }));
 }
-if (process.puffs) lines.push(t('sc.wiki.process.puffs', { count: process.puffs }));
-if (process.energyPerPuff) lines.push(t('sc.wiki.process.energyPerPuff', { count: process.energyPerPuff }));
+if (process.puffs) lines.push(t('sc.wiki.process.puffs', { amount: process.puffs }));
+if (process.hits) lines.push(t('sc.wiki.process.hits', { amount: process.hits }));
+if (process.puffsPerHit) lines.push(t('sc.wiki.process.puffsPerHit', { amount: process.puffsPerHit }));
+if (process.energyPerPuff) lines.push(t('sc.wiki.process.energyPerPuff', { amount: process.energyPerPuff }));
 for (const note of process.notes) lines.push(translate(note.key, note.args, lang));
 ---
 

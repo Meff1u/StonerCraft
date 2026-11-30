@@ -1,0 +1,22 @@
+---
+// Which effect each strain gives; every puff also adds the effect without a strain.
+import EffectLink from './EffectLink.astro';
+import { langOf } from '../../lib/modData';
+import { hemp, smoking, translate } from '../../lib/wiki';
+
+const lang = langOf(Astro.locals);
+const t = Astro.locals.t;
+const { effects } = smoking();
+---
+
+<table class="sc-table">
+    <thead><tr><th>{t('sc.wiki.col.strain')}</th><th>{t('sc.wiki.col.effect')}</th></tr></thead>
+    <tbody>
+        {effects.map((effect) => (
+            <tr>
+                <td>{effect.strain ? translate(hemp().strains.find((s) => s.name === effect.strain)!.nameKey, [], lang) : t('sc.wiki.effect.everyStrain')}</td>
+                <td><EffectLink id={effect.id} /></td>
+            </tr>
+        ))}
+    </tbody>
+</table>

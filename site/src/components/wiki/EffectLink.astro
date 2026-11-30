@@ -1,0 +1,19 @@
+---
+// An effect with its icon, linked to its wiki page.
+import { langOf } from '../../lib/modData';
+import { effectIcon, effectInfo, pageFor, translate } from '../../lib/wiki';
+
+interface Props {
+    id: string;
+}
+
+const { id } = Astro.props;
+const lang = langOf(Astro.locals);
+const href = await pageFor(id, lang);
+const name = translate(effectInfo(id).nameKey, [], lang);
+---
+
+<span class="sc-link">
+    <img class="sc-pixel sc-effect-icon" src={effectIcon(id)} alt="" width={18} height={18} />
+    {href ? <a href={href}>{name}</a> : <span>{name}</span>}
+</span>

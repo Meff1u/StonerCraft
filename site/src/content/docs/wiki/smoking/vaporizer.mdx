@@ -1,0 +1,47 @@
+---
+title: Vaporizer
+description: The battery vaporizer - loading, charging and smoking without coughing.
+item: stonercraft:vaporizer
+sidebar:
+  order: 4
+---
+
+import ItemInfobox from '../../../../components/wiki/ItemInfobox.astro';
+import Obtaining from '../../../../components/wiki/Obtaining.astro';
+import UsedIn from '../../../../components/wiki/UsedIn.astro';
+import ItemLink from '../../../../components/wiki/ItemLink.astro';
+import Value from '../../../../components/wiki/Value.astro';
+import StrainEffects from '../../../../components/wiki/StrainEffects.astro';
+
+<ItemInfobox />
+
+A battery-powered vaporizer. It gets more puffs out of a flower than a joint and never makes you cough, but it has to be charged.
+
+## Obtaining
+
+<Obtaining />
+
+## Usage
+
+<UsedIn />
+
+## Mechanics
+
+### Loading
+
+- In the inventory, drop a <ItemLink id="stonercraft:dried_hemp_flower" /> onto the vaporizer. With an empty chamber you can also hold the flower in the other hand and use the vaporizer.
+- One flower gives <Value of="vaporizer.puffs" /> puffs.
+- Right-click the vaporizer in the inventory with an empty cursor to take the flower back, as long as no puff has been taken.
+
+### Smoking
+
+- Hold use for <Value of="vaporizer.puffTicks" as="time" /> to take a puff. A puff is as strong as a <ItemLink id="stonercraft:joint" /> puff.
+- Vapour never makes you cough, whatever the quality.
+
+<StrainEffects />
+
+### Battery
+
+- A new vaporizer is empty. Charge it on a <ItemLink id="stonercraft:charger" />; chargers from other mods that use Team Reborn Energy work too.
+- A full battery holds <Value of="vaporizer.capacity" /> E and a puff takes <Value of="vaporizer.energyPerPuff" /> E, so one charge is good for <Value of="vaporizer.batteryPuffs" /> puffs.
+- The bar under the icon shows the battery. The tooltip shows what is in the chamber and how many puffs are left.

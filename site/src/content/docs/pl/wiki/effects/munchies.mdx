@@ -1,0 +1,29 @@
+---
+title: Gastrofaza
+description: Gastrofaza - po każdym paleniu jedzenie syci bardziej.
+effect: stonercraft:munchies
+sidebar:
+  order: 5
+---
+
+import EffectInfobox from '../../../../../components/wiki/EffectInfobox.astro';
+import EffectLevels from '../../../../../components/wiki/EffectLevels.astro';
+import ItemLink from '../../../../../components/wiki/ItemLink.astro';
+import Value from '../../../../../components/wiki/Value.astro';
+import PuffTable from '../../../../../components/wiki/PuffTable.astro';
+
+<EffectInfobox />
+
+Każda odmiana przynosi gastrofazę: jedzenie syci lepiej, więc potem jesz rzadziej.
+
+## Poziomy
+
+<EffectLevels />
+
+Dodatkowe nasycenie liczy się tylko przy jedzeniu i, jak każde nasycenie, nie może przekroczyć poziomu głodu. Nie pozwala jeść przy pełnym pasku głodu.
+
+## Jak go dostać
+
+Daje ją każdy buch (<ItemLink id="stonercraft:joint" />, <ItemLink id="stonercraft:bong" />, <ItemLink id="stonercraft:vaporizer" />), niezależnie od odmiany. Zostaje na poziomie I; kolejne buchy tylko dodają czas, najwyżej do <Value of="puff.maxTicks" as="time" />. Mleko ją usuwa.
+
+<PuffTable />
