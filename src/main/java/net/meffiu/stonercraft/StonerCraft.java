@@ -7,6 +7,7 @@ import net.meffiu.stonercraft.effect.ModEffects;
 import net.meffiu.stonercraft.item.ModCreativeTabs;
 import net.meffiu.stonercraft.item.ModDataComponents;
 import net.meffiu.stonercraft.item.ModItems;
+import net.meffiu.stonercraft.loot.ModChestLoot;
 import net.meffiu.stonercraft.loot.ModLootFunctions;
 import net.meffiu.stonercraft.network.ModNetworking;
 import net.meffiu.stonercraft.worldgen.ModWorldGen;
@@ -28,6 +29,7 @@ public class StonerCraft implements ModInitializer {
         ModCreativeTabs.initialize();
         ModWorldGen.initialize();
         ModLootFunctions.initialize();
+        ModChestLoot.initialize();
         ModNetworking.initialize();
     }
 
