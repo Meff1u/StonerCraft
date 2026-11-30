@@ -16,6 +16,8 @@ import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
+import net.minecraft.client.color.item.CustomModelDataSource;
+import net.minecraft.client.data.models.model.ItemModelUtils;
 import net.minecraft.client.data.models.model.ModelTemplate;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TextureMapping;
@@ -41,7 +43,10 @@ public class ModModelProvider extends FabricModelProvider {
 
     @Override
     public void generateItemModels(ItemModelGenerators itemModels) {
-        itemModels.generateFlatItem(ModItems.HEMP_FLOWER, ModelTemplates.FLAT_ITEM);
+        // Untinted by default; the drying rack renderer sets the colour to show drying progress
+        itemModels.itemModelOutput.accept(ModItems.HEMP_FLOWER, ItemModelUtils.tintedModel(
+                itemModels.createFlatItemModel(ModItems.HEMP_FLOWER, ModelTemplates.FLAT_ITEM),
+                new CustomModelDataSource(0, 0xFFFFFF)));
         itemModels.generateFlatItem(ModItems.DRIED_HEMP_FLOWER, ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.JOINT, ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.HEMP_SEEDS, ModelTemplates.FLAT_ITEM);

@@ -34,7 +34,9 @@ import org.slf4j.Logger;
 public class DryingRackBlockEntity extends BlockEntity implements Clearable {
     public static final int SLOTS = 4;
     // One Minecraft day
-    private static final int DRYING_TIME = 24000;
+    public static final int DRYING_TIME = 24000;
+    // The client learns the progress in this many steps per flower, enough for a gradual colour change
+    private static final int SYNC_STEPS = 16;
 
     private static final Logger LOGGER = LogUtils.getLogger();
 
@@ -50,27 +52,46 @@ public class DryingRackBlockEntity extends BlockEntity implements Clearable {
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, DryingRackBlockEntity rack) {
-        if (!rack.hasDryingFlowers() || level.precipitationAt(pos.above()) != Biome.Precipitation.NONE) {
+        if (!rack.hasDryingFlowers() || rack.isDryingPaused()) {
             return;
         }
 
         boolean finished = false;
+        boolean stepReached = false;
         for (int slot = 0; slot < SLOTS; slot++) {
             ItemStack stack = rack.items.get(slot);
-            if (canDry(stack) && ++rack.dryingProgress[slot] >= DRYING_TIME) {
+            if (!canDry(stack)) {
+                continue;
+            }
+            int progress = ++rack.dryingProgress[slot];
+            if (progress >= DRYING_TIME) {
                 // transmuteCopy keeps data components, so strain and quality carry over to the dried flower
                 rack.items.set(slot, stack.transmuteCopy(ModItems.DRIED_HEMP_FLOWER));
                 rack.dryingProgress[slot] = 0;
                 finished = true;
+            } else if (progress % (DRYING_TIME / SYNC_STEPS) == 0) {
+                stepReached = true;
             }
         }
 
-        if (finished) {
+        if (finished || stepReached) {
             rack.markUpdated();
-            level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(state));
         } else {
             setChanged(level, pos, state);
         }
+        if (finished) {
+            level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(state));
+        }
+    }
+
+    /** Rain or snow falling on the rack stops the drying. */
+    public boolean isDryingPaused() {
+        return level != null && level.precipitationAt(worldPosition.above()) != Biome.Precipitation.NONE;
+    }
+
+    /** Drying progress of a fresh flower in the slot, from 0 to {@link #DRYING_TIME}. On the client it lags behind by up to one sync step. */
+    public int getDryingProgress(int slot) {
+        return dryingProgress[slot];
     }
 
     /** Hangs one flower from the stack in the first free slot. Returns false when the rack is full. */
@@ -172,7 +193,7 @@ public class DryingRackBlockEntity extends BlockEntity implements Clearable {
         output.putIntArray("drying_progress", dryingProgress);
     }
 
-    // The client only needs the items to render them, not the drying progress
+    // The client gets the items and the drying progress to render them; the progress is resent every sync step
     @Override
     public ClientboundBlockEntityDataPacket getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
@@ -183,6 +204,7 @@ public class DryingRackBlockEntity extends BlockEntity implements Clearable {
         try (ProblemReporter.ScopedCollector reporter = new ProblemReporter.ScopedCollector(problemPath(), LOGGER)) {
             TagValueOutput output = TagValueOutput.createWithContext(reporter, registries);
             ContainerHelper.saveAllItems(output, items, true);
+            output.putIntArray("drying_progress", dryingProgress);
             return output.buildResult();
         }
     }
