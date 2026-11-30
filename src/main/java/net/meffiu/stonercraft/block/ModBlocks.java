@@ -5,6 +5,7 @@ import java.util.function.Function;
 import java.util.function.UnaryOperator;
 
 import net.meffiu.stonercraft.StonerCraft;
+import net.meffiu.stonercraft.block.entity.ClimateCabinetBlockEntity;
 import net.meffiu.stonercraft.block.entity.ElectricDryerBlockEntity;
 import net.meffiu.stonercraft.block.entity.GrowboxBlockEntity;
 import net.meffiu.stonercraft.item.HempStrain;
@@ -127,6 +128,18 @@ public class ModBlocks {
                     .isRedstoneConductor((state, level, pos) -> false),
             item -> item.component(DataComponents.LORE, new ItemLore(List.of(
                     tooltipLine(Component.translatable(POWER_TOOLTIP_KEY, ElectricDryerBlockEntity.ENERGY_PER_TICK))))));
+
+    public static final Block CLIMATE_CABINET = registerWithItem(
+            "climate_cabinet",
+            ClimateCabinetBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_BROWN)
+                    .strength(2.0f)
+                    .sound(SoundType.WOOD)
+                    .noOcclusion()
+                    .isRedstoneConductor((state, level, pos) -> false),
+            item -> item.component(DataComponents.LORE, new ItemLore(List.of(
+                    tooltipLine(Component.translatable(POWER_TOOLTIP_KEY, ClimateCabinetBlockEntity.ENERGY_PER_TICK))))));
 
     public static final String GROW_LAMP_REACH_KEY = "tooltip.stonercraft.grow_lamp.reach";
 

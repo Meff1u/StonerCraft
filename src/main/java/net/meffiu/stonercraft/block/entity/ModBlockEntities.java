@@ -39,6 +39,8 @@ public class ModBlockEntities {
             register("charger", ChargerBlockEntity::new, ModBlocks.CHARGER);
     public static final BlockEntityType<ElectricDryerBlockEntity> ELECTRIC_DRYER =
             register("electric_dryer", ElectricDryerBlockEntity::new, ModBlocks.ELECTRIC_DRYER);
+    public static final BlockEntityType<ClimateCabinetBlockEntity> CLIMATE_CABINET =
+            register("climate_cabinet", ClimateCabinetBlockEntity::new, ModBlocks.CLIMATE_CABINET);
     public static final BlockEntityType<GrowboxBlockEntity> GROWBOX =
             register("growbox", GrowboxBlockEntity::new, ModBlocks.GROWBOX);
 
@@ -56,6 +58,7 @@ public class ModBlockEntities {
         EnergyStorage.SIDED.registerForBlockEntity((lamp, side) -> lamp.energyStorage(), GROW_LAMP);
         EnergyStorage.SIDED.registerForBlockEntity((charger, side) -> charger.energyStorage(), CHARGER);
         EnergyStorage.SIDED.registerForBlockEntity((dryer, side) -> dryer.energyStorage(), ELECTRIC_DRYER);
+        EnergyStorage.SIDED.registerForBlockEntity((cabinet, side) -> cabinet.energyStorage(), CLIMATE_CABINET);
         // By block, not block entity: the upper half has none, but pipes on top must reach the box below
         ItemStorage.SIDED.registerForBlocks((level, pos, state, blockEntity, side) -> {
             GrowboxBlockEntity growbox = growboxAt(level, pos, state);

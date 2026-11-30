@@ -37,6 +37,18 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(ModBlocks.DRYING_RACK), has(ModBlocks.DRYING_RACK))
                         .save(output);
 
+                // The dryer between two jars, with a comparator watching the humidity
+                shaped(RecipeCategory.REDSTONE, ModBlocks.CLIMATE_CABINET)
+                        .pattern("ICI")
+                        .pattern("JDJ")
+                        .pattern("III")
+                        .define('I', Items.IRON_INGOT)
+                        .define('C', Items.COMPARATOR)
+                        .define('J', ModBlocks.CURING_JAR)
+                        .define('D', ModBlocks.ELECTRIC_DRYER)
+                        .unlockedBy(getHasName(ModBlocks.ELECTRIC_DRYER), has(ModBlocks.ELECTRIC_DRYER))
+                        .save(output);
+
                 // Two posts with a string tied between them
                 shaped(RecipeCategory.DECORATIONS, ModBlocks.DRYING_RACK)
                         .pattern("SsS")

@@ -1,0 +1,6 @@
+{
+  "parent": "stonercraft:block/template_climate_cabinet_fill1",
+  "textures": {
+    "flower": "stonercraft:block/climate_cabinet_flower"
+  }
+}

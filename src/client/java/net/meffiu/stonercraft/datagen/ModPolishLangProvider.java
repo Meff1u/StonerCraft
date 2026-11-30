@@ -5,6 +5,7 @@ import java.util.concurrent.CompletableFuture;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 import net.meffiu.stonercraft.block.BongBlock;
+import net.meffiu.stonercraft.block.ClimateCabinetBlock;
 import net.meffiu.stonercraft.block.CuringJarBlock;
 import net.meffiu.stonercraft.block.DryingRackBlock;
 import net.meffiu.stonercraft.block.ElectricDryerBlock;
@@ -77,6 +78,7 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
         translations.add(ModBlocks.GROW_LAMP_REACH_KEY, "Zasięg %s×%s, do %s bloków nad dołem rośliny");
         translations.add(ModBlocks.POWER_TOOLTIP_KEY, "Zasilanie: redstone albo %s E/t");
         translations.add(ModBlocks.ELECTRIC_DRYER, "Suszarka elektryczna");
+        translations.add(ModBlocks.CLIMATE_CABINET, "Szafa klimatyczna");
         translations.add(ModBlocks.GROWBOX, "Growbox");
         translations.add(ModBlocks.GROWBOX_TOOLTIP_KEY, "Zawsze Premium, +%s kwiat przy zbiorze");
         translations.add(GrowboxBlock.PROGRESS_KEY, "Wzrost: %s%%");
@@ -89,6 +91,8 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
         translations.add(GrowboxComponentProvider.SEEDS_KEY, "Nasiona: %s");
         translations.add(GrowboxComponentProvider.FERTILIZER_STOCK_KEY, "Nawozy w zapasie: %s, %s");
         translations.add(GrowboxComponentProvider.OUTPUT_KEY, "Zbiór w środku: %s");
+        translations.add(ClimateCabinetBlock.PROGRESS_KEY, "Leżakowanie: %s%% (kucnij, aby wyjąć przed czasem)");
+        translations.add(ClimateCabinetBlock.PAUSED_KEY, "Brak zasilania wstrzymuje leżakowanie: %s%% (kucnij, aby wyjąć przed czasem)");
         translations.add(ElectricDryerBlock.PROGRESS_KEY, "Suszenie: %s%% (kucnij, aby wyjąć przed czasem)");
         translations.add(ElectricDryerBlock.PAUSED_KEY, "Brak zasilania wstrzymuje suszenie: %s%% (kucnij, aby wyjąć przed czasem)");
         translations.add(ModBlocks.GROW_POT, "Donica do uprawy");
@@ -171,6 +175,9 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
         translations.add(HempPlantComponentProvider.NEEDS_POT_KEY, "Premium tylko w donicy");
         translations.add(HempPlantComponentProvider.POT_CHECK_KEY, "Donica: %s (wymagana na Premium)");
         translations.add(HempPlantComponentProvider.FERTILIZER_KEY, "Nawóz: %s, %s");
+        translations.add(DryingComponentProvider.CURING_KEY, "Leżakowanie: %s");
+        translations.add(DryingComponentProvider.CURED_KEY, "Leżakowany");
+        translations.add(DryingComponentProvider.CURING_NO_POWER_KEY, "Leżakowanie wstrzymane: brak zasilania");
         translations.add(DryingComponentProvider.DRYING_KEY, "Suszenie: %s");
         translations.add(DryingComponentProvider.DRIED_KEY, "Wysuszony");
         translations.add(DryingComponentProvider.RAIN_KEY, "Suszenie wstrzymane: opady");

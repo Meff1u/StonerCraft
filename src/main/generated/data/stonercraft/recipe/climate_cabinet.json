@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "C": "minecraft:comparator",
+    "D": "stonercraft:electric_dryer",
+    "I": "minecraft:iron_ingot",
+    "J": "stonercraft:curing_jar"
+  },
+  "pattern": [
+    "ICI",
+    "JDJ",
+    "III"
+  ],
+  "result": {
+    "id": "stonercraft:climate_cabinet"
+  }
+}

@@ -6,6 +6,7 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 
 ### Added
 - Farmer villagers can sell grow fertilizer (apprentice) and bloom fertilizer (journeyman).
+- Climate Cabinet: a powered cabinet that dries and cures up to 16 flowers at once, or cures already dried ones.
 
 ### Fixed
 - Hemp plants on farmland no longer float one pixel above the ground.

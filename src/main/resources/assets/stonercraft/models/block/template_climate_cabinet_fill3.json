@@ -1,0 +1,619 @@
+{
+    "textures": {
+        "particle": "#flower"
+    },
+    "elements": [
+        {
+            "name": "flower1",
+            "from": [
+                3.5,
+                4.5,
+                2
+            ],
+            "to": [
+                5.0,
+                6,
+                3.5
+            ],
+            "faces": {
+                "north": {
+                    "texture": "#flower",
+                    "uv": [
+                        0,
+                        0,
+                        1.5,
+                        1.5
+                    ]
+                },
+                "east": {
+                    "texture": "#flower",
+                    "uv": [
+                        0,
+                        0,
+                        1.5,
+                        1.5
+                    ]
+                },
+                "west": {
+                    "texture": "#flower",
+                    "uv": [
+                        0,
+                        0,
+                        1.5,
+                        1.5
+                    ]
+                },
+                "up": {
+                    "texture": "#flower",
+                    "uv": [
+                        0,
+                        0,
+                        1.5,
+                        1.5
+                    ]
+                }
+            }
+        },
+        {
+            "name": "flower1",
+            "from": [
+                6,
+                4.5,
+                2
+            ],
+            "to": [
+                7.5,
+                6,
+                3.5
+            ],
+            "faces": {
+                "north": {
+                    "texture": "#flower",
+                    "uv": [
+                        0,
+                        0,
+                        1.5,
+                        1.5
+                    ]
+                },
+                "east": {
+                    "texture": "#flower",
+                    "uv": [
+                        0,
+                        0,
+                        1.5,
+                        1.5
+                    ]
+                },
+                "west": {
+                    "texture": "#flower",
+                    "uv": [
+                        0,
+                        0,
+                        1.5,
+                        1.5
+                    ]
+                },
+                "up": {
+                    "texture": "#flower",
+                    "uv": [
+                        0,
+                        0,
+                        1.5,
+                        1.5
+                    ]
+                }
+            }
+        },
+        {
+            "name": "flower1",
+            "from": [
+                8.5,
+                4.5,
+                2
+            ],
+            "to": [
+                10.0,
+                6,
+                3.5
+            ],
+            "faces": {
+                "north": {
+                    "texture": "#flower",
+                    "uv": [
+                        0,
+                        0,
+                        1.5,
+                        1.5
+                    ]
+                },
+                "east": {
+                    "texture": "#flower",
+                    "uv": [
+                        0,
+                        0,
+                        1.5,
+                        1.5
+                    ]
+                },
+                "west": {
+                    "texture": "#flower",
+                    "uv": [
+                        0,
+                        0,
+                        1.5,
+                        1.5
+                    ]
+                },
+                "up": {
+                    "texture": "#flower",
+                    "uv": [
+                        0,
+                        0,
+                        1.5,
+                        1.5
+                    ]
+                }
+            }
+        },
+        {
+            "name": "flower1",
+            "from": [
+                11,
+                4.5,
+                2
+            ],
+            "to": [
+                12.5,
+                6,
+                3.5
+            ],
+            "faces": {
+                "north": {
+                    "texture": "#flower",
+                    "uv": [
+                        0,
+                        0,
+                        1.5,
+                        1.5
+                    ]
+                },
+                "east": {
+                    "texture": "#flower",
+                    "uv": [
+                        0,
+                        0,
+                        1.5,
+                        1.5
+                    ]
+                },
+                "west": {
+                    "texture": "#flower",
+                    "uv": [
+                        0,
+                        0,
+                        1.5,
+                        1.5
+                    ]
+                },
+                "up": {
+                    "texture": "#flower",
+                    "uv": [
+                        0,
+                        0,
+                        1.5,
+                        1.5
+                    ]
+                }
+            }
+        },
+        {
+            "name": "flower2",
+            "from": [
+                3.5,
+                7.0,
+                2
+            ],
+            "to": [
+                5.0,
+                8.5,
+                3.5
+            ],
+            "faces": {
+                "north": {
+                    "texture": "#flower",
+                    "uv": [
+                        0,
+                        0,
+                        1.5,
+                        1.5
+                    ]
+                },
+                "east": {
+                    "texture": "#flower",
+                    "uv": [
+                        0,
+                        0,
+                        1.5,
+                        1.5
+                    ]
+                },
+                "west": {
+                    "texture": "#flower",
+                    "uv": [
+                        0,
+                        0,
+                        1.5,
+                        1.5
+                    ]
+                },
+                "up": {
+                    "texture": "#flower",
+                    "uv": [
+                        0,
+                        0,
+                        1.5,
+                        1.5
+                    ]
+                }
+            }
+        },
+        {
+            "name": "flower2",
+            "from": [
+                6,
+                7.0,
+                2
+            ],
+            "to": [
+                7.5,
+                8.5,
+                3.5
+            ],
+            "faces": {
+                "north": {
+                    "texture": "#flower",
+                    "uv": [
+                        0,
+                        0,
+                        1.5,
+                        1.5
+                    ]
+                },
+                "east": {
+                    "texture": "#flower",
+                    "uv": [
+                        0,
+                        0,
+                        1.5,
+                        1.5
+                    ]
+                },
+                "west": {
+                    "texture": "#flower",
+                    "uv": [
+                        0,
+                        0,
+                        1.5,
+                        1.5
+                    ]
+                },
+                "up": {
+                    "texture": "#flower",
+                    "uv": [
+                        0,
+                        0,
+                        1.5,
+                        1.5
+                    ]
+                }
+            }
+        },
+        {
+            "name": "flower2",
+            "from": [
+                8.5,
+                7.0,
+                2
+            ],
+            "to": [
+                10.0,
+                8.5,
+                3.5
+            ],
+            "faces": {
+                "north": {
+                    "texture": "#flower",
+                    "uv": [
+                        0,
+                        0,
+                        1.5,
+                        1.5
+                    ]
+                },
+                "east": {
+                    "texture": "#flower",
+                    "uv": [
+                        0,
+                        0,
+                        1.5,
+                        1.5
+                    ]
+                },
+                "west": {
+                    "texture": "#flower",
+                    "uv": [
+                        0,
+                        0,
+                        1.5,
+                        1.5
+                    ]
+                },
+                "up": {
+                    "texture": "#flower",
+                    "uv": [
+                        0,
+                        0,
+                        1.5,
+                        1.5
+                    ]
+                }
+            }
+        },
+        {
+            "name": "flower2",
+            "from": [
+                11,
+                7.0,
+                2
+            ],
+            "to": [
+                12.5,
+                8.5,
+                3.5
+            ],
+            "faces": {
+                "north": {
+                    "texture": "#flower",
+                    "uv": [
+                        0,
+                        0,
+                        1.5,
+                        1.5
+                    ]
+                },
+                "east": {
+                    "texture": "#flower",
+                    "uv": [
+                        0,
+                        0,
+                        1.5,
+                        1.5
+                    ]
+                },
+                "west": {
+                    "texture": "#flower",
+                    "uv": [
+                        0,
+                        0,
+                        1.5,
+                        1.5
+                    ]
+                },
+                "up": {
+                    "texture": "#flower",
+                    "uv": [
+                        0,
+                        0,
+                        1.5,
+                        1.5
+                    ]
+                }
+            }
+        },
+        {
+            "name": "flower3",
+            "from": [
+                3.5,
+                9.5,
+                2
+            ],
+            "to": [
+                5.0,
+                11,
+                3.5
+            ],
+            "faces": {
+                "north": {
+                    "texture": "#flower",
+                    "uv": [
+                        0,
+                        0,
+                        1.5,
+                        1.5
+                    ]
+                },
+                "east": {
+                    "texture": "#flower",
+                    "uv": [
+                        0,
+                        0,
+                        1.5,
+                        1.5
+                    ]
+                },
+                "west": {
+                    "texture": "#flower",
+                    "uv": [
+                        0,
+                        0,
+                        1.5,
+                        1.5
+                    ]
+                },
+                "up": {
+                    "texture": "#flower",
+                    "uv": [
+                        0,
+                        0,
+                        1.5,
+                        1.5
+                    ]
+                }
+            }
+        },
+        {
+            "name": "flower3",
+            "from": [
+                6,
+                9.5,
+                2
+            ],
+            "to": [
+                7.5,
+                11,
+                3.5
+            ],
+            "faces": {
+                "north": {
+                    "texture": "#flower",
+                    "uv": [
+                        0,
+                        0,
+                        1.5,
+                        1.5
+                    ]
+                },
+                "east": {
+                    "texture": "#flower",
+                    "uv": [
+                        0,
+                        0,
+                        1.5,
+                        1.5
+                    ]
+                },
+                "west": {
+                    "texture": "#flower",
+                    "uv": [
+                        0,
+                        0,
+                        1.5,
+                        1.5
+                    ]
+                },
+                "up": {
+                    "texture": "#flower",
+                    "uv": [
+                        0,
+                        0,
+                        1.5,
+                        1.5
+                    ]
+                }
+            }
+        },
+        {
+            "name": "flower3",
+            "from": [
+                8.5,
+                9.5,
+                2
+            ],
+            "to": [
+                10.0,
+                11,
+                3.5
+            ],
+            "faces": {
+                "north": {
+                    "texture": "#flower",
+                    "uv": [
+                        0,
+                        0,
+                        1.5,
+                        1.5
+                    ]
+                },
+                "east": {
+                    "texture": "#flower",
+                    "uv": [
+                        0,
+                        0,
+                        1.5,
+                        1.5
+                    ]
+                },
+                "west": {
+                    "texture": "#flower",
+                    "uv": [
+                        0,
+                        0,
+                        1.5,
+                        1.5
+                    ]
+                },
+                "up": {
+                    "texture": "#flower",
+                    "uv": [
+                        0,
+                        0,
+                        1.5,
+                        1.5
+                    ]
+                }
+            }
+        },
+        {
+            "name": "flower3",
+            "from": [
+                11,
+                9.5,
+                2
+            ],
+            "to": [
+                12.5,
+                11,
+                3.5
+            ],
+            "faces": {
+                "north": {
+                    "texture": "#flower",
+                    "uv": [
+                        0,
+                        0,
+                        1.5,
+                        1.5
+                    ]
+                },
+                "east": {
+                    "texture": "#flower",
+                    "uv": [
+                        0,
+                        0,
+                        1.5,
+                        1.5
+                    ]
+                },
+                "west": {
+                    "texture": "#flower",
+                    "uv": [
+                        0,
+                        0,
+                        1.5,
+                        1.5
+                    ]
+                },
+                "up": {
+                    "texture": "#flower",
+                    "uv": [
+                        0,
+                        0,
+                        1.5,
+                        1.5
+                    ]
+                }
+            }
+        }
+    ]
+}

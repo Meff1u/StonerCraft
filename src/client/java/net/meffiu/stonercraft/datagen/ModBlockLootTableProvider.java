@@ -48,6 +48,7 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
         dropSelf(ModBlocks.LED_GROW_PANEL);
         dropSelf(ModBlocks.CHARGER);
         dropSelf(ModBlocks.ELECTRIC_DRYER);
+        dropSelf(ModBlocks.CLIMATE_CABINET);
         // Only the lower half, so the box drops once
         add(ModBlocks.GROWBOX, createSinglePropConditionTable(ModBlocks.GROWBOX, GrowboxBlock.HALF, DoubleBlockHalf.LOWER));
     }

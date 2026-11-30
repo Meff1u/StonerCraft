@@ -4,7 +4,7 @@ import net.meffiu.stonercraft.block.BongBlock;
 import net.meffiu.stonercraft.block.ChargerBlock;
 import net.meffiu.stonercraft.block.CuringJarBlock;
 import net.meffiu.stonercraft.block.AbstractDryingBlock;
-import net.meffiu.stonercraft.block.ElectricDryerBlock;
+import net.meffiu.stonercraft.block.AbstractElectricDryingBlock;
 import net.meffiu.stonercraft.block.GrowLampBlock;
 import net.meffiu.stonercraft.block.GrowPotBlock;
 import net.meffiu.stonercraft.block.GrowboxBlock;
@@ -30,7 +30,7 @@ public class StonerCraftJadeClientPlugin implements IWailaPlugin {
         registration.registerBlockComponent(PowerComponentProvider.INSTANCE, GrowLampBlock.class);
         registration.registerBlockComponent(PowerComponentProvider.INSTANCE, LedGrowPanelBlock.class);
         registration.registerBlockComponent(PowerComponentProvider.INSTANCE, ChargerBlock.class);
-        registration.registerBlockComponent(PowerComponentProvider.INSTANCE, ElectricDryerBlock.class);
+        registration.registerBlockComponent(PowerComponentProvider.INSTANCE, AbstractElectricDryingBlock.class);
         registration.registerBlockComponent(ChargerComponentProvider.INSTANCE, ChargerBlock.class);
         registration.registerBlockComponent(GrowboxComponentProvider.INSTANCE, GrowboxBlock.class);
         registration.registerBlockComponent(PowerComponentProvider.INSTANCE, GrowboxBlock.class);

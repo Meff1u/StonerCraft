@@ -3,7 +3,7 @@ package net.meffiu.stonercraft.compat.jade;
 import java.util.ArrayList;
 import java.util.List;
 import net.meffiu.stonercraft.block.entity.AbstractDryingBlockEntity;
-import net.meffiu.stonercraft.block.entity.ElectricDryerBlockEntity;
+import net.meffiu.stonercraft.block.entity.ClimateCabinetBlockEntity;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -17,7 +17,7 @@ public enum DryingDataProvider implements StreamServerDataProvider<BlockAccessor
     INSTANCE;
 
     private static final StreamCodec<RegistryFriendlyByteBuf, Data> STREAM_CODEC = StreamCodec.composite(
-            ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list(ElectricDryerBlockEntity.SLOTS)), Data::progress,
+            ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list(ClimateCabinetBlockEntity.SLOTS)), Data::progress,
             ByteBufCodecs.BOOL, Data::paused,
             Data::new);
 

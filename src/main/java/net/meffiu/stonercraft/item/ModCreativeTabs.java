@@ -39,6 +39,7 @@ public class ModCreativeTabs {
                 output.accept(ModBlocks.DRYING_RACK);
                 output.accept(ModBlocks.ELECTRIC_DRYER);
                 output.accept(ModBlocks.CURING_JAR);
+                output.accept(ModBlocks.CLIMATE_CABINET);
                 output.accept(ModItems.ROLLING_PAPER);
                 output.accept(ModItems.JOINT);
                 output.accept(ModItems.LIT_JOINT);

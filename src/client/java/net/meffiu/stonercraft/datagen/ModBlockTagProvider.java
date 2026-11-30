@@ -33,5 +33,6 @@ public class ModBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
         builder(BlockTags.MINEABLE_WITH_PICKAXE).add(BuiltInRegistries.BLOCK.getResourceKey(ModBlocks.ELECTRIC_DRYER).orElseThrow());
         builder(BlockTags.MINEABLE_WITH_PICKAXE).add(BuiltInRegistries.BLOCK.getResourceKey(ModBlocks.GROWBOX).orElseThrow());
         builder(BlockTags.MINEABLE_WITH_AXE).add(BuiltInRegistries.BLOCK.getResourceKey(ModBlocks.DRYING_RACK).orElseThrow());
+        builder(BlockTags.MINEABLE_WITH_AXE).add(BuiltInRegistries.BLOCK.getResourceKey(ModBlocks.CLIMATE_CABINET).orElseThrow());
     }
 }

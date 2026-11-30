@@ -5,6 +5,7 @@ import java.util.concurrent.CompletableFuture;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 import net.meffiu.stonercraft.block.BongBlock;
+import net.meffiu.stonercraft.block.ClimateCabinetBlock;
 import net.meffiu.stonercraft.block.CuringJarBlock;
 import net.meffiu.stonercraft.block.DryingRackBlock;
 import net.meffiu.stonercraft.block.ElectricDryerBlock;
@@ -77,6 +78,7 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         translations.add(ModBlocks.GROW_LAMP_REACH_KEY, "Covers %s×%s, up to %s blocks above a plant's base");
         translations.add(ModBlocks.POWER_TOOLTIP_KEY, "Powered by redstone or %s E/t");
         translations.add(ModBlocks.ELECTRIC_DRYER, "Electric Dryer");
+        translations.add(ModBlocks.CLIMATE_CABINET, "Climate Cabinet");
         translations.add(ModBlocks.GROWBOX, "Growbox");
         translations.add(ModBlocks.GROWBOX_TOOLTIP_KEY, "Always Premium, +%s flower per harvest");
         translations.add(GrowboxBlock.PROGRESS_KEY, "Growth: %s%%");
@@ -89,6 +91,8 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         translations.add(GrowboxComponentProvider.SEEDS_KEY, "Seeds: %s");
         translations.add(GrowboxComponentProvider.FERTILIZER_STOCK_KEY, "Fertilizer in stock: %s, %s");
         translations.add(GrowboxComponentProvider.OUTPUT_KEY, "Harvest inside: %s");
+        translations.add(ClimateCabinetBlock.PROGRESS_KEY, "Curing: %s%% (sneak to take it out early)");
+        translations.add(ClimateCabinetBlock.PAUSED_KEY, "Curing paused, no power: %s%% (sneak to take it out early)");
         translations.add(ElectricDryerBlock.PROGRESS_KEY, "Drying: %s%% (sneak to take it out early)");
         translations.add(ElectricDryerBlock.PAUSED_KEY, "Drying paused, no power: %s%% (sneak to take it out early)");
         translations.add(ModBlocks.GROW_POT, "Grow Pot");
@@ -170,6 +174,9 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         translations.add(HempPlantComponentProvider.NEEDS_POT_KEY, "Premium needs a grow pot");
         translations.add(HempPlantComponentProvider.POT_CHECK_KEY, "Grow pot: %s (needed for Premium)");
         translations.add(HempPlantComponentProvider.FERTILIZER_KEY, "Fertilizer: %s, %s");
+        translations.add(DryingComponentProvider.CURING_KEY, "Curing: %s");
+        translations.add(DryingComponentProvider.CURED_KEY, "Cured");
+        translations.add(DryingComponentProvider.CURING_NO_POWER_KEY, "Curing paused: no power");
         translations.add(DryingComponentProvider.DRYING_KEY, "Drying: %s");
         translations.add(DryingComponentProvider.DRIED_KEY, "Dried");
         translations.add(DryingComponentProvider.RAIN_KEY, "Drying paused: rain or snow");

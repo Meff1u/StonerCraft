@@ -5,7 +5,7 @@ import net.meffiu.stonercraft.block.GrowboxBlock;
 import net.meffiu.stonercraft.block.HempPlantBlock;
 import net.meffiu.stonercraft.block.entity.ChargerBlockEntity;
 import net.meffiu.stonercraft.block.entity.AbstractDryingBlockEntity;
-import net.meffiu.stonercraft.block.entity.ElectricDryerBlockEntity;
+import net.meffiu.stonercraft.block.entity.AbstractElectricDryingBlockEntity;
 import net.meffiu.stonercraft.block.entity.GrowLampBlockEntity;
 import net.minecraft.resources.Identifier;
 import snownee.jade.api.IWailaCommonRegistration;
@@ -34,7 +34,7 @@ public class StonerCraftJadePlugin implements IWailaPlugin {
         registration.registerBlockDataProvider(DryingDataProvider.INSTANCE, AbstractDryingBlockEntity.class);
         registration.registerBlockDataProvider(PowerDataProvider.INSTANCE, GrowLampBlockEntity.class);
         registration.registerBlockDataProvider(PowerDataProvider.INSTANCE, ChargerBlockEntity.class);
-        registration.registerBlockDataProvider(PowerDataProvider.INSTANCE, ElectricDryerBlockEntity.class);
+        registration.registerBlockDataProvider(PowerDataProvider.INSTANCE, AbstractElectricDryingBlockEntity.class);
         // By block as well, so both halves of the box get data
         registration.registerBlockDataProvider(PowerDataProvider.INSTANCE, GrowboxBlock.class);
         registration.registerBlockDataProvider(GrowboxDataProvider.INSTANCE, GrowboxBlock.class);

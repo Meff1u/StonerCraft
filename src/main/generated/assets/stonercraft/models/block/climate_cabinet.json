@@ -1,0 +1,11 @@
+{
+  "parent": "stonercraft:block/template_climate_cabinet",
+  "textures": {
+    "front": "stonercraft:block/climate_cabinet_front",
+    "glass": "stonercraft:block/climate_cabinet_glass",
+    "inside": "stonercraft:block/climate_cabinet_inside",
+    "side": "stonercraft:block/climate_cabinet_side",
+    "top": "stonercraft:block/climate_cabinet_top",
+    "tray": "stonercraft:block/climate_cabinet_shelf"
+  }
+}
