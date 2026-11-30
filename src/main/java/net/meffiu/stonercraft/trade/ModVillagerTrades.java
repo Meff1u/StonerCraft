@@ -21,6 +21,7 @@ import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.trading.TradeCost;
@@ -32,23 +33,43 @@ import net.minecraft.world.level.storage.loot.predicates.LocationCheck;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 /**
+ * Farmers can sell fertilizers: the offers join the vanilla level pools through tags (see
+ * ModTradeTagProvider), so a farmer may or may not roll them.
+ * <p>
  * The wandering trader always brings seeds of one strain from far away: one extra offer,
  * picked among the strains that do not grow wild where the trader stands.
  */
 public class ModVillagerTrades {
+    public static final ResourceKey<VillagerTrade> FARMER_GROW_FERTILIZER =
+            tradeKey("farmer/emerald_grow_fertilizer");
+    public static final ResourceKey<VillagerTrade> FARMER_BLOOM_FERTILIZER =
+            tradeKey("farmer/emerald_bloom_fertilizer");
+
     public static final ResourceKey<TradeSet> HEMP_SEEDS_SET =
             ResourceKey.create(Registries.TRADE_SET, StonerCraft.id("wandering_trader/hemp_seeds"));
     private static final Map<HempStrain, ResourceKey<VillagerTrade>> HEMP_SEEDS_TRADES = Stream.of(HempStrain.values())
-            .collect(Collectors.toMap(Function.identity(), strain -> ResourceKey.create(
-                    Registries.VILLAGER_TRADE,
-                    StonerCraft.id("wandering_trader/emerald_hemp_seeds_" + strain.getSerializedName()))));
+            .collect(Collectors.toMap(Function.identity(),
+                    strain -> tradeKey("wandering_trader/emerald_hemp_seeds_" + strain.getSerializedName())));
 
     private static final int EMERALD_PRICE = 5;
     private static final int MAX_USES = 3;
     private static final int TRADER_XP = 1;
     private static final float REPUTATION_DISCOUNT = 0.05f;
 
+    // A convenience, not a bargain: crafting stays the cheap way. XP matches vanilla offers of the level
+    private static final int FERTILIZER_COUNT = 3;
+    private static final int FERTILIZER_MAX_USES = 12;
+    private static final int GROW_FERTILIZER_PRICE = 2;
+    private static final int GROW_FERTILIZER_XP = 5;
+    private static final int BLOOM_FERTILIZER_PRICE = 3;
+    private static final int BLOOM_FERTILIZER_XP = 10;
+
     public static void bootstrapTrades(BootstrapContext<VillagerTrade> context) {
+        registerFertilizer(context, FARMER_GROW_FERTILIZER, ModItems.GROW_FERTILIZER,
+                GROW_FERTILIZER_PRICE, GROW_FERTILIZER_XP);
+        registerFertilizer(context, FARMER_BLOOM_FERTILIZER, ModItems.BLOOM_FERTILIZER,
+                BLOOM_FERTILIZER_PRICE, BLOOM_FERTILIZER_XP);
+
         HolderGetter<Biome> biomes = context.lookup(Registries.BIOME);
 
         for (HempStrain strain : HempStrain.values()) {
@@ -64,6 +85,18 @@ public class ModVillagerTrades {
                             LocationPredicate.Builder.location().setBiomes(HolderSet.direct(homeBiomes)))).build()))
                     .build());
         }
+    }
+
+    private static void registerFertilizer(BootstrapContext<VillagerTrade> context, ResourceKey<VillagerTrade> key,
+            Item fertilizer, int price, int xp) {
+        context.register(key, VillagerTrade
+                .builder(new TradeCost(Items.EMERALD, price), new ItemStackTemplate(fertilizer, FERTILIZER_COUNT),
+                        FERTILIZER_MAX_USES, xp, REPUTATION_DISCOUNT)
+                .build());
+    }
+
+    private static ResourceKey<VillagerTrade> tradeKey(String path) {
+        return ResourceKey.create(Registries.VILLAGER_TRADE, StonerCraft.id(path));
     }
 
     public static void bootstrapTradeSets(BootstrapContext<TradeSet> context) {

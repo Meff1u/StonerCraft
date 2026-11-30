@@ -4,6 +4,9 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 
 ## [Unreleased]
 
+### Added
+- Farmer villagers can sell grow fertilizer (apprentice) and bloom fertilizer (journeyman).
+
 ### Fixed
 - Hemp plants on farmland no longer float one pixel above the ground.
 
