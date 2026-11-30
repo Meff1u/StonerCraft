@@ -54,6 +54,7 @@ dependencies {
     localRuntime "maven.modrinth:jei:${project.jei_version}"
     localRuntime "maven.modrinth:mezzconfig:${project.mezzconfig_version}"
     localRuntime "maven.modrinth:techreborn:${project.techreborn_version}"
+    localRuntime "maven.modrinth:pipster:${project.pipster_version}"
 }
 
 processResources {
