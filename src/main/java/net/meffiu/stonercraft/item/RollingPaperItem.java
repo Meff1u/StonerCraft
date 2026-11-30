@@ -25,7 +25,7 @@ public class RollingPaperItem extends Item {
     public static final String TOOLTIP_KEY = "tooltip.stonercraft.rolling_paper";
     public static final String NEEDS_DRYING_KEY = "message.stonercraft.flower_needs_drying";
 
-    private static final int ROLL_TICKS = 30;
+    public static final int ROLL_TICKS = 30;
     private static final int RUSTLE_INTERVAL = 8;
 
     public RollingPaperItem(Properties properties) {

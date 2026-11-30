@@ -37,11 +37,16 @@ public class HempHarvestFunction extends LootItemConditionalFunction {
                     .and(Part.CODEC.fieldOf("part").forGetter(function -> function.part))
                     .apply(i, HempHarvestFunction::new));
 
+    // Base drop of a ripe plant, before the bonuses this function adds
+    public static final int FLOWERS_MIN = 2;
+    public static final int FLOWERS_MAX = 4;
+    public static final int RIPE_SEEDS_MIN = 1;
+    public static final int RIPE_SEEDS_MAX = 2;
     public static final int POLLINATED_SEEDS_MIN = 3;
     public static final int POLLINATED_SEEDS_MAX = 5;
     public static final int POLLINATED_FLOWER_PENALTY = 1;
     // Penalties never take a ripe harvest down to nothing
-    private static final int MIN_RIPE_FLOWERS = 1;
+    public static final int MIN_RIPE_FLOWERS = 1;
 
     private final Part part;
 

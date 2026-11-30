@@ -29,9 +29,6 @@ import net.minecraft.world.level.storage.loot.predicates.MatchBlock;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
-    private static final int FLOWERS_MIN = 2;
-    private static final int FLOWERS_MAX = 4;
-
     public ModBlockLootTableProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
         super(output, registries);
     }
@@ -81,13 +78,13 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
         LootPool.Builder flowers = LootPool.lootPool()
                 .when(isLower)
                 .when(isRipe)
-                .add(countedItem(ModItems.HEMP_FLOWER, FLOWERS_MIN, FLOWERS_MAX)
+                .add(countedItem(ModItems.HEMP_FLOWER, HempHarvestFunction.FLOWERS_MIN, HempHarvestFunction.FLOWERS_MAX)
                         .apply(HempHarvestFunction.harvest(HempHarvestFunction.Part.FLOWERS)));
 
         LootTable.Builder table = LootTable.lootTable()
                 .withPool(LootPool.lootPool()
                         .when(isLower)
-                        .add(countedItem(ModItems.HEMP_SEEDS, 1, 2).when(isRipe)
+                        .add(countedItem(ModItems.HEMP_SEEDS, HempHarvestFunction.RIPE_SEEDS_MIN, HempHarvestFunction.RIPE_SEEDS_MAX).when(isRipe)
                                 .otherwise(LootItem.lootTableItem(ModItems.HEMP_SEEDS)))
                         .apply(HempHarvestFunction.harvest(HempHarvestFunction.Part.SEEDS)))
                 .withPool(flowers);

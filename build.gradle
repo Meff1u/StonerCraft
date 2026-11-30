@@ -46,8 +46,9 @@ dependencies {
     implementation "teamreborn:energy:${project.tr_energy_version}"
     include "teamreborn:energy:${project.tr_energy_version}"
 
-    // Optional integration: compiled against, loaded only when the player has Jade installed
+    // Optional integrations: compiled against, loaded only when the player has Jade or JEI installed
     compileOnly "maven.modrinth:jade:${project.jade_version}"
+    compileOnly "maven.modrinth:jei:${project.jei_version}"
 
     // Testing aids only, not dependencies of the mod
     localRuntime "maven.modrinth:jade:${project.jade_version}"

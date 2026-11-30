@@ -28,6 +28,9 @@
         "jade": [
             "net.meffiu.stonercraft.compat.jade.StonerCraftJadePlugin",
             "net.meffiu.stonercraft.client.compat.jade.StonerCraftJadeClientPlugin"
+        ],
+        "jei_mod_plugin": [
+            "net.meffiu.stonercraft.client.compat.jei.StonerCraftJeiPlugin"
         ]
     },
     "mixins": [
