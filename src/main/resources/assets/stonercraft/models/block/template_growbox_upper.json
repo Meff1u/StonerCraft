@@ -1,0 +1,64 @@
+{
+    "parent": "minecraft:block/block",
+    "textures": {
+        "particle": "#hood"
+    },
+    "elements": [
+        {
+            "name": "glass",
+            "from": [0, 0, 0],
+            "to": [16, 14, 16],
+            "faces": {
+                "north": {"uv": [0, 0, 16, 14], "texture": "#glass", "cullface": "north"},
+                "south": {"uv": [0, 0, 16, 14], "texture": "#glass", "cullface": "south"},
+                "east": {"uv": [0, 0, 16, 14], "texture": "#glass", "cullface": "east"},
+                "west": {"uv": [0, 0, 16, 14], "texture": "#glass", "cullface": "west"}
+            }
+        },
+        {
+            "name": "hood",
+            "from": [0, 14, 0],
+            "to": [16, 16, 16],
+            "faces": {
+                "north": {"uv": [0, 0, 16, 2], "texture": "#hood", "cullface": "north"},
+                "south": {"uv": [0, 0, 16, 2], "texture": "#hood", "cullface": "south"},
+                "east": {"uv": [0, 0, 16, 2], "texture": "#hood", "cullface": "east"},
+                "west": {"uv": [0, 0, 16, 2], "texture": "#hood", "cullface": "west"},
+                "up": {"uv": [0, 0, 16, 16], "texture": "#top", "cullface": "up"},
+                "down": {"uv": [0, 0, 16, 16], "texture": "#lamp"}
+            }
+        },
+        {
+            "name": "inner_north",
+            "from": [0, 0, 0.01],
+            "to": [16, 14, 0.01],
+            "faces": {
+                "south": {"uv": [0, 0, 16, 14], "texture": "#glass"}
+            }
+        },
+        {
+            "name": "inner_south",
+            "from": [0, 0, 15.99],
+            "to": [16, 14, 15.99],
+            "faces": {
+                "north": {"uv": [0, 0, 16, 14], "texture": "#glass"}
+            }
+        },
+        {
+            "name": "inner_west",
+            "from": [0.01, 0, 0],
+            "to": [0.01, 14, 16],
+            "faces": {
+                "east": {"uv": [0, 0, 16, 14], "texture": "#glass"}
+            }
+        },
+        {
+            "name": "inner_east",
+            "from": [15.99, 0, 0],
+            "to": [15.99, 14, 16],
+            "faces": {
+                "west": {"uv": [0, 0, 16, 14], "texture": "#glass"}
+            }
+        }
+    ]
+}

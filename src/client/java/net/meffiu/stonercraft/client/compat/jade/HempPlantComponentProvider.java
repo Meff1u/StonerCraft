@@ -96,7 +96,7 @@ public enum HempPlantComponentProvider implements IBlockComponentProvider {
             plant.pause().ifPresent(pause -> tooltip.add(theme.warning(Component.translatable(pause.translationKey()))));
             tooltip.add(Component.translatable(FERTILIZER_KEY,
                     fertilizerMark(Fertilizer.GROWTH, plant.fedGrowth()), fertilizerMark(Fertilizer.BLOOM, plant.fedBloom())));
-            appendPollination(tooltip, stage, strain, plant);
+            appendPollination(tooltip, stage, strain, plant.pollen(), plant.pollenTaken());
             if (accessor.showDetails()) {
                 appendCare(tooltip, plant, potted);
             }
@@ -104,20 +104,20 @@ public enum HempPlantComponentProvider implements IBlockComponentProvider {
     }
 
     // What the seeds of a pollinated plant will be, and how much pollen a brush can still take
-    private static void appendPollination(ITooltip tooltip, HempGrowthStage stage, HempStrain mother, HempPlantDataProvider.Data plant) {
+    static void appendPollination(ITooltip tooltip, HempGrowthStage stage, HempStrain mother, Optional<HempStrain> pollen, int pollenTaken) {
         IThemeHelper theme = IThemeHelper.get();
-        plant.pollen().ifPresent(pollen -> {
-            tooltip.add(Component.translatable(POLLINATED_KEY, pollen.displayName()));
-            tooltip.add(Component.translatable(SEEDS_KEY, HempStrain.geneticsName(mother, pollen)));
+        pollen.ifPresent(strain -> {
+            tooltip.add(Component.translatable(POLLINATED_KEY, strain.displayName()));
+            tooltip.add(Component.translatable(SEEDS_KEY, HempStrain.geneticsName(mother, strain)));
         });
         if (stage.isBlooming()) {
-            int left = Math.max(0, HempPollen.POLLEN_PER_PLANT - plant.pollenTaken());
+            int left = Math.max(0, HempPollen.POLLEN_PER_PLANT - pollenTaken);
             Component count = Component.literal(left + "/" + HempPollen.POLLEN_PER_PLANT);
             tooltip.add(Component.translatable(POLLEN_LEFT_KEY, left > 0 ? theme.info(count) : theme.warning(count)));
         }
     }
 
-    private static Component fertilizerMark(Fertilizer fertilizer, boolean fed) {
+    static Component fertilizerMark(Fertilizer fertilizer, boolean fed) {
         IThemeHelper theme = IThemeHelper.get();
         Component mark = Component.translatable(fertilizer.translationKey()).append(fed ? FED_MARK : NOT_FED_MARK);
         return fed ? theme.success(mark) : theme.info(mark);

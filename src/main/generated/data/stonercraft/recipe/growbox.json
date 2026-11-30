@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "G": "minecraft:glass",
+    "I": "minecraft:iron_ingot",
+    "L": "stonercraft:led_grow_panel",
+    "P": "stonercraft:grow_pot",
+    "R": "minecraft:redstone"
+  },
+  "pattern": [
+    "ILI",
+    "GPG",
+    "IRI"
+  ],
+  "result": {
+    "id": "stonercraft:growbox"
+  }
+}

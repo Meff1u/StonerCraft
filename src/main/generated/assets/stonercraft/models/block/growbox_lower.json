@@ -1,0 +1,9 @@
+{
+  "parent": "stonercraft:block/template_growbox_lower",
+  "textures": {
+    "front": "stonercraft:block/growbox_front",
+    "glass": "stonercraft:block/growbox_glass",
+    "side": "stonercraft:block/growbox_side",
+    "soil": "stonercraft:block/growbox_soil"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "stonercraft:growbox",
+            "state": {
+              "half": "lower"
+            }
+          },
+          "name": "stonercraft:growbox"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

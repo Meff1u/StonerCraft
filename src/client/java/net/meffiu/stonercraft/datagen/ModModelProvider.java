@@ -17,6 +17,7 @@ import net.meffiu.stonercraft.block.ElectricLight;
 import net.meffiu.stonercraft.block.ElectricDryerBlock;
 import net.meffiu.stonercraft.block.GrowLampBlock;
 import net.meffiu.stonercraft.block.GrowPotBlock;
+import net.meffiu.stonercraft.block.GrowboxBlock;
 import net.meffiu.stonercraft.block.HempGrowthStage;
 import net.meffiu.stonercraft.block.HempPlantBlock;
 import net.meffiu.stonercraft.block.ModBlocks;
@@ -110,6 +111,13 @@ public class ModModelProvider extends FabricModelProvider {
             Optional.of(StonerCraft.id("block/template_electric_dryer")), Optional.empty(), FRONT, SIDE, TOP, INSIDE, GLASS, TRAY);
     private static final ModelTemplate ELECTRIC_DRYER_LED_TEMPLATE = new ModelTemplate(
             Optional.of(StonerCraft.id("block/template_electric_dryer_led")), Optional.empty(), LED);
+    private static final TextureSlot SOIL = TextureSlot.create("soil");
+    private static final TextureSlot HOOD = TextureSlot.create("hood");
+    private static final TextureSlot LAMP = TextureSlot.create("lamp");
+    private static final ModelTemplate GROWBOX_LOWER_TEMPLATE = new ModelTemplate(
+            Optional.of(StonerCraft.id("block/template_growbox_lower")), Optional.empty(), FRONT, SIDE, SOIL, GLASS);
+    private static final ModelTemplate GROWBOX_UPPER_TEMPLATE = new ModelTemplate(
+            Optional.of(StonerCraft.id("block/template_growbox_upper")), Optional.empty(), GLASS, HOOD, TOP, LAMP);
     // EnumMaps keep the generated blockstate in a stable order
     private static final Map<Direction, VariantMutator> HORIZONTAL_ROTATION = new EnumMap<>(Map.of(
             Direction.NORTH, BlockModelGenerators.NOP,
@@ -133,6 +141,7 @@ public class ModModelProvider extends FabricModelProvider {
         createElectricDryer(blockModels);
         ModBlocks.GROW_LAMPS.forEach(lamp -> createGrowLamp(blockModels, lamp));
         createLedGrowPanel(blockModels);
+        createGrowbox(blockModels);
     }
 
     @Override
@@ -425,6 +434,40 @@ public class ModModelProvider extends FabricModelProvider {
         return new TextureMapping()
                 .put(CASING, TextureMapping.getBlockTexture(block, "_casing"))
                 .put(DIODES, TextureMapping.getBlockTexture(block, diodes));
+    }
+
+    // Each half has an unpowered and a powered model (green LED below, bright lamp above); the item is a flat sprite
+    private static void createGrowbox(BlockModelGenerators blockModels) {
+        Block block = ModBlocks.GROWBOX;
+        Identifier lower = growboxLower(blockModels, block, "_lower", "_front");
+        Identifier lowerOn = growboxLower(blockModels, block, "_lower_on", "_front_on");
+        Identifier upper = growboxUpper(blockModels, block, "_upper", "_lamp");
+        Identifier upperOn = growboxUpper(blockModels, block, "_upper_on", "_lamp_on");
+
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block).with(
+                PropertyDispatch.initial(GrowboxBlock.FACING, GrowboxBlock.HALF, GrowboxBlock.LIT).generate(
+                        (Direction facing, DoubleBlockHalf half, Boolean lit) -> BlockModelGenerators.plainVariant(
+                                half == DoubleBlockHalf.LOWER ? (lit ? lowerOn : lower) : (lit ? upperOn : upper))
+                                .with(HORIZONTAL_ROTATION.get(facing)))));
+        blockModels.registerSimpleFlatItemModel(block.asItem());
+    }
+
+    private static Identifier growboxLower(BlockModelGenerators blockModels, Block block, String suffix, String front) {
+        TextureMapping textures = new TextureMapping()
+                .put(FRONT, TextureMapping.getBlockTexture(block, front))
+                .put(SIDE, TextureMapping.getBlockTexture(block, "_side"))
+                .put(SOIL, TextureMapping.getBlockTexture(block, "_soil"))
+                .put(GLASS, TextureMapping.getBlockTexture(block, "_glass"));
+        return GROWBOX_LOWER_TEMPLATE.createWithSuffix(block, suffix, textures, blockModels.modelOutput);
+    }
+
+    private static Identifier growboxUpper(BlockModelGenerators blockModels, Block block, String suffix, String lamp) {
+        TextureMapping textures = new TextureMapping()
+                .put(GLASS, TextureMapping.getBlockTexture(block, "_glass"))
+                .put(HOOD, TextureMapping.getBlockTexture(block, "_hood"))
+                .put(TOP, TextureMapping.getBlockTexture(block, "_top"))
+                .put(LAMP, TextureMapping.getBlockTexture(block, lamp));
+        return GROWBOX_UPPER_TEMPLATE.createWithSuffix(block, suffix, textures, blockModels.modelOutput);
     }
 
     private static MultiVariant createCross(BlockModelGenerators blockModels, Block block, String suffix) {

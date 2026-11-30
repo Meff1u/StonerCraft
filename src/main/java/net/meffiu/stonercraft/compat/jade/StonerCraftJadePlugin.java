@@ -1,6 +1,7 @@
 package net.meffiu.stonercraft.compat.jade;
 
 import net.meffiu.stonercraft.StonerCraft;
+import net.meffiu.stonercraft.block.GrowboxBlock;
 import net.meffiu.stonercraft.block.HempPlantBlock;
 import net.meffiu.stonercraft.block.entity.ChargerBlockEntity;
 import net.meffiu.stonercraft.block.entity.AbstractDryingBlockEntity;
@@ -19,6 +20,7 @@ public class StonerCraftJadePlugin implements IWailaPlugin {
     public static final Identifier WILD_HEMP = StonerCraft.id("wild_hemp");
     public static final Identifier DRYING = StonerCraft.id("drying");
     public static final Identifier POWER = StonerCraft.id("power");
+    public static final Identifier GROWBOX = StonerCraft.id("growbox");
     // Client only: these block entities already sync what their tooltips need
     public static final Identifier BONG = StonerCraft.id("bong");
     public static final Identifier CURING_JAR = StonerCraft.id("curing_jar");
@@ -33,5 +35,8 @@ public class StonerCraftJadePlugin implements IWailaPlugin {
         registration.registerBlockDataProvider(PowerDataProvider.INSTANCE, GrowLampBlockEntity.class);
         registration.registerBlockDataProvider(PowerDataProvider.INSTANCE, ChargerBlockEntity.class);
         registration.registerBlockDataProvider(PowerDataProvider.INSTANCE, ElectricDryerBlockEntity.class);
+        // By block as well, so both halves of the box get data
+        registration.registerBlockDataProvider(PowerDataProvider.INSTANCE, GrowboxBlock.class);
+        registration.registerBlockDataProvider(GrowboxDataProvider.INSTANCE, GrowboxBlock.class);
     }
 }

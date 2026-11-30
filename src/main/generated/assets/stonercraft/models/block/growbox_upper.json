@@ -1,0 +1,9 @@
+{
+  "parent": "stonercraft:block/template_growbox_upper",
+  "textures": {
+    "glass": "stonercraft:block/growbox_glass",
+    "hood": "stonercraft:block/growbox_hood",
+    "lamp": "stonercraft:block/growbox_lamp",
+    "top": "stonercraft:block/growbox_top"
+  }
+}

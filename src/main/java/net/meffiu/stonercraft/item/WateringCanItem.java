@@ -2,6 +2,9 @@ package net.meffiu.stonercraft.item;
 
 import java.util.function.Consumer;
 import net.meffiu.stonercraft.block.GrowPotBlock;
+import net.meffiu.stonercraft.block.GrowboxBlock;
+import net.meffiu.stonercraft.block.entity.GrowboxBlockEntity;
+import net.meffiu.stonercraft.block.entity.ModBlockEntities;
 import net.meffiu.stonercraft.block.HempPlantBlock;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -30,7 +33,7 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * Filled from any water source. Each use pours one charge: one water level into a grow pot, or full
- * moisture onto 3x3 farmland. Clicking a plant waters what it stands on.
+ * moisture onto 3x3 farmland, or one level into a growbox tank. Clicking a plant waters what it stands on.
  */
 public class WateringCanItem extends Item {
     public static final int CAPACITY = 16;
@@ -66,6 +69,11 @@ public class WateringCanItem extends Item {
         if (player != null && water(context.getItemInHand()) < CAPACITY && aimedWater(level, player) != null) {
             return InteractionResult.PASS;
         }
+        ItemStack can = context.getItemInHand();
+        BlockState clicked = level.getBlockState(context.getClickedPos());
+        if (clicked.getBlock() instanceof GrowboxBlock) {
+            return waterGrowbox(level, GrowboxBlock.lowerPos(context.getClickedPos(), clicked), player, can);
+        }
         BlockPos soilPos = soilPos(level, context.getClickedPos());
         BlockState soil = level.getBlockState(soilPos);
         boolean pot = soil.getBlock() instanceof GrowPotBlock;
@@ -76,7 +84,6 @@ public class WateringCanItem extends Item {
         if (pot ? soil.getValue(GrowPotBlock.WATER) == GrowPotBlock.MAX_WATER : !hasDryFarmland(level, soilPos)) {
             return InteractionResult.CONSUME;
         }
-        ItemStack can = context.getItemInHand();
         if (water(can) == 0) {
             if (!level.isClientSide() && player != null) {
                 player.sendOverlayMessage(Component.translatable(EMPTY_KEY));
@@ -95,6 +102,28 @@ public class WateringCanItem extends Item {
             }
             serverLevel.playSound(null, soilPos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.3f, 1.4f);
             serverLevel.gameEvent(player, GameEvent.BLOCK_CHANGE, soilPos);
+        }
+        return InteractionResult.SUCCESS;
+    }
+
+    // One charge is one level of the growbox tank
+    private static InteractionResult waterGrowbox(Level level, BlockPos lowerPos, @Nullable Player player, ItemStack can) {
+        GrowboxBlockEntity growbox = ModBlockEntities.GROWBOX.getBlockEntity(level, lowerPos);
+        if (growbox == null) {
+            return InteractionResult.PASS;
+        }
+        if (water(can) == 0) {
+            if (!level.isClientSide() && player != null) {
+                player.sendOverlayMessage(Component.translatable(EMPTY_KEY));
+            }
+            return InteractionResult.CONSUME;
+        }
+        if (level instanceof ServerLevel serverLevel && growbox.addWater(1)) {
+            if (player == null || !player.hasInfiniteMaterials()) {
+                can.set(ModDataComponents.WATERING_CAN_WATER, water(can) - 1);
+            }
+            serverLevel.playSound(null, lowerPos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.3f, 1.4f);
+            serverLevel.gameEvent(player, GameEvent.BLOCK_CHANGE, lowerPos);
         }
         return InteractionResult.SUCCESS;
     }

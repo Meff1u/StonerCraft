@@ -6,6 +6,7 @@ import java.util.function.UnaryOperator;
 
 import net.meffiu.stonercraft.StonerCraft;
 import net.meffiu.stonercraft.block.entity.ElectricDryerBlockEntity;
+import net.meffiu.stonercraft.block.entity.GrowboxBlockEntity;
 import net.meffiu.stonercraft.item.HempStrain;
 import net.meffiu.stonercraft.item.ModDataComponents;
 import net.minecraft.ChatFormatting;
@@ -24,6 +25,7 @@ import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 
@@ -150,6 +152,24 @@ public class ModBlocks {
                             GROW_LAMP_REACH_KEY, LedGrowPanelBlock.WIDTH, LedGrowPanelBlock.WIDTH, LedGrowPanelBlock.HEIGHT)),
                     tooltipLine(Component.translatable(LED_GROWTH_KEY, HempPlantBlock.LED_SPEED_PERCENT)),
                     tooltipLine(Component.translatable(POWER_TOOLTIP_KEY, LedGrowPanelBlock.ENERGY_PER_TICK))))));
+
+    public static final String GROWBOX_TOOLTIP_KEY = "tooltip.stonercraft.growbox";
+
+    // Not a redstone conductor, like the dryer, so a lever on it does not lock the hopper below
+    public static final Block GROWBOX = registerWithItem(
+            "growbox",
+            GrowboxBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .strength(2.0f)
+                    .sound(SoundType.GLASS)
+                    .noOcclusion()
+                    .isRedstoneConductor((state, level, pos) -> false)
+                    .lightLevel(state -> state.getValue(GrowboxBlock.LIT)
+                            && state.getValue(GrowboxBlock.HALF) == DoubleBlockHalf.UPPER ? GrowboxBlock.LIGHT : 0),
+            item -> item.component(DataComponents.LORE, new ItemLore(List.of(
+                    tooltipLine(Component.translatable(GROWBOX_TOOLTIP_KEY, GrowboxBlockEntity.BONUS_FLOWERS)),
+                    tooltipLine(Component.translatable(POWER_TOOLTIP_KEY, GrowboxBlockEntity.ENERGY_PER_TICK))))));
 
     private static Block registerGrowLamp(String name, GrowLampBlock.Tier tier, MapColor color) {
         // The reach differs between tiers and cannot be seen on the block, so the item says it

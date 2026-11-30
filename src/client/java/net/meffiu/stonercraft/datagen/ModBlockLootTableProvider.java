@@ -5,6 +5,7 @@ import java.util.concurrent.CompletableFuture;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootSubProvider;
 import net.meffiu.stonercraft.block.HempGrowthStage;
+import net.meffiu.stonercraft.block.GrowboxBlock;
 import net.meffiu.stonercraft.block.HempPlantBlock;
 import net.meffiu.stonercraft.block.ModBlocks;
 import net.meffiu.stonercraft.block.WildHempBlock;
@@ -47,6 +48,8 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
         dropSelf(ModBlocks.LED_GROW_PANEL);
         dropSelf(ModBlocks.CHARGER);
         dropSelf(ModBlocks.ELECTRIC_DRYER);
+        // Only the lower half, so the box drops once
+        add(ModBlocks.GROWBOX, createSinglePropConditionTable(ModBlocks.GROWBOX, GrowboxBlock.HALF, DoubleBlockHalf.LOWER));
     }
 
     // Shears keep the plant itself, otherwise it gives 1-2 seeds and maybe a flower; every drop keeps the strain

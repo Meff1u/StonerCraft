@@ -129,6 +129,19 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(ModBlocks.GOLDEN_GROW_LAMP), has(ModBlocks.GOLDEN_GROW_LAMP))
                         .save(output);
 
+                // The top of the ladder: an LED panel over a grow pot, in a glass case on an iron and redstone base
+                shaped(RecipeCategory.REDSTONE, ModBlocks.GROWBOX)
+                        .pattern("ILI")
+                        .pattern("GPG")
+                        .pattern("IRI")
+                        .define('I', Items.IRON_INGOT)
+                        .define('L', ModBlocks.LED_GROW_PANEL)
+                        .define('G', Items.GLASS)
+                        .define('P', ModBlocks.GROW_POT)
+                        .define('R', Items.REDSTONE)
+                        .unlockedBy(getHasName(ModBlocks.LED_GROW_PANEL), has(ModBlocks.LED_GROW_PANEL))
+                        .save(output);
+
                 // A pen with a copper mouthpiece, a glass window over the chamber and a redstone heater
                 shaped(RecipeCategory.TOOLS, ModItems.VAPORIZER)
                         .pattern(" G ")

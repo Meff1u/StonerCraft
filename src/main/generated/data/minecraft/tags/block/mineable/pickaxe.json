@@ -6,6 +6,7 @@
     "stonercraft:led_grow_panel",
     "stonercraft:grow_pot",
     "stonercraft:charger",
-    "stonercraft:electric_dryer"
+    "stonercraft:electric_dryer",
+    "stonercraft:growbox"
   ]
 }

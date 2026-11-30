@@ -1,11 +1,13 @@
 package net.meffiu.stonercraft.compat.jade;
 
+import net.meffiu.stonercraft.block.GrowboxBlock;
 import net.meffiu.stonercraft.power.PowerSource;
 import net.meffiu.stonercraft.power.Powered;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 import snownee.jade.api.BlockAccessor;
 import snownee.jade.api.StreamServerDataProvider;
@@ -22,7 +24,16 @@ public enum PowerDataProvider implements StreamServerDataProvider<BlockAccessor,
 
     @Override
     public @Nullable PowerSource streamData(BlockAccessor accessor) {
-        return accessor.getBlockEntity() instanceof Powered device ? device.power().source() : null;
+        if (accessor.getBlockEntity() instanceof Powered device) {
+            return device.power().source();
+        }
+        // The upper half of a growbox has no block entity of its own
+        BlockState state = accessor.getBlockState();
+        if (state.getBlock() instanceof GrowboxBlock
+                && accessor.getLevel().getBlockEntity(GrowboxBlock.lowerPos(accessor.getPosition(), state)) instanceof Powered device) {
+            return device.power().source();
+        }
+        return null;
     }
 
     @Override
