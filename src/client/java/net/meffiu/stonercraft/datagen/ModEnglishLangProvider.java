@@ -14,6 +14,7 @@ import net.meffiu.stonercraft.block.ModBlocks;
 import net.meffiu.stonercraft.client.compat.jade.BongComponentProvider;
 import net.meffiu.stonercraft.client.compat.jade.CuringJarComponentProvider;
 import net.meffiu.stonercraft.client.compat.jade.DryingRackComponentProvider;
+import net.meffiu.stonercraft.client.compat.jade.GrowPotComponentProvider;
 import net.meffiu.stonercraft.client.compat.jade.HempPlantComponentProvider;
 import net.meffiu.stonercraft.client.compat.jade.WildHempComponentProvider;
 import net.meffiu.stonercraft.effect.ModEffects;
@@ -28,6 +29,7 @@ import net.meffiu.stonercraft.item.ModCreativeTabs;
 import net.meffiu.stonercraft.item.ModItems;
 import net.meffiu.stonercraft.item.PollenItem;
 import net.meffiu.stonercraft.item.RollingPaperItem;
+import net.meffiu.stonercraft.item.WateringCanItem;
 import net.minecraft.core.HolderLookup;
 
 public class ModEnglishLangProvider extends FabricLanguageProvider {
@@ -65,6 +67,12 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         translations.add(ModBlocks.GOLDEN_GROW_LAMP, "Golden Grow Lamp");
         translations.add(ModBlocks.GROW_LAMP_REACH_KEY, "Covers %s×%s, up to %s blocks above a plant's base");
         translations.add(ModBlocks.GROW_LAMP_REDSTONE_KEY, "Needs a redstone signal");
+        translations.add(ModBlocks.GROW_POT, "Grow Pot");
+        translations.add(ModItems.WATERING_CAN, "Watering Can");
+        translations.add(WateringCanItem.WATER_KEY, "Water: %s/%s");
+        translations.add(WateringCanItem.TOOLTIP_KEY, "Fill at a water source, then water pots or farmland");
+        translations.add(WateringCanItem.EMPTY_KEY, "The watering can is empty");
+        translations.add(GrowPotComponentProvider.WATER_KEY, "Water: %s");
         translations.add(ModItems.JOINT, "Joint");
         translations.add(ModItems.LIT_JOINT, "Lit Joint");
         translations.add(JointItem.TOOLTIP_KEY, "Light with flint and steel in the other hand, or from fire");
@@ -137,5 +145,6 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         translations.add("config.jade.plugin_stonercraft.drying_rack", "Drying Rack");
         translations.add("config.jade.plugin_stonercraft.bong", "Bong");
         translations.add("config.jade.plugin_stonercraft.curing_jar", "Curing Jar");
+        translations.add("config.jade.plugin_stonercraft.grow_pot", "Grow Pot");
     }
 }

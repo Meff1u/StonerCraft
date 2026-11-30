@@ -55,6 +55,24 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(ModItems.DRIED_HEMP_FLOWER), has(ModItems.DRIED_HEMP_FLOWER))
                         .save(output);
 
+                // A terracotta pot filled with dirt
+                shaped(RecipeCategory.DECORATIONS, ModBlocks.GROW_POT)
+                        .pattern("TDT")
+                        .pattern(" T ")
+                        .define('T', Items.TERRACOTTA)
+                        .define('D', Items.DIRT)
+                        .unlockedBy(getHasName(ModItems.HEMP_SEEDS), has(ModItems.HEMP_SEEDS))
+                        .save(output);
+
+                // A bucket with a spout and a handle
+                shaped(RecipeCategory.TOOLS, ModItems.WATERING_CAN)
+                        .pattern("NBI")
+                        .define('N', Items.IRON_NUGGET)
+                        .define('B', Items.BUCKET)
+                        .define('I', Items.IRON_INGOT)
+                        .unlockedBy(getHasName(ModItems.HEMP_SEEDS), has(ModItems.HEMP_SEEDS))
+                        .save(output);
+
                 // Grow lamps: a metal hood over a glowstone bulb behind glass
                 shaped(RecipeCategory.DECORATIONS, ModBlocks.COPPER_GROW_LAMP)
                         .pattern("CCC")

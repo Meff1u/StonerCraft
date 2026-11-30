@@ -1,6 +1,7 @@
 package net.meffiu.stonercraft.block.entity;
 
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
 import net.meffiu.stonercraft.StonerCraft;
 import net.meffiu.stonercraft.block.ModBlocks;
 import net.minecraft.core.Registry;
@@ -19,6 +20,9 @@ public class ModBlockEntities {
     public static final BlockEntityType<CuringJarBlockEntity> CURING_JAR =
             register("curing_jar", CuringJarBlockEntity::new, ModBlocks.CURING_JAR);
 
+    public static final BlockEntityType<GrowPotBlockEntity> GROW_POT =
+            register("grow_pot", GrowPotBlockEntity::new, ModBlocks.GROW_POT);
+
     private static <T extends BlockEntity> BlockEntityType<T> register(
             String name, FabricBlockEntityTypeBuilder.Factory<? extends T> factory, Block... blocks) {
         return Registry.register(
@@ -29,5 +33,6 @@ public class ModBlockEntities {
     }
 
     public static void initialize() {
+        FluidStorage.SIDED.registerForBlockEntity((pot, side) -> pot.waterInput(), GROW_POT);
     }
 }

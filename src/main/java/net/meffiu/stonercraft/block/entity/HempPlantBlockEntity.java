@@ -31,6 +31,7 @@ public class HempPlantBlockEntity extends BlockEntity {
     private @Nullable HempStrain father;
     private @Nullable HempStrain pollen;
     private int pollenTaken;
+    private int potTicks;
 
     public HempPlantBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.HEMP_PLANT, pos, state);
@@ -48,6 +49,16 @@ public class HempPlantBlockEntity extends BlockEntity {
         progress += growthPoints;
         setChanged();
         return progress;
+    }
+
+    /** Counts a growing tick in a grow pot; true when the plant used up a water level. */
+    public boolean drinkFromPot(int ticksPerLevel) {
+        boolean emptied = ++potTicks >= ticksPerLevel;
+        if (emptied) {
+            potTicks = 0;
+        }
+        setChanged();
+        return emptied;
     }
 
     /** Growth points collected in the current stage. */
@@ -158,6 +169,7 @@ public class HempPlantBlockEntity extends BlockEntity {
         output.storeNullable("father", HempStrain.CODEC, father);
         output.storeNullable("pollen", HempStrain.CODEC, pollen);
         output.putInt("pollen_taken", pollenTaken);
+        output.putInt("pot_ticks", potTicks);
     }
 
     @Override
@@ -172,5 +184,6 @@ public class HempPlantBlockEntity extends BlockEntity {
         father = input.read("father", HempStrain.CODEC).orElse(null);
         pollen = input.read("pollen", HempStrain.CODEC).orElse(null);
         pollenTaken = input.getIntOr("pollen_taken", 0);
+        potTicks = input.getIntOr("pot_ticks", 0);
     }
 }

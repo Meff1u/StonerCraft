@@ -7,6 +7,7 @@
   "block.stonercraft.curing_jar": "Curing Jar",
   "block.stonercraft.drying_rack": "Drying Rack",
   "block.stonercraft.golden_grow_lamp": "Golden Grow Lamp",
+  "block.stonercraft.grow_pot": "Grow Pot",
   "block.stonercraft.hemp_plant": "Hemp Plant",
   "block.stonercraft.hemp_plant.stage.flowering_early": "Early Flowering",
   "block.stonercraft.hemp_plant.stage.flowering_late": "Late Flowering",
@@ -22,6 +23,7 @@
   "config.jade.plugin_stonercraft.bong": "Bong",
   "config.jade.plugin_stonercraft.curing_jar": "Curing Jar",
   "config.jade.plugin_stonercraft.drying_rack": "Drying Rack",
+  "config.jade.plugin_stonercraft.grow_pot": "Grow Pot",
   "config.jade.plugin_stonercraft.hemp_plant": "Hemp Plant",
   "config.jade.plugin_stonercraft.wild_hemp": "Wild Hemp",
   "effect.stonercraft.couch_lock": "Couch-Lock",
@@ -48,6 +50,7 @@
   "item.stonercraft.joint": "Joint",
   "item.stonercraft.lit_joint": "Lit Joint",
   "item.stonercraft.rolling_paper": "Rolling Paper",
+  "item.stonercraft.watering_can": "Watering Can",
   "itemGroup.stonercraft": "StonerCraft",
   "jade.stonercraft.bong_hits_left": "Hits left: %s/%s",
   "jade.stonercraft.bong_water": "Water: %s",
@@ -65,6 +68,7 @@
   "jade.stonercraft.pollen_left": "Pollen left: %s",
   "jade.stonercraft.pollen_regrowing": "Pollen growing back",
   "jade.stonercraft.pollinated": "Pollinated: %s",
+  "jade.stonercraft.pot_water": "Water: %s",
   "jade.stonercraft.seeds": "Seeds: %s",
   "light.stonercraft.lamp": "Grow lamp (growth + quality)",
   "light.stonercraft.sun": "Sunlight (growth + quality)",
@@ -81,6 +85,7 @@
   "message.stonercraft.pollen.not_flowering": "This plant is not flowering yet",
   "message.stonercraft.pollen.plant_exhausted": "All the pollen of this plant has been collected",
   "message.stonercraft.pollen.wild_exhausted": "This wild hemp has no pollen right now, come back later",
+  "message.stonercraft.watering_can_empty": "The watering can is empty",
   "quality.stonercraft.high": "Premium",
   "quality.stonercraft.low": "Common",
   "quality.stonercraft.medium": "Fine",
@@ -97,5 +102,7 @@
   "tooltip.stonercraft.quality": "Quality: %s",
   "tooltip.stonercraft.rolling_paper": "Hold use with dried hemp flower in the other hand",
   "tooltip.stonercraft.strain": "Strain: %s",
-  "tooltip.stonercraft.strain.hybrid": "%s (%s × %s)"
+  "tooltip.stonercraft.strain.hybrid": "%s (%s × %s)",
+  "tooltip.stonercraft.watering_can": "Fill at a water source, then water pots or farmland",
+  "tooltip.stonercraft.watering_can_water": "Water: %s/%s"
 }

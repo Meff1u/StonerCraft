@@ -13,16 +13,20 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.InsideBlockEffectApplier;
 import net.minecraft.world.entity.monster.Ravager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BonemealSource;
@@ -39,6 +43,7 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.gamerules.GameRules;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
@@ -90,7 +95,8 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
 
     @Override
     protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
-        return state.is(BlockTags.SUPPORTS_CROPS);
+        // The grow pot is not in the vanilla tag, so only hemp can be planted in it
+        return state.is(BlockTags.SUPPORTS_CROPS) || state.getBlock() instanceof GrowPotBlock;
     }
 
     @Override
@@ -131,14 +137,43 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
         }
 
         GrowthLight light = GrowthLight.of(level, pos);
-        boolean hydrated = level.getBlockState(pos.below()).getValueOrElse(FarmlandBlock.MOISTURE, 0) > 0;
+        BlockPos soilPos = pos.below();
+        BlockState soil = collectRain(level, soilPos, level.getBlockState(soilPos));
+        int potWater = soil.getValueOrElse(GrowPotBlock.WATER, 0);
+        boolean hydrated = potWater > 0 || soil.getValueOrElse(FarmlandBlock.MOISTURE, 0) > 0;
         int points = light.canGrow() ? (hydrated ? HYDRATED_POINTS : DRY_POINTS) : 0;
 
         // A plant without room to grow up keeps collecting progress and moves on once there is space
         int progress = plant.recordTick(points, light.isGood(), hydrated);
+        // The plant only drinks while it grows
+        if (potWater > 0 && light.canGrow() && plant.drinkFromPot(GrowPotBlock.TICKS_PER_LEVEL)) {
+            level.setBlockAndUpdate(soilPos, soil.setValue(GrowPotBlock.WATER, potWater - 1));
+        }
         if (progress >= requiredPoints(state, plant) && canAdvance(level, pos, state)) {
             advanceStage(level, pos, state);
         }
+    }
+
+    // A pot under the open sky gains a water level on each tick of its plant while it rains
+    private static BlockState collectRain(ServerLevel level, BlockPos soilPos, BlockState soil) {
+        if (!(soil.getBlock() instanceof GrowPotBlock) || soil.getValue(GrowPotBlock.WATER) == GrowPotBlock.MAX_WATER
+                || level.precipitationAt(soilPos.above()) != Biome.Precipitation.RAIN) {
+            return soil;
+        }
+        BlockState wetter = soil.setValue(GrowPotBlock.WATER, soil.getValue(GrowPotBlock.WATER) + 1);
+        level.setBlockAndUpdate(soilPos, wetter);
+        return wetter;
+    }
+
+    // The plant covers its pot, so a water bucket used on either half goes into the pot
+    @Override
+    protected InteractionResult useItemOn(
+            ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+        BlockPos soilPos = lowerPos(pos, state).below();
+        if (stack.is(Items.WATER_BUCKET) && level.getBlockState(soilPos).getBlock() instanceof GrowPotBlock) {
+            return GrowPotBlock.pourBucket(stack, level, soilPos, player, hand);
+        }
+        return InteractionResult.TRY_WITH_EMPTY_HAND;
     }
 
     /** Why the plant (given by its lower half) is not growing right now, or null when it grows. */

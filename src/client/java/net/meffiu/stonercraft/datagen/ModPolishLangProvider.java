@@ -14,6 +14,7 @@ import net.meffiu.stonercraft.block.ModBlocks;
 import net.meffiu.stonercraft.client.compat.jade.BongComponentProvider;
 import net.meffiu.stonercraft.client.compat.jade.CuringJarComponentProvider;
 import net.meffiu.stonercraft.client.compat.jade.DryingRackComponentProvider;
+import net.meffiu.stonercraft.client.compat.jade.GrowPotComponentProvider;
 import net.meffiu.stonercraft.client.compat.jade.HempPlantComponentProvider;
 import net.meffiu.stonercraft.client.compat.jade.WildHempComponentProvider;
 import net.meffiu.stonercraft.effect.ModEffects;
@@ -28,6 +29,7 @@ import net.meffiu.stonercraft.item.ModCreativeTabs;
 import net.meffiu.stonercraft.item.ModItems;
 import net.meffiu.stonercraft.item.PollenItem;
 import net.meffiu.stonercraft.item.RollingPaperItem;
+import net.meffiu.stonercraft.item.WateringCanItem;
 import net.minecraft.core.HolderLookup;
 
 public class ModPolishLangProvider extends FabricLanguageProvider {
@@ -65,6 +67,12 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
         translations.add(ModBlocks.GOLDEN_GROW_LAMP, "Złota lampa do uprawy");
         translations.add(ModBlocks.GROW_LAMP_REACH_KEY, "Zasięg %s×%s, do %s bloków nad dołem rośliny");
         translations.add(ModBlocks.GROW_LAMP_REDSTONE_KEY, "Wymaga sygnału redstone");
+        translations.add(ModBlocks.GROW_POT, "Donica do uprawy");
+        translations.add(ModItems.WATERING_CAN, "Konewka");
+        translations.add(WateringCanItem.WATER_KEY, "Woda: %s/%s");
+        translations.add(WateringCanItem.TOOLTIP_KEY, "Napełnij ze źródła wody, potem podlewaj donice i grządki");
+        translations.add(WateringCanItem.EMPTY_KEY, "Konewka jest pusta");
+        translations.add(GrowPotComponentProvider.WATER_KEY, "Woda: %s");
         translations.add(ModItems.JOINT, "Joint");
         translations.add(ModItems.LIT_JOINT, "Zapalony joint");
         translations.add(JointItem.TOOLTIP_KEY, "Odpal krzesiwem w drugiej ręce albo od ognia");
@@ -138,5 +146,6 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
         translations.add("config.jade.plugin_stonercraft.drying_rack", "Stojak do suszenia");
         translations.add("config.jade.plugin_stonercraft.bong", "Bongo");
         translations.add("config.jade.plugin_stonercraft.curing_jar", "Słoik do leżakowania");
+        translations.add("config.jade.plugin_stonercraft.grow_pot", "Donica do uprawy");
     }
 }

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "D": "minecraft:dirt",
+    "T": "minecraft:terracotta"
+  },
+  "pattern": [
+    "TDT",
+    " T "
+  ],
+  "result": {
+    "id": "stonercraft:grow_pot"
+  }
+}

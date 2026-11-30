@@ -2,6 +2,7 @@
   "values": [
     "stonercraft:copper_grow_lamp",
     "stonercraft:iron_grow_lamp",
-    "stonercraft:golden_grow_lamp"
+    "stonercraft:golden_grow_lamp",
+    "stonercraft:grow_pot"
   ]
 }

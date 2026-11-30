@@ -58,6 +58,11 @@ public class ModItems {
             PollenItem::new,
             new Item.Properties().component(ModDataComponents.HEMP_STRAIN, HempStrain.DEFAULT)
     );
+    public static final Item WATERING_CAN = register(
+            "watering_can",
+            WateringCanItem::new,
+            new Item.Properties().stacksTo(1).component(ModDataComponents.WATERING_CAN_WATER, 0)
+    );
     // Planting seeds places the hemp plant block, like wheat seeds
     public static final Item HEMP_SEEDS = register(
             "hemp_seeds",

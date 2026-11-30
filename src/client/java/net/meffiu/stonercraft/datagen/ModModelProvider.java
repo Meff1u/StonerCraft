@@ -13,6 +13,7 @@ import net.meffiu.stonercraft.StonerCraft;
 import net.meffiu.stonercraft.block.BongBlock;
 import net.meffiu.stonercraft.block.CuringJarBlock;
 import net.meffiu.stonercraft.block.GrowLampBlock;
+import net.meffiu.stonercraft.block.GrowPotBlock;
 import net.meffiu.stonercraft.block.HempGrowthStage;
 import net.meffiu.stonercraft.block.HempPlantBlock;
 import net.meffiu.stonercraft.block.ModBlocks;
@@ -81,6 +82,9 @@ public class ModModelProvider extends FabricModelProvider {
             HempStrain.HIGHLAND, 0xC9A6E8,
             HempStrain.SAVANNA, 0xF0A050,
             HempStrain.JUNGLE, 0xA8E6D8));
+    private static final TextureSlot SIDE = TextureSlot.create("side");
+    private static final ModelTemplate GROW_POT_TEMPLATE = new ModelTemplate(
+            Optional.of(StonerCraft.id("block/template_grow_pot")), Optional.empty(), SIDE, TOP);
     // EnumMaps keep the generated blockstate in a stable order
     private static final Map<Direction, VariantMutator> HORIZONTAL_ROTATION = new EnumMap<>(Map.of(
             Direction.NORTH, BlockModelGenerators.NOP,
@@ -99,6 +103,7 @@ public class ModModelProvider extends FabricModelProvider {
         createDryingRack(blockModels);
         createBong(blockModels);
         createCuringJar(blockModels);
+        createGrowPot(blockModels);
         ModBlocks.GROW_LAMPS.forEach(lamp -> createGrowLamp(blockModels, lamp));
     }
 
@@ -119,6 +124,7 @@ public class ModModelProvider extends FabricModelProvider {
                 pollen, ItemModelUtils.constantTint(0xFFFFFF), ItemModelUtils.constantTint(POLLEN_COLORS.get(strain))));
         itemModels.generateFlatItem(ModItems.GROW_FERTILIZER, ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.BLOOM_FERTILIZER, ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.WATERING_CAN, ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.ROLLING_PAPER, ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.JOINT, ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.LIT_JOINT, ModelTemplates.FLAT_ITEM);
@@ -255,6 +261,26 @@ public class ModModelProvider extends FabricModelProvider {
 
         blockModels.blockStateOutput.accept(generator);
         blockModels.registerSimpleItemModel(block, jar);
+    }
+
+    // One pot shape; the soil on top darkens with the water level (dry, damp, wet)
+    private static void createGrowPot(BlockModelGenerators blockModels) {
+        Block block = ModBlocks.GROW_POT;
+        Identifier dry = growPotModel(blockModels, block, "", "_dry");
+        Identifier damp = growPotModel(blockModels, block, "_damp", "_damp");
+        Identifier wet = growPotModel(blockModels, block, "_wet", "_wet");
+
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block).with(
+                PropertyDispatch.initial(GrowPotBlock.WATER).generate(water -> BlockModelGenerators.plainVariant(
+                        water == 0 ? dry : water <= GrowPotBlock.MAX_WATER / 2 ? damp : wet))));
+        blockModels.registerSimpleItemModel(block, dry);
+    }
+
+    private static Identifier growPotModel(BlockModelGenerators blockModels, Block block, String suffix, String soil) {
+        TextureMapping textures = new TextureMapping()
+                .put(SIDE, TextureMapping.getBlockTexture(block, "_side"))
+                .put(TOP, TextureMapping.getBlockTexture(block, "_top" + soil));
+        return GROW_POT_TEMPLATE.createWithSuffix(block, suffix, textures, blockModels.modelOutput);
     }
 
     // Hanging and standing geometry, each with a dark and a glowing panel; the item shows it switched on.

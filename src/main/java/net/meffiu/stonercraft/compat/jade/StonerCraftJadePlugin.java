@@ -18,6 +18,7 @@ public class StonerCraftJadePlugin implements IWailaPlugin {
     // Client only: these block entities already sync what their tooltips need
     public static final Identifier BONG = StonerCraft.id("bong");
     public static final Identifier CURING_JAR = StonerCraft.id("curing_jar");
+    public static final Identifier GROW_POT = StonerCraft.id("grow_pot");
 
     @Override
     public void register(IWailaCommonRegistration registration) {

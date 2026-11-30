@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "water=0": {
+      "model": "stonercraft:block/grow_pot"
+    },
+    "water=1": {
+      "model": "stonercraft:block/grow_pot_damp"
+    },
+    "water=2": {
+      "model": "stonercraft:block/grow_pot_damp"
+    },
+    "water=3": {
+      "model": "stonercraft:block/grow_pot_wet"
+    },
+    "water=4": {
+      "model": "stonercraft:block/grow_pot_wet"
+    }
+  }
+}

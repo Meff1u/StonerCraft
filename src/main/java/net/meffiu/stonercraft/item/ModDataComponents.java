@@ -64,6 +64,17 @@ public class ModDataComponents {
                     .build()
     );
 
+    // Charges left in a watering can; pouring should not replay the equip animation
+    public static final DataComponentType<Integer> WATERING_CAN_WATER = Registry.register(
+            BuiltInRegistries.DATA_COMPONENT_TYPE,
+            StonerCraft.id("watering_can_water"),
+            DataComponentType.<Integer>builder()
+                    .persistent(ExtraCodecs.NON_NEGATIVE_INT)
+                    .networkSynchronized(ByteBufCodecs.VAR_INT)
+                    .ignoreSwapAnimation()
+                    .build()
+    );
+
     public static void initialize() {
         // Strain above quality in the tooltip; the strain line also shows the father, so it has no line of its own
         ItemComponentTooltipProviderRegistry.addLast(HEMP_STRAIN);

@@ -7,6 +7,7 @@
   "block.stonercraft.curing_jar": "Słoik do leżakowania",
   "block.stonercraft.drying_rack": "Stojak do suszenia",
   "block.stonercraft.golden_grow_lamp": "Złota lampa do uprawy",
+  "block.stonercraft.grow_pot": "Donica do uprawy",
   "block.stonercraft.hemp_plant": "Konopia",
   "block.stonercraft.hemp_plant.stage.flowering_early": "Wczesne kwitnienie",
   "block.stonercraft.hemp_plant.stage.flowering_late": "Późne kwitnienie",
@@ -22,6 +23,7 @@
   "config.jade.plugin_stonercraft.bong": "Bongo",
   "config.jade.plugin_stonercraft.curing_jar": "Słoik do leżakowania",
   "config.jade.plugin_stonercraft.drying_rack": "Stojak do suszenia",
+  "config.jade.plugin_stonercraft.grow_pot": "Donica do uprawy",
   "config.jade.plugin_stonercraft.hemp_plant": "Konopia",
   "config.jade.plugin_stonercraft.wild_hemp": "Dzika konopia",
   "effect.stonercraft.couch_lock": "Zamuła",
@@ -48,6 +50,7 @@
   "item.stonercraft.joint": "Joint",
   "item.stonercraft.lit_joint": "Zapalony joint",
   "item.stonercraft.rolling_paper": "Bibułka",
+  "item.stonercraft.watering_can": "Konewka",
   "itemGroup.stonercraft": "StonerCraft",
   "jade.stonercraft.bong_hits_left": "Zostało buchów: %s/%s",
   "jade.stonercraft.bong_water": "Woda: %s",
@@ -65,6 +68,7 @@
   "jade.stonercraft.pollen_left": "Pyłek do zebrania: %s",
   "jade.stonercraft.pollen_regrowing": "Pyłek odrasta",
   "jade.stonercraft.pollinated": "Zapylona: %s",
+  "jade.stonercraft.pot_water": "Woda: %s",
   "jade.stonercraft.seeds": "Nasiona: %s",
   "light.stonercraft.lamp": "Lampa (wzrost + jakość)",
   "light.stonercraft.sun": "Słońce (wzrost + jakość)",
@@ -81,6 +85,7 @@
   "message.stonercraft.pollen.not_flowering": "Ta roślina jeszcze nie kwitnie",
   "message.stonercraft.pollen.plant_exhausted": "Z tej rośliny zebrano już cały pyłek",
   "message.stonercraft.pollen.wild_exhausted": "Ta dzika konopia nie ma teraz pyłku, wróć później",
+  "message.stonercraft.watering_can_empty": "Konewka jest pusta",
   "quality.stonercraft.high": "Premium",
   "quality.stonercraft.low": "Zwykła",
   "quality.stonercraft.medium": "Dobra",
@@ -97,5 +102,7 @@
   "tooltip.stonercraft.quality": "Jakość: %s",
   "tooltip.stonercraft.rolling_paper": "Przytrzymaj PPM z suszem konopi w drugiej ręce",
   "tooltip.stonercraft.strain": "Odmiana: %s",
-  "tooltip.stonercraft.strain.hybrid": "%s (%s × %s)"
+  "tooltip.stonercraft.strain.hybrid": "%s (%s × %s)",
+  "tooltip.stonercraft.watering_can": "Napełnij ze źródła wody, potem podlewaj donice i grządki",
+  "tooltip.stonercraft.watering_can_water": "Woda: %s/%s"
 }

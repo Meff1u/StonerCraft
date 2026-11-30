@@ -3,6 +3,7 @@ package net.meffiu.stonercraft.client.compat.jade;
 import java.util.Optional;
 import java.util.Set;
 
+import net.meffiu.stonercraft.block.GrowPotBlock;
 import net.meffiu.stonercraft.block.GrowthLight;
 import net.meffiu.stonercraft.block.HempGrowthStage;
 import net.meffiu.stonercraft.block.HempPlantBlock;
@@ -67,6 +68,11 @@ public enum HempPlantComponentProvider implements IBlockComponentProvider {
             // Rounded down, so only a ripe plant shows 100%
             int percent = (int) (stage.overallProgress(HempStrain.floweringSpeed(strain, father), fed, progress) * 100);
             tooltip.add(Component.translatable(GROWTH_KEY, theme.info(percent + "%"), stageName));
+        }
+
+        BlockState soil = accessor.getLevel().getBlockState(HempPlantBlock.lowerPos(accessor.getPosition(), state).below());
+        if (soil.getBlock() instanceof GrowPotBlock) {
+            tooltip.add(GrowPotComponentProvider.waterLine(soil));
         }
 
         data.ifPresent(plant -> {

@@ -1,0 +1,7 @@
+{
+  "parent": "stonercraft:block/template_grow_pot",
+  "textures": {
+    "side": "stonercraft:block/grow_pot_side",
+    "top": "stonercraft:block/grow_pot_top_dry"
+  }
+}

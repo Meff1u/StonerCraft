@@ -89,6 +89,16 @@ public class ModBlocks {
                     .pushReaction(PushReaction.POPPED)
     );
 
+    public static final Block GROW_POT = registerWithItem(
+            "grow_pot",
+            GrowPotBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_ORANGE)
+                    .strength(1.0f)
+                    .sound(SoundType.DECORATED_POT)
+                    .noOcclusion()
+    );
+
     public static final String GROW_LAMP_REDSTONE_KEY = "tooltip.stonercraft.grow_lamp.redstone";
     public static final String GROW_LAMP_REACH_KEY = "tooltip.stonercraft.grow_lamp.reach";
 
