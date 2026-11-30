@@ -57,8 +57,6 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
     public static final EnumProperty<DoubleBlockHalf> HALF = BlockStateProperties.DOUBLE_BLOCK_HALF;
     public static final EnumProperty<HempStrain> STRAIN = WildHempBlock.STRAIN;
 
-    // Sky light follows the time of day, so the plant rests at night unless a light source helps
-    private static final int MIN_LIGHT = 9;
     private static final int HYDRATED_POINTS = 3;
     private static final int DRY_POINTS = 1;
     private static final double SHAPE_WIDTH = 12.0;
@@ -130,12 +128,12 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
             return;
         }
 
-        boolean lit = isLitEnough(level, pos);
+        GrowthLight light = GrowthLight.of(level, pos);
         boolean hydrated = level.getBlockState(pos.below()).getValueOrElse(FarmlandBlock.MOISTURE, 0) > 0;
-        int points = lit ? (hydrated ? HYDRATED_POINTS : DRY_POINTS) : 0;
+        int points = light.canGrow() ? (hydrated ? HYDRATED_POINTS : DRY_POINTS) : 0;
 
         // A plant without room to grow up keeps collecting progress and moves on once there is space
-        int progress = plant.recordTick(points, lit, hydrated);
+        int progress = plant.recordTick(points, light.isGood(), hydrated);
         if (progress >= requiredPoints(state) && canAdvance(level, pos, state)) {
             advanceStage(level, pos, state);
         }
@@ -149,11 +147,7 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
         if (progress >= requiredPoints(lowerState) && !canAdvance(level, lowerPos, lowerState)) {
             return GrowthPause.NO_ROOM;
         }
-        return isLitEnough(level, lowerPos) ? null : GrowthPause.TOO_DARK;
-    }
-
-    private static boolean isLitEnough(LevelReader level, BlockPos pos) {
-        return level.getMaxLocalRawBrightness(pos) >= MIN_LIGHT;
+        return GrowthLight.of(level, lowerPos).canGrow() ? null : GrowthPause.TOO_DARK;
     }
 
     /** Whether the plant (given by its lower half) can move to the next stage right now. */

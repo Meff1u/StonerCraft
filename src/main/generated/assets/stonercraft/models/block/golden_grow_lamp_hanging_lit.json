@@ -1,0 +1,8 @@
+{
+  "parent": "stonercraft:block/template_grow_lamp_hanging",
+  "textures": {
+    "metal": "stonercraft:block/golden_grow_lamp_metal",
+    "panel": "stonercraft:block/grow_lamp_panel_lit",
+    "top": "stonercraft:block/golden_grow_lamp_top"
+  }
+}

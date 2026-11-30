@@ -1,6 +1,7 @@
 package net.meffiu.stonercraft.compat.jade;
 
 import java.util.Optional;
+import net.meffiu.stonercraft.block.GrowthLight;
 import net.meffiu.stonercraft.block.HempPlantBlock;
 import net.meffiu.stonercraft.block.entity.HempPlantBlockEntity;
 import net.meffiu.stonercraft.item.HempQuality;
@@ -15,7 +16,7 @@ import org.jspecify.annotations.Nullable;
 import snownee.jade.api.BlockAccessor;
 import snownee.jade.api.StreamServerDataProvider;
 
-/** Sends the hemp plant's stage progress, expected quality and growth pause, which only the server knows. */
+/** Sends the hemp plant's stage progress, expected quality, light and growth pause, checked on the server. */
 public enum HempPlantDataProvider implements StreamServerDataProvider<BlockAccessor, HempPlantDataProvider.Data> {
     INSTANCE;
 
@@ -23,6 +24,7 @@ public enum HempPlantDataProvider implements StreamServerDataProvider<BlockAcces
             ByteBufCodecs.VAR_INT, Data::progress,
             HempQuality.STREAM_CODEC, Data::expectedQuality,
             ByteBufCodecs.optional(ByteBufCodecs.idMapper(i -> HempPlantBlock.GrowthPause.values()[i], Enum::ordinal)), Data::pause,
+            ByteBufCodecs.idMapper(i -> GrowthLight.values()[i], Enum::ordinal), Data::light,
             Data::new);
 
     @Override
@@ -35,7 +37,8 @@ public enum HempPlantDataProvider implements StreamServerDataProvider<BlockAcces
             return null;
         }
         int progress = plant.getProgress();
-        return new Data(progress, plant.expectedQuality(), Optional.ofNullable(block.growthPause(level, lowerPos, lowerState, progress)));
+        return new Data(progress, plant.expectedQuality(),
+                Optional.ofNullable(block.growthPause(level, lowerPos, lowerState, progress)), GrowthLight.of(level, lowerPos));
     }
 
     @Override
@@ -48,6 +51,7 @@ public enum HempPlantDataProvider implements StreamServerDataProvider<BlockAcces
         return StonerCraftJadePlugin.HEMP_PLANT;
     }
 
-    public record Data(int progress, HempQuality expectedQuality, Optional<HempPlantBlock.GrowthPause> pause) {
+    public record Data(int progress, HempQuality expectedQuality, Optional<HempPlantBlock.GrowthPause> pause,
+            GrowthLight light) {
     }
 }

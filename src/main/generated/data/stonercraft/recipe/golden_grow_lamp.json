@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": "minecraft:gold_ingot",
+    "D": "minecraft:diamond",
+    "G": "minecraft:glass",
+    "J": "minecraft:glowstone"
+  },
+  "pattern": [
+    "AAA",
+    " J ",
+    "GDG"
+  ],
+  "result": {
+    "id": "stonercraft:golden_grow_lamp"
+  }
+}

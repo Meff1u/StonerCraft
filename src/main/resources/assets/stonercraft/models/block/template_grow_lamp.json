@@ -1,0 +1,13 @@
+{
+    "parent": "minecraft:block/block",
+    "textures": {
+        "particle": "#top"
+    },
+    "elements": [
+        {"name": "hood", "from": [2, 6, 2], "to": [14, 9, 14], "faces": {"north": {"uv": [0, 0, 12, 3], "texture": "#metal"}, "south": {"uv": [0, 0, 12, 3], "texture": "#metal"}, "east": {"uv": [0, 0, 12, 3], "texture": "#metal"}, "west": {"uv": [0, 0, 12, 3], "texture": "#metal"}, "up": {"uv": [2, 2, 14, 14], "texture": "#top"}, "down": {"uv": [2, 2, 14, 14], "texture": "#top"}}},
+        {"name": "cap", "from": [5, 9, 5], "to": [11, 11, 11], "faces": {"north": {"uv": [0, 3, 6, 5], "texture": "#metal"}, "south": {"uv": [0, 3, 6, 5], "texture": "#metal"}, "east": {"uv": [0, 3, 6, 5], "texture": "#metal"}, "west": {"uv": [0, 3, 6, 5], "texture": "#metal"}, "up": {"uv": [5, 5, 11, 11], "texture": "#top"}}},
+        {"name": "panel", "from": [3, 5, 3], "to": [13, 6, 13], "shade": false, "faces": {"north": {"uv": [3, 0, 13, 1], "texture": "#panel"}, "south": {"uv": [3, 0, 13, 1], "texture": "#panel"}, "east": {"uv": [3, 0, 13, 1], "texture": "#panel"}, "west": {"uv": [3, 0, 13, 1], "texture": "#panel"}, "down": {"uv": [3, 3, 13, 13], "texture": "#panel"}}},
+        {"name": "base", "from": [5, 0, 5], "to": [11, 1, 11], "faces": {"north": {"uv": [0, 5, 6, 6], "texture": "#metal"}, "south": {"uv": [0, 5, 6, 6], "texture": "#metal"}, "east": {"uv": [0, 5, 6, 6], "texture": "#metal"}, "west": {"uv": [0, 5, 6, 6], "texture": "#metal"}, "up": {"uv": [5, 5, 11, 11], "texture": "#top"}, "down": {"uv": [5, 5, 11, 11], "texture": "#top"}}},
+        {"name": "post", "from": [7, 1, 7], "to": [9, 5, 9], "faces": {"north": {"uv": [12, 0, 14, 4], "texture": "#metal"}, "south": {"uv": [12, 0, 14, 4], "texture": "#metal"}, "east": {"uv": [12, 0, 14, 4], "texture": "#metal"}, "west": {"uv": [12, 0, 14, 4], "texture": "#metal"}}}
+    ]
+}

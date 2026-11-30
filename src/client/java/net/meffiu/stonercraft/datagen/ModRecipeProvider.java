@@ -44,6 +44,38 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(ModItems.DRIED_HEMP_FLOWER), has(ModItems.DRIED_HEMP_FLOWER))
                         .save(output);
 
+                // Grow lamps: a metal hood over a glowstone bulb behind glass
+                shaped(RecipeCategory.DECORATIONS, ModBlocks.COPPER_GROW_LAMP)
+                        .pattern("CCC")
+                        .pattern(" d ")
+                        .pattern(" G ")
+                        .define('C', Items.COPPER_INGOT)
+                        .define('d', Items.GLOWSTONE_DUST)
+                        .define('G', Items.GLASS)
+                        .unlockedBy(getHasName(Items.GLOWSTONE_DUST), has(Items.GLOWSTONE_DUST))
+                        .save(output);
+
+                shaped(RecipeCategory.DECORATIONS, ModBlocks.IRON_GROW_LAMP)
+                        .pattern("III")
+                        .pattern(" J ")
+                        .pattern(" G ")
+                        .define('I', Items.IRON_INGOT)
+                        .define('J', Items.GLOWSTONE)
+                        .define('G', Items.GLASS)
+                        .unlockedBy(getHasName(Items.GLOWSTONE), has(Items.GLOWSTONE))
+                        .save(output);
+
+                shaped(RecipeCategory.DECORATIONS, ModBlocks.GOLDEN_GROW_LAMP)
+                        .pattern("AAA")
+                        .pattern(" J ")
+                        .pattern("GDG")
+                        .define('A', Items.GOLD_INGOT)
+                        .define('D', Items.DIAMOND)
+                        .define('J', Items.GLOWSTONE)
+                        .define('G', Items.GLASS)
+                        .unlockedBy(getHasName(Items.GLOWSTONE), has(Items.GLOWSTONE))
+                        .save(output);
+
                 shapeless(RecipeCategory.MISC, ModItems.ROLLING_PAPER, 3)
                         .requires(Items.PAPER)
                         .unlockedBy(getHasName(Items.PAPER), has(Items.PAPER))

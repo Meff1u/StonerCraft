@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "G": "minecraft:glass",
+    "d": "minecraft:glowstone_dust"
+  },
+  "pattern": [
+    "CCC",
+    " d ",
+    " G "
+  ],
+  "result": {
+    "id": "stonercraft:copper_grow_lamp"
+  }
+}

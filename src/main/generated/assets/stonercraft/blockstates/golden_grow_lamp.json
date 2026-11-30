@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "hanging=false,lit=false": {
+      "model": "stonercraft:block/golden_grow_lamp"
+    },
+    "hanging=false,lit=true": {
+      "model": "stonercraft:block/golden_grow_lamp_lit"
+    },
+    "hanging=true,lit=false": {
+      "model": "stonercraft:block/golden_grow_lamp_hanging"
+    },
+    "hanging=true,lit=true": {
+      "model": "stonercraft:block/golden_grow_lamp_hanging_lit"
+    }
+  }
+}

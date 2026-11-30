@@ -1,6 +1,7 @@
 package net.meffiu.stonercraft.client.compat.jade;
 
 import java.util.Optional;
+import net.meffiu.stonercraft.block.GrowthLight;
 import net.meffiu.stonercraft.block.HempGrowthStage;
 import net.meffiu.stonercraft.block.HempPlantBlock;
 import net.meffiu.stonercraft.compat.jade.HempPlantDataProvider;
@@ -26,6 +27,7 @@ public enum HempPlantComponentProvider implements IBlockComponentProvider {
 
     public static final String GROWTH_KEY = "jade.stonercraft.growth";
     public static final String EXPECTED_QUALITY_KEY = "jade.stonercraft.expected_quality";
+    public static final String LIGHT_KEY = "jade.stonercraft.light";
     private static final String MATURE_KEY = "tooltip.jade.crop_mature";
 
     @Override
@@ -54,6 +56,12 @@ public enum HempPlantComponentProvider implements IBlockComponentProvider {
             // A ripe plant no longer ticks, so its quality is final
             String qualityKey = stage.isRipe() ? HempQuality.TOOLTIP_KEY : EXPECTED_QUALITY_KEY;
             tooltip.add(Component.translatable(qualityKey, plant.expectedQuality().displayName()));
+            // Darkness already shows as a growth pause
+            GrowthLight light = plant.light();
+            if (!stage.isRipe() && light.canGrow()) {
+                Component lightName = Component.translatable(light.translationKey());
+                tooltip.add(Component.translatable(LIGHT_KEY, light.isGood() ? theme.success(lightName) : theme.warning(lightName)));
+            }
             plant.pause().ifPresent(pause -> tooltip.add(theme.warning(Component.translatable(pause.translationKey()))));
         });
     }

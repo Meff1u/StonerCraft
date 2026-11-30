@@ -1,19 +1,25 @@
 package net.meffiu.stonercraft.block;
 
+import java.util.List;
 import java.util.function.Function;
 import java.util.function.UnaryOperator;
 
 import net.meffiu.stonercraft.StonerCraft;
 import net.meffiu.stonercraft.item.HempStrain;
 import net.meffiu.stonercraft.item.ModDataComponents;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.references.BlockItemId;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -71,6 +77,37 @@ public class ModBlocks {
                     .lightLevel(state -> state.getValue(BongBlock.BOWL) == BongBlock.Bowl.LIT ? BongBlock.LIT_LIGHT : 0)
                     .pushReaction(PushReaction.POPPED)
     );
+
+    public static final String GROW_LAMP_REDSTONE_KEY = "tooltip.stonercraft.grow_lamp.redstone";
+    public static final String GROW_LAMP_REACH_KEY = "tooltip.stonercraft.grow_lamp.reach";
+
+    public static final Block COPPER_GROW_LAMP = registerGrowLamp("copper_grow_lamp", GrowLampBlock.Tier.COPPER, MapColor.COLOR_ORANGE);
+    public static final Block IRON_GROW_LAMP = registerGrowLamp("iron_grow_lamp", GrowLampBlock.Tier.IRON, MapColor.METAL);
+    public static final Block GOLDEN_GROW_LAMP = registerGrowLamp("golden_grow_lamp", GrowLampBlock.Tier.GOLDEN, MapColor.GOLD);
+    public static final List<Block> GROW_LAMPS = List.of(COPPER_GROW_LAMP, IRON_GROW_LAMP, GOLDEN_GROW_LAMP);
+
+    private static Block registerGrowLamp(String name, GrowLampBlock.Tier tier, MapColor color) {
+        // The reach differs between tiers and cannot be seen on the block, so the item says it
+        ItemLore lore = new ItemLore(List.of(
+                tooltipLine(Component.translatable(GROW_LAMP_REACH_KEY, tier.width(), tier.width(), tier.height())),
+                tooltipLine(Component.translatable(GROW_LAMP_REDSTONE_KEY))));
+        return registerWithItem(
+                name,
+                properties -> new GrowLampBlock(tier, properties),
+                BlockBehaviour.Properties.of()
+                        .mapColor(color)
+                        .strength(1.5f)
+                        .sound(SoundType.LANTERN)
+                        .noOcclusion()
+                        .lightLevel(state -> state.getValue(GrowLampBlock.LIT) ? GrowLampBlock.LIGHT : 0)
+                        .pushReaction(PushReaction.POPPED),
+                item -> item.component(DataComponents.LORE, lore));
+    }
+
+    // Lore is purple italic by default; this makes it look like a normal tooltip line
+    private static Component tooltipLine(MutableComponent line) {
+        return line.withStyle(style -> style.withColor(ChatFormatting.GRAY).withItalic(false));
+    }
 
     private static Block register(String name, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties properties) {
         ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, StonerCraft.id(name));

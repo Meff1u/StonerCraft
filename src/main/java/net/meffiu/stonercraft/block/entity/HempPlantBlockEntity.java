@@ -16,7 +16,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 public class HempPlantBlockEntity extends BlockEntity {
     private int progress;
     private int totalTicks;
-    private int litTicks;
+    private int goodLightTicks;
     private int hydratedTicks;
 
     public HempPlantBlockEntity(BlockPos pos, BlockState state) {
@@ -24,10 +24,10 @@ public class HempPlantBlockEntity extends BlockEntity {
     }
 
     /** Records one random tick and returns the progress of the current stage. */
-    public int recordTick(int growthPoints, boolean lit, boolean hydrated) {
+    public int recordTick(int growthPoints, boolean goodLight, boolean hydrated) {
         totalTicks++;
-        if (lit) {
-            litTicks++;
+        if (goodLight) {
+            goodLightTicks++;
         }
         if (hydrated) {
             hydratedTicks++;
@@ -44,7 +44,7 @@ public class HempPlantBlockEntity extends BlockEntity {
 
     /** The quality the flowers would have if the plant were harvested with its care so far. */
     public HempQuality expectedQuality() {
-        return HempQuality.fromCare(totalTicks, litTicks, hydratedTicks);
+        return HempQuality.fromCare(totalTicks, goodLightTicks, hydratedTicks);
     }
 
     public void resetProgress() {
@@ -64,7 +64,7 @@ public class HempPlantBlockEntity extends BlockEntity {
         super.saveAdditional(output);
         output.putInt("progress", progress);
         output.putInt("total_ticks", totalTicks);
-        output.putInt("lit_ticks", litTicks);
+        output.putInt("lit_ticks", goodLightTicks);
         output.putInt("hydrated_ticks", hydratedTicks);
     }
 
@@ -73,7 +73,7 @@ public class HempPlantBlockEntity extends BlockEntity {
         super.loadAdditional(input);
         progress = input.getIntOr("progress", 0);
         totalTicks = input.getIntOr("total_ticks", 0);
-        litTicks = input.getIntOr("lit_ticks", 0);
+        goodLightTicks = input.getIntOr("lit_ticks", 0);
         hydratedTicks = input.getIntOr("hydrated_ticks", 0);
     }
 }

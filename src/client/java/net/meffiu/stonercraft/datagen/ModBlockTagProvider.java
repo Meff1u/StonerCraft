@@ -24,6 +24,9 @@ public class ModBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
         builder(BlockTags.MAINTAINS_FARMLAND).add(hempPlant);
         builder(BlockTags.CROPS).add(hempPlant);
 
+        for (Block lamp : ModBlocks.GROW_LAMPS) {
+            builder(BlockTags.MINEABLE_WITH_PICKAXE).add(BuiltInRegistries.BLOCK.getResourceKey(lamp).orElseThrow());
+        }
         builder(BlockTags.MINEABLE_WITH_AXE).add(BuiltInRegistries.BLOCK.getResourceKey(ModBlocks.DRYING_RACK).orElseThrow());
     }
 }

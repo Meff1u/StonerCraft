@@ -26,7 +26,7 @@ public enum HempQuality implements StringRepresentable, TooltipProvider {
     // Shares of the recorded random ticks, in percent
     private static final int MEDIUM_MIN_HYDRATED = 75;
     private static final int HIGH_MIN_HYDRATED = 90;
-    // Night counts as dark, so an open field stays around 58% without extra light sources
+    // Only sun and grow lamps count, so an open field without a lamp stays around 58%
     private static final int HIGH_MIN_LIT = 80;
     // Rushing a plant with bone meal leaves too few ticks to earn the top tier
     private static final int HIGH_MIN_TICKS = 15;
@@ -45,13 +45,13 @@ public enum HempQuality implements StringRepresentable, TooltipProvider {
     }
 
     /** Quality of a plant that recorded the given random ticks while growing. */
-    public static HempQuality fromCare(int totalTicks, int litTicks, int hydratedTicks) {
+    public static HempQuality fromCare(int totalTicks, int goodLightTicks, int hydratedTicks) {
         if (totalTicks <= 0 || !reaches(hydratedTicks, totalTicks, MEDIUM_MIN_HYDRATED)) {
             return LOW;
         }
         boolean high = totalTicks >= HIGH_MIN_TICKS
                 && reaches(hydratedTicks, totalTicks, HIGH_MIN_HYDRATED)
-                && reaches(litTicks, totalTicks, HIGH_MIN_LIT);
+                && reaches(goodLightTicks, totalTicks, HIGH_MIN_LIT);
         return high ? HIGH : MEDIUM;
     }
 

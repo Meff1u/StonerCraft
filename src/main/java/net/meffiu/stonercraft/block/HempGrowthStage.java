@@ -8,8 +8,8 @@ import net.minecraft.util.StringRepresentable;
  * before the plant moves on. The block stores a stage as its age (the declaration order).
  *
  * Timing: a random tick hits a block about every 1365 game ticks (randomTickSpeed 3),
- * light >= 9 lasts roughly 58% of a day and hydrated farmland gives 3 points per lit tick,
- * so the 60 points below take about 2 Minecraft days on a good field.
+ * sun light >= 9 lasts roughly 58% of a day and hydrated farmland gives 3 points per lit tick,
+ * so the 60 points below take about 2 Minecraft days on a good field (less with night light).
  */
 public enum HempGrowthStage implements StringRepresentable {
     GERMINATION("germination", 3, 4),

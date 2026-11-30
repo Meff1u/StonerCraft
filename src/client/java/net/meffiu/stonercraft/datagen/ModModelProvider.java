@@ -11,6 +11,7 @@ import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.meffiu.stonercraft.StonerCraft;
 import net.meffiu.stonercraft.block.BongBlock;
+import net.meffiu.stonercraft.block.GrowLampBlock;
 import net.meffiu.stonercraft.block.HempGrowthStage;
 import net.meffiu.stonercraft.block.HempPlantBlock;
 import net.meffiu.stonercraft.block.ModBlocks;
@@ -36,6 +37,7 @@ import net.minecraft.client.renderer.block.dispatch.VariantMutator;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.renderer.item.SelectItemModel;
 import net.minecraft.client.renderer.item.properties.select.ComponentContents;
+import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
@@ -46,8 +48,15 @@ public class ModModelProvider extends FabricModelProvider {
     private static final ModelTemplate DRYING_RACK_TEMPLATE = new ModelTemplate(
             Optional.of(StonerCraft.id("block/template_drying_rack")), Optional.empty(), TextureSlot.TEXTURE);
 
-    private static final TextureSlot GLASS = TextureSlot.create("glass");
     private static final TextureSlot METAL = TextureSlot.create("metal");
+    private static final TextureSlot TOP = TextureSlot.create("top");
+    private static final TextureSlot PANEL = TextureSlot.create("panel");
+    private static final ModelTemplate GROW_LAMP_TEMPLATE = new ModelTemplate(
+            Optional.of(StonerCraft.id("block/template_grow_lamp")), Optional.empty(), METAL, TOP, PANEL);
+    private static final ModelTemplate GROW_LAMP_HANGING_TEMPLATE = new ModelTemplate(
+            Optional.of(StonerCraft.id("block/template_grow_lamp_hanging")), Optional.empty(), METAL, TOP, PANEL);
+
+    private static final TextureSlot GLASS = TextureSlot.create("glass");
     private static final TextureSlot WATER = TextureSlot.create("water");
     private static final TextureSlot LOAD = TextureSlot.create("load");
     private static final ModelTemplate BONG_TEMPLATE = new ModelTemplate(
@@ -75,6 +84,7 @@ public class ModModelProvider extends FabricModelProvider {
         createHempPlant(blockModels);
         createDryingRack(blockModels);
         createBong(blockModels);
+        ModBlocks.GROW_LAMPS.forEach(lamp -> createGrowLamp(blockModels, lamp));
     }
 
     @Override
@@ -196,6 +206,30 @@ public class ModModelProvider extends FabricModelProvider {
 
         blockModels.blockStateOutput.accept(generator);
         blockModels.registerSimpleItemModel(block, body);
+    }
+
+    // Hanging and standing geometry, each with a dark and a glowing panel; the item shows it switched on.
+    // Tiers have their own metal and share the panels.
+    private static void createGrowLamp(BlockModelGenerators blockModels, Block block) {
+        Identifier standing = growLampModel(blockModels, block, GROW_LAMP_TEMPLATE, "", "");
+        Identifier standingLit = growLampModel(blockModels, block, GROW_LAMP_TEMPLATE, "_lit", "_lit");
+        Identifier hanging = growLampModel(blockModels, block, GROW_LAMP_HANGING_TEMPLATE, "_hanging", "");
+        Identifier hangingLit = growLampModel(blockModels, block, GROW_LAMP_HANGING_TEMPLATE, "_hanging_lit", "_lit");
+
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block).with(
+                PropertyDispatch.initial(GrowLampBlock.HANGING, GrowLampBlock.LIT).generate(
+                        (Boolean isHanging, Boolean lit) -> BlockModelGenerators.plainVariant(
+                                isHanging ? (lit ? hangingLit : hanging) : (lit ? standingLit : standing)))));
+        blockModels.registerSimpleItemModel(block, standingLit);
+    }
+
+    private static Identifier growLampModel(
+            BlockModelGenerators blockModels, Block block, ModelTemplate template, String suffix, String panel) {
+        TextureMapping textures = new TextureMapping()
+                .put(METAL, TextureMapping.getBlockTexture(block, "_metal"))
+                .put(TOP, TextureMapping.getBlockTexture(block, "_top"))
+                .put(PANEL, new Material(StonerCraft.id("block/grow_lamp_panel" + panel)));
+        return template.createWithSuffix(block, suffix, textures, blockModels.modelOutput);
     }
 
     private static MultiVariant createCross(BlockModelGenerators blockModels, Block block, String suffix) {
