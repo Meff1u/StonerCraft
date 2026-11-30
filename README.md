@@ -6,6 +6,8 @@ Grow hemp from wild seeds to premium harvest: strains, crossbreeding, drying, cu
 
 StonerCraft is a Fabric mod that leans towards realism where it adds depth, while staying relaxed to play.
 
+**[Website and wiki](https://meff1u.github.io/StonerCraft/)**: guides, recipes, versions and the changelog, in English and Polish.
+
 > No public release yet. The first beta is on the way.
 
 ## Features
@@ -50,7 +52,8 @@ All optional:
 ## Languages
 English and Polish are maintained in the mod. More languages are welcome through community translations later on.
 
-## Changelog and bug reports
+## Wiki, changelog and bug reports
+- [Wiki](https://meff1u.github.io/StonerCraft/)
 - [Changelog](CHANGELOG.md)
 - [Issues](https://github.com/Meff1u/StonerCraft/issues)
 

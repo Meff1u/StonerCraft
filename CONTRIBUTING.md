@@ -3,7 +3,7 @@
 Thanks for wanting to help. Bug reports, ideas and pull requests are all welcome.
 
 ## Bugs and ideas
-Open an [issue](https://github.com/Meff1u/StonerCraft/issues/new/choose) and pick the matching form. Search the existing issues first. For anything bigger than a small fix, please open an issue before writing code, so we can agree on the design.
+Open an [issue](https://github.com/Meff1u/StonerCraft/issues/new/choose) and pick the matching form. Search the existing issues and check the [wiki](https://meff1u.github.io/StonerCraft/) first. For anything bigger than a small fix, please open an issue before writing code, so we can agree on the design.
 
 ## Setup
 You need JDK 25.
@@ -30,7 +30,7 @@ The only hand-written models are the shared `template_*.json` files in `src/main
 - Identifiers and file names are English `snake_case`. Class names are `PascalCase` with a clear suffix (`HempCropBlock`, `BongItem`).
 - Indent with 4 spaces.
 - Comment sparingly, in English, to explain why. No commented-out code.
-- Every text the player can see needs a translation key with both `en_us` and `pl_pl` entries.
+- Every text the player can see needs a translation key with an `en_us` entry. Add `pl_pl` too if you speak Polish, otherwise leave it to the maintainer.
 - Ask before adding a dependency.
 - Keep changes small enough to check in game, and say how you checked them.
 
@@ -42,6 +42,19 @@ The only hand-written models are the shared `template_*.json` files in `src/main
 
 ## Branches and versions
 `main` targets the latest stable Minecraft version, and new features start there. Older Minecraft versions live on branches named after them and receive changes by cherry-pick. Please leave the `version` in `gradle.properties` alone.
+
+## Website
+The [website and wiki](https://meff1u.github.io/StonerCraft/) live in `site/` (Astro Starlight) and are published to GitHub Pages on every push to `main`. You need Node.js 24.
+
+```
+cd site
+npm ci
+npm run dev
+```
+
+- English pages are in `site/src/content/docs`, Polish ones in `site/src/content/docs/pl` with the same file names. An English page is enough for a pull request; Polish is added by the maintainer.
+- Recipes, item names, icons, versions and the changelog are read from the mod at build time. Use the `Recipe` and `ItemIcon` components instead of copying numbers or pictures into a page.
+- Do not edit `site/src/content/docs/changelog.md`: it is generated from `CHANGELOG.md`.
 
 ## Translations
 English is the source language, and English and Polish are maintained with the code. Other languages will be collected through Crowdin, which is not set up yet, so please do not open pull requests that add language files.

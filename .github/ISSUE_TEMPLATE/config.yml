@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
+  - name: Wiki
+    url: https://meff1u.github.io/StonerCraft/
+    about: Answers about growing, equipment, power and compatibility.
   - name: Changelog
     url: https://github.com/Meff1u/StonerCraft/blob/main/CHANGELOG.md
     about: Check whether your problem is already fixed or listed as unreleased.
