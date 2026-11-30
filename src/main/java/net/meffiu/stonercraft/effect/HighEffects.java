@@ -22,7 +22,7 @@ public final class HighEffects {
     private HighEffects() {
     }
 
-    /** One puff of a flower or joint; strain, quality and curing come from its components. */
+    /** One puff of a flower or joint; genetics, quality and curing come from its components. */
     public static void applyPuff(LivingEntity user, DataComponentGetter flower) {
         HempStrain strain = flower.getOrDefault(ModDataComponents.HEMP_STRAIN, HempStrain.DEFAULT);
         HempQuality quality = flower.getOrDefault(ModDataComponents.HEMP_QUALITY, HempQuality.LOW);
@@ -30,7 +30,13 @@ public final class HighEffects {
         if (flower.get(ModDataComponents.HEMP_CURED) != null) {
             ticks = Math.round(ticks * CURED_DURATION_MULTIPLIER);
         }
-        build(user, effectOf(strain), maxAmplifier(quality), ticks);
+        int cap = maxAmplifier(quality);
+        build(user, effectOf(strain), cap, ticks);
+        HempStrain father = HempStrain.fatherOf(strain, flower.get(ModDataComponents.HEMP_FATHER));
+        if (father != null) {
+            // The father comes through one level weaker; below level I it can only be shorter
+            build(user, effectOf(father), Math.max(0, cap - 1), cap > 0 ? ticks : ticks / 2);
+        }
         build(user, ModEffects.MUNCHIES, 0, ticks);
     }
 
