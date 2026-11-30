@@ -13,7 +13,10 @@ import snownee.jade.api.ITooltip;
 import snownee.jade.api.config.IPluginConfig;
 import snownee.jade.api.theme.IThemeHelper;
 
-/** The plant inside a growbox (as on a field plant), the tank, the stocked seeds and fertilizers, and why the box waits. Needs Jade on the server. */
+/**
+ * The plant inside a growbox, why the box waits and the harvest ready to take; quality, tank, fertilizers
+ * and pollination while Jade's details key is held. Needs Jade on the server.
+ */
 public enum GrowboxComponentProvider implements IBlockComponentProvider {
     INSTANCE;
 
@@ -34,17 +37,25 @@ public enum GrowboxComponentProvider implements IBlockComponentProvider {
                         ? theme.success(Component.translatable(MATURE_KEY))
                         : theme.info(plant.percent() + "%");
                 tooltip.add(Component.translatable(HempPlantComponentProvider.GROWTH_KEY, growth, stageName));
-                tooltip.add(Component.translatable(HempPlantComponentProvider.EXPECTED_QUALITY_KEY, plant.expectedQuality().displayName()));
             });
 
-            Component water = Component.literal(data.water() + "/" + GrowboxBlockEntity.MAX_WATER);
-            tooltip.add(Component.translatable(GrowPotComponentProvider.WATER_KEY, data.water() > 0 ? theme.info(water) : theme.warning(water)));
             GrowboxBlockEntity.Status status = data.status();
             if (status != GrowboxBlockEntity.Status.GROWING) {
                 Component line = Component.translatable(status.translationKey());
                 tooltip.add(status == GrowboxBlockEntity.Status.EMPTY ? theme.info(line) : theme.warning(line));
             }
 
+            if (data.output() > 0) {
+                tooltip.add(Component.translatable(OUTPUT_KEY, theme.success(String.valueOf(data.output()))));
+            }
+            if (!accessor.showDetails()) {
+                return;
+            }
+
+            data.plant().ifPresent(plant -> tooltip.add(
+                    Component.translatable(HempPlantComponentProvider.EXPECTED_QUALITY_KEY, plant.expectedQuality().displayName())));
+            Component water = Component.literal(data.water() + "/" + GrowboxBlockEntity.MAX_WATER);
+            tooltip.add(Component.translatable(GrowPotComponentProvider.WATER_KEY, data.water() > 0 ? theme.info(water) : theme.warning(water)));
             data.plant().ifPresent(plant -> {
                 tooltip.add(Component.translatable(HempPlantComponentProvider.FERTILIZER_KEY,
                         HempPlantComponentProvider.fertilizerMark(Fertilizer.GROWTH, plant.fedGrowth()),
@@ -57,9 +68,6 @@ public enum GrowboxComponentProvider implements IBlockComponentProvider {
             if (data.growthFertilizer() > 0 || data.bloomFertilizer() > 0) {
                 tooltip.add(Component.translatable(FERTILIZER_STOCK_KEY,
                         stock(Fertilizer.GROWTH, data.growthFertilizer()), stock(Fertilizer.BLOOM, data.bloomFertilizer())));
-            }
-            if (data.output() > 0) {
-                tooltip.add(Component.translatable(OUTPUT_KEY, theme.success(String.valueOf(data.output()))));
             }
         });
     }

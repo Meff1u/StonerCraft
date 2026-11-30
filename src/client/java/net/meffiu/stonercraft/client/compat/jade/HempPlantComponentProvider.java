@@ -24,8 +24,8 @@ import snownee.jade.api.config.IPluginConfig;
 import snownee.jade.api.theme.IThemeHelper;
 
 /**
- * Strain (with the father of a hybrid), growth, care and pollination of a hemp plant, with the care numbers behind the quality while Jade's
- * details key is held. Replaces Jade's crop progress line, which only counts
+ * Strain (with the father of a hybrid), growth, quality and problems of a hemp plant; care and
+ * pollination while Jade's details key is held. Replaces Jade's crop progress line, which only counts
  * stages. The exact progress, quality and pause need Jade on the server and are skipped without it.
  */
 public enum HempPlantComponentProvider implements IBlockComponentProvider {
@@ -74,7 +74,8 @@ public enum HempPlantComponentProvider implements IBlockComponentProvider {
 
         BlockState soil = accessor.getLevel().getBlockState(HempPlantBlock.lowerPos(accessor.getPosition(), state).below());
         boolean potted = soil.getBlock() instanceof GrowPotBlock;
-        if (potted) {
+        // An empty pot is a problem, so it shows without the details key
+        if (potted && (accessor.showDetails() || soil.getValue(GrowPotBlock.WATER) == 0)) {
             tooltip.add(GrowPotComponentProvider.waterLine(soil));
         }
 
@@ -82,6 +83,11 @@ public enum HempPlantComponentProvider implements IBlockComponentProvider {
             // A ripe plant no longer ticks, so its quality is final
             String qualityKey = stage.isRipe() ? HempQuality.TOOLTIP_KEY : EXPECTED_QUALITY_KEY;
             tooltip.add(Component.translatable(qualityKey, plant.expectedQuality().displayName()));
+            plant.pause().ifPresent(pause -> tooltip.add(theme.warning(Component.translatable(pause.translationKey()))));
+            if (!accessor.showDetails()) {
+                return;
+            }
+
             // Only when the soil is the single thing between the plant and the top tier
             if (!potted && HempQuality.fromCare(
                     plant.totalTicks(), plant.goodLightTicks(), plant.hydratedTicks(), true) == HempQuality.HIGH) {
@@ -93,13 +99,10 @@ public enum HempPlantComponentProvider implements IBlockComponentProvider {
                 Component lightName = Component.translatable(light.translationKey());
                 tooltip.add(Component.translatable(LIGHT_KEY, light.isGood() ? theme.success(lightName) : theme.warning(lightName)));
             }
-            plant.pause().ifPresent(pause -> tooltip.add(theme.warning(Component.translatable(pause.translationKey()))));
             tooltip.add(Component.translatable(FERTILIZER_KEY,
                     fertilizerMark(Fertilizer.GROWTH, plant.fedGrowth()), fertilizerMark(Fertilizer.BLOOM, plant.fedBloom())));
             appendPollination(tooltip, stage, strain, plant.pollen(), plant.pollenTaken());
-            if (accessor.showDetails()) {
-                appendCare(tooltip, plant, potted);
-            }
+            appendCare(tooltip, plant, potted);
         });
     }
 

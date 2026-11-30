@@ -178,6 +178,10 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
         translations.add(DryingComponentProvider.CURING_KEY, "Leżakowanie: %s");
         translations.add(DryingComponentProvider.CURED_KEY, "Leżakowany");
         translations.add(DryingComponentProvider.CURING_NO_POWER_KEY, "Leżakowanie wstrzymane: brak zasilania");
+        translations.add(DryingComponentProvider.DRYING_COUNT_KEY, "Suszy się: %s (%s)");
+        translations.add(DryingComponentProvider.DRIED_COUNT_KEY, "Wysuszone: %s");
+        translations.add(DryingComponentProvider.CURING_COUNT_KEY, "Leżakuje: %s (%s)");
+        translations.add(DryingComponentProvider.CURED_COUNT_KEY, "Wyleżakowane: %s");
         translations.add(DryingComponentProvider.DRYING_KEY, "Suszenie: %s");
         translations.add(DryingComponentProvider.DRIED_KEY, "Wysuszony");
         translations.add(DryingComponentProvider.RAIN_KEY, "Suszenie wstrzymane: opady");

@@ -177,6 +177,10 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         translations.add(DryingComponentProvider.CURING_KEY, "Curing: %s");
         translations.add(DryingComponentProvider.CURED_KEY, "Cured");
         translations.add(DryingComponentProvider.CURING_NO_POWER_KEY, "Curing paused: no power");
+        translations.add(DryingComponentProvider.DRYING_COUNT_KEY, "Drying: %s (%s)");
+        translations.add(DryingComponentProvider.DRIED_COUNT_KEY, "Dried: %s");
+        translations.add(DryingComponentProvider.CURING_COUNT_KEY, "Curing: %s (%s)");
+        translations.add(DryingComponentProvider.CURED_COUNT_KEY, "Cured: %s");
         translations.add(DryingComponentProvider.DRYING_KEY, "Drying: %s");
         translations.add(DryingComponentProvider.DRIED_KEY, "Dried");
         translations.add(DryingComponentProvider.RAIN_KEY, "Drying paused: rain or snow");

@@ -1,5 +1,9 @@
 package net.meffiu.stonercraft.client.compat.jade;
 
+import net.meffiu.stonercraft.block.GrowboxBlock;
+import net.meffiu.stonercraft.block.entity.AbstractElectricDryingBlockEntity;
+import net.meffiu.stonercraft.block.entity.GrowboxBlockEntity;
+import net.meffiu.stonercraft.compat.jade.GrowboxDataProvider;
 import net.meffiu.stonercraft.compat.jade.PowerDataProvider;
 import net.meffiu.stonercraft.compat.jade.StonerCraftJadePlugin;
 import net.meffiu.stonercraft.power.PowerSource;
@@ -23,6 +27,9 @@ public enum PowerComponentProvider implements IBlockComponentProvider {
     @Override
     public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {
         PowerDataProvider.INSTANCE.decodeFromData(accessor).ifPresent(source -> {
+            if (!accessor.showDetails() && (source != PowerSource.NONE || alreadyReported(accessor))) {
+                return;
+            }
             IThemeHelper theme = IThemeHelper.get();
             Component value = switch (source) {
                 case REDSTONE -> theme.info(Component.translatable(REDSTONE_KEY));
@@ -31,6 +38,16 @@ public enum PowerComponentProvider implements IBlockComponentProvider {
             };
             tooltip.add(Component.translatable(POWER_KEY, value));
         });
+    }
+
+    // A cabinet with unfinished flowers and a growbox waiting for power say so themselves
+    private static boolean alreadyReported(BlockAccessor accessor) {
+        if (accessor.getBlockEntity() instanceof AbstractElectricDryingBlockEntity dryer) {
+            return dryer.hasDryingFlowers();
+        }
+        return accessor.getBlock() instanceof GrowboxBlock && GrowboxDataProvider.INSTANCE.decodeFromData(accessor)
+                .map(data -> data.status() == GrowboxBlockEntity.Status.NO_POWER)
+                .orElse(false);
     }
 
     @Override

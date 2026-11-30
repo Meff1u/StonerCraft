@@ -9,6 +9,7 @@ import net.meffiu.stonercraft.block.entity.ClimateCabinetBlockEntity;
 import net.meffiu.stonercraft.compat.jade.DryingDataProvider;
 import net.meffiu.stonercraft.compat.jade.StonerCraftJadePlugin;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import snownee.jade.api.BlockAccessor;
@@ -20,8 +21,9 @@ import snownee.jade.api.theme.IThemeHelper;
 import snownee.jade.api.ui.JadeUI;
 
 /**
- * The flowers on a drying rack or in a drying cabinet with their progress. Uses the exact progress from
- * the server when Jade is installed there, otherwise the stepped copy the client already has.
+ * A summary of a drying rack or cabinet, or each flower with its progress while Jade's details key is
+ * held. Uses the exact progress from the server when Jade is installed there, otherwise the stepped copy
+ * the client already has.
  */
 public enum DryingComponentProvider implements IBlockComponentProvider {
     INSTANCE;
@@ -33,6 +35,10 @@ public enum DryingComponentProvider implements IBlockComponentProvider {
     public static final String CURING_KEY = "jade.stonercraft.cabinet_curing";
     public static final String CURED_KEY = "jade.stonercraft.cabinet_cured";
     public static final String CURING_NO_POWER_KEY = "jade.stonercraft.cabinet_no_power";
+    public static final String DRYING_COUNT_KEY = "jade.stonercraft.drying_count";
+    public static final String DRIED_COUNT_KEY = "jade.stonercraft.dried_count";
+    public static final String CURING_COUNT_KEY = "jade.stonercraft.cabinet_curing_count";
+    public static final String CURED_COUNT_KEY = "jade.stonercraft.cabinet_cured_count";
 
     // Above this many slots, identical flowers share a line
     private static final int GROUPED_FROM = 9;
@@ -67,6 +73,51 @@ public enum DryingComponentProvider implements IBlockComponentProvider {
             add(entries, new Entry(stack, 1, percent), grouped);
         }
 
+        if (accessor.showDetails()) {
+            appendList(tooltip, dryer, entries, cures);
+        } else if (!entries.isEmpty()) {
+            tooltip.add(summary(entries, cures));
+        }
+
+        if (anyDrying && data.map(DryingDataProvider.Data::paused).orElseGet(dryer::isDryingPaused)) {
+            String key = RAIN_KEY;
+            if (dryer instanceof AbstractElectricDryingBlockEntity) {
+                key = cures ? CURING_NO_POWER_KEY : NO_POWER_KEY;
+            }
+            tooltip.add(theme.warning(Component.translatable(key)));
+        }
+    }
+
+    // How many are finished, how many are not, and how far the furthest of those is
+    private static Component summary(List<Entry> entries, boolean cures) {
+        IThemeHelper theme = IThemeHelper.get();
+        int finished = 0;
+        int working = 0;
+        int best = 0;
+        for (Entry entry : entries) {
+            if (entry.percent() < 0) {
+                finished += entry.count();
+            } else {
+                working += entry.count();
+                best = Math.max(best, entry.percent());
+            }
+        }
+
+        MutableComponent line = Component.empty();
+        if (finished > 0) {
+            line.append(theme.success(Component.translatable(cures ? CURED_COUNT_KEY : DRIED_COUNT_KEY, finished)));
+        }
+        if (working > 0) {
+            if (finished > 0) {
+                line.append(", ");
+            }
+            line.append(Component.translatable(cures ? CURING_COUNT_KEY : DRYING_COUNT_KEY, working, theme.info(best + "%")));
+        }
+        return line;
+    }
+
+    private static void appendList(ITooltip tooltip, AbstractDryingBlockEntity dryer, List<Entry> entries, boolean cures) {
+        IThemeHelper theme = IThemeHelper.get();
         // Two entries per line when there are many, so the tooltip stays short
         int perLine = dryer.getItems().size() > 4 ? 2 : 1;
         for (int i = 0; i < entries.size(); i++) {
@@ -83,14 +134,6 @@ public enum DryingComponentProvider implements IBlockComponentProvider {
                 tooltip.append(JadeUI.text(Component.literal("\u00d7" + entry.count() + " ")));
             }
             tooltip.append(JadeUI.text(status));
-        }
-
-        if (anyDrying && data.map(DryingDataProvider.Data::paused).orElseGet(dryer::isDryingPaused)) {
-            String key = RAIN_KEY;
-            if (dryer instanceof AbstractElectricDryingBlockEntity) {
-                key = cures ? CURING_NO_POWER_KEY : NO_POWER_KEY;
-            }
-            tooltip.add(theme.warning(Component.translatable(key)));
         }
     }
 
