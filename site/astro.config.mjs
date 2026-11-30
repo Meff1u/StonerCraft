@@ -47,6 +47,21 @@ export default defineConfig({
                     items: [{ autogenerate: { directory: 'wiki/smoking' } }],
                 },
                 {
+                    label: 'Growing',
+                    translations: { pl: 'Uprawa' },
+                    items: [{ autogenerate: { directory: 'wiki/growing' } }],
+                },
+                {
+                    label: 'Drying & curing',
+                    translations: { pl: 'Suszenie i leżakowanie' },
+                    items: [{ autogenerate: { directory: 'wiki/drying' } }],
+                },
+                {
+                    label: 'Power',
+                    translations: { pl: 'Prąd' },
+                    items: [{ autogenerate: { directory: 'wiki/power' } }],
+                },
+                {
                     label: 'Effects',
                     translations: { pl: 'Efekty' },
                     items: [{ autogenerate: { directory: 'wiki/effects' } }],

@@ -93,5 +93,11 @@
     "sc.wiki.cough.clean": "Czysta woda",
     "sc.wiki.cough.dirty": "Brudna woda",
     "sc.wiki.process.hits": "Buchy z jednego kwiatu: {{amount}}",
-    "sc.wiki.process.puffsPerHit": "Siła bucha w buchach jointa: {{amount}}"
+    "sc.wiki.process.puffsPerHit": "Siła bucha w buchach jointa: {{amount}}",
+    "sc.wiki.col.lamp": "Lampa",
+    "sc.wiki.col.area": "Obszar",
+    "sc.wiki.col.height": "Zasięg w dół",
+    "sc.wiki.col.power": "Zużycie prądu bez redstone",
+    "sc.wiki.col.noFertilizer": "Bez nawozów",
+    "sc.wiki.col.bothFertilizers": "Oba nawozy"
 }

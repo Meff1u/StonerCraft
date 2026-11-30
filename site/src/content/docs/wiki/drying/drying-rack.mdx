@@ -1,0 +1,34 @@
+---
+title: Drying Rack
+description: The wooden drying rack - drying fresh hemp flowers without power.
+item: stonercraft:drying_rack
+sidebar:
+  order: 1
+---
+
+import ItemInfobox from '../../../../components/wiki/ItemInfobox.astro';
+import Obtaining from '../../../../components/wiki/Obtaining.astro';
+import UsedIn from '../../../../components/wiki/UsedIn.astro';
+import ItemLink from '../../../../components/wiki/ItemLink.astro';
+import Value from '../../../../components/wiki/Value.astro';
+
+<ItemInfobox />
+
+The first way to dry flowers: a wooden frame with a string, no power needed.
+
+## Obtaining
+
+<Obtaining />
+
+## Usage
+
+<UsedIn />
+
+## Mechanics
+
+- Use a <ItemLink id="stonercraft:hemp_flower" /> on the rack to hang it. It holds <Value of="dryingRack.slots" /> flowers.
+- Each flower takes <Value of="dryingRack.time" as="time" /> and turns browner as it dries. Strain and quality stay.
+- Use the rack to take a dried flower. While all are still fresh this shows the progress; sneak to take one off early, which loses its progress.
+- With fresh flowers in hand, using a full rack takes out the dried ones.
+- Rain or snow pauses a rack under the open sky. No progress is lost.
+- Hoppers do not work with the rack. For automation use an <ItemLink id="stonercraft:electric_dryer" />.

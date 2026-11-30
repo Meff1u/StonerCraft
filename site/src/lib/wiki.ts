@@ -199,6 +199,35 @@ export function modifierLine(attribute: string, operation: number, amount: numbe
     return `${amount < 0 ? '-' : '+'}${value}${percent ? '%' : ''} ${word}${named(ATTRIBUTE_NAMES, attribute, lang, 'attribute')}`;
 }
 
+// --- Equipment ---
+
+export interface EquipmentData {
+    quality: Record<string, number>;
+    fertilizer: Record<string, number>;
+    growPot: Record<string, number>;
+    wateringCan: Record<string, number>;
+    power: Record<string, number>;
+    lamps: { id: string; width: number; height: number; energyPerTick: number }[];
+    ledPanel: Record<string, number>;
+    growbox: {
+        speed: number;
+        waterLevels: number;
+        bucketLevels: number;
+        ticksPerLevel: number;
+        energyPerTick: number;
+        bonusFlowers: number;
+        outputSlots: number;
+        times: { strain: string; nameKey: string; time: number; fertilizedTime: number }[];
+    };
+    dryingRack: Record<string, number>;
+    curingJar: Record<string, number>;
+    electricDryer: Record<string, number>;
+    climateCabinet: Record<string, number>;
+    charger: Record<string, number>;
+}
+
+export const equipment = () => exported<EquipmentData>('equipment');
+
 // --- Recipes ---
 
 export interface RecipeRef {

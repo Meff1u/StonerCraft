@@ -1,0 +1,41 @@
+---
+title: Electric Dryer
+description: The electric dryer - faster drying in any weather, with hopper support.
+item: stonercraft:electric_dryer
+sidebar:
+  order: 3
+---
+
+import ItemInfobox from '../../../../components/wiki/ItemInfobox.astro';
+import Obtaining from '../../../../components/wiki/Obtaining.astro';
+import UsedIn from '../../../../components/wiki/UsedIn.astro';
+import ItemLink from '../../../../components/wiki/ItemLink.astro';
+import Value from '../../../../components/wiki/Value.astro';
+
+<ItemInfobox />
+
+A powered cabinet that dries more flowers, much faster, whatever the weather.
+
+## Obtaining
+
+<Obtaining />
+
+## Usage
+
+<UsedIn />
+
+## Mechanics
+
+- It holds <Value of="electricDryer.slots" /> flowers and each takes <Value of="electricDryer.time" as="time" />.
+- Putting flowers in and taking them out works like on the <ItemLink id="stonercraft:drying_rack" />.
+- The window shows how full it is.
+
+### Automation
+
+- Hoppers and pipes put fresh flowers in from the top and the sides, and take finished ones out from below.
+
+### Power
+
+- A redstone signal powers it for free. It does not pass the signal on, so a lever on it does not lock a hopper below.
+- Without a signal it uses <Value of="electricDryer.energyPerTick" /> E/t for the whole cabinet, only while something is drying.
+- Without power it pauses and keeps its progress.

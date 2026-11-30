@@ -1,0 +1,15 @@
+---
+// The growth stages the page's fertilizer works in.
+import { langOf } from '../../lib/modData';
+import { hemp, translate } from '../../lib/wiki';
+import { itemIdOf } from './itemId';
+
+const id = itemIdOf(Astro.locals);
+const lang = langOf(Astro.locals);
+const stages = hemp().stages.filter((stage) => stage.fertilizer === id);
+if (!stages.length) throw new Error(`[wiki] No growth stage takes ${id}`);
+---
+
+<ol>
+    {stages.map((stage) => <li>{translate(stage.nameKey, [], lang)}</li>)}
+</ol>

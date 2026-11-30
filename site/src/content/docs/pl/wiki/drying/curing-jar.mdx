@@ -1,0 +1,40 @@
+---
+title: Słoik do leżakowania
+description: Słoik do leżakowania - susz łagodniejszy i działający dłużej.
+item: stonercraft:curing_jar
+sidebar:
+  order: 2
+---
+
+import ItemInfobox from '../../../../../components/wiki/ItemInfobox.astro';
+import Obtaining from '../../../../../components/wiki/Obtaining.astro';
+import UsedIn from '../../../../../components/wiki/UsedIn.astro';
+import ItemLink from '../../../../../components/wiki/ItemLink.astro';
+import Value from '../../../../../components/wiki/Value.astro';
+
+<ItemInfobox />
+
+Szklany słoik, w którym susz leżakuje. To opcjonalny krok, ale daje łagodniejszy dym i dłuższe efekty.
+
+## Zdobywanie
+
+<Obtaining />
+
+## Zastosowanie
+
+<UsedIn />
+
+## Mechanika
+
+### Leżakowanie
+
+- Użyj suszu (<ItemLink id="stonercraft:dried_hemp_flower" />) na słoiku. Pojemność: <Value of="curingJar.capacity" /> sztuk jednego rodzaju (ta sama odmiana, jakość i rodzice).
+- Leżakowanie trwa <Value of="curingJar.time" as="time" /> i postępuje także w niezaładowanych chunkach. Dołożenie suszu zaczyna je od nowa.
+- Etykieta i dźwięk oznaczają, że susz jest gotowy. Wtedy pusta ręka wyjmuje całość.
+- Wcześniej pusta ręka pokazuje postęp. Kucnij, żeby otworzyć słoik przed czasem (postęp przepada).
+- Po zniszczeniu słoika susz wypada.
+
+### Leżakowany susz
+
+- Szansa na kaszel to <Value of="curedCoughMultiplier" as="percent" /> zwykłej.
+- Czas, który buch dodaje do efektu, jest mnożony przez <Value of="puff.curedDurationMultiplier" />.

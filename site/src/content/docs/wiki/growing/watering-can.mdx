@@ -1,0 +1,33 @@
+---
+title: Watering Can
+description: The watering can - filling it and watering pots, farmland and growboxes.
+item: stonercraft:watering_can
+sidebar:
+  order: 2
+---
+
+import ItemInfobox from '../../../../components/wiki/ItemInfobox.astro';
+import Obtaining from '../../../../components/wiki/Obtaining.astro';
+import ItemLink from '../../../../components/wiki/ItemLink.astro';
+import Value from '../../../../components/wiki/Value.astro';
+
+<ItemInfobox />
+
+Carries water for many waterings, so you do not need a bucket trip for every pot.
+
+## Obtaining
+
+<Obtaining />
+
+## Usage
+
+- **Fill it** by using it on a water source. The source stays. A full can holds <Value of="wateringCan.uses" /> uses.
+- **Grow pot**: each use adds one water level. See <ItemLink id="stonercraft:grow_pot" />.
+- **Farmland**: one use fully waters a 3×3 area around the block you click.
+- **Growbox**: each use adds one level to the tank of a <ItemLink id="stonercraft:growbox" />.
+
+## Mechanics
+
+- Clicking a plant waters whatever it stands on.
+- Nothing is used up when the pot, the tank or all the farmland is already full.
+- The bar under the icon and the tooltip show how much water is left. Cans do not stack.

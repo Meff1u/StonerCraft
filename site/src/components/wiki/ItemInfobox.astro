@@ -25,9 +25,11 @@ const strains = await Promise.all(
         src: await iconSrc(id, strain),
     })),
 );
-const name = itemName(id, lang);
 // Other forms of the same thing described on this page
 const own = Astro.props.id ? [] : ((Astro.locals.starlightRoute.entry.data as { variants?: string[] }).variants ?? []);
+// A page about several forms is named by its title, e.g. "Grow Lamps"
+const name = own.length ? Astro.locals.starlightRoute.entry.data.title : itemName(id, lang);
+const size = own.length > 1 ? 64 : 96;
 const variants = await Promise.all(own.map(async (v) => ({ id: v, name: itemName(v, lang), src: await iconSrc(v) })));
 ---
 
@@ -35,8 +37,8 @@ const variants = await Promise.all(own.map(async (v) => ({ id: v, name: itemName
     <div class="sc-infobox-title">{name}</div>
     {picture && (
         <div class="sc-infobox-picture">
-            <img src={picture} alt={name} width={tall ? 64 : 96} height={tall ? 128 : 96} />
-            {variants.map((v) => v.src && <img src={v.src} alt={v.name} title={v.name} width={96} height={96} />)}
+            <img src={picture} alt={itemName(id, lang)} title={itemName(id, lang)} width={tall ? 64 : size} height={tall ? 128 : size} />
+            {variants.map((v) => v.src && <img src={v.src} alt={v.name} title={v.name} width={size} height={size} />)}
         </div>
     )}
     <dl>

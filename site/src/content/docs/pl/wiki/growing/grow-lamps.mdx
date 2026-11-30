@@ -1,0 +1,51 @@
+---
+title: Lampy do uprawy
+description: Miedziana, żelazna i złota lampa - zasięg, zasilanie i co liczy się do jakości.
+item: stonercraft:copper_grow_lamp
+variants: [stonercraft:iron_grow_lamp, stonercraft:golden_grow_lamp]
+sidebar:
+  order: 5
+---
+
+import ItemInfobox from '../../../../../components/wiki/ItemInfobox.astro';
+import UsedIn from '../../../../../components/wiki/UsedIn.astro';
+import ItemLink from '../../../../../components/wiki/ItemLink.astro';
+import Value from '../../../../../components/wiki/Value.astro';
+import LampTiers from '../../../../../components/wiki/LampTiers.astro';
+import Recipe from '../../../../../components/Recipe.astro';
+
+<ItemInfobox />
+
+Elektryczne lampy, dzięki którym konopie rosną w nocy i pod dachem, a ich światło liczy się do jakości. Trzy poziomy różnią się tylko zasięgiem i zużyciem prądu.
+
+## Zdobywanie
+
+<Recipe id="copper_grow_lamp" />
+<Recipe id="iron_grow_lamp" />
+<Recipe id="golden_grow_lamp" />
+
+## Zastosowanie
+
+Złota lampa jest też składnikiem receptury:
+
+<UsedIn id="stonercraft:golden_grow_lamp" />
+
+## Mechanika
+
+### Zasięg
+
+<LampTiers />
+
+- Obszar to kwadrat ze środkiem pod lampą. Wysokość liczy się od lampy w dół do podstawy rośliny, więc nie zmienia się, gdy roślina rośnie.
+- Pełne bloki między lampą a rośliną odcinają światło.
+- Lampę wiesza się albo stawia jak latarnię. Może też wisieć na kablu lub maszynie z prądem.
+
+### Światło i jakość
+
+- Do jakości liczą się tylko słońce, lampy do uprawy i panel (<ItemLink id="stonercraft:led_grow_panel" />). Pochodnie i inne światła pozwalają rosnąć, ale nie dadzą Premium.
+- Lampa nie przyspiesza wzrostu.
+
+### Zasilanie
+
+- Sygnał redstone zasila lampę za darmo.
+- Bez sygnału pobiera E z kabli innych modów, tyle co w tabeli powyżej. Pojemność bufora: <Value of="power.buffer" /> E, przyjmuje do <Value of="power.maxInsert" /> E/t z każdej strony.

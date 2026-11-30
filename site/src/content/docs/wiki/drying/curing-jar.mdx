@@ -1,0 +1,40 @@
+---
+title: Curing Jar
+description: The curing jar - cured flowers are smoother and last longer.
+item: stonercraft:curing_jar
+sidebar:
+  order: 2
+---
+
+import ItemInfobox from '../../../../components/wiki/ItemInfobox.astro';
+import Obtaining from '../../../../components/wiki/Obtaining.astro';
+import UsedIn from '../../../../components/wiki/UsedIn.astro';
+import ItemLink from '../../../../components/wiki/ItemLink.astro';
+import Value from '../../../../components/wiki/Value.astro';
+
+<ItemInfobox />
+
+A glass jar that cures dried flowers. Curing is optional, but makes them smoother and longer lasting.
+
+## Obtaining
+
+<Obtaining />
+
+## Usage
+
+<UsedIn />
+
+## Mechanics
+
+### Curing
+
+- Use <ItemLink id="stonercraft:dried_hemp_flower" /> on the jar. It holds <Value of="curingJar.capacity" /> flowers of one kind: same strain, quality and parents.
+- Curing takes <Value of="curingJar.time" as="time" /> and goes on in unloaded chunks too. Adding more flowers starts it over.
+- A label and a chime show that the jar is ready. An empty hand then takes everything out.
+- Before that, an empty hand shows the progress. Sneak to open the jar early, which loses the progress.
+- Breaking the jar drops the flowers.
+
+### Cured flowers
+
+- They make you cough <Value of="curedCoughMultiplier" as="percent" /> as often.
+- The time a puff adds to an effect is multiplied by <Value of="puff.curedDurationMultiplier" />.

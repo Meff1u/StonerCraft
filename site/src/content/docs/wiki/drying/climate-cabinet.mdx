@@ -1,0 +1,43 @@
+---
+title: Climate Cabinet
+description: The climate cabinet - drying and curing in one powered cabinet.
+item: stonercraft:climate_cabinet
+sidebar:
+  order: 4
+---
+
+import ItemInfobox from '../../../../components/wiki/ItemInfobox.astro';
+import Obtaining from '../../../../components/wiki/Obtaining.astro';
+import UsedIn from '../../../../components/wiki/UsedIn.astro';
+import ItemLink from '../../../../components/wiki/ItemLink.astro';
+import Value from '../../../../components/wiki/Value.astro';
+
+<ItemInfobox />
+
+A cedar humidor that dries and cures in one go. The late-game replacement for the rack and the jar.
+
+## Obtaining
+
+<Obtaining />
+
+## Usage
+
+<UsedIn />
+
+## Mechanics
+
+- It holds <Value of="climateCabinet.slots" /> flowers, each processed on its own.
+- A fresh flower becomes a cured one in <Value of="climateCabinet.freshTime" as="time" />.
+- A dried, uncured flower is cured in <Value of="climateCabinet.driedTime" as="time" />.
+- Putting flowers in and taking them out works like on the <ItemLink id="stonercraft:drying_rack" />.
+- What curing does: see <ItemLink id="stonercraft:curing_jar" />.
+
+### Automation
+
+- Hoppers and pipes put flowers in from the top and the sides, and take cured ones out from below.
+
+### Power
+
+- A redstone signal powers it for free. It does not pass the signal on.
+- Without a signal it uses <Value of="climateCabinet.energyPerTick" /> E/t, only while it is working.
+- Without power it pauses and keeps its progress.

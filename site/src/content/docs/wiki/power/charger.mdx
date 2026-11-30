@@ -1,0 +1,36 @@
+---
+title: Charger
+description: The charger - charging the vaporizer and other battery items.
+item: stonercraft:charger
+sidebar:
+  order: 1
+---
+
+import ItemInfobox from '../../../../components/wiki/ItemInfobox.astro';
+import Obtaining from '../../../../components/wiki/Obtaining.astro';
+import ItemLink from '../../../../components/wiki/ItemLink.astro';
+import Value from '../../../../components/wiki/Value.astro';
+
+<ItemInfobox />
+
+A low charging pad for the <ItemLink id="stonercraft:vaporizer" /> and other items with a battery.
+
+## Obtaining
+
+<Obtaining />
+
+## Usage
+
+- Use an item with a battery on the pad to put it down. It takes one item at a time.
+- Use it with an empty hand to take the item back.
+- It works with any item that accepts Team Reborn Energy, also batteries and tools from other mods.
+
+## Mechanics
+
+- It charges at <Value of="charger.rate" /> E/t. An empty vaporizer is full after <Value of="charger.vaporizerTime" as="time" />.
+
+### Power
+
+- A redstone signal charges for free, at the same speed as energy.
+- Without a signal it passes on E from other mods' cables and stores up to <Value of="power.buffer" /> E.
+- It uses power only while an item is actually charging.

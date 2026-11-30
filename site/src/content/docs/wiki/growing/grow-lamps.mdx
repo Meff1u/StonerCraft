@@ -1,0 +1,51 @@
+---
+title: Grow Lamps
+description: Copper, iron and golden grow lamps - reach, power and what counts for quality.
+item: stonercraft:copper_grow_lamp
+variants: [stonercraft:iron_grow_lamp, stonercraft:golden_grow_lamp]
+sidebar:
+  order: 5
+---
+
+import ItemInfobox from '../../../../components/wiki/ItemInfobox.astro';
+import UsedIn from '../../../../components/wiki/UsedIn.astro';
+import ItemLink from '../../../../components/wiki/ItemLink.astro';
+import Value from '../../../../components/wiki/Value.astro';
+import LampTiers from '../../../../components/wiki/LampTiers.astro';
+import Recipe from '../../../../components/Recipe.astro';
+
+<ItemInfobox />
+
+Electric lamps that let hemp grow at night and indoors, and count as good light for quality. The three tiers differ only in how much they cover and how much power they use.
+
+## Obtaining
+
+<Recipe id="copper_grow_lamp" />
+<Recipe id="iron_grow_lamp" />
+<Recipe id="golden_grow_lamp" />
+
+## Usage
+
+The golden lamp is also a crafting ingredient:
+
+<UsedIn id="stonercraft:golden_grow_lamp" />
+
+## Mechanics
+
+### Reach
+
+<LampTiers />
+
+- The area is a square centred on the lamp. The height is counted from the lamp down to the base of a plant, so it does not change as the plant grows.
+- Solid blocks between the lamp and the plant cut the light off.
+- A lamp hangs or stands like a lantern. It can also hang from an energy cable or machine.
+
+### Light and quality
+
+- Only sunlight, grow lamps and the <ItemLink id="stonercraft:led_grow_panel" /> count for quality. Torches and other lights let hemp grow, but not reach Premium.
+- A lamp does not speed up growth.
+
+### Power
+
+- A redstone signal powers a lamp for free.
+- Without a signal it takes E from other mods' cables, shown in the table above. It stores up to <Value of="power.buffer" /> E and accepts up to <Value of="power.maxInsert" /> E/t from any side.

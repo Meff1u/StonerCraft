@@ -1,0 +1,35 @@
+---
+title: Bloom Fertilizer
+description: Fertilizer for the second half of a hemp plant - pre-flowering to late flowering.
+item: stonercraft:bloom_fertilizer
+sidebar:
+  order: 4
+---
+
+import ItemInfobox from '../../../../components/wiki/ItemInfobox.astro';
+import Obtaining from '../../../../components/wiki/Obtaining.astro';
+import ItemLink from '../../../../components/wiki/ItemLink.astro';
+import Value from '../../../../components/wiki/Value.astro';
+import FertilizerStages from '../../../../components/wiki/FertilizerStages.astro';
+
+<ItemInfobox />
+
+Feeds a blooming hemp plant. Together with <ItemLink id="stonercraft:grow_fertilizer" /> it covers the whole life of the plant.
+
+## Obtaining
+
+<Obtaining />
+
+## Usage
+
+Use it on a <ItemLink id="stonercraft:hemp_plant" /> or on a <ItemLink id="stonercraft:growbox" />. It works in these stages:
+
+<FertilizerStages />
+
+## Mechanics
+
+- Each plant takes this fertilizer once.
+- The harvest gives <Value of="fertilizer.bonusFlowers" /> more flower.
+- The stages listed above need <Value of="fertilizer.pointsReduction" as="percent" /> fewer growth points, if the plant is fed before or during them. Feeding early covers more stages.
+- Using it in the wrong stage or a second time shows a message and does not use up the item. There is no penalty.
+- A growbox can keep one in stock and feeds each plant when it reaches pre-flowering.

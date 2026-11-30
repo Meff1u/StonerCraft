@@ -1,0 +1,41 @@
+---
+title: Suszarka elektryczna
+description: Suszarka elektryczna - szybsze suszenie w każdą pogodę i obsługa lejów.
+item: stonercraft:electric_dryer
+sidebar:
+  order: 3
+---
+
+import ItemInfobox from '../../../../../components/wiki/ItemInfobox.astro';
+import Obtaining from '../../../../../components/wiki/Obtaining.astro';
+import UsedIn from '../../../../../components/wiki/UsedIn.astro';
+import ItemLink from '../../../../../components/wiki/ItemLink.astro';
+import Value from '../../../../../components/wiki/Value.astro';
+
+<ItemInfobox />
+
+Szafka na prąd, która suszy więcej kwiatów, dużo szybciej i niezależnie od pogody.
+
+## Zdobywanie
+
+<Obtaining />
+
+## Zastosowanie
+
+<UsedIn />
+
+## Mechanika
+
+- Liczba miejsc: <Value of="electricDryer.slots" />, czas suszenia kwiatu: <Value of="electricDryer.time" as="time" />.
+- Wkładanie i wyjmowanie działa jak na stojaku (<ItemLink id="stonercraft:drying_rack" />).
+- Okienko pokazuje, jak bardzo jest zapełniona.
+
+### Automatyzacja
+
+- Leje i rury wkładają świeże kwiaty od góry i z boków, a gotowy susz wyjmują od dołu.
+
+### Zasilanie
+
+- Sygnał redstone zasila ją za darmo. Suszarka nie przewodzi sygnału dalej, więc dźwignia na niej nie blokuje leja pod spodem.
+- Bez sygnału zużywa <Value of="electricDryer.energyPerTick" /> E/t za całą szafkę, tylko gdy coś się suszy.
+- Bez prądu robi pauzę i zachowuje postęp.

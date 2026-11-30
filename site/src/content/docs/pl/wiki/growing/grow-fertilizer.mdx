@@ -1,0 +1,35 @@
+---
+title: Nawóz wzrostowy
+description: Nawóz na pierwszą połowę życia konopi - od kiełkowania do późnej wegetacji.
+item: stonercraft:grow_fertilizer
+sidebar:
+  order: 3
+---
+
+import ItemInfobox from '../../../../../components/wiki/ItemInfobox.astro';
+import Obtaining from '../../../../../components/wiki/Obtaining.astro';
+import ItemLink from '../../../../../components/wiki/ItemLink.astro';
+import Value from '../../../../../components/wiki/Value.astro';
+import FertilizerStages from '../../../../../components/wiki/FertilizerStages.astro';
+
+<ItemInfobox />
+
+Dokarmia młodą roślinę. Razem z drugim nawozem (<ItemLink id="stonercraft:bloom_fertilizer" />) obejmuje całe życie rośliny.
+
+## Zdobywanie
+
+<Obtaining />
+
+## Zastosowanie
+
+Użyj go na roślinie (<ItemLink id="stonercraft:hemp_plant" />) albo na growboxie (<ItemLink id="stonercraft:growbox" />). Działa w tych fazach:
+
+<FertilizerStages />
+
+## Mechanika
+
+- Każda roślina przyjmuje ten nawóz raz.
+- Dodatkowe kwiaty przy zbiorze: <Value of="fertilizer.bonusFlowers" />.
+- Wymienione fazy potrzebują o <Value of="fertilizer.pointsReduction" as="percent" /> mniej punktów wzrostu, jeśli roślina dostanie nawóz przed nimi albo w ich trakcie. Wczesne nawożenie obejmuje więcej faz.
+- Użycie w złej fazie albo drugi raz pokazuje komunikat i nie zużywa przedmiotu. Nie ma żadnej kary.
+- Growbox może trzymać jedną sztukę w zapasie i sam nawozi każdą nową roślinę.

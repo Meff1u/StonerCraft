@@ -1,0 +1,50 @@
+---
+title: Grow Pot
+description: The grow pot - hemp without farmland, watering and the way to Premium quality.
+item: stonercraft:grow_pot
+sidebar:
+  order: 1
+---
+
+import ItemInfobox from '../../../../components/wiki/ItemInfobox.astro';
+import Obtaining from '../../../../components/wiki/Obtaining.astro';
+import UsedIn from '../../../../components/wiki/UsedIn.astro';
+import ItemLink from '../../../../components/wiki/ItemLink.astro';
+import Value from '../../../../components/wiki/Value.astro';
+
+<ItemInfobox />
+
+A pot that grows one <ItemLink id="stonercraft:hemp_plant" /> without farmland or a water source nearby. It is the first step to Premium quality.
+
+## Obtaining
+
+<Obtaining />
+
+## Usage
+
+<UsedIn />
+
+## Mechanics
+
+### Planting
+
+- Place the pot and plant <ItemLink id="stonercraft:hemp_seeds" /> on it. Only hemp grows in a grow pot.
+- A potted plant grows as fast as one on watered farmland. The pot itself adds no speed.
+
+### Water
+
+- The pot holds <Value of="growPot.waterLevels" /> water levels. A growing plant drinks one level every <Value of="growPot.ticksPerLevel" /> growth ticks, so expect to refill it about once or twice per plant.
+- A water bucket fills the pot completely, also when used on the plant. A <ItemLink id="stonercraft:watering_can" /> adds one level.
+- Rain fills a pot under the open sky while a plant grows in it.
+- Fluid pipes from other mods can pipe water in; one bucket of water fills an empty pot.
+- A plant in a dry pot does not die, it only grows more slowly and its quality suffers.
+
+### Premium quality
+
+Open farmland stops at Fine. A plant in a grow pot reaches Premium when all of this is true at harvest:
+
+- its soil was watered in at least <Value of="quality.premiumMinHydrated" />% of its growth ticks,
+- it had good light (sun, a <ItemLink id="stonercraft:copper_grow_lamp" /> of any tier or an <ItemLink id="stonercraft:led_grow_panel" />) in at least <Value of="quality.premiumMinLit" />% of them,
+- it recorded at least <Value of="quality.premiumMinTicks" /> growth ticks, so a plant rushed with bone meal cannot get there.
+
+Growth ticks also pass at night, so a pot under the open sky without a lamp does not collect enough good light.

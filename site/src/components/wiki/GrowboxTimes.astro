@@ -1,0 +1,23 @@
+---
+// Real time from planting to harvest in a growbox that never runs out of power or water.
+import { langOf } from '../../lib/modData';
+import { duration, equipment, translate } from '../../lib/wiki';
+
+const lang = langOf(Astro.locals);
+const t = Astro.locals.t;
+---
+
+<div class="sc-table-scroll">
+    <table class="sc-table">
+        <thead><tr><th>{t('sc.wiki.col.strain')}</th><th>{t('sc.wiki.col.noFertilizer')}</th><th>{t('sc.wiki.col.bothFertilizers')}</th></tr></thead>
+        <tbody>
+            {equipment().growbox.times.map((row) => (
+                <tr>
+                    <td>{translate(row.nameKey, [], lang)}</td>
+                    <td>{duration(row.time, lang)}</td>
+                    <td>{duration(row.fertilizedTime, lang)}</td>
+                </tr>
+            ))}
+        </tbody>
+    </table>
+</div>

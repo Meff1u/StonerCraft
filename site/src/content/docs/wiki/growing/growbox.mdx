@@ -1,0 +1,59 @@
+---
+title: Growbox
+description: The growbox - automatic growing with a built-in lamp, water tank and seed slot.
+item: stonercraft:growbox
+sidebar:
+  order: 7
+---
+
+import ItemInfobox from '../../../../components/wiki/ItemInfobox.astro';
+import Obtaining from '../../../../components/wiki/Obtaining.astro';
+import UsedIn from '../../../../components/wiki/UsedIn.astro';
+import ItemLink from '../../../../components/wiki/ItemLink.astro';
+import Value from '../../../../components/wiki/Value.astro';
+import GrowboxTimes from '../../../../components/wiki/GrowboxTimes.astro';
+
+<ItemInfobox />
+
+A glass box two blocks tall that grows one hemp plant by itself: it has its own lamp, water tank and seed slot, harvests ripe plants and plants the next seed. Its flowers are always Premium.
+
+## Obtaining
+
+<Obtaining />
+
+## Usage
+
+<UsedIn />
+
+## Mechanics
+
+### By hand
+
+- Seeds: the first one is planted at once, one more waits in the seed slot.
+- Water: a water bucket adds <Value of="growbox.bucketLevels" /> of <Value of="growbox.waterLevels" /> levels, a <ItemLink id="stonercraft:watering_can" /> adds one.
+- Fertilizer: if the plant can take it now, it is used at once; otherwise it waits in its slot, one of each kind.
+- Pollen and the brush work through the glass, see <ItemLink id="stonercraft:hemp_pollen" />.
+- An empty hand takes out the harvest, one stack at a time. With no harvest inside it shows the growth percentage.
+
+### Growing
+
+- The plant grows at a fixed pace, about <Value of="growbox.speed" />× as fast as an average plant on watered farmland in constant light. Bone meal does not work on it.
+- It drinks one level every <Value of="growbox.ticksPerLevel" /> growth ticks. Fluid pipes of other mods can fill the tank.
+- The harvest gives <Value of="growbox.bonusFlowers" /> extra flower.
+- Without power or water the plant waits. Nothing is lost.
+- A ripe plant is harvested into <Value of="growbox.outputSlots" /> harvest slots. If they are full, it waits.
+
+Real time from planting to harvest:
+
+<GrowboxTimes />
+
+### Automation
+
+- Hoppers and pipes work on every side of both halves: they put seeds and fertilizers in and take only the harvest out. A hopper above feeds it, a hopper below empties it.
+- The seed and fertilizer slots hold one item each, so a pipe spreads them over all your growboxes.
+- Breaking the box drops its contents and the plant.
+
+### Power
+
+- A redstone signal into either half powers it for free.
+- Without a signal it uses <Value of="growbox.energyPerTick" /> E/t while a plant is growing and stores up to <Value of="power.buffer" /> E.
