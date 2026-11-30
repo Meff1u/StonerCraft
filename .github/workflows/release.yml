@@ -1,0 +1,68 @@
+# Publishes a GitHub release when a version tag (v<mod version>+<Minecraft version>) is pushed.
+# The release notes are the matching section of CHANGELOG.md, the mod jar is attached, and
+# versions with a pre-release part (1.0.0-beta.1+26.3) are marked as pre-releases.
+
+name: release
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v7
+      - name: read version
+        id: version
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          if [ "$(grep '^version=' gradle.properties | cut -d= -f2)" != "$version" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match version in gradle.properties"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: extract release notes
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          awk -v version="$VERSION" '
+            index($0, "## [" version "]") == 1 { found = 1; next }
+            found && /^## \[/ { exit }
+            found && /^\[.*\]: / { exit }
+            found { print }
+            END { if (!found) exit 1 }
+          ' CHANGELOG.md > release-notes.md || {
+            echo "::error::No section for $VERSION in CHANGELOG.md"
+            exit 1
+          }
+          cat release-notes.md
+      - name: validate gradle wrapper
+        uses: gradle/actions/wrapper-validation@v6
+      - name: setup jdk
+        uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - name: build
+        run: |
+          chmod +x ./gradlew
+          ./gradlew build
+      - name: publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          jar="build/libs/stonercraft-$VERSION.jar"
+          flags=()
+          case "${VERSION%%+*}" in *-*) flags+=(--prerelease) ;; esac
+          gh release create "$GITHUB_REF_NAME" "$jar" --title "StonerCraft $VERSION" --notes-file release-notes.md --verify-tag "${flags[@]}"
+      - name: rebuild website
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        # Releases created with GITHUB_TOKEN do not trigger other workflows, so start the site build directly.
+        run: gh workflow run site.yml --ref main
