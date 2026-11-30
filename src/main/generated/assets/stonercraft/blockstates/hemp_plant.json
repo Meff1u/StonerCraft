@@ -1,52 +1,196 @@
 {
   "variants": {
-    "age=0,half=lower": {
-      "model": "stonercraft:block/hemp_plant_germination"
+    "age=0,half=lower,strain=highland": {
+      "model": "stonercraft:block/hemp_plant_highland_germination"
     },
-    "age=0,half=upper": {
-      "model": "stonercraft:block/hemp_plant_germination"
+    "age=0,half=lower,strain=jungle": {
+      "model": "stonercraft:block/hemp_plant_jungle_germination"
     },
-    "age=1,half=lower": {
-      "model": "stonercraft:block/hemp_plant_seedling"
+    "age=0,half=lower,strain=plains": {
+      "model": "stonercraft:block/hemp_plant_plains_germination"
     },
-    "age=1,half=upper": {
-      "model": "stonercraft:block/hemp_plant_seedling"
+    "age=0,half=lower,strain=savanna": {
+      "model": "stonercraft:block/hemp_plant_savanna_germination"
     },
-    "age=2,half=lower": {
-      "model": "stonercraft:block/hemp_plant_vegetative_early"
+    "age=0,half=upper,strain=highland": {
+      "model": "stonercraft:block/hemp_plant_highland_germination"
     },
-    "age=2,half=upper": {
-      "model": "stonercraft:block/hemp_plant_vegetative_early"
+    "age=0,half=upper,strain=jungle": {
+      "model": "stonercraft:block/hemp_plant_jungle_germination"
     },
-    "age=3,half=lower": {
-      "model": "stonercraft:block/hemp_plant_vegetative_late"
+    "age=0,half=upper,strain=plains": {
+      "model": "stonercraft:block/hemp_plant_plains_germination"
     },
-    "age=3,half=upper": {
-      "model": "stonercraft:block/hemp_plant_vegetative_late_top"
+    "age=0,half=upper,strain=savanna": {
+      "model": "stonercraft:block/hemp_plant_savanna_germination"
     },
-    "age=4,half=lower": {
-      "model": "stonercraft:block/hemp_plant_pre_flower"
+    "age=1,half=lower,strain=highland": {
+      "model": "stonercraft:block/hemp_plant_highland_seedling"
     },
-    "age=4,half=upper": {
-      "model": "stonercraft:block/hemp_plant_pre_flower_top"
+    "age=1,half=lower,strain=jungle": {
+      "model": "stonercraft:block/hemp_plant_jungle_seedling"
     },
-    "age=5,half=lower": {
-      "model": "stonercraft:block/hemp_plant_flowering_early"
+    "age=1,half=lower,strain=plains": {
+      "model": "stonercraft:block/hemp_plant_plains_seedling"
     },
-    "age=5,half=upper": {
-      "model": "stonercraft:block/hemp_plant_flowering_early_top"
+    "age=1,half=lower,strain=savanna": {
+      "model": "stonercraft:block/hemp_plant_savanna_seedling"
     },
-    "age=6,half=lower": {
-      "model": "stonercraft:block/hemp_plant_flowering_late"
+    "age=1,half=upper,strain=highland": {
+      "model": "stonercraft:block/hemp_plant_highland_seedling"
     },
-    "age=6,half=upper": {
-      "model": "stonercraft:block/hemp_plant_flowering_late_top"
+    "age=1,half=upper,strain=jungle": {
+      "model": "stonercraft:block/hemp_plant_jungle_seedling"
     },
-    "age=7,half=lower": {
-      "model": "stonercraft:block/hemp_plant_ripe"
+    "age=1,half=upper,strain=plains": {
+      "model": "stonercraft:block/hemp_plant_plains_seedling"
     },
-    "age=7,half=upper": {
-      "model": "stonercraft:block/hemp_plant_ripe_top"
+    "age=1,half=upper,strain=savanna": {
+      "model": "stonercraft:block/hemp_plant_savanna_seedling"
+    },
+    "age=2,half=lower,strain=highland": {
+      "model": "stonercraft:block/hemp_plant_highland_vegetative_early"
+    },
+    "age=2,half=lower,strain=jungle": {
+      "model": "stonercraft:block/hemp_plant_jungle_vegetative_early"
+    },
+    "age=2,half=lower,strain=plains": {
+      "model": "stonercraft:block/hemp_plant_plains_vegetative_early"
+    },
+    "age=2,half=lower,strain=savanna": {
+      "model": "stonercraft:block/hemp_plant_savanna_vegetative_early"
+    },
+    "age=2,half=upper,strain=highland": {
+      "model": "stonercraft:block/hemp_plant_highland_vegetative_early"
+    },
+    "age=2,half=upper,strain=jungle": {
+      "model": "stonercraft:block/hemp_plant_jungle_vegetative_early"
+    },
+    "age=2,half=upper,strain=plains": {
+      "model": "stonercraft:block/hemp_plant_plains_vegetative_early"
+    },
+    "age=2,half=upper,strain=savanna": {
+      "model": "stonercraft:block/hemp_plant_savanna_vegetative_early"
+    },
+    "age=3,half=lower,strain=highland": {
+      "model": "stonercraft:block/hemp_plant_highland_vegetative_late"
+    },
+    "age=3,half=lower,strain=jungle": {
+      "model": "stonercraft:block/hemp_plant_jungle_vegetative_late"
+    },
+    "age=3,half=lower,strain=plains": {
+      "model": "stonercraft:block/hemp_plant_plains_vegetative_late"
+    },
+    "age=3,half=lower,strain=savanna": {
+      "model": "stonercraft:block/hemp_plant_savanna_vegetative_late"
+    },
+    "age=3,half=upper,strain=highland": {
+      "model": "stonercraft:block/hemp_plant_highland_vegetative_late_top"
+    },
+    "age=3,half=upper,strain=jungle": {
+      "model": "stonercraft:block/hemp_plant_jungle_vegetative_late_top"
+    },
+    "age=3,half=upper,strain=plains": {
+      "model": "stonercraft:block/hemp_plant_plains_vegetative_late_top"
+    },
+    "age=3,half=upper,strain=savanna": {
+      "model": "stonercraft:block/hemp_plant_savanna_vegetative_late_top"
+    },
+    "age=4,half=lower,strain=highland": {
+      "model": "stonercraft:block/hemp_plant_highland_pre_flower"
+    },
+    "age=4,half=lower,strain=jungle": {
+      "model": "stonercraft:block/hemp_plant_jungle_pre_flower"
+    },
+    "age=4,half=lower,strain=plains": {
+      "model": "stonercraft:block/hemp_plant_plains_pre_flower"
+    },
+    "age=4,half=lower,strain=savanna": {
+      "model": "stonercraft:block/hemp_plant_savanna_pre_flower"
+    },
+    "age=4,half=upper,strain=highland": {
+      "model": "stonercraft:block/hemp_plant_highland_pre_flower_top"
+    },
+    "age=4,half=upper,strain=jungle": {
+      "model": "stonercraft:block/hemp_plant_jungle_pre_flower_top"
+    },
+    "age=4,half=upper,strain=plains": {
+      "model": "stonercraft:block/hemp_plant_plains_pre_flower_top"
+    },
+    "age=4,half=upper,strain=savanna": {
+      "model": "stonercraft:block/hemp_plant_savanna_pre_flower_top"
+    },
+    "age=5,half=lower,strain=highland": {
+      "model": "stonercraft:block/hemp_plant_highland_flowering_early"
+    },
+    "age=5,half=lower,strain=jungle": {
+      "model": "stonercraft:block/hemp_plant_jungle_flowering_early"
+    },
+    "age=5,half=lower,strain=plains": {
+      "model": "stonercraft:block/hemp_plant_plains_flowering_early"
+    },
+    "age=5,half=lower,strain=savanna": {
+      "model": "stonercraft:block/hemp_plant_savanna_flowering_early"
+    },
+    "age=5,half=upper,strain=highland": {
+      "model": "stonercraft:block/hemp_plant_highland_flowering_early_top"
+    },
+    "age=5,half=upper,strain=jungle": {
+      "model": "stonercraft:block/hemp_plant_jungle_flowering_early_top"
+    },
+    "age=5,half=upper,strain=plains": {
+      "model": "stonercraft:block/hemp_plant_plains_flowering_early_top"
+    },
+    "age=5,half=upper,strain=savanna": {
+      "model": "stonercraft:block/hemp_plant_savanna_flowering_early_top"
+    },
+    "age=6,half=lower,strain=highland": {
+      "model": "stonercraft:block/hemp_plant_highland_flowering_late"
+    },
+    "age=6,half=lower,strain=jungle": {
+      "model": "stonercraft:block/hemp_plant_jungle_flowering_late"
+    },
+    "age=6,half=lower,strain=plains": {
+      "model": "stonercraft:block/hemp_plant_plains_flowering_late"
+    },
+    "age=6,half=lower,strain=savanna": {
+      "model": "stonercraft:block/hemp_plant_savanna_flowering_late"
+    },
+    "age=6,half=upper,strain=highland": {
+      "model": "stonercraft:block/hemp_plant_highland_flowering_late_top"
+    },
+    "age=6,half=upper,strain=jungle": {
+      "model": "stonercraft:block/hemp_plant_jungle_flowering_late_top"
+    },
+    "age=6,half=upper,strain=plains": {
+      "model": "stonercraft:block/hemp_plant_plains_flowering_late_top"
+    },
+    "age=6,half=upper,strain=savanna": {
+      "model": "stonercraft:block/hemp_plant_savanna_flowering_late_top"
+    },
+    "age=7,half=lower,strain=highland": {
+      "model": "stonercraft:block/hemp_plant_highland_ripe"
+    },
+    "age=7,half=lower,strain=jungle": {
+      "model": "stonercraft:block/hemp_plant_jungle_ripe"
+    },
+    "age=7,half=lower,strain=plains": {
+      "model": "stonercraft:block/hemp_plant_plains_ripe"
+    },
+    "age=7,half=lower,strain=savanna": {
+      "model": "stonercraft:block/hemp_plant_savanna_ripe"
+    },
+    "age=7,half=upper,strain=highland": {
+      "model": "stonercraft:block/hemp_plant_highland_ripe_top"
+    },
+    "age=7,half=upper,strain=jungle": {
+      "model": "stonercraft:block/hemp_plant_jungle_ripe_top"
+    },
+    "age=7,half=upper,strain=plains": {
+      "model": "stonercraft:block/hemp_plant_plains_ripe_top"
+    },
+    "age=7,half=upper,strain=savanna": {
+      "model": "stonercraft:block/hemp_plant_savanna_ripe_top"
     }
   }
 }

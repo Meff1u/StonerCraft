@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "stonercraft:block/hemp_plant_jungle_pre_flower_top"
+  }
+}

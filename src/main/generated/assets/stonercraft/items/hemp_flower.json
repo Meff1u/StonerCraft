@@ -1,12 +1,71 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "stonercraft:item/hemp_flower",
-    "tints": [
+    "type": "minecraft:select",
+    "cases": [
       {
-        "type": "minecraft:custom_model_data",
-        "default": 16777215
+        "model": {
+          "type": "minecraft:model",
+          "model": "stonercraft:item/hemp_flower_plains",
+          "tints": [
+            {
+              "type": "minecraft:custom_model_data",
+              "default": 16777215
+            }
+          ]
+        },
+        "when": "plains"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "stonercraft:item/hemp_flower_highland",
+          "tints": [
+            {
+              "type": "minecraft:custom_model_data",
+              "default": 16777215
+            }
+          ]
+        },
+        "when": "highland"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "stonercraft:item/hemp_flower_savanna",
+          "tints": [
+            {
+              "type": "minecraft:custom_model_data",
+              "default": 16777215
+            }
+          ]
+        },
+        "when": "savanna"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "stonercraft:item/hemp_flower_jungle",
+          "tints": [
+            {
+              "type": "minecraft:custom_model_data",
+              "default": 16777215
+            }
+          ]
+        },
+        "when": "jungle"
       }
-    ]
+    ],
+    "component": "stonercraft:hemp_strain",
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "stonercraft:item/hemp_flower_plains",
+      "tints": [
+        {
+          "type": "minecraft:custom_model_data",
+          "default": 16777215
+        }
+      ]
+    },
+    "property": "minecraft:component"
   }
 }

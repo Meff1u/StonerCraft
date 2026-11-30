@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "stonercraft:item/dried_hemp_flower_plains"
+  }
+}

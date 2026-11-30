@@ -1,7 +1,16 @@
 {
   "variants": {
-    "": {
-      "model": "stonercraft:block/wild_hemp"
+    "strain=highland": {
+      "model": "stonercraft:block/wild_hemp_highland"
+    },
+    "strain=jungle": {
+      "model": "stonercraft:block/wild_hemp_jungle"
+    },
+    "strain=plains": {
+      "model": "stonercraft:block/wild_hemp_plains"
+    },
+    "strain=savanna": {
+      "model": "stonercraft:block/wild_hemp_savanna"
     }
   }
 }

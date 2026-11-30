@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "stonercraft:block/hemp_plant_plains_flowering_late"
+  }
+}

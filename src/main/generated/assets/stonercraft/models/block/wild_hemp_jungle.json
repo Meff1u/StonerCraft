@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "stonercraft:block/wild_hemp_jungle"
+  }
+}

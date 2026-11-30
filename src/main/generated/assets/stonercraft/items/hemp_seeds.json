@@ -1,6 +1,41 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "stonercraft:item/hemp_seeds"
+    "type": "minecraft:select",
+    "cases": [
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "stonercraft:item/hemp_seeds_plains"
+        },
+        "when": "plains"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "stonercraft:item/hemp_seeds_highland"
+        },
+        "when": "highland"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "stonercraft:item/hemp_seeds_savanna"
+        },
+        "when": "savanna"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "stonercraft:item/hemp_seeds_jungle"
+        },
+        "when": "jungle"
+      }
+    ],
+    "component": "stonercraft:hemp_strain",
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "stonercraft:item/hemp_seeds_plains"
+    },
+    "property": "minecraft:component"
   }
 }

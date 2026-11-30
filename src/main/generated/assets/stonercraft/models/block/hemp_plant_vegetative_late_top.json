@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/cross",
-  "textures": {
-    "cross": "stonercraft:block/hemp_plant_vegetative_late_top"
-  }
-}
