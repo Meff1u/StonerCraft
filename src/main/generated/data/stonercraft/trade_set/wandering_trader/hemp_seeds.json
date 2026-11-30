@@ -1,0 +1,10 @@
+{
+  "amount": 1,
+  "random_sequence": "stonercraft:trade_set/wandering_trader/hemp_seeds",
+  "trades": [
+    "stonercraft:wandering_trader/emerald_hemp_seeds_plains",
+    "stonercraft:wandering_trader/emerald_hemp_seeds_highland",
+    "stonercraft:wandering_trader/emerald_hemp_seeds_savanna",
+    "stonercraft:wandering_trader/emerald_hemp_seeds_jungle"
+  ]
+}

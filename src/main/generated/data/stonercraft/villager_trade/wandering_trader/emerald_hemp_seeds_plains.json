@@ -1,0 +1,30 @@
+{
+  "gives": {
+    "components": {
+      "stonercraft:hemp_strain": "plains"
+    },
+    "id": "stonercraft:hemp_seeds"
+  },
+  "max_uses": 3,
+  "merchant_predicate": {
+    "type": "minecraft:inverted",
+    "term": {
+      "type": "minecraft:location_check",
+      "predicate": {
+        "biomes": [
+          "minecraft:plains",
+          "minecraft:sunflower_plains",
+          "minecraft:forest",
+          "minecraft:birch_forest",
+          "minecraft:flower_forest",
+          "minecraft:river"
+        ]
+      }
+    }
+  },
+  "reputation_discount": 0.05,
+  "wants": {
+    "count": 5,
+    "id": "minecraft:emerald"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "gives": {
+    "components": {
+      "stonercraft:hemp_strain": "highland"
+    },
+    "id": "stonercraft:hemp_seeds"
+  },
+  "max_uses": 3,
+  "merchant_predicate": {
+    "type": "minecraft:inverted",
+    "term": {
+      "type": "minecraft:location_check",
+      "predicate": {
+        "biomes": [
+          "minecraft:meadow",
+          "minecraft:cherry_grove",
+          "minecraft:windswept_hills"
+        ]
+      }
+    }
+  },
+  "reputation_discount": 0.05,
+  "wants": {
+    "count": 5,
+    "id": "minecraft:emerald"
+  }
+}
