@@ -3,6 +3,7 @@ package net.meffiu.stonercraft.block.entity;
 import java.util.EnumSet;
 import java.util.Set;
 
+import net.meffiu.stonercraft.block.GrowPotBlock;
 import net.meffiu.stonercraft.item.Fertilizer;
 import net.meffiu.stonercraft.item.HempQuality;
 import net.meffiu.stonercraft.item.HempStrain;
@@ -32,13 +33,15 @@ public class HempPlantBlockEntity extends BlockEntity {
     private @Nullable HempStrain pollen;
     private int pollenTaken;
     private int potTicks;
+    private boolean potted;
 
     public HempPlantBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.HEMP_PLANT, pos, state);
     }
 
     /** Records one random tick and returns the progress of the current stage. */
-    public int recordTick(int growthPoints, boolean goodLight, boolean hydrated) {
+    public int recordTick(int growthPoints, boolean goodLight, boolean hydrated, boolean inPot) {
+        potted = inPot;
         totalTicks++;
         if (goodLight) {
             goodLightTicks++;
@@ -81,7 +84,13 @@ public class HempPlantBlockEntity extends BlockEntity {
 
     /** The quality the flowers would have if the plant were harvested with its care so far. */
     public HempQuality expectedQuality() {
-        return HempQuality.fromCare(totalTicks, goodLightTicks, hydratedTicks);
+        return HempQuality.fromCare(totalTicks, goodLightTicks, hydratedTicks, isPotted());
+    }
+
+    // The remembered flag covers a harvest caused by breaking the pot: by then the soil is already gone.
+    // The live check covers ripe plants saved before the flag existed, as they no longer tick.
+    private boolean isPotted() {
+        return potted || level != null && level.getBlockState(worldPosition.below()).getBlock() instanceof GrowPotBlock;
     }
 
     public void resetProgress() {
@@ -170,6 +179,7 @@ public class HempPlantBlockEntity extends BlockEntity {
         output.storeNullable("pollen", HempStrain.CODEC, pollen);
         output.putInt("pollen_taken", pollenTaken);
         output.putInt("pot_ticks", potTicks);
+        output.putBoolean("potted", potted);
     }
 
     @Override
@@ -185,5 +195,6 @@ public class HempPlantBlockEntity extends BlockEntity {
         pollen = input.read("pollen", HempStrain.CODEC).orElse(null);
         pollenTaken = input.getIntOr("pollen_taken", 0);
         potTicks = input.getIntOr("pot_ticks", 0);
+        potted = input.getBooleanOr("potted", false);
     }
 }

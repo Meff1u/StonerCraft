@@ -37,6 +37,8 @@ public enum HempPlantComponentProvider implements IBlockComponentProvider {
     public static final String GOOD_LIGHT_SHARE_KEY = "jade.stonercraft.good_light_share";
     public static final String HYDRATED_SHARE_KEY = "jade.stonercraft.hydrated_share";
     public static final String CHECKS_KEY = "jade.stonercraft.growth_checks";
+    public static final String NEEDS_POT_KEY = "jade.stonercraft.premium_needs_pot";
+    public static final String POT_CHECK_KEY = "jade.stonercraft.pot_check";
     public static final String FERTILIZER_KEY = "jade.stonercraft.fertilizer";
     public static final String POLLINATED_KEY = "jade.stonercraft.pollinated";
     public static final String SEEDS_KEY = "jade.stonercraft.seeds";
@@ -71,7 +73,8 @@ public enum HempPlantComponentProvider implements IBlockComponentProvider {
         }
 
         BlockState soil = accessor.getLevel().getBlockState(HempPlantBlock.lowerPos(accessor.getPosition(), state).below());
-        if (soil.getBlock() instanceof GrowPotBlock) {
+        boolean potted = soil.getBlock() instanceof GrowPotBlock;
+        if (potted) {
             tooltip.add(GrowPotComponentProvider.waterLine(soil));
         }
 
@@ -79,6 +82,11 @@ public enum HempPlantComponentProvider implements IBlockComponentProvider {
             // A ripe plant no longer ticks, so its quality is final
             String qualityKey = stage.isRipe() ? HempQuality.TOOLTIP_KEY : EXPECTED_QUALITY_KEY;
             tooltip.add(Component.translatable(qualityKey, plant.expectedQuality().displayName()));
+            // Only when the soil is the single thing between the plant and the top tier
+            if (!potted && HempQuality.fromCare(
+                    plant.totalTicks(), plant.goodLightTicks(), plant.hydratedTicks(), true) == HempQuality.HIGH) {
+                tooltip.add(theme.warning(Component.translatable(NEEDS_POT_KEY)));
+            }
             // Darkness already shows as a growth pause
             GrowthLight light = plant.light();
             if (!stage.isRipe() && light.canGrow()) {
@@ -90,7 +98,7 @@ public enum HempPlantComponentProvider implements IBlockComponentProvider {
                     fertilizerMark(Fertilizer.GROWTH, plant.fedGrowth()), fertilizerMark(Fertilizer.BLOOM, plant.fedBloom())));
             appendPollination(tooltip, stage, strain, plant);
             if (accessor.showDetails()) {
-                appendCare(tooltip, plant);
+                appendCare(tooltip, plant, potted);
             }
         });
     }
@@ -116,7 +124,7 @@ public enum HempPlantComponentProvider implements IBlockComponentProvider {
     }
 
     // Each line shows where the plant stands and what the next quality tier asks for
-    private static void appendCare(ITooltip tooltip, HempPlantDataProvider.Data plant) {
+    private static void appendCare(ITooltip tooltip, HempPlantDataProvider.Data plant, boolean potted) {
         int total = plant.totalTicks();
         if (total > 0) {
             int light = plant.goodLightTicks() * 100 / total;
@@ -132,6 +140,8 @@ public enum HempPlantComponentProvider implements IBlockComponentProvider {
                 ? theme.success(Component.literal(String.valueOf(total)))
                 : theme.warning(Component.literal(String.valueOf(total)));
         tooltip.add(Component.translatable(CHECKS_KEY, checks, HempQuality.HIGH_MIN_TICKS));
+        tooltip.add(Component.translatable(POT_CHECK_KEY,
+                potted ? theme.success(Component.literal(FED_MARK.strip())) : theme.warning(Component.literal(NOT_FED_MARK.strip()))));
     }
 
     private static Component careLine(String key, int percent, int needed, HempQuality tier) {

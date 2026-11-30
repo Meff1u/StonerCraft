@@ -144,7 +144,7 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
         int points = light.canGrow() ? (hydrated ? HYDRATED_POINTS : DRY_POINTS) : 0;
 
         // A plant without room to grow up keeps collecting progress and moves on once there is space
-        int progress = plant.recordTick(points, light.isGood(), hydrated);
+        int progress = plant.recordTick(points, light.isGood(), hydrated, soil.getBlock() instanceof GrowPotBlock);
         // The plant only drinks while it grows
         if (potWater > 0 && light.canGrow() && plant.drinkFromPot(GrowPotBlock.TICKS_PER_LEVEL)) {
             level.setBlockAndUpdate(soilPos, soil.setValue(GrowPotBlock.WATER, potWater - 1));

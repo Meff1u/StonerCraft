@@ -127,6 +127,8 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         translations.add(HempPlantComponentProvider.GOOD_LIGHT_SHARE_KEY, "Good light: %s (%s from %s)");
         translations.add(HempPlantComponentProvider.HYDRATED_SHARE_KEY, "Watered: %s (%s from %s)");
         translations.add(HempPlantComponentProvider.CHECKS_KEY, "Growth checks: %s (Premium from %s)");
+        translations.add(HempPlantComponentProvider.NEEDS_POT_KEY, "Premium needs a grow pot");
+        translations.add(HempPlantComponentProvider.POT_CHECK_KEY, "Grow pot: %s (needed for Premium)");
         translations.add(HempPlantComponentProvider.FERTILIZER_KEY, "Fertilizer: %s, %s");
         translations.add(DryingRackComponentProvider.DRYING_KEY, "Drying: %s");
         translations.add(DryingRackComponentProvider.DRIED_KEY, "Dried");
