@@ -89,7 +89,7 @@ public class LitJointItem extends Item {
         int puffs = JointItem.puffs(stack);
         if (level instanceof ServerLevel serverLevel) {
             HempQuality quality = stack.getOrDefault(ModDataComponents.HEMP_QUALITY, HempQuality.LOW);
-            HighEffects.applyPuff(user, stack.getOrDefault(ModDataComponents.HEMP_STRAIN, HempStrain.DEFAULT), quality, puffs);
+            HighEffects.applyPuff(user, stack.getOrDefault(ModDataComponents.HEMP_STRAIN, HempStrain.DEFAULT), quality);
             boolean cough = puffs == 0 && serverLevel.getRandom().nextFloat() < coughChance(quality);
             exhale(serverLevel, user, cough);
             if (cough) {

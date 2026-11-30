@@ -9,6 +9,7 @@ import net.meffiu.stonercraft.block.HempPlantBlock;
 import net.meffiu.stonercraft.block.ModBlocks;
 import net.meffiu.stonercraft.client.compat.jade.DryingRackComponentProvider;
 import net.meffiu.stonercraft.client.compat.jade.HempPlantComponentProvider;
+import net.meffiu.stonercraft.effect.ModEffects;
 import net.meffiu.stonercraft.item.HempQuality;
 import net.meffiu.stonercraft.item.HempStrain;
 import net.meffiu.stonercraft.item.JointItem;
@@ -62,6 +63,11 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         translations.add(DryingRackComponentProvider.DRYING_KEY, "Drying: %s");
         translations.add(DryingRackComponentProvider.DRIED_KEY, "Dried");
         translations.add(DryingRackComponentProvider.PAUSED_KEY, "Drying paused: rain or snow");
+        translations.add(ModEffects.MELLOW.value(), "Mellow");
+        translations.add(ModEffects.COUCH_LOCK.value(), "Couch-Lock");
+        translations.add(ModEffects.RUSH.value(), "Rush");
+        translations.add(ModEffects.TRIP.value(), "Trip");
+        translations.add(ModEffects.MUNCHIES.value(), "Munchies");
         // Names of the plugin options in the Jade settings
         translations.add("config.jade.plugin_stonercraft", "StonerCraft");
         translations.add("config.jade.plugin_stonercraft.hemp_plant", "Hemp Plant");

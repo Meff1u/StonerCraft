@@ -2,20 +2,58 @@ package net.meffiu.stonercraft.effect;
 
 import net.meffiu.stonercraft.item.HempQuality;
 import net.meffiu.stonercraft.item.HempStrain;
+import net.minecraft.core.Holder;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 
-/** What a puff does to the smoker; shared by joints and, later, the bong. */
+/**
+ * What a puff does to the smoker; shared by joints and, later, the bong. Strength builds on
+ * the effect the smoker already has, so mixing joints or switching to a bong just stacks.
+ */
 public final class HighEffects {
-    // Placeholder until the strain effects arrive in step 3d
-    private static final int PLACEHOLDER_TICKS = 100;
+    private static final int TICKS_PER_PUFF = 30 * 20;
+    private static final int TICKS_PER_PUFF_HIGH = 45 * 20;
+    private static final int MAX_TICKS = 4 * 60 * 20;
 
     private HighEffects() {
     }
 
-    /** @param puffIndex 0 for the first puff of a joint, counting up */
-    public static void applyPuff(LivingEntity user, HempStrain strain, HempQuality quality, int puffIndex) {
-        user.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, PLACEHOLDER_TICKS));
+    public static void applyPuff(LivingEntity user, HempStrain strain, HempQuality quality) {
+        int ticks = quality == HempQuality.HIGH ? TICKS_PER_PUFF_HIGH : TICKS_PER_PUFF;
+        build(user, effectOf(strain), maxAmplifier(quality), ticks);
+        build(user, ModEffects.MUNCHIES, 0, ticks);
+    }
+
+    /** Adds one level up to the cap and extends the time, never weakening a stronger effect. */
+    private static void build(LivingEntity user, Holder<MobEffect> effect, int maxAmplifier, int ticks) {
+        MobEffectInstance current = user.getEffect(effect);
+        int amplifier = 0;
+        int duration = ticks;
+        if (current != null) {
+            amplifier = Math.max(current.getAmplifier(), Math.min(current.getAmplifier() + 1, maxAmplifier));
+            duration = current.isInfiniteDuration()
+                    ? current.getDuration()
+                    : Math.max(current.getDuration(), Math.min(current.getDuration() + ticks, MAX_TICKS));
+        }
+        user.addEffect(new MobEffectInstance(effect, duration, amplifier));
+    }
+
+    public static Holder<MobEffect> effectOf(HempStrain strain) {
+        return switch (strain) {
+            case PLAINS -> ModEffects.MELLOW;
+            case HIGHLAND -> ModEffects.COUCH_LOCK;
+            case SAVANNA -> ModEffects.RUSH;
+            case JUNGLE -> ModEffects.TRIP;
+        };
+    }
+
+    /** Quality caps the level: common I, fine II, premium III. */
+    private static int maxAmplifier(HempQuality quality) {
+        return switch (quality) {
+            case LOW -> 0;
+            case MEDIUM -> 1;
+            case HIGH -> 2;
+        };
     }
 }
