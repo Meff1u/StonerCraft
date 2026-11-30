@@ -6,6 +6,7 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 
 ### Changed
 - Jade tooltips show only the essentials; hold the details key (Shift) for the rest.
+- A flower packed in a bong now gives 3 hits instead of 2: more out of it than from a joint, but harsher.
 
 ### Added
 - Farmer villagers can sell grow fertilizer (apprentice) and bloom fertilizer (journeyman).
