@@ -4,6 +4,7 @@ import java.util.function.Function;
 
 import net.meffiu.stonercraft.block.entity.HempPlantBlockEntity;
 import net.meffiu.stonercraft.block.entity.ModBlockEntities;
+import net.meffiu.stonercraft.item.HempPollen;
 import net.meffiu.stonercraft.item.HempStrain;
 import net.meffiu.stonercraft.item.ModDataComponents;
 import net.meffiu.stonercraft.item.ModItems;
@@ -50,8 +51,9 @@ import org.jspecify.annotations.Nullable;
  * entity and drops the loot; the upper half mirrors its stage. Breaking either half removes both.
  *
  * The strain is a block state (taken from the seeds), so the loot table can scale the harvest by it.
+ * It is the mother strain; the father of a hybrid is kept in the block entity.
  */
-public class HempPlantBlock extends VegetationBlock implements BonemealableBlock, EntityBlock {
+public class HempPlantBlock extends VegetationBlock implements BonemealableBlock, EntityBlock, PollenSource {
     // A vanilla age property (one value per growth stage), so tools like Jade can read the progress
     public static final IntegerProperty AGE = BlockStateProperties.AGE_7;
     public static final EnumProperty<DoubleBlockHalf> HALF = BlockStateProperties.DOUBLE_BLOCK_HALF;
@@ -211,6 +213,25 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
     }
 
     @Override
+    public @Nullable String pollenRefusalKey(BlockGetter level, BlockPos pos, BlockState state) {
+        if (!stageOf(state).isBlooming()) {
+            return HempPollen.NOT_FLOWERING_KEY;
+        }
+        HempPlantBlockEntity plant = getBlockEntity(level, lowerPos(pos, state));
+        return plant == null || plant.getPollenTaken() >= HempPollen.POLLEN_PER_PLANT ? HempPollen.PLANT_EXHAUSTED_KEY : null;
+    }
+
+    // Pollen carries only the mother, so a hybrid's pollen is its mother strain
+    @Override
+    public HempStrain takePollen(ServerLevel level, BlockPos pos, BlockState state) {
+        HempPlantBlockEntity plant = getBlockEntity(level, lowerPos(pos, state));
+        if (plant != null) {
+            plant.takePollen();
+        }
+        return state.getValue(STRAIN);
+    }
+
+    @Override
     public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
         BlockState state = super.getStateForPlacement(context);
         return state == null ? null : state.setValue(STRAIN, WildHempBlock.strainOf(context.getItemInHand()));
@@ -264,6 +285,10 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
     protected ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
         ItemStack seeds = new ItemStack(ModItems.HEMP_SEEDS);
         seeds.set(ModDataComponents.HEMP_STRAIN, state.getValue(STRAIN));
+        HempPlantBlockEntity plant = getBlockEntity(level, lowerPos(pos, state));
+        if (plant != null && plant.getFather() != null) {
+            seeds.set(ModDataComponents.HEMP_FATHER, plant.getFather());
+        }
         return seeds;
     }
 

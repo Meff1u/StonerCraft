@@ -1,0 +1,91 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "cases": [
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "stonercraft:item/hemp_pollen",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -1
+            },
+            {
+              "type": "minecraft:constant",
+              "value": -863140
+            }
+          ]
+        },
+        "when": "plains"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "stonercraft:item/hemp_pollen",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -1
+            },
+            {
+              "type": "minecraft:constant",
+              "value": -3561752
+            }
+          ]
+        },
+        "when": "highland"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "stonercraft:item/hemp_pollen",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -1
+            },
+            {
+              "type": "minecraft:constant",
+              "value": -1007536
+            }
+          ]
+        },
+        "when": "savanna"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "stonercraft:item/hemp_pollen",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -1
+            },
+            {
+              "type": "minecraft:constant",
+              "value": -5708072
+            }
+          ]
+        },
+        "when": "jungle"
+      }
+    ],
+    "component": "stonercraft:hemp_strain",
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "stonercraft:item/hemp_pollen",
+      "tints": [
+        {
+          "type": "minecraft:constant",
+          "value": -1
+        },
+        {
+          "type": "minecraft:constant",
+          "value": -863140
+        }
+      ]
+    },
+    "property": "minecraft:component"
+  }
+}

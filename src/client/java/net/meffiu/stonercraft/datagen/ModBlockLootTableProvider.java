@@ -57,7 +57,8 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
 
     // A ripe plant gives flowers and new seeds, an unripe one only returns its seed.
     // Only the lower half drops, so a two-block plant is harvested once. The harvest function adds
-    // the strain and fertilizer bonuses to the base flower count and sets the quality.
+    // the strain and fertilizer bonuses to the base flower count, sets the quality and the father,
+    // and gives more seeds when the plant was pollinated.
     private void generateHempPlant() {
         LootItemCondition.Builder isLower = MatchBlock.blockMatches(
                 blocks,
@@ -72,13 +73,15 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
         LootPool.Builder flowers = LootPool.lootPool()
                 .when(isLower)
                 .when(isRipe)
-                .add(countedItem(ModItems.HEMP_FLOWER, FLOWERS_MIN, FLOWERS_MAX).apply(HempHarvestFunction.harvest()));
+                .add(countedItem(ModItems.HEMP_FLOWER, FLOWERS_MIN, FLOWERS_MAX)
+                        .apply(HempHarvestFunction.harvest(HempHarvestFunction.Part.FLOWERS)));
 
         LootTable.Builder table = LootTable.lootTable()
                 .withPool(LootPool.lootPool()
                         .when(isLower)
                         .add(countedItem(ModItems.HEMP_SEEDS, 1, 2).when(isRipe)
-                                .otherwise(LootItem.lootTableItem(ModItems.HEMP_SEEDS))))
+                                .otherwise(LootItem.lootTableItem(ModItems.HEMP_SEEDS)))
+                        .apply(HempHarvestFunction.harvest(HempHarvestFunction.Part.SEEDS)))
                 .withPool(flowers);
         applyStrain(table, ModBlocks.HEMP_PLANT);
         add(ModBlocks.HEMP_PLANT, applyExplosionDecay(ModBlocks.HEMP_PLANT, table));

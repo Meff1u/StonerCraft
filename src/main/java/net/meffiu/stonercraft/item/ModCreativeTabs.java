@@ -24,6 +24,8 @@ public class ModCreativeTabs {
             .displayItems((parameters, output) -> {
                 acceptStrains(output, ModBlocks.WILD_HEMP.asItem());
                 acceptStrains(output, ModItems.HEMP_SEEDS);
+                acceptHybridSeeds(output);
+                acceptStrains(output, ModItems.HEMP_POLLEN);
                 output.accept(ModItems.HEMP_FLOWER);
                 output.accept(ModItems.DRIED_HEMP_FLOWER);
                 output.accept(ModItems.GROW_FERTILIZER);
@@ -43,6 +45,20 @@ public class ModCreativeTabs {
             ItemStack stack = new ItemStack(item);
             stack.set(ModDataComponents.HEMP_STRAIN, strain);
             output.accept(stack);
+        }
+    }
+
+    // Every mother with every other father: 12 hybrids, for testing and for builders
+    private static void acceptHybridSeeds(CreativeModeTab.Output output) {
+        for (HempStrain mother : HempStrain.values()) {
+            for (HempStrain father : HempStrain.values()) {
+                if (father != mother) {
+                    ItemStack stack = new ItemStack(ModItems.HEMP_SEEDS);
+                    stack.set(ModDataComponents.HEMP_STRAIN, mother);
+                    stack.set(ModDataComponents.HEMP_FATHER, father);
+                    output.accept(stack);
+                }
+            }
         }
     }
 

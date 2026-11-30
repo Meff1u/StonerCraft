@@ -3,13 +3,16 @@ package net.meffiu.stonercraft.loot;
 import java.util.Optional;
 import java.util.Set;
 
+import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.meffiu.stonercraft.block.HempPlantBlock;
 import net.meffiu.stonercraft.block.entity.HempPlantBlockEntity;
 import net.meffiu.stonercraft.item.Fertilizer;
+import net.meffiu.stonercraft.item.HempStrain;
 import net.meffiu.stonercraft.item.ModDataComponents;
 import net.minecraft.core.Holder;
+import net.minecraft.util.StringRepresentable;
 import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
@@ -17,21 +20,36 @@ import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
+import org.jspecify.annotations.Nullable;
 
 /**
- * Turns the base flower drop of a harvested hemp plant into its real harvest: adds the strain's
- * yield bonus and one flower per fertilizer the plant got, and sets the quality from its care.
+ * Turns the base drop of a harvested hemp plant into its real harvest, reading the plant's block entity.
+ *
+ * Flowers: the strain's yield bonus, one flower per fertilizer, the quality from the care and the
+ * plant's father. Seeds: the plant's father; a ripe pollinated plant gives more seeds instead,
+ * fathered by the pollen (and gives one flower less, those buds went to seed).
  */
 public class HempHarvestFunction extends LootItemConditionalFunction {
     public static final MapCodec<HempHarvestFunction> MAP_CODEC = RecordCodecBuilder.mapCodec(
-            i -> commonFields(i).apply(i, HempHarvestFunction::new));
+            i -> commonFields(i)
+                    .and(Part.CODEC.fieldOf("part").forGetter(function -> function.part))
+                    .apply(i, HempHarvestFunction::new));
 
-    private HempHarvestFunction(Optional<Holder<LootItemCondition>> condition) {
+    public static final int POLLINATED_SEEDS_MIN = 3;
+    public static final int POLLINATED_SEEDS_MAX = 5;
+    public static final int POLLINATED_FLOWER_PENALTY = 1;
+    // Penalties never take a ripe harvest down to nothing
+    private static final int MIN_RIPE_FLOWERS = 1;
+
+    private final Part part;
+
+    private HempHarvestFunction(Optional<Holder<LootItemCondition>> condition, Part part) {
         super(condition);
+        this.part = part;
     }
 
-    public static LootItemConditionalFunction.Builder<?> harvest() {
-        return simpleBuilder(HempHarvestFunction::new);
+    public static LootItemConditionalFunction.Builder<?> harvest(Part part) {
+        return simpleBuilder(condition -> new HempHarvestFunction(condition, part));
     }
 
     @Override
@@ -46,16 +64,61 @@ public class HempHarvestFunction extends LootItemConditionalFunction {
 
     @Override
     protected ItemStack run(ItemStack stack, LootContext context) {
-        int bonus = 0;
         BlockState state = context.getOptional(LootContextParams.BLOCK_STATE);
-        if (state != null && state.hasProperty(HempPlantBlock.STRAIN)) {
-            bonus += state.getValue(HempPlantBlock.STRAIN).flowerYieldBonus();
+        if (state == null || !state.hasProperty(HempPlantBlock.STRAIN)) {
+            return stack;
         }
-        if (context.getOptional(LootContextParams.BLOCK_ENTITY) instanceof HempPlantBlockEntity plant) {
-            bonus += plant.fedFertilizers().size() * Fertilizer.BONUS_FLOWERS;
-            stack.set(ModDataComponents.HEMP_QUALITY, plant.expectedQuality());
-        }
-        stack.setCount(Math.max(0, stack.getCount() + bonus));
+        HempStrain mother = state.getValue(HempPlantBlock.STRAIN);
+        boolean ripe = HempPlantBlock.stageOf(state).isRipe();
+        HempPlantBlockEntity plant = context.getOptional(LootContextParams.BLOCK_ENTITY) instanceof HempPlantBlockEntity found
+                ? found : null;
+        HempStrain pollen = ripe && plant != null ? plant.getPollen() : null;
+        HempStrain father = plant != null ? plant.getFather() : null;
+
+        return switch (part) {
+            case SEEDS -> {
+                if (pollen != null) {
+                    father = HempStrain.fatherOf(mother, pollen);
+                    stack.setCount(context.getRandom().nextIntBetweenInclusive(POLLINATED_SEEDS_MIN, POLLINATED_SEEDS_MAX));
+                }
+                yield withFather(stack, father);
+            }
+            case FLOWERS -> {
+                int bonus = mother.flowerYieldBonus();
+                if (plant != null) {
+                    bonus += plant.fedFertilizers().size() * Fertilizer.BONUS_FLOWERS;
+                    stack.set(ModDataComponents.HEMP_QUALITY, plant.expectedQuality());
+                }
+                if (pollen != null) {
+                    bonus -= POLLINATED_FLOWER_PENALTY;
+                }
+                stack.setCount(Math.max(ripe ? MIN_RIPE_FLOWERS : 0, stack.getCount() + bonus));
+                yield withFather(stack, father);
+            }
+        };
+    }
+
+    private static ItemStack withFather(ItemStack stack, @Nullable HempStrain father) {
+        stack.set(ModDataComponents.HEMP_FATHER, father);
         return stack;
+    }
+
+    /** Which drop of the plant the function shapes. */
+    public enum Part implements StringRepresentable {
+        SEEDS("seeds"),
+        FLOWERS("flowers");
+
+        public static final Codec<Part> CODEC = StringRepresentable.fromEnum(Part::values);
+
+        private final String serializedName;
+
+        Part(String serializedName) {
+            this.serializedName = serializedName;
+        }
+
+        @Override
+        public String getSerializedName() {
+            return serializedName;
+        }
     }
 }

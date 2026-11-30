@@ -9,6 +9,7 @@ import net.meffiu.stonercraft.block.HempPlantBlock;
 import net.meffiu.stonercraft.compat.jade.HempPlantDataProvider;
 import net.meffiu.stonercraft.compat.jade.StonerCraftJadePlugin;
 import net.meffiu.stonercraft.item.Fertilizer;
+import net.meffiu.stonercraft.item.HempPollen;
 import net.meffiu.stonercraft.item.HempQuality;
 import net.meffiu.stonercraft.item.HempStrain;
 import net.minecraft.network.chat.Component;
@@ -22,7 +23,7 @@ import snownee.jade.api.config.IPluginConfig;
 import snownee.jade.api.theme.IThemeHelper;
 
 /**
- * Strain, growth and care of a hemp plant, with the care numbers behind the quality while Jade's
+ * Strain (with the father of a hybrid), growth, care and pollination of a hemp plant, with the care numbers behind the quality while Jade's
  * details key is held. Replaces Jade's crop progress line, which only counts
  * stages. The exact progress, quality and pause need Jade on the server and are skipped without it.
  */
@@ -36,6 +37,9 @@ public enum HempPlantComponentProvider implements IBlockComponentProvider {
     public static final String HYDRATED_SHARE_KEY = "jade.stonercraft.hydrated_share";
     public static final String CHECKS_KEY = "jade.stonercraft.growth_checks";
     public static final String FERTILIZER_KEY = "jade.stonercraft.fertilizer";
+    public static final String POLLINATED_KEY = "jade.stonercraft.pollinated";
+    public static final String SEEDS_KEY = "jade.stonercraft.seeds";
+    public static final String POLLEN_LEFT_KEY = "jade.stonercraft.pollen_left";
     private static final String FED_MARK = " ✔";
     private static final String NOT_FED_MARK = " ✘";
     private static final String MATURE_KEY = "tooltip.jade.crop_mature";
@@ -49,7 +53,9 @@ public enum HempPlantComponentProvider implements IBlockComponentProvider {
         HempGrowthStage stage = HempPlantBlock.stageOf(state);
         Optional<HempPlantDataProvider.Data> data = HempPlantDataProvider.INSTANCE.decodeFromData(accessor);
 
-        tooltip.add(Component.translatable(HempStrain.TOOLTIP_KEY, strain.displayName()));
+        // The father lives in the block entity, so without Jade on the server only the mother shows
+        HempStrain father = data.flatMap(HempPlantDataProvider.Data::father).orElse(null);
+        tooltip.add(Component.translatable(HempStrain.TOOLTIP_KEY, HempStrain.geneticsName(strain, father)));
 
         tooltip.remove(JadeIds.MC_CROP_PROGRESS);
         Component stageName = Component.translatable(stage.translationKey());
@@ -76,10 +82,25 @@ public enum HempPlantComponentProvider implements IBlockComponentProvider {
             plant.pause().ifPresent(pause -> tooltip.add(theme.warning(Component.translatable(pause.translationKey()))));
             tooltip.add(Component.translatable(FERTILIZER_KEY,
                     fertilizerMark(Fertilizer.GROWTH, plant.fedGrowth()), fertilizerMark(Fertilizer.BLOOM, plant.fedBloom())));
+            appendPollination(tooltip, stage, strain, plant);
             if (accessor.showDetails()) {
                 appendCare(tooltip, plant);
             }
         });
+    }
+
+    // What the seeds of a pollinated plant will be, and how much pollen a brush can still take
+    private static void appendPollination(ITooltip tooltip, HempGrowthStage stage, HempStrain mother, HempPlantDataProvider.Data plant) {
+        IThemeHelper theme = IThemeHelper.get();
+        plant.pollen().ifPresent(pollen -> {
+            tooltip.add(Component.translatable(POLLINATED_KEY, pollen.displayName()));
+            tooltip.add(Component.translatable(SEEDS_KEY, HempStrain.geneticsName(mother, pollen)));
+        });
+        if (stage.isBlooming()) {
+            int left = Math.max(0, HempPollen.POLLEN_PER_PLANT - plant.pollenTaken());
+            Component count = Component.literal(left + "/" + HempPollen.POLLEN_PER_PLANT);
+            tooltip.add(Component.translatable(POLLEN_LEFT_KEY, left > 0 ? theme.info(count) : theme.warning(count)));
+        }
     }
 
     private static Component fertilizerMark(Fertilizer fertilizer, boolean fed) {

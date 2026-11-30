@@ -9,6 +9,7 @@ import net.meffiu.stonercraft.block.HempPlantBlock;
 import net.meffiu.stonercraft.block.entity.HempPlantBlockEntity;
 import net.meffiu.stonercraft.item.Fertilizer;
 import net.meffiu.stonercraft.item.HempQuality;
+import net.meffiu.stonercraft.item.HempStrain;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -20,7 +21,7 @@ import org.jspecify.annotations.Nullable;
 import snownee.jade.api.BlockAccessor;
 import snownee.jade.api.StreamServerDataProvider;
 
-/** Sends the hemp plant's stage progress, expected quality, care, fertilizers, light and growth pause, checked on the server. */
+/** Sends the hemp plant's stage progress, expected quality, care, fertilizers, light, growth pause and genetics, checked on the server. */
 public enum HempPlantDataProvider implements StreamServerDataProvider<BlockAccessor, HempPlantDataProvider.Data> {
     INSTANCE;
 
@@ -34,6 +35,9 @@ public enum HempPlantDataProvider implements StreamServerDataProvider<BlockAcces
             ByteBufCodecs.VAR_INT, Data::hydratedTicks,
             ByteBufCodecs.BOOL, Data::fedGrowth,
             ByteBufCodecs.BOOL, Data::fedBloom,
+            ByteBufCodecs.optional(HempStrain.STREAM_CODEC), Data::father,
+            ByteBufCodecs.optional(HempStrain.STREAM_CODEC), Data::pollen,
+            ByteBufCodecs.VAR_INT, Data::pollenTaken,
             Data::new);
 
     @Override
@@ -48,7 +52,8 @@ public enum HempPlantDataProvider implements StreamServerDataProvider<BlockAcces
         return new Data(plant.getProgress(), plant.expectedQuality(),
                 Optional.ofNullable(block.growthPause(level, lowerPos, lowerState, plant)), GrowthLight.of(level, lowerPos),
                 plant.getTotalTicks(), plant.getGoodLightTicks(), plant.getHydratedTicks(),
-                plant.isFed(Fertilizer.GROWTH), plant.isFed(Fertilizer.BLOOM));
+                plant.isFed(Fertilizer.GROWTH), plant.isFed(Fertilizer.BLOOM),
+                Optional.ofNullable(plant.getFather()), Optional.ofNullable(plant.getPollen()), plant.getPollenTaken());
     }
 
     @Override
@@ -62,7 +67,8 @@ public enum HempPlantDataProvider implements StreamServerDataProvider<BlockAcces
     }
 
     public record Data(int progress, HempQuality expectedQuality, Optional<HempPlantBlock.GrowthPause> pause,
-            GrowthLight light, int totalTicks, int goodLightTicks, int hydratedTicks, boolean fedGrowth, boolean fedBloom) {
+            GrowthLight light, int totalTicks, int goodLightTicks, int hydratedTicks, boolean fedGrowth, boolean fedBloom,
+            Optional<HempStrain> father, Optional<HempStrain> pollen, int pollenTaken) {
 
         public Set<Fertilizer> fed() {
             Set<Fertilizer> fed = EnumSet.noneOf(Fertilizer.class);

@@ -84,6 +84,7 @@ public class RollingPaperItem extends Item {
         ItemStack joint = new ItemStack(ModItems.JOINT);
         joint.set(ModDataComponents.HEMP_STRAIN, flower.getOrDefault(ModDataComponents.HEMP_STRAIN, HempStrain.DEFAULT));
         joint.set(ModDataComponents.HEMP_QUALITY, flower.getOrDefault(ModDataComponents.HEMP_QUALITY, HempQuality.LOW));
+        joint.set(ModDataComponents.HEMP_FATHER, flower.get(ModDataComponents.HEMP_FATHER));
         if (flower.has(ModDataComponents.HEMP_CURED)) {
             joint.set(ModDataComponents.HEMP_CURED, HempCured.INSTANCE);
         }

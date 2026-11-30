@@ -75,6 +75,12 @@ public class ModModelProvider extends FabricModelProvider {
             Optional.of(StonerCraft.id("block/template_curing_jar")), Optional.empty(), GLASS, LID);
     private static final ModelTemplate CURING_JAR_LABEL_TEMPLATE = new ModelTemplate(
             Optional.of(StonerCraft.id("block/template_curing_jar_label")), Optional.empty(), LABEL);
+    // Tint of the dust layer of hemp_pollen, so one grey texture serves every strain
+    private static final Map<HempStrain, Integer> POLLEN_COLORS = new EnumMap<>(Map.of(
+            HempStrain.PLAINS, 0xF2D45C,
+            HempStrain.HIGHLAND, 0xC9A6E8,
+            HempStrain.SAVANNA, 0xF0A050,
+            HempStrain.JUNGLE, 0xA8E6D8));
     // EnumMaps keep the generated blockstate in a stable order
     private static final Map<Direction, VariantMutator> HORIZONTAL_ROTATION = new EnumMap<>(Map.of(
             Direction.NORTH, BlockModelGenerators.NOP,
@@ -105,6 +111,12 @@ public class ModModelProvider extends FabricModelProvider {
                 strain -> ItemModelUtils.plainModel(flatStrainModel(itemModels, ModItems.DRIED_HEMP_FLOWER, strain)));
         strainSelect(itemModels.itemModelOutput, ModItems.HEMP_SEEDS,
                 strain -> ItemModelUtils.plainModel(flatStrainModel(itemModels, ModItems.HEMP_SEEDS, strain)));
+        // Paper (untinted) under a dust layer in the strain's pollen colour
+        Identifier pollen = ModelTemplates.TWO_LAYERED_ITEM.create(ModItems.HEMP_POLLEN, TextureMapping.layered(
+                TextureMapping.getItemTexture(ModItems.HEMP_POLLEN), TextureMapping.getItemTexture(ModItems.HEMP_POLLEN, "_dust")),
+                itemModels.modelOutput);
+        strainSelect(itemModels.itemModelOutput, ModItems.HEMP_POLLEN, strain -> ItemModelUtils.tintedModel(
+                pollen, ItemModelUtils.constantTint(0xFFFFFF), ItemModelUtils.constantTint(POLLEN_COLORS.get(strain))));
         itemModels.generateFlatItem(ModItems.GROW_FERTILIZER, ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.BLOOM_FERTILIZER, ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.ROLLING_PAPER, ModelTemplates.FLAT_ITEM);

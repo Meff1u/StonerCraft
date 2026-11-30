@@ -9,15 +9,21 @@ import snownee.jade.api.BlockAccessor;
 import snownee.jade.api.IBlockComponentProvider;
 import snownee.jade.api.ITooltip;
 import snownee.jade.api.config.IPluginConfig;
+import snownee.jade.api.theme.IThemeHelper;
 
-/** Strain of wild hemp, so players can tell what they will get before harvesting. */
+/** Strain of wild hemp, so players can tell what they will get before harvesting, and whether it has pollen. */
 public enum WildHempComponentProvider implements IBlockComponentProvider {
     INSTANCE;
+
+    public static final String POLLEN_REGROWING_KEY = "jade.stonercraft.pollen_regrowing";
 
     @Override
     public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {
         HempStrain strain = accessor.getBlockState().getValue(WildHempBlock.STRAIN);
         tooltip.add(Component.translatable(HempStrain.TOOLTIP_KEY, strain.displayName()));
+        if (accessor.getBlockState().getValue(WildHempBlock.BRUSHED)) {
+            tooltip.add(IThemeHelper.get().warning(Component.translatable(POLLEN_REGROWING_KEY)));
+        }
     }
 
     @Override

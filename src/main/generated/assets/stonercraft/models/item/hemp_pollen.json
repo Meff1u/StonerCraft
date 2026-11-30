@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "stonercraft:item/hemp_pollen",
+    "layer1": "stonercraft:item/hemp_pollen_dust"
+  }
+}

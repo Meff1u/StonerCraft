@@ -3,6 +3,7 @@
     "package": "net.meffiu.stonercraft.mixin",
     "compatibilityLevel": "JAVA_25",
     "mixins": [
+        "BrushItemMixin",
         "FoodPropertiesMixin",
         "PlayerMixin",
         "WanderingTraderMixin"

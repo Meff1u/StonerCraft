@@ -3,6 +3,7 @@
   "to_place": {
     "id": "stonercraft:wild_hemp",
     "properties": {
+      "brushed": "false",
       "strain": "highland"
     }
   }

@@ -83,6 +83,10 @@
           ]
         }
       ],
+      "modifier": {
+        "type": "stonercraft:hemp_harvest",
+        "part": "seeds"
+      },
       "rolls": 1
     },
     {
@@ -118,7 +122,8 @@
               }
             },
             {
-              "type": "stonercraft:hemp_harvest"
+              "type": "stonercraft:hemp_harvest",
+              "part": "flowers"
             }
           ],
           "name": "stonercraft:hemp_flower"

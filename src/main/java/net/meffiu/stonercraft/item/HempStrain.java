@@ -14,6 +14,7 @@ import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipProvider;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Hemp strain, born in wild hemp of a biome group and carried from seeds through the plant
@@ -29,6 +30,7 @@ public enum HempStrain implements StringRepresentable, TooltipProvider {
     /** Strain of items and blocks from before strains existed. */
     public static final HempStrain DEFAULT = PLAINS;
     public static final String TOOLTIP_KEY = "tooltip.stonercraft.strain";
+    public static final String HYBRID_TOOLTIP_KEY = "tooltip.stonercraft.strain.hybrid";
 
     public static final Codec<HempStrain> CODEC = StringRepresentable.fromEnum(HempStrain::values);
     private static final IntFunction<HempStrain> BY_ID =
@@ -66,9 +68,27 @@ public enum HempStrain implements StringRepresentable, TooltipProvider {
         return Component.translatable(translationKey()).withStyle(color);
     }
 
+    /** The father as stored on items: a father of the mother's own strain means a pure strain (null). */
+    public static @Nullable HempStrain fatherOf(HempStrain mother, @Nullable HempStrain father) {
+        return father == mother ? null : father;
+    }
+
+    /** The strain name of a mother and father: the pure name, or the hybrid's pair name with both parents, mother first. */
+    public static Component geneticsName(HempStrain mother, @Nullable HempStrain father) {
+        father = fatherOf(mother, father);
+        if (father == null) {
+            return mother.displayName();
+        }
+        return Component.translatable(HYBRID_TOOLTIP_KEY,
+                Component.translatable(HempHybrid.of(mother, father).translationKey()).withStyle(mother.color),
+                mother.displayName(), father.displayName());
+    }
+
+    // This component is the mother; the father component (if any) makes it a hybrid
     @Override
     public void addToTooltip(Item.TooltipContext context, Consumer<Component> consumer, TooltipFlag flag, DataComponentGetter components) {
-        consumer.accept(Component.translatable(TOOLTIP_KEY, displayName()).withStyle(ChatFormatting.GRAY));
+        Component name = geneticsName(this, components.get(ModDataComponents.HEMP_FATHER));
+        consumer.accept(Component.translatable(TOOLTIP_KEY, name).withStyle(ChatFormatting.GRAY));
     }
 
     @Override

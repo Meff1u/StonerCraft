@@ -93,6 +93,11 @@ public enum HempGrowthStage implements StringRepresentable {
         return this == FLOWERING_EARLY || this == FLOWERING_LATE;
     }
 
+    /** From pre-flowering until ripe: the stages that give pollen and can be pollinated. */
+    public boolean isBlooming() {
+        return ordinal() >= PRE_FLOWER.ordinal() && ordinal() <= FLOWERING_LATE.ordinal();
+    }
+
     public boolean isRipe() {
         return this == RIPE;
     }

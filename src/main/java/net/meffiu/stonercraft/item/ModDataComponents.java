@@ -26,6 +26,15 @@ public class ModDataComponents {
                     .networkSynchronized(HempQuality.STREAM_CODEC)
                     .build()
     );
+    // No default: only hybrids have a father, pure items stay without it (and keep stacking)
+    public static final DataComponentType<HempStrain> HEMP_FATHER = Registry.register(
+            BuiltInRegistries.DATA_COMPONENT_TYPE,
+            StonerCraft.id("hemp_father"),
+            DataComponentType.<HempStrain>builder()
+                    .persistent(HempStrain.CODEC)
+                    .networkSynchronized(HempStrain.STREAM_CODEC)
+                    .build()
+    );
     // No default: only flowers out of a curing jar have it
     public static final DataComponentType<HempCured> HEMP_CURED = Registry.register(
             BuiltInRegistries.DATA_COMPONENT_TYPE,
@@ -56,7 +65,7 @@ public class ModDataComponents {
     );
 
     public static void initialize() {
-        // Strain above quality in the tooltip
+        // Strain above quality in the tooltip; the strain line also shows the father, so it has no line of its own
         ItemComponentTooltipProviderRegistry.addLast(HEMP_STRAIN);
         ItemComponentTooltipProviderRegistry.addLast(HEMP_QUALITY);
         ItemComponentTooltipProviderRegistry.addLast(HEMP_CURED);
