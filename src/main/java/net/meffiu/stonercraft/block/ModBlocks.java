@@ -5,6 +5,7 @@ import java.util.function.Function;
 import java.util.function.UnaryOperator;
 
 import net.meffiu.stonercraft.StonerCraft;
+import net.meffiu.stonercraft.block.entity.ElectricDryerBlockEntity;
 import net.meffiu.stonercraft.item.HempStrain;
 import net.meffiu.stonercraft.item.ModDataComponents;
 import net.minecraft.ChatFormatting;
@@ -109,7 +110,22 @@ public class ModBlocks {
                     .noOcclusion()
     );
 
-    public static final String GROW_LAMP_POWER_KEY = "tooltip.stonercraft.grow_lamp.power";
+    // For the item tooltips of electric devices, with the E they use per tick
+    public static final String POWER_TOOLTIP_KEY = "tooltip.stonercraft.power";
+
+    // Not a redstone conductor: a lever on it would otherwise power it strongly and lock the hopper below
+    public static final Block ELECTRIC_DRYER = registerWithItem(
+            "electric_dryer",
+            ElectricDryerBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .strength(2.0f)
+                    .sound(SoundType.METAL)
+                    .noOcclusion()
+                    .isRedstoneConductor((state, level, pos) -> false),
+            item -> item.component(DataComponents.LORE, new ItemLore(List.of(
+                    tooltipLine(Component.translatable(POWER_TOOLTIP_KEY, ElectricDryerBlockEntity.ENERGY_PER_TICK))))));
+
     public static final String GROW_LAMP_REACH_KEY = "tooltip.stonercraft.grow_lamp.reach";
 
     public static final Block COPPER_GROW_LAMP = registerGrowLamp("copper_grow_lamp", GrowLampBlock.Tier.COPPER, MapColor.COLOR_ORANGE);
@@ -121,7 +137,7 @@ public class ModBlocks {
         // The reach differs between tiers and cannot be seen on the block, so the item says it
         ItemLore lore = new ItemLore(List.of(
                 tooltipLine(Component.translatable(GROW_LAMP_REACH_KEY, tier.width(), tier.width(), tier.height())),
-                tooltipLine(Component.translatable(GROW_LAMP_POWER_KEY, tier.energyPerTick()))));
+                tooltipLine(Component.translatable(POWER_TOOLTIP_KEY, tier.energyPerTick()))));
         return registerWithItem(
                 name,
                 properties -> new GrowLampBlock(tier, properties),

@@ -1,0 +1,508 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "stonercraft:block/electric_dryer"
+      },
+      "when": {
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/electric_dryer_led"
+      },
+      "when": {
+        "facing": "north",
+        "powered": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/electric_dryer_led_on"
+      },
+      "when": {
+        "done": "false",
+        "facing": "north",
+        "powered": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/electric_dryer_fill1"
+      },
+      "when": {
+        "done": "false",
+        "facing": "north",
+        "fill": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/electric_dryer_fill2"
+      },
+      "when": {
+        "done": "false",
+        "facing": "north",
+        "fill": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/electric_dryer_fill3"
+      },
+      "when": {
+        "done": "false",
+        "facing": "north",
+        "fill": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/electric_dryer_fill4"
+      },
+      "when": {
+        "done": "false",
+        "facing": "north",
+        "fill": "4"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/electric_dryer_led_done"
+      },
+      "when": {
+        "done": "true",
+        "facing": "north",
+        "powered": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/electric_dryer_fill1_dried"
+      },
+      "when": {
+        "done": "true",
+        "facing": "north",
+        "fill": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/electric_dryer_fill2_dried"
+      },
+      "when": {
+        "done": "true",
+        "facing": "north",
+        "fill": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/electric_dryer_fill3_dried"
+      },
+      "when": {
+        "done": "true",
+        "facing": "north",
+        "fill": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/electric_dryer_fill4_dried"
+      },
+      "when": {
+        "done": "true",
+        "facing": "north",
+        "fill": "4"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/electric_dryer",
+        "y": 180
+      },
+      "when": {
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/electric_dryer_led",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "powered": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/electric_dryer_led_on",
+        "y": 180
+      },
+      "when": {
+        "done": "false",
+        "facing": "south",
+        "powered": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/electric_dryer_fill1",
+        "y": 180
+      },
+      "when": {
+        "done": "false",
+        "facing": "south",
+        "fill": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/electric_dryer_fill2",
+        "y": 180
+      },
+      "when": {
+        "done": "false",
+        "facing": "south",
+        "fill": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/electric_dryer_fill3",
+        "y": 180
+      },
+      "when": {
+        "done": "false",
+        "facing": "south",
+        "fill": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/electric_dryer_fill4",
+        "y": 180
+      },
+      "when": {
+        "done": "false",
+        "facing": "south",
+        "fill": "4"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/electric_dryer_led_done",
+        "y": 180
+      },
+      "when": {
+        "done": "true",
+        "facing": "south",
+        "powered": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/electric_dryer_fill1_dried",
+        "y": 180
+      },
+      "when": {
+        "done": "true",
+        "facing": "south",
+        "fill": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/electric_dryer_fill2_dried",
+        "y": 180
+      },
+      "when": {
+        "done": "true",
+        "facing": "south",
+        "fill": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/electric_dryer_fill3_dried",
+        "y": 180
+      },
+      "when": {
+        "done": "true",
+        "facing": "south",
+        "fill": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/electric_dryer_fill4_dried",
+        "y": 180
+      },
+      "when": {
+        "done": "true",
+        "facing": "south",
+        "fill": "4"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/electric_dryer",
+        "y": 270
+      },
+      "when": {
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/electric_dryer_led",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "powered": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/electric_dryer_led_on",
+        "y": 270
+      },
+      "when": {
+        "done": "false",
+        "facing": "west",
+        "powered": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/electric_dryer_fill1",
+        "y": 270
+      },
+      "when": {
+        "done": "false",
+        "facing": "west",
+        "fill": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/electric_dryer_fill2",
+        "y": 270
+      },
+      "when": {
+        "done": "false",
+        "facing": "west",
+        "fill": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/electric_dryer_fill3",
+        "y": 270
+      },
+      "when": {
+        "done": "false",
+        "facing": "west",
+        "fill": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/electric_dryer_fill4",
+        "y": 270
+      },
+      "when": {
+        "done": "false",
+        "facing": "west",
+        "fill": "4"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/electric_dryer_led_done",
+        "y": 270
+      },
+      "when": {
+        "done": "true",
+        "facing": "west",
+        "powered": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/electric_dryer_fill1_dried",
+        "y": 270
+      },
+      "when": {
+        "done": "true",
+        "facing": "west",
+        "fill": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/electric_dryer_fill2_dried",
+        "y": 270
+      },
+      "when": {
+        "done": "true",
+        "facing": "west",
+        "fill": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/electric_dryer_fill3_dried",
+        "y": 270
+      },
+      "when": {
+        "done": "true",
+        "facing": "west",
+        "fill": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/electric_dryer_fill4_dried",
+        "y": 270
+      },
+      "when": {
+        "done": "true",
+        "facing": "west",
+        "fill": "4"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/electric_dryer",
+        "y": 90
+      },
+      "when": {
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/electric_dryer_led",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "powered": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/electric_dryer_led_on",
+        "y": 90
+      },
+      "when": {
+        "done": "false",
+        "facing": "east",
+        "powered": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/electric_dryer_fill1",
+        "y": 90
+      },
+      "when": {
+        "done": "false",
+        "facing": "east",
+        "fill": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/electric_dryer_fill2",
+        "y": 90
+      },
+      "when": {
+        "done": "false",
+        "facing": "east",
+        "fill": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/electric_dryer_fill3",
+        "y": 90
+      },
+      "when": {
+        "done": "false",
+        "facing": "east",
+        "fill": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/electric_dryer_fill4",
+        "y": 90
+      },
+      "when": {
+        "done": "false",
+        "facing": "east",
+        "fill": "4"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/electric_dryer_led_done",
+        "y": 90
+      },
+      "when": {
+        "done": "true",
+        "facing": "east",
+        "powered": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/electric_dryer_fill1_dried",
+        "y": 90
+      },
+      "when": {
+        "done": "true",
+        "facing": "east",
+        "fill": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/electric_dryer_fill2_dried",
+        "y": 90
+      },
+      "when": {
+        "done": "true",
+        "facing": "east",
+        "fill": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/electric_dryer_fill3_dried",
+        "y": 90
+      },
+      "when": {
+        "done": "true",
+        "facing": "east",
+        "fill": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/electric_dryer_fill4_dried",
+        "y": 90
+      },
+      "when": {
+        "done": "true",
+        "facing": "east",
+        "fill": "4"
+      }
+    }
+  ]
+}

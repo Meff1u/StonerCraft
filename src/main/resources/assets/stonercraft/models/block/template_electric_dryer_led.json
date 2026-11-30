@@ -1,0 +1,68 @@
+{
+    "textures": {
+        "particle": "#led"
+    },
+    "elements": [
+        {
+            "name": "led",
+            "from": [
+                7,
+                1,
+                -0.25
+            ],
+            "to": [
+                9,
+                2,
+                0
+            ],
+            "light_emission": 10,
+            "faces": {
+                "north": {
+                    "texture": "#led",
+                    "uv": [
+                        0,
+                        0,
+                        2,
+                        1
+                    ]
+                },
+                "east": {
+                    "texture": "#led",
+                    "uv": [
+                        0,
+                        0,
+                        0.5,
+                        1
+                    ]
+                },
+                "west": {
+                    "texture": "#led",
+                    "uv": [
+                        0,
+                        0,
+                        0.5,
+                        1
+                    ]
+                },
+                "up": {
+                    "texture": "#led",
+                    "uv": [
+                        0,
+                        0,
+                        2,
+                        0.5
+                    ]
+                },
+                "down": {
+                    "texture": "#led",
+                    "uv": [
+                        0,
+                        0,
+                        2,
+                        0.5
+                    ]
+                }
+            }
+        }
+    ]
+}

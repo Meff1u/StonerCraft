@@ -3,7 +3,8 @@ package net.meffiu.stonercraft.client.compat.jade;
 import net.meffiu.stonercraft.block.BongBlock;
 import net.meffiu.stonercraft.block.ChargerBlock;
 import net.meffiu.stonercraft.block.CuringJarBlock;
-import net.meffiu.stonercraft.block.DryingRackBlock;
+import net.meffiu.stonercraft.block.AbstractDryingBlock;
+import net.meffiu.stonercraft.block.ElectricDryerBlock;
 import net.meffiu.stonercraft.block.GrowLampBlock;
 import net.meffiu.stonercraft.block.GrowPotBlock;
 import net.meffiu.stonercraft.block.HempPlantBlock;
@@ -20,12 +21,13 @@ public class StonerCraftJadeClientPlugin implements IWailaPlugin {
     public void registerClient(IWailaClientRegistration registration) {
         registration.registerBlockComponent(HempPlantComponentProvider.INSTANCE, HempPlantBlock.class);
         registration.registerBlockComponent(WildHempComponentProvider.INSTANCE, WildHempBlock.class);
-        registration.registerBlockComponent(DryingRackComponentProvider.INSTANCE, DryingRackBlock.class);
+        registration.registerBlockComponent(DryingComponentProvider.INSTANCE, AbstractDryingBlock.class);
         registration.registerBlockComponent(BongComponentProvider.INSTANCE, BongBlock.class);
         registration.registerBlockComponent(CuringJarComponentProvider.INSTANCE, CuringJarBlock.class);
         registration.registerBlockComponent(GrowPotComponentProvider.INSTANCE, GrowPotBlock.class);
         registration.registerBlockComponent(PowerComponentProvider.INSTANCE, GrowLampBlock.class);
         registration.registerBlockComponent(PowerComponentProvider.INSTANCE, ChargerBlock.class);
+        registration.registerBlockComponent(PowerComponentProvider.INSTANCE, ElectricDryerBlock.class);
         registration.registerBlockComponent(ChargerComponentProvider.INSTANCE, ChargerBlock.class);
     }
 }

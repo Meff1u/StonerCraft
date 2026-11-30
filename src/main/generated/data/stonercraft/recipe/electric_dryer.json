@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "D": "stonercraft:drying_rack",
+    "I": "minecraft:iron_ingot",
+    "R": "minecraft:redstone"
+  },
+  "pattern": [
+    "III",
+    "D D",
+    "IRI"
+  ],
+  "result": {
+    "id": "stonercraft:electric_dryer"
+  }
+}

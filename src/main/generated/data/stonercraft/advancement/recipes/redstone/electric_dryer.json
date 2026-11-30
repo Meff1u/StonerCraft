@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_drying_rack": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stonercraft:drying_rack"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "stonercraft:electric_dryer"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_drying_rack"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "stonercraft:electric_dryer"
+    ]
+  }
+}

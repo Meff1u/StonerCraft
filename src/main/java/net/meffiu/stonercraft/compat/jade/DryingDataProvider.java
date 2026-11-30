@@ -2,7 +2,8 @@ package net.meffiu.stonercraft.compat.jade;
 
 import java.util.ArrayList;
 import java.util.List;
-import net.meffiu.stonercraft.block.entity.DryingRackBlockEntity;
+import net.meffiu.stonercraft.block.entity.AbstractDryingBlockEntity;
+import net.meffiu.stonercraft.block.entity.ElectricDryerBlockEntity;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -12,24 +13,24 @@ import snownee.jade.api.BlockAccessor;
 import snownee.jade.api.StreamServerDataProvider;
 
 /** Sends the exact drying progress of each slot; the client copy is only updated in steps. */
-public enum DryingRackDataProvider implements StreamServerDataProvider<BlockAccessor, DryingRackDataProvider.Data> {
+public enum DryingDataProvider implements StreamServerDataProvider<BlockAccessor, DryingDataProvider.Data> {
     INSTANCE;
 
     private static final StreamCodec<RegistryFriendlyByteBuf, Data> STREAM_CODEC = StreamCodec.composite(
-            ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list(DryingRackBlockEntity.SLOTS)), Data::progress,
+            ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list(ElectricDryerBlockEntity.SLOTS)), Data::progress,
             ByteBufCodecs.BOOL, Data::paused,
             Data::new);
 
     @Override
     public @Nullable Data streamData(BlockAccessor accessor) {
-        if (!(accessor.getBlockEntity() instanceof DryingRackBlockEntity rack)) {
+        if (!(accessor.getBlockEntity() instanceof AbstractDryingBlockEntity dryer)) {
             return null;
         }
-        List<Integer> progress = new ArrayList<>(DryingRackBlockEntity.SLOTS);
-        for (int slot = 0; slot < DryingRackBlockEntity.SLOTS; slot++) {
-            progress.add(rack.getDryingProgress(slot));
+        List<Integer> progress = new ArrayList<>(dryer.getItems().size());
+        for (int slot = 0; slot < dryer.getItems().size(); slot++) {
+            progress.add(dryer.getDryingProgress(slot));
         }
-        return new Data(progress, rack.isDryingPaused());
+        return new Data(progress, dryer.isDryingPaused());
     }
 
     @Override
@@ -39,7 +40,7 @@ public enum DryingRackDataProvider implements StreamServerDataProvider<BlockAcce
 
     @Override
     public Identifier getUid() {
-        return StonerCraftJadePlugin.DRYING_RACK;
+        return StonerCraftJadePlugin.DRYING;
     }
 
     public record Data(List<Integer> progress, boolean paused) {

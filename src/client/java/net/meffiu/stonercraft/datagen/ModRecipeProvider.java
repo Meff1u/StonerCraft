@@ -26,6 +26,17 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         return new RecipeProvider(recipes, advancements) {
             @Override
             public void buildRecipes() {
+                // Two drying racks in an iron cabinet with a redstone heater
+                shaped(RecipeCategory.REDSTONE, ModBlocks.ELECTRIC_DRYER)
+                        .pattern("III")
+                        .pattern("D D")
+                        .pattern("IRI")
+                        .define('I', Items.IRON_INGOT)
+                        .define('D', ModBlocks.DRYING_RACK)
+                        .define('R', Items.REDSTONE)
+                        .unlockedBy(getHasName(ModBlocks.DRYING_RACK), has(ModBlocks.DRYING_RACK))
+                        .save(output);
+
                 // Two posts with a string tied between them
                 shaped(RecipeCategory.DECORATIONS, ModBlocks.DRYING_RACK)
                         .pattern("SsS")

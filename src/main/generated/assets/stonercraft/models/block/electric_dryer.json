@@ -1,0 +1,11 @@
+{
+  "parent": "stonercraft:block/template_electric_dryer",
+  "textures": {
+    "front": "stonercraft:block/electric_dryer_front",
+    "glass": "stonercraft:block/electric_dryer_glass",
+    "inside": "stonercraft:block/electric_dryer_inside",
+    "side": "stonercraft:block/electric_dryer_side",
+    "top": "stonercraft:block/electric_dryer_top",
+    "tray": "stonercraft:block/electric_dryer_tray"
+  }
+}

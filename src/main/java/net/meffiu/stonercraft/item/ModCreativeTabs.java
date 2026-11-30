@@ -35,6 +35,7 @@ public class ModCreativeTabs {
                 output.accept(ModBlocks.GROW_POT);
                 output.accept(ModItems.WATERING_CAN);
                 output.accept(ModBlocks.DRYING_RACK);
+                output.accept(ModBlocks.ELECTRIC_DRYER);
                 output.accept(ModBlocks.CURING_JAR);
                 output.accept(ModItems.ROLLING_PAPER);
                 output.accept(ModItems.JOINT);

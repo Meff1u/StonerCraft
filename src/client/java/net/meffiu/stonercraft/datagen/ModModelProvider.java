@@ -13,6 +13,7 @@ import net.meffiu.stonercraft.StonerCraft;
 import net.meffiu.stonercraft.block.BongBlock;
 import net.meffiu.stonercraft.block.ChargerBlock;
 import net.meffiu.stonercraft.block.CuringJarBlock;
+import net.meffiu.stonercraft.block.ElectricDryerBlock;
 import net.meffiu.stonercraft.block.GrowLampBlock;
 import net.meffiu.stonercraft.block.GrowPotBlock;
 import net.meffiu.stonercraft.block.HempGrowthStage;
@@ -94,6 +95,13 @@ public class ModModelProvider extends FabricModelProvider {
             Optional.of(StonerCraft.id("block/template_charger_led")), Optional.empty(), LED);
     private static final ModelTemplate CHARGER_LED_LIT_TEMPLATE = new ModelTemplate(
             Optional.of(StonerCraft.id("block/template_charger_led_lit")), Optional.empty(), LED);
+    private static final TextureSlot FRONT = TextureSlot.create("front");
+    private static final TextureSlot INSIDE = TextureSlot.create("inside");
+    private static final TextureSlot TRAY = TextureSlot.create("tray");
+    private static final ModelTemplate ELECTRIC_DRYER_TEMPLATE = new ModelTemplate(
+            Optional.of(StonerCraft.id("block/template_electric_dryer")), Optional.empty(), FRONT, SIDE, TOP, INSIDE, GLASS, TRAY);
+    private static final ModelTemplate ELECTRIC_DRYER_LED_TEMPLATE = new ModelTemplate(
+            Optional.of(StonerCraft.id("block/template_electric_dryer_led")), Optional.empty(), LED);
     // EnumMaps keep the generated blockstate in a stable order
     private static final Map<Direction, VariantMutator> HORIZONTAL_ROTATION = new EnumMap<>(Map.of(
             Direction.NORTH, BlockModelGenerators.NOP,
@@ -114,6 +122,7 @@ public class ModModelProvider extends FabricModelProvider {
         createCuringJar(blockModels);
         createGrowPot(blockModels);
         createCharger(blockModels);
+        createElectricDryer(blockModels);
         ModBlocks.GROW_LAMPS.forEach(lamp -> createGrowLamp(blockModels, lamp));
     }
 
@@ -315,6 +324,55 @@ public class ModModelProvider extends FabricModelProvider {
         });
         blockModels.blockStateOutput.accept(generator);
         blockModels.registerSimpleItemModel(block, body);
+    }
+
+    // Multipart: the cabinet and its LED turned with the facing, plus flowers on the filled trays,
+    // which take the dried colour once everything is done
+    private static void createElectricDryer(BlockModelGenerators blockModels) {
+        Block block = ModBlocks.ELECTRIC_DRYER;
+        TextureMapping bodyTextures = new TextureMapping();
+        Map.of(FRONT, "_front", SIDE, "_side", TOP, "_top", INSIDE, "_inside", GLASS, "_glass", TRAY, "_tray")
+                .forEach((slot, suffix) -> bodyTextures.put(slot, TextureMapping.getBlockTexture(block, suffix)));
+        Identifier body = ELECTRIC_DRYER_TEMPLATE.create(block, bodyTextures, blockModels.modelOutput);
+        Identifier ledOff = dryerLedModel(blockModels, block, "_led");
+        Identifier ledOn = dryerLedModel(blockModels, block, "_led_on");
+        Identifier ledDone = dryerLedModel(blockModels, block, "_led_done");
+        // Per fill level: fresh flowers first, dried ones second
+        List<List<Identifier>> flowers = new ArrayList<>();
+        for (int fill = 1; fill <= 4; fill++) {
+            ModelTemplate template = new ModelTemplate(
+                    Optional.of(StonerCraft.id("block/template_electric_dryer_fill" + fill)), Optional.empty(), FLOWER);
+            flowers.add(List.of(
+                    template.createWithSuffix(block, "_fill" + fill,
+                            TextureMapping.singleSlot(FLOWER, TextureMapping.getBlockTexture(block, "_flower")), blockModels.modelOutput),
+                    template.createWithSuffix(block, "_fill" + fill + "_dried",
+                            TextureMapping.singleSlot(FLOWER, TextureMapping.getBlockTexture(block, "_flower_dried")), blockModels.modelOutput)));
+        }
+
+        MultiPartGenerator generator = MultiPartGenerator.multiPart(block);
+        HORIZONTAL_ROTATION.forEach((facing, rotation) -> {
+            generator.with(BlockModelGenerators.condition().term(ElectricDryerBlock.FACING, facing),
+                    BlockModelGenerators.plainVariant(body).with(rotation));
+            generator.with(BlockModelGenerators.condition().term(ElectricDryerBlock.FACING, facing).term(ElectricDryerBlock.POWERED, false),
+                    BlockModelGenerators.plainVariant(ledOff).with(rotation));
+            for (boolean done : new boolean[] {false, true}) {
+                generator.with(BlockModelGenerators.condition()
+                                .term(ElectricDryerBlock.FACING, facing).term(ElectricDryerBlock.POWERED, true).term(ElectricDryerBlock.DONE, done),
+                        BlockModelGenerators.plainVariant(done ? ledDone : ledOn).with(rotation));
+                for (int fill = 1; fill <= 4; fill++) {
+                    generator.with(BlockModelGenerators.condition()
+                                    .term(ElectricDryerBlock.FACING, facing).term(ElectricDryerBlock.FILL, fill).term(ElectricDryerBlock.DONE, done),
+                            BlockModelGenerators.plainVariant(flowers.get(fill - 1).get(done ? 1 : 0)).with(rotation));
+                }
+            }
+        });
+        blockModels.blockStateOutput.accept(generator);
+        blockModels.registerSimpleItemModel(block, body);
+    }
+
+    private static Identifier dryerLedModel(BlockModelGenerators blockModels, Block block, String suffix) {
+        return ELECTRIC_DRYER_LED_TEMPLATE.createWithSuffix(block, suffix,
+                TextureMapping.singleSlot(LED, TextureMapping.getBlockTexture(block, suffix)), blockModels.modelOutput);
     }
 
     // Hanging and standing geometry, each with a dark and a glowing panel; the item shows it switched on.

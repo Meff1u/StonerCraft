@@ -3,7 +3,8 @@ package net.meffiu.stonercraft.compat.jade;
 import net.meffiu.stonercraft.StonerCraft;
 import net.meffiu.stonercraft.block.HempPlantBlock;
 import net.meffiu.stonercraft.block.entity.ChargerBlockEntity;
-import net.meffiu.stonercraft.block.entity.DryingRackBlockEntity;
+import net.meffiu.stonercraft.block.entity.AbstractDryingBlockEntity;
+import net.meffiu.stonercraft.block.entity.ElectricDryerBlockEntity;
 import net.meffiu.stonercraft.block.entity.GrowLampBlockEntity;
 import net.minecraft.resources.Identifier;
 import snownee.jade.api.IWailaCommonRegistration;
@@ -16,7 +17,7 @@ import snownee.jade.api.IWailaPlugin;
 public class StonerCraftJadePlugin implements IWailaPlugin {
     public static final Identifier HEMP_PLANT = StonerCraft.id("hemp_plant");
     public static final Identifier WILD_HEMP = StonerCraft.id("wild_hemp");
-    public static final Identifier DRYING_RACK = StonerCraft.id("drying_rack");
+    public static final Identifier DRYING = StonerCraft.id("drying");
     public static final Identifier POWER = StonerCraft.id("power");
     // Client only: these block entities already sync what their tooltips need
     public static final Identifier BONG = StonerCraft.id("bong");
@@ -28,8 +29,9 @@ public class StonerCraftJadePlugin implements IWailaPlugin {
     public void register(IWailaCommonRegistration registration) {
         // Registered for the block, not the block entity, so the upper half (without one) gets data too
         registration.registerBlockDataProvider(HempPlantDataProvider.INSTANCE, HempPlantBlock.class);
-        registration.registerBlockDataProvider(DryingRackDataProvider.INSTANCE, DryingRackBlockEntity.class);
+        registration.registerBlockDataProvider(DryingDataProvider.INSTANCE, AbstractDryingBlockEntity.class);
         registration.registerBlockDataProvider(PowerDataProvider.INSTANCE, GrowLampBlockEntity.class);
         registration.registerBlockDataProvider(PowerDataProvider.INSTANCE, ChargerBlockEntity.class);
+        registration.registerBlockDataProvider(PowerDataProvider.INSTANCE, ElectricDryerBlockEntity.class);
     }
 }
