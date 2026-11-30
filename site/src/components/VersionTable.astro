@@ -1,0 +1,45 @@
+---
+import { releases, taggedVersions } from '../lib/modData';
+
+const t = Astro.locals.t;
+const published = new Map((await releases()).map((release) => [release.tag, release]));
+const versions = taggedVersions();
+---
+
+{
+    versions.length > 0 && (
+        <table>
+            <thead>
+                <tr>
+                    <th>{t('sc.versions.mod')}</th>
+                    <th>{t('sc.versions.minecraft')}</th>
+                    <th>{t('sc.versions.loader')}</th>
+                    <th>{t('sc.versions.fabricApi')}</th>
+                    <th>{t('sc.versions.download')}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {versions.map((version) => {
+                    const release = published.get(version.tag);
+                    return (
+                        <tr>
+                            <td>
+                                <code>{version.mod}</code>
+                            </td>
+                            <td>{version.minecraft}</td>
+                            <td>{version.loader}</td>
+                            <td>{version.fabricApi}</td>
+                            <td>
+                                {release?.jar ? (
+                                    <a href={release.jar.url}>{release.jar.name}</a>
+                                ) : (
+                                    <span class="sc-muted">{t('sc.versions.notPublished')}</span>
+                                )}
+                            </td>
+                        </tr>
+                    );
+                })}
+            </tbody>
+        </table>
+    )
+}

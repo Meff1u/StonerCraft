@@ -1,0 +1,65 @@
+# Builds the website in site/ and publishes it to GitHub Pages.
+# The site reads the mod's generated data, textures, changelog, tags and GitHub releases at build time,
+# so it is rebuilt when any of those change. release.yml starts it after publishing a release.
+
+name: site
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - 'CHANGELOG.md'
+      - 'gradle.properties'
+      - 'src/main/generated/**'
+      - 'src/main/resources/assets/**'
+      - '.github/logo.png'
+      - '.github/workflows/site.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v7
+        with:
+          # Tags are needed for the version table.
+          fetch-depth: 0
+      - name: setup node
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: install dependencies
+        working-directory: site
+        run: npm ci
+      - name: build site
+        working-directory: site
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run build
+      - name: upload site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: deploy to github pages
+        id: deployment
+        uses: actions/deploy-pages@v5

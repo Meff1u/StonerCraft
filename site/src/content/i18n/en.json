@@ -1,0 +1,21 @@
+{
+    "sc.recipe.shapeless": "Shapeless",
+    "sc.recipe.label": "Crafting recipe: {{name}}",
+    "sc.download.latest": "Latest version",
+    "sc.download.beta": "Beta",
+    "sc.download.button": "Download {{file}}",
+    "sc.download.release": "Release notes",
+    "sc.download.none": "No release yet. The first beta is on the way; until then you can build the mod from the source code.",
+    "sc.download.build": "Build from source",
+    "sc.download.needs": "Also install Fabric API. Team Reborn Energy is bundled with the mod.",
+    "sc.versions.mod": "StonerCraft",
+    "sc.versions.minecraft": "Minecraft",
+    "sc.versions.loader": "Fabric Loader",
+    "sc.versions.fabricApi": "Fabric API",
+    "sc.versions.download": "Download",
+    "sc.versions.notPublished": "not published",
+    "sc.requirements.java": "Java 25",
+    "sc.requirements.minecraft": "Minecraft {{version}}",
+    "sc.requirements.loader": "Fabric Loader {{version}} or newer",
+    "sc.requirements.fabricApi": "Fabric API {{version}} or newer"
+}

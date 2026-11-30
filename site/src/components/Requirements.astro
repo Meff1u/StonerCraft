@@ -1,0 +1,12 @@
+---
+import { currentVersions } from '../lib/modData';
+
+const versions = currentVersions();
+const t = Astro.locals.t;
+---
+
+<ul>
+    <li>{t('sc.requirements.minecraft', { version: versions.minecraft })} ({t('sc.requirements.java')})</li>
+    <li><a href="https://fabricmc.net/use/">{t('sc.requirements.loader', { version: versions.loader })}</a></li>
+    <li><a href="https://modrinth.com/mod/fabric-api">{t('sc.requirements.fabricApi', { version: versions.fabricApi })}</a></li>
+</ul>

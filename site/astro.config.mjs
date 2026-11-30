@@ -1,0 +1,44 @@
+// @ts-check
+import { defineConfig } from 'astro/config';
+import starlight from '@astrojs/starlight';
+
+export default defineConfig({
+    site: 'https://meff1u.github.io',
+    base: '/StonerCraft',
+    integrations: [
+        starlight({
+            title: 'StonerCraft',
+            description: 'Grow hemp from wild seeds to premium harvest: a Fabric mod for Minecraft.',
+            favicon: '/favicon.png',
+            // English is the source language; Polish is maintained with it. Community languages
+            // (Crowdin) are added here and in src/content/docs/<code>/.
+            defaultLocale: 'root',
+            locales: {
+                root: { label: 'English', lang: 'en' },
+                pl: { label: 'Polski', lang: 'pl' },
+            },
+            social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/Meff1u/StonerCraft' }],
+            editLink: { baseUrl: 'https://github.com/Meff1u/StonerCraft/edit/main/site/' },
+            customCss: ['./src/styles/custom.css'],
+            sidebar: [
+                {
+                    label: 'The mod',
+                    translations: { pl: 'Mod' },
+                    items: [
+                        { slug: 'download' },
+                        { slug: 'changelog' },
+                        { slug: 'compatibility' },
+                    ],
+                },
+                {
+                    label: 'Wiki',
+                    items: [{ autogenerate: { directory: 'wiki' } }],
+                },
+            ],
+        }),
+    ],
+    vite: {
+        // The site reads the mod's files one level up (textures, generated data, changelog).
+        server: { fs: { allow: ['..'] } },
+    },
+});

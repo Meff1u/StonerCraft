@@ -1,0 +1,34 @@
+---
+import { LinkButton } from '@astrojs/starlight/components';
+import { REPO_URL, releases } from '../lib/modData';
+
+const t = Astro.locals.t;
+const latest = (await releases()).find((release) => release.jar);
+const buildUrl = `${REPO_URL}#building`;
+---
+
+{
+    latest?.jar ? (
+        <div class="sc-download not-content">
+            <p class="sc-download-version">
+                {t('sc.download.latest')}: <code>{latest.tag.replace(/^v/, '')}</code>
+                {latest.prerelease && <span class="sc-badge">{t('sc.download.beta')}</span>}
+                <span class="sc-muted"> · {latest.date}</span>
+            </p>
+            <LinkButton href={latest.jar.url} icon="download" iconPlacement="start">
+                {t('sc.download.button', { file: latest.jar.name })}
+            </LinkButton>
+            <LinkButton href={latest.url} variant="minimal" icon="external">
+                {t('sc.download.release')}
+            </LinkButton>
+            <p class="sc-muted">{t('sc.download.needs')}</p>
+        </div>
+    ) : (
+        <div class="sc-download not-content">
+            <p>{t('sc.download.none')}</p>
+            <LinkButton href={buildUrl} variant="secondary" icon="github" iconPlacement="start">
+                {t('sc.download.build')}
+            </LinkButton>
+        </div>
+    )
+}

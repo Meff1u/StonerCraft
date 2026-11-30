@@ -1,0 +1,28 @@
+---
+title: Download
+description: Download StonerCraft for Fabric and see which Minecraft, Fabric Loader and Fabric API versions each release needs.
+sidebar:
+  order: 1
+---
+
+import LatestDownload from '../../components/LatestDownload.astro';
+import Requirements from '../../components/Requirements.astro';
+import VersionTable from '../../components/VersionTable.astro';
+
+<LatestDownload />
+
+## Installing
+
+1. Install [Fabric Loader](https://fabricmc.net/use/) for your Minecraft version.
+2. Put the StonerCraft jar and [Fabric API](https://modrinth.com/mod/fabric-api) into the `mods` folder of your instance.
+3. Start the game. Jade and JEI are optional, see [Compatibility](/StonerCraft/compatibility/).
+
+The current version needs:
+
+<Requirements />
+
+## All versions
+
+Each version is built against the versions in its row; newer Fabric Loader and Fabric API builds for the same Minecraft version work too. Versions marked *not published* were development milestones without a public download. What changed in each one is in the [changelog](/StonerCraft/changelog/).
+
+<VersionTable />

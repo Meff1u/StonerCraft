@@ -1,0 +1,35 @@
+---
+title: Compatibility
+description: Optional mods StonerCraft works with - Jade, JEI, energy mods and pipes.
+sidebar:
+  order: 3
+---
+
+Everything on this page is optional. StonerCraft only needs Fabric API; [Team Reborn Energy](https://github.com/TechReborn/Energy) is bundled inside the mod jar.
+
+## Jade
+
+[Jade](https://modrinth.com/mod/jade) shows what is going on in the block you look at:
+
+- **Hemp plants**: strain (and hybrid), growth progress and stage, expected quality, and why growth is paused if it is.
+- **Wild hemp**: its strain.
+- **Drying rack, electric dryer and climate cabinet**: progress of every flower, and whether rain has paused the rack.
+- **Grow pot, growbox and electric equipment**: water level, power source and stored energy.
+
+Hold the details key (Shift by default) to see the care statistics behind the numbers: light, water, fertilizers and pollination.
+
+## JEI
+
+[JEI](https://modrinth.com/mod/jei) gets StonerCraft categories for drying, curing, growing (farmland, grow pot and growbox), rolling, and pollen and crossbreeding, plus info pages for the items that are not crafted. Seeds, pollen and wild hemp are listed once per strain.
+
+## Energy (E)
+
+Electric equipment runs on a plain redstone signal, so no other mod is needed. It also accepts energy (E) from any mod that uses the Team Reborn Energy API, such as [Tech Reborn](https://modrinth.com/mod/techreborn). Redstone always comes first; energy is used only when there is no signal. Energy gives no bonus over redstone, it is simply the option that fits a tech base.
+
+## Pipes and automation
+
+Machines expose their inventories and tanks through the Fabric Transfer API, so hoppers and pipe mods can feed them:
+
+- **Growbox**: takes seeds, fertilizers, water and energy, and gives out the harvest, from every side of both halves.
+- **Electric dryer and climate cabinet**: fresh flowers in, finished ones out, with hoppers or pipes.
+- **Grow pot**: accepts water from fluid pipes.

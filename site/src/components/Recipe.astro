@@ -1,0 +1,24 @@
+---
+import ItemIcon from './ItemIcon.astro';
+import { itemName, langOf, recipe } from '../lib/modData';
+
+interface Props {
+    /** Recipe file name in src/main/generated/data/stonercraft/recipe, e.g. "drying_rack". */
+    id: string;
+}
+
+const data = recipe(Astro.props.id);
+const name = itemName(data.result.id, langOf(Astro.locals));
+---
+
+<figure class="sc-recipe not-content" aria-label={Astro.locals.t('sc.recipe.label', { name })}>
+    <div class="sc-recipe-grid">
+        {data.grid.map((id) => <span class="sc-slot">{id && <ItemIcon id={id} />}</span>)}
+    </div>
+    <span class="sc-recipe-arrow" aria-hidden="true"></span>
+    <span class="sc-slot sc-slot-result"><ItemIcon id={data.result.id} count={data.result.count} /></span>
+    <figcaption>
+        {name}
+        {data.shapeless && <span class="sc-recipe-tag">{Astro.locals.t('sc.recipe.shapeless')}</span>}
+    </figcaption>
+</figure>

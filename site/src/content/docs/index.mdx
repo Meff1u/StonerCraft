@@ -1,0 +1,61 @@
+---
+title: StonerCraft
+description: Grow hemp from wild seeds to premium harvest. A Fabric mod for Minecraft with strains, crossbreeding, drying, curing, grow equipment and effects worth feeling.
+template: splash
+editUrl: false
+hero:
+  tagline: Grow hemp from wild seeds to premium harvest. A Fabric mod that leans towards realism where it adds depth, while staying relaxed to play.
+  image:
+    alt: StonerCraft
+    html: '<img src="/StonerCraft/logo.png" alt="StonerCraft" width="618" height="186">'
+  actions:
+    - text: Download
+      link: /StonerCraft/download/
+      icon: download
+    - text: Getting started
+      link: /StonerCraft/wiki/getting-started/
+      icon: right-arrow
+      variant: secondary
+    - text: GitHub
+      link: https://github.com/Meff1u/StonerCraft
+      icon: github
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+import Requirements from '../../components/Requirements.astro';
+
+## Features
+
+<CardGrid>
+    <Card title="Wild hemp and strains" icon="star">
+        Wild hemp grows in the world, with four strains tied to biome groups: Plains Gold, Highland Kush,
+        Savanna Sun and Jungle Haze. Each has its own look, traits and effect. The wandering trader sells seeds.
+    </Card>
+    <Card title="Growing" icon="random">
+        Hemp grows through several stages and becomes two blocks tall. Light and water matter, and how well you
+        look after a plant decides its quality: Common, Fine or Premium. Brush pollen to cross strains into 12 hybrids.
+    </Card>
+    <Card title="Equipment" icon="setting">
+        Grow pot, watering can, two fertilizers, grow lamps, an LED grow panel and the growbox. Better equipment
+        gives better and faster results. Electric equipment runs on redstone or on energy from other mods.
+    </Card>
+    <Card title="Drying and curing" icon="seti:clock">
+        Dry flowers on a drying rack or in an electric dryer. Cure them in a jar for a smoother smoke, or let the
+        climate cabinet dry and cure in one go.
+    </Card>
+    <Card title="Smoking and effects" icon="rocket">
+        Roll joints by hand, pack a bong, or load a battery-powered vaporizer. Every strain has its own effect, with
+        screen visuals that follow the vanilla accessibility sliders. Munchies, of course.
+    </Card>
+    <Card title="Plays well with others" icon="puzzle">
+        Optional support for Jade and JEI, energy from mods that use Team Reborn Energy, and item and fluid pipes.
+        See [Compatibility](/StonerCraft/compatibility/).
+    </Card>
+</CardGrid>
+
+## Requirements
+
+<Requirements />
+
+English and Polish are maintained in the mod. More languages are welcome through community translations later on.

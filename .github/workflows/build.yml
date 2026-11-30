@@ -4,7 +4,11 @@
 # against bad commits.
 
 name: build
-on: [pull_request, push]
+on:
+  push:
+    paths-ignore: ['site/**', '**.md', '.github/workflows/site.yml', '.github/workflows/release.yml']
+  pull_request:
+    paths-ignore: ['site/**', '**.md']
 
 jobs:
   build:

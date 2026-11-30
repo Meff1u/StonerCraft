@@ -41,3 +41,5 @@ replay_*.log
 
 # Docs
 docs/
+# Website pages
+!site/src/content/docs/

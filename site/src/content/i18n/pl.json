@@ -1,0 +1,21 @@
+{
+    "sc.recipe.shapeless": "Bezkształtna",
+    "sc.recipe.label": "Receptura: {{name}}",
+    "sc.download.latest": "Najnowsza wersja",
+    "sc.download.beta": "Beta",
+    "sc.download.button": "Pobierz {{file}}",
+    "sc.download.release": "Opis wydania",
+    "sc.download.none": "Nie ma jeszcze wydania. Pierwsza beta jest w drodze, a do tego czasu moda można zbudować z kodu źródłowego.",
+    "sc.download.build": "Budowanie ze źródeł",
+    "sc.download.needs": "Zainstaluj też Fabric API. Team Reborn Energy jest wbudowane w moda.",
+    "sc.versions.mod": "StonerCraft",
+    "sc.versions.minecraft": "Minecraft",
+    "sc.versions.loader": "Fabric Loader",
+    "sc.versions.fabricApi": "Fabric API",
+    "sc.versions.download": "Pobieranie",
+    "sc.versions.notPublished": "nieopublikowana",
+    "sc.requirements.java": "Java 25",
+    "sc.requirements.minecraft": "Minecraft {{version}}",
+    "sc.requirements.loader": "Fabric Loader {{version}} lub nowszy",
+    "sc.requirements.fabricApi": "Fabric API {{version}} lub nowsze"
+}

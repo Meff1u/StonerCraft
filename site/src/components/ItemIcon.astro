@@ -1,0 +1,19 @@
+---
+import { iconSrc, itemName, langOf } from '../lib/modData';
+
+interface Props {
+    id: string;
+    /** Rendered size in CSS pixels; multiples of 16 keep the pixels crisp. */
+    size?: number;
+    count?: number;
+}
+
+const { id, size = 32, count = 1 } = Astro.props;
+const name = itemName(id, langOf(Astro.locals));
+const src = await iconSrc(id);
+---
+
+<span class="sc-item" title={name} style={`--sc-icon: ${size}px`}>
+    {src ? <img src={src} alt={name} width={size} height={size} /> : <span class="sc-item-fallback">{name}</span>}
+    {count > 1 && <span class="sc-item-count">{count}</span>}
+</span>
