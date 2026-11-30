@@ -1,0 +1,46 @@
+---
+title: Hemp Seeds
+description: Seeds of every hemp strain - where to find them, how to plant them and how hybrid seeds come about.
+item: stonercraft:hemp_seeds
+sidebar:
+  order: 3
+---
+
+{/*
+  Item page template (see docs/plans/step-5-release.md):
+  - frontmatter: title (English name from en_us), description, item (registry id), sidebar.order
+  - <ItemInfobox />, then a short intro (1-3 sentences)
+  - ## Obtaining <Obtaining />, ## Usage <UsedIn />, ## Strains <StrainVariants /> where it has strain looks
+  - ## Mechanics: hand-written, checked against the code; numbers only from the data components
+  - the Polish page in pl/ has the same path and the same sections
+*/}
+
+import ItemInfobox from '../../../../components/wiki/ItemInfobox.astro';
+import Obtaining from '../../../../components/wiki/Obtaining.astro';
+import UsedIn from '../../../../components/wiki/UsedIn.astro';
+import StrainVariants from '../../../../components/wiki/StrainVariants.astro';
+import ItemLink from '../../../../components/wiki/ItemLink.astro';
+
+<ItemInfobox />
+
+Hemp seeds start every crop. Each seed carries its strain, and seeds from a crossed plant also carry a father strain, which makes the plant a hybrid.
+
+## Obtaining
+
+<Obtaining />
+
+## Usage
+
+Plant the seeds on farmland or in a <ItemLink id="stonercraft:grow_pot" />, or put them in a <ItemLink id="stonercraft:growbox" /> to have them planted for you. Using pollen on a flowering plant makes its harvest give hybrid seeds.
+
+<UsedIn />
+
+## Strains
+
+<StrainVariants />
+
+## Mechanics
+
+- A seed plants a <ItemLink id="stonercraft:hemp_plant" /> of its own strain. The strain decides how fast the plant flowers and how many flowers it gives.
+- Hybrid seeds show both parents in the tooltip, mother first, for example *Violet Mist (Highland Kush × Jungle Haze)*. The plant looks like its mother.
+- Seeds can be composted, and chickens and parrots eat them like wheat seeds.

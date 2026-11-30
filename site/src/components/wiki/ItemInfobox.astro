@@ -1,0 +1,52 @@
+---
+// The box at the top right of a wiki page: picture, name, id, kind and strain looks.
+import { iconSrc, itemName, langOf } from '../../lib/modData';
+import { hasItemModel, hemp, isBlock, strainVariants, translate } from '../../lib/wiki';
+import { itemIdOf } from './itemId';
+
+interface Props {
+    id?: string;
+}
+
+const id = itemIdOf(Astro.locals, Astro.props.id);
+const lang = langOf(Astro.locals);
+const t = Astro.locals.t;
+
+const item = hasItemModel(id);
+const block = isBlock(id);
+const kind = item && block ? 'sc.wiki.infobox.blockItem' : block ? 'sc.wiki.infobox.block' : 'sc.wiki.infobox.item';
+// Blocks without an item are pictured standing, 16x32
+const tall = !item;
+const picture = await iconSrc(id);
+const strains = await Promise.all(
+    strainVariants(id).map(async (strain) => ({
+        strain,
+        name: translate(hemp().strains.find((s) => s.name === strain)?.nameKey ?? `strain.stonercraft.${strain}`, [], lang),
+        src: await iconSrc(id, strain),
+    })),
+);
+const name = itemName(id, lang);
+---
+
+<aside class="sc-infobox not-content" aria-label={name}>
+    <div class="sc-infobox-title">{name}</div>
+    {picture && (
+        <div class="sc-infobox-picture">
+            <img src={picture} alt={name} width={tall ? 64 : 96} height={tall ? 128 : 96} />
+        </div>
+    )}
+    <dl>
+        <dt>{t('sc.wiki.infobox.id')}</dt>
+        <dd><code>{id}</code></dd>
+        <dt>{t('sc.wiki.infobox.type')}</dt>
+        <dd>{t(kind)}</dd>
+        {strains.length > 0 && (
+            <>
+                <dt>{t('sc.wiki.infobox.strains')}</dt>
+                <dd class="sc-infobox-strains">
+                    {strains.map((s) => s.src && <img src={s.src} alt={s.name} title={s.name} width={tall ? 16 : 32} height={32} />)}
+                </dd>
+            </>
+        )}
+    </dl>
+</aside>

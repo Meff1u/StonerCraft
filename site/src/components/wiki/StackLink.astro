@@ -1,0 +1,18 @@
+---
+// One input or output of a process, with its amount and tags (cured, hybrid).
+import ItemLink from './ItemLink.astro';
+import type { Stack } from '../../lib/wiki';
+
+interface Props {
+    stack: Stack;
+}
+
+const { stack } = Astro.props;
+const t = Astro.locals.t;
+const count = stack.min === undefined ? undefined : stack.min === stack.max ? stack.min : `${stack.min}-${stack.max}`;
+---
+
+<ItemLink id={stack.id} count={count}>
+    {stack.cured && <span class="sc-badge">{t('sc.wiki.tag.cured')}</span>}
+    {stack.hybrid && <span class="sc-badge">{t('sc.wiki.tag.hybrid')}</span>}
+</ItemLink>

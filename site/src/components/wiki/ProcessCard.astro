@@ -1,0 +1,68 @@
+---
+// One process from the datagen export: stations, inputs → outputs, time, power and notes.
+import ItemLink from './ItemLink.astro';
+import StackLink from './StackLink.astro';
+import { langOf } from '../../lib/modData';
+import { duration, hemp, translate, type Process } from '../../lib/wiki';
+
+interface Props {
+    process: Process;
+}
+
+const { process } = Astro.props;
+const lang = langOf(Astro.locals);
+const t = Astro.locals.t;
+const title = process.titleKey ? translate(process.titleKey, [], lang) : t(`sc.wiki.process.${process.type}` as any);
+
+const lines: string[] = [];
+if (process.time) lines.push(translate('jei.stonercraft.time', [duration(process.time, lang)], lang));
+if (process.type !== 'smoking' && process.type !== 'crossing' && process.type !== 'brushing' && process.type !== 'rolling') {
+    lines.push(process.energyPerTick > 0
+        ? translate('jei.stonercraft.power', [process.energyPerTick], lang)
+        : translate('jei.stonercraft.no_power', [], lang));
+}
+if (process.bestQuality) {
+    const quality = hemp().qualities.find((q) => q.name === process.bestQuality)!;
+    lines.push(translate('jei.stonercraft.best_quality', [translate(quality.nameKey, [], lang)], lang));
+}
+if (process.strainYieldBonus) {
+    const list = hemp().strains
+        .filter((strain) => strain.flowerYieldBonus !== 0)
+        .map((strain) => `${translate(strain.nameKey, [], lang)} ${strain.flowerYieldBonus > 0 ? '+' : '−'}${Math.abs(strain.flowerYieldBonus)}`)
+        .join(', ');
+    if (list) lines.push(t('sc.wiki.process.strainBonus', { list }));
+}
+if (process.puffs) lines.push(t('sc.wiki.process.puffs', { count: process.puffs }));
+if (process.energyPerPuff) lines.push(t('sc.wiki.process.energyPerPuff', { count: process.energyPerPuff }));
+for (const note of process.notes) lines.push(translate(note.key, note.args, lang));
+---
+
+<div class="sc-process not-content">
+    <div class="sc-process-head">
+        <strong>{title}</strong>
+        <span class="sc-process-stations">
+            {process.stations.length
+                ? process.stations.map((station) => <ItemLink id={station} size={24} />)
+                : <span class="sc-muted">{t('sc.wiki.process.byHand')}</span>}
+        </span>
+    </div>
+    <div class="sc-process-flow">
+        <span class="sc-process-side sc-process-inputs">
+            {process.inputs.map((input, i) => (
+                <>
+                    {i > 0 && <span class="sc-muted">{process.anyInput ? t('sc.wiki.or') : '+'}</span>}
+                    <StackLink stack={input} />
+                </>
+            ))}
+        </span>
+        {process.outputs.length > 0 && (
+            <>
+                <span class="sc-process-arrow" aria-hidden="true">→</span>
+                <span class="sc-process-side">
+                    {process.outputs.map((output) => <StackLink stack={output} />)}
+                </span>
+            </>
+        )}
+    </div>
+    {lines.length > 0 && <ul>{lines.map((line) => <li>{line}</li>)}</ul>}
+</div>

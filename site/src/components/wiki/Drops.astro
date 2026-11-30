@@ -1,0 +1,14 @@
+---
+// What breaking this block gives, from its loot table.
+import DropTable from './DropTable.astro';
+import { dropsOf } from '../../lib/wiki';
+import { itemIdOf } from './itemId';
+
+interface Props {
+    id?: string;
+}
+
+const id = itemIdOf(Astro.locals, Astro.props.id);
+---
+
+<DropTable drops={dropsOf(id)} show="drop" />

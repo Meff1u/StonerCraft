@@ -1,0 +1,47 @@
+---
+title: Hemp Plant
+description: The cultivated hemp plant - growth stages of every strain, light and water, harvest.
+item: stonercraft:hemp_plant
+sidebar:
+  order: 2
+---
+
+import ItemInfobox from '../../../../components/wiki/ItemInfobox.astro';
+import GrowthStages from '../../../../components/wiki/GrowthStages.astro';
+import Drops from '../../../../components/wiki/Drops.astro';
+import UsedIn from '../../../../components/wiki/UsedIn.astro';
+import ItemLink from '../../../../components/wiki/ItemLink.astro';
+
+<ItemInfobox />
+
+The hemp plant is what grows from <ItemLink id="stonercraft:hemp_seeds" />. It goes through eight stages, becomes two blocks tall halfway through and gives flowers and seeds when ripe.
+
+## Obtaining
+
+Plant <ItemLink id="stonercraft:hemp_seeds" /> on farmland or in a <ItemLink id="stonercraft:grow_pot" />. There is no item of the plant itself: picking it in creative gives the seeds.
+
+## Growth stages
+
+Every stage needs a number of growth points; the numbers under the pictures are the points of that strain. Fast-flowering strains need fewer points in the flowering stages, slow ones more. **Pollen** marks the stages a brush collects pollen in and pollen can be used on the plant.
+
+<GrowthStages />
+
+## Drops
+
+Only the lower half drops anything, so breaking either half gives the harvest once.
+
+<Drops />
+
+## Usage
+
+<UsedIn />
+
+## Mechanics
+
+- **Light**: the plant grows when the light on it is 9 or more, from the sky or any lamp. At night under the open sky it rests. Only sunlight, grow lamps and LED panels count towards quality.
+- **Water**: on wet farmland or in a watered grow pot it gets 3 growth points per growth tick, on dry farmland only 1. Under an <ItemLink id="stonercraft:led_grow_panel" /> it gets 1 more.
+- **Height**: from late vegetation on the plant needs an empty block above it. Without room it keeps collecting points and moves on once there is space.
+- **Bone meal** moves the plant to the next stage at once. A plant rushed all the way with it records too few growth ticks to reach Premium quality.
+- **Fertilizers**: <ItemLink id="stonercraft:grow_fertilizer" /> and <ItemLink id="stonercraft:bloom_fertilizer" /> each work once, in their own stages, and add a flower to the harvest.
+- **Quality** of the flowers comes from how well the plant was cared for: Fine needs mostly wet soil, Premium also needs good light all the time and a grow pot or growbox. See <ItemLink id="stonercraft:hemp_flower" />.
+- **Pollen**: from pre-flowering until late flowering a brush collects <ItemLink id="stonercraft:hemp_pollen" /> from the plant, and pollen of another plant can be used on it to make hybrid seeds.

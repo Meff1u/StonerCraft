@@ -8,6 +8,12 @@ import siteStrings from './content/i18n/en.json';
 const extend = z.object(Object.fromEntries(Object.keys(siteStrings).map((key) => [key, z.string()]))).partial();
 
 export const collections = {
-    docs: defineCollection({ loader: docsLoader(), schema: docsSchema() }),
+    docs: defineCollection({
+        loader: docsLoader(),
+        schema: docsSchema({
+            // Wiki pages about one block or item name its id; links and the infobox find the page by it.
+            extend: z.object({ item: z.string().regex(/^[a-z0-9_.-]+:[a-z0-9_./-]+$/).optional() }),
+        }),
+    }),
     i18n: defineCollection({ loader: i18nLoader(), schema: i18nSchema({ extend }) }),
 };

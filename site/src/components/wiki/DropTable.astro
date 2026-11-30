@@ -1,0 +1,68 @@
+---
+// Block loot rows: either "what this block drops" or "which blocks drop this item".
+import ItemLink from './ItemLink.astro';
+import { langOf } from '../../lib/modData';
+import { hemp, translate, type Condition, type Drop } from '../../lib/wiki';
+
+interface Props {
+    drops: Drop[];
+    /** "drop" lists the dropped items (a block's own page), "source" the blocks (an item's page). */
+    show: 'drop' | 'source';
+}
+
+const { drops, show } = Astro.props;
+const lang = langOf(Astro.locals);
+const t = Astro.locals.t;
+
+const stageName = (age: number) => translate(hemp().stages.find((stage) => stage.age === age)!.nameKey, [], lang);
+
+function describe(condition: Condition): string {
+    switch (condition.kind) {
+        case 'shears':
+            return t('sc.wiki.cond.shears');
+        case 'stage':
+            return t('sc.wiki.cond.stage', { stage: stageName(condition.age) });
+        case 'harvest':
+            return condition.part === 'flowers'
+                ? t('sc.wiki.cond.harvestFlowers')
+                : t('sc.wiki.cond.harvestSeeds', { min: hemp().harvest.pollinatedSeedsMin, max: hemp().harvest.pollinatedSeedsMax });
+        case 'not':
+            return condition.of
+                .map((inner) => (inner.kind === 'shears' ? t('sc.wiki.cond.noShears')
+                    : inner.kind === 'stage' ? t('sc.wiki.cond.notStage', { stage: stageName(inner.age) })
+                    : describe(inner)))
+                .join(', ');
+    }
+}
+
+const amount = (drop: Drop) => (drop.min === drop.max ? `${drop.min}` : `${drop.min}-${drop.max}`);
+---
+
+{drops.length === 0 ? <p class="sc-muted">{t('sc.wiki.none')}</p> : (
+    <table class="sc-table">
+        <thead>
+            <tr>
+                <th>{t(show === 'drop' ? 'sc.wiki.col.drop' : 'sc.wiki.col.source')}</th>
+                <th>{t('sc.wiki.col.amount')}</th>
+                <th>{t('sc.wiki.col.when')}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {drops.map((drop) => {
+                const main = drop.conditions.filter((c) => c.kind !== 'harvest');
+                // The harvest function only changes a ripe harvest
+                const notes = main.some((c) => c.kind === 'stage') ? drop.conditions.filter((c) => c.kind === 'harvest') : [];
+                return (
+                    <tr>
+                        <td><ItemLink id={show === 'drop' ? drop.item : drop.block} /></td>
+                        <td>{amount(drop)}</td>
+                        <td>
+                            {main.length ? main.map(describe).join(', ') : t('sc.wiki.cond.always')}
+                            {notes.map((note) => <div class="sc-muted">{describe(note)}</div>)}
+                        </td>
+                    </tr>
+                );
+            })}
+        </tbody>
+    </table>
+)}

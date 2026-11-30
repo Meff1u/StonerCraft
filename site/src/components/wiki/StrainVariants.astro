@@ -1,0 +1,33 @@
+---
+// How an item or block looks in each strain.
+import { iconSrc, itemName, langOf } from '../../lib/modData';
+import { hasItemModel, hemp, strainVariants, translate } from '../../lib/wiki';
+import { itemIdOf } from './itemId';
+
+interface Props {
+    id?: string;
+}
+
+const id = itemIdOf(Astro.locals, Astro.props.id);
+const lang = langOf(Astro.locals);
+const t = Astro.locals.t;
+const tall = !hasItemModel(id);
+const rows = await Promise.all(
+    strainVariants(id).map(async (strain) => ({
+        name: translate(hemp().strains.find((s) => s.name === strain)!.nameKey, [], lang),
+        src: await iconSrc(id, strain),
+    })),
+);
+---
+
+<table class="sc-table">
+    <thead><tr><th>{t('sc.wiki.col.strain')}</th><th>{t('sc.wiki.col.look')}</th></tr></thead>
+    <tbody>
+        {rows.map((row) => (
+            <tr>
+                <td>{row.name}</td>
+                <td>{row.src && <img class="sc-pixel" src={row.src} alt={`${itemName(id, lang)}: ${row.name}`} width={tall ? 32 : 48} height={tall ? 64 : 48} />}</td>
+            </tr>
+        ))}
+    </tbody>
+</table>

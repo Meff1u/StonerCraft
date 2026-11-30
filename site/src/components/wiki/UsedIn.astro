@@ -1,0 +1,38 @@
+---
+// What a block or item is used for: crafting recipes, processes it goes into, processes it carries out.
+import Recipe from '../Recipe.astro';
+import ProcessCard from './ProcessCard.astro';
+import { usage } from '../../lib/wiki';
+import { itemIdOf } from './itemId';
+
+interface Props {
+    id?: string;
+}
+
+const id = itemIdOf(Astro.locals, Astro.props.id);
+const t = Astro.locals.t;
+const data = usage(id);
+---
+
+{!data.recipes.length && !data.processes.length && !data.stationFor.length && <p class="sc-muted">{t('sc.wiki.none')}</p>}
+
+{data.stationFor.length > 0 && (
+    <section class="sc-section">
+        <h3>{t('sc.wiki.use.stationFor')}</h3>
+        <div class="sc-process-list">{data.stationFor.map((process) => <ProcessCard process={process} />)}</div>
+    </section>
+)}
+
+{data.processes.length > 0 && (
+    <section class="sc-section">
+        <h3>{t('sc.wiki.use.processes')}</h3>
+        <div class="sc-process-list">{data.processes.map((process) => <ProcessCard process={process} />)}</div>
+    </section>
+)}
+
+{data.recipes.length > 0 && (
+    <section class="sc-section">
+        <h3>{t('sc.wiki.use.recipes')}</h3>
+        {data.recipes.map((recipe) => <Recipe id={recipe.id} />)}
+    </section>
+)}

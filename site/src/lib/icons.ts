@@ -87,13 +87,54 @@ function loadTexture(id: string): Promise<Texture | null> {
     return cached;
 }
 
-/** The item model a stonercraft item renders with; strain-dependent items use the first case (plains). */
-function itemModelId(id: string): string | null {
+interface ItemModelRef {
+    model: string;
+    /** Per layer colour multiplier as 0xAARRGGBB; non-constant tints (custom model data) use their white default. */
+    tints: number[];
+}
+
+/** The item model a stonercraft item renders with; strain-dependent items use the strain's case, by default the first (plains). */
+function itemModelRef(id: string, strain?: string): ItemModelRef | null {
     const file = findAsset(id, 'items', '.json');
     if (!file) return null;
     let model = JSON.parse(readFileSync(file, 'utf8')).model;
-    while (model && model.type !== 'minecraft:model') model = model.cases?.[0]?.model ?? model.fallback;
-    return model?.model ?? null;
+    while (model && model.type !== 'minecraft:model') {
+        const match = strain && model.cases?.find((c: { when: string }) => c.when === strain);
+        model = match?.model ?? model.cases?.[0]?.model ?? model.fallback;
+    }
+    if (!model?.model) return null;
+    const tints = (model.tints ?? []).map((tint: { type: string; value?: number }) =>
+        tint.type === 'minecraft:constant' && typeof tint.value === 'number' ? tint.value : -1,
+    );
+    return { model: model.model, tints };
+}
+
+/** Flat item: its layers (layer0, layer1, ...) drawn over each other, each multiplied by its tint. */
+async function renderLayers(model: Model, tints: number[]): Promise<Buffer | null> {
+    let out: Buffer | null = null;
+    let size = 16;
+    for (let layer = 0; model.textures[`layer${layer}`]; layer++) {
+        const texture = await loadTexture(resolveTexture(model, `#layer${layer}`) ?? model.textures[`layer${layer}`]);
+        if (!texture) continue;
+        if (!out) {
+            size = texture.width;
+            out = Buffer.alloc(size * size * 4);
+        }
+        const tint = tints[layer] ?? -1;
+        const factor = [(tint >> 16) & 255, (tint >> 8) & 255, tint & 255].map((c) => c / 255);
+        for (let i = 0; i < size * size; i++) {
+            const a = texture.data[i * 4 + 3] / 255;
+            if (a === 0) continue;
+            const below = out[i * 4 + 3] / 255;
+            const outAlpha = a + below * (1 - a);
+            for (let c = 0; c < 3; c++) {
+                const color = texture.data[i * 4 + c] * factor[c];
+                out[i * 4 + c] = Math.round((color * a + out[i * 4 + c] * below * (1 - a)) / outAlpha);
+            }
+            out[i * 4 + 3] = Math.round(outAlpha * 255);
+        }
+    }
+    return out && sharp(out, { raw: { width: size, height: size, channels: 4 } }).png().toBuffer();
 }
 
 /** Point on a face for texture coordinates s, t in 0..1 (u and v directions as the game maps them). */
@@ -230,23 +271,74 @@ async function renderElements(model: Model): Promise<Buffer | null> {
 const iconCache = new Map<string, Promise<string | null>>();
 
 /** PNG data URI of a stonercraft item icon, or null when the item has no model we can draw. */
-export function renderItemIcon(id: string): Promise<string | null> {
-    let cached = iconCache.get(id);
+export function renderItemIcon(id: string, strain?: string): Promise<string | null> {
+    const key = `${id}|${strain ?? ''}`;
+    let cached = iconCache.get(key);
     if (!cached) {
         cached = (async () => {
-            const modelId = itemModelId(id);
-            if (!modelId) return null;
-            const model = loadModel(modelId);
+            const ref = itemModelRef(id, strain);
+            if (!ref) return null;
+            const model = loadModel(ref.model);
             let png: Buffer | null = null;
             if (model.textures.layer0) {
-                const file = findAsset(model.textures.layer0, 'textures', '.png');
-                png = file ? readFileSync(file) : null;
+                png = await renderLayers(model, ref.tints);
             } else if (model.elements) {
                 png = await renderElements(model);
             }
             return png ? `data:image/png;base64,${png.toString('base64')}` : null;
         })();
-        iconCache.set(id, cached);
+        iconCache.set(key, cached);
+    }
+    return cached;
+}
+
+// --- Plants as they stand in the world ---
+
+/** Model of the blockstate variant whose properties include all of the given ones. */
+function variantModel(blockId: string, props: Record<string, string>): string | null {
+    const file = findAsset(blockId, 'blockstates', '.json');
+    if (!file) return null;
+    const variants: Record<string, { model: string } | { model: string }[]> = JSON.parse(readFileSync(file, 'utf8')).variants ?? {};
+    for (const [key, value] of Object.entries(variants)) {
+        const state = Object.fromEntries(key.split(',').map((pair) => pair.split('=')));
+        if (Object.entries(props).every(([name, wanted]) => state[name] === wanted)) {
+            return (Array.isArray(value) ? value[0] : value).model;
+        }
+    }
+    return null;
+}
+
+const columnCache = new Map<string, Promise<string | null>>();
+
+/**
+ * A cross-model plant drawn flat as it stands: the lower half's texture, with the upper half's above it
+ * when the upper half has its own model. Always 16x32, so stages line up in a table.
+ */
+export function renderBlockColumn(blockId: string, props: Record<string, string>): Promise<string | null> {
+    const key = `${blockId}|${JSON.stringify(props)}`;
+    let cached = columnCache.get(key);
+    if (!cached) {
+        cached = (async () => {
+            const lowerModel = variantModel(blockId, { ...props, half: 'lower' }) ?? variantModel(blockId, props);
+            if (!lowerModel) return null;
+            const upperModel = variantModel(blockId, { ...props, half: 'upper' });
+            const textureOf = (modelId: string) => {
+                const model = loadModel(modelId);
+                const ref = model.textures.cross ?? model.textures.layer0;
+                return ref ? findAsset(resolveTexture(model, ref) ?? ref, 'textures', '.png') : null;
+            };
+            const lower = textureOf(lowerModel);
+            if (!lower) return null;
+            const layers = [{ input: lower, top: 16, left: 0 }];
+            const upper = upperModel && upperModel !== lowerModel ? textureOf(upperModel) : null;
+            if (upper) layers.push({ input: upper, top: 0, left: 0 });
+            const png = await sharp({ create: { width: 16, height: 32, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
+                .composite(layers)
+                .png()
+                .toBuffer();
+            return `data:image/png;base64,${png.toString('base64')}`;
+        })();
+        columnCache.set(key, cached);
     }
     return cached;
 }

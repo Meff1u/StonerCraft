@@ -7,24 +7,25 @@ sidebar:
 
 import Recipe from '../../../components/Recipe.astro';
 import ItemIcon from '../../../components/ItemIcon.astro';
+import ItemLink from '../../../components/wiki/ItemLink.astro';
 
 The whole loop in short: find wild hemp, grow it, dry the flowers, roll a joint. The rest of the wiki goes deeper into every step.
 
 ## 1. Find wild hemp
 
-<ItemIcon id="stonercraft:wild_hemp" /> Wild hemp grows in patches in many overworld biomes. Each biome group has its own strain, so hemp from the plains looks and works differently from hemp in a jungle.
+<ItemIcon id="stonercraft:wild_hemp" /> Wild hemp grows in patches in many overworld biomes. Each biome group has its own strain, so hemp from the plains looks and works differently from hemp in a jungle. Where each strain grows: <ItemLink id="stonercraft:wild_hemp" />.
 
-Break it by hand to get 1-2 <ItemIcon id="stonercraft:hemp_seeds" size={16} /> **Hemp Seeds** and sometimes a <ItemIcon id="stonercraft:hemp_flower" size={16} /> **Hemp Flower**. With shears you keep the whole plant to replant somewhere else.
+Break it by hand to get 1-2 <ItemLink id="stonercraft:hemp_seeds" /> and sometimes a <ItemLink id="stonercraft:hemp_flower" />. With shears you keep the whole plant to replant somewhere else.
 
 ## 2. Grow it
 
-Plant the seeds on farmland. Hemp needs light to grow, so it rests at night, and it becomes two blocks tall halfway through, so leave room above it. Keep the farmland wet and the plant in daylight for better quality.
+Plant the seeds on farmland. Hemp needs light to grow, so it rests at night, and it becomes two blocks tall halfway through, so leave room above it. Keep the farmland wet and the plant in daylight for better quality. All stages and rules: <ItemLink id="stonercraft:hemp_plant" />.
 
 When the plant is ripe, break it for 2-4 flowers and 1-2 seeds. Breaking it earlier only gives the seed back.
 
 ## 3. Dry the flowers
 
-Fresh flowers cannot be smoked. Hang up to four of them on a **Drying Rack** and wait one Minecraft day. Rain pauses drying if the rack stands under the open sky.
+Fresh flowers cannot be smoked: they have to become <ItemLink id="stonercraft:dried_hemp_flower" /> first. Hang up to four of them on a **Drying Rack** and wait one Minecraft day. Rain pauses drying if the rack stands under the open sky.
 
 <Recipe id="drying_rack" />
 

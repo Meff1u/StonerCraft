@@ -31,8 +31,15 @@ export default defineConfig({
                     ],
                 },
                 {
-                    label: 'Wiki',
-                    items: [{ autogenerate: { directory: 'wiki' } }],
+                    label: 'Guides',
+                    translations: { pl: 'Poradniki' },
+                    items: [{ slug: 'wiki/getting-started' }],
+                },
+                // Item pages: one folder per group, ordered by sidebar.order in each page.
+                {
+                    label: 'Plants & harvest',
+                    translations: { pl: 'Rośliny i zbiór' },
+                    items: [{ autogenerate: { directory: 'wiki/plants' } }],
                 },
             ],
         }),

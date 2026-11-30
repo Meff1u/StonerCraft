@@ -1,0 +1,74 @@
+---
+// Every growth stage of the hemp plant in every strain, with the points it needs, from the blockstate and the datagen export.
+import ItemIcon from '../ItemIcon.astro';
+import { renderBlockColumn } from '../../lib/icons';
+import { langOf } from '../../lib/modData';
+import { hemp, translate } from '../../lib/wiki';
+
+const lang = langOf(Astro.locals);
+const t = Astro.locals.t;
+const data = hemp();
+const BLOCK = 'stonercraft:hemp_plant';
+
+// Same rounding as HempGrowthStage#requiredPoints
+const flowering = (points: number, speed: number) => Math.max(1, Math.round(points / speed));
+const pointsIn = (stage: (typeof data.stages)[number], speed: number) => (stage.flowering ? flowering(stage.points, speed) : stage.points);
+
+const strains = data.strains.map((strain) => ({
+    ...strain,
+    title: translate(strain.nameKey, [], lang),
+    bonus: strain.flowerYieldBonus === 0 ? '±0' : `${strain.flowerYieldBonus > 0 ? '+' : '−'}${Math.abs(strain.flowerYieldBonus)}`,
+    total: data.stages.reduce((sum, stage) => sum + pointsIn(stage, strain.floweringSpeed), 0),
+}));
+const rows = await Promise.all(
+    data.stages.map(async (stage) => ({
+        ...stage,
+        title: translate(stage.nameKey, [], lang),
+        images: await Promise.all(strains.map((strain) => renderBlockColumn(BLOCK, { age: String(stage.age), strain: strain.name }))),
+    })),
+);
+---
+
+<div class="sc-table-scroll">
+    <table class="sc-table sc-growth">
+        <thead>
+            <tr>
+                <th>{t('sc.wiki.col.stage')}</th>
+                {strains.map((strain) => (
+                    <th>
+                        {strain.title}
+                        <div class="sc-muted">{t('sc.wiki.growth.flowering', { speed: strain.floweringSpeed })}</div>
+                        <div class="sc-muted">{t('sc.wiki.growth.yield', { bonus: strain.bonus })}</div>
+                    </th>
+                ))}
+                <th>{t('sc.wiki.growth.fertilizer')}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {rows.map((row) => (
+                <tr>
+                    <td>
+                        <strong>{row.title}</strong>
+                        <div class="sc-growth-badges">
+                            {row.double && <span class="sc-badge">{t('sc.wiki.growth.twoBlocks')}</span>}
+                            {row.blooming && <span class="sc-badge">{t('sc.wiki.growth.blooming')}</span>}
+                            {row.points === 0 && <span class="sc-badge">{t('sc.wiki.growth.harvest')}</span>}
+                        </div>
+                    </td>
+                    {row.images.map((src, i) => (
+                        <td class="sc-growth-image">
+                            {src && <img class="sc-pixel" src={src} alt={`${strains[i].title}: ${row.title}`} width={32} height={64} />}
+                            <div class="sc-muted">{row.points ? pointsIn(row, strains[i].floweringSpeed) : '-'}</div>
+                        </td>
+                    ))}
+                    <td>{row.fertilizer && <ItemIcon id={row.fertilizer} size={32} />}</td>
+                </tr>
+            ))}
+            <tr>
+                <td><strong>{t('sc.wiki.growth.total')}</strong></td>
+                {strains.map((strain) => <td><strong>{strain.total}</strong></td>)}
+                <td></td>
+            </tr>
+        </tbody>
+    </table>
+</div>

@@ -6,11 +6,13 @@ interface Props {
     /** Rendered size in CSS pixels; multiples of 16 keep the pixels crisp. */
     size?: number;
     count?: number;
+    /** Strain look of strain-dependent items (plains by default). */
+    strain?: string;
 }
 
-const { id, size = 32, count = 1 } = Astro.props;
+const { id, size = 32, count = 1, strain } = Astro.props;
 const name = itemName(id, langOf(Astro.locals));
-const src = await iconSrc(id);
+const src = await iconSrc(id, strain);
 ---
 
 <span class="sc-item" title={name} style={`--sc-icon: ${size}px`}>

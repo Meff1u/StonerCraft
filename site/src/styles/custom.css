@@ -202,3 +202,201 @@
 .sc-muted {
     color: var(--sl-color-gray-3);
 }
+
+.sc-item img,
+.sc-pixel {
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+/* --- Wiki: infobox, floated right on wide screens like a classic wiki --- */
+.sc-infobox {
+    margin: 0 0 1.5rem;
+    padding: 0.75rem;
+    background: var(--sc-panel-bg);
+    border: 2px solid var(--sl-color-gray-5);
+    box-shadow: 4px 4px 0 var(--sl-color-gray-6);
+    font-size: var(--sl-text-sm);
+}
+
+@media (min-width: 50rem) {
+    .sc-infobox {
+        float: inline-end;
+        width: 16rem;
+        margin: 0 0 1rem 1.5rem;
+    }
+}
+
+.sc-infobox-title {
+    font-weight: 700;
+    font-size: var(--sl-text-lg);
+    text-align: center;
+    color: var(--sl-color-white);
+}
+
+.sc-infobox-picture {
+    display: flex;
+    justify-content: center;
+    margin: 0.5rem 0;
+    padding: 0.75rem;
+    background: var(--sc-slot-bg);
+    border: 2px solid;
+    border-color: var(--sc-slot-dark) var(--sc-slot-light) var(--sc-slot-light) var(--sc-slot-dark);
+}
+
+.sc-infobox-picture img {
+    image-rendering: pixelated;
+}
+
+.sc-infobox dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.35rem 0.75rem;
+    margin: 0;
+}
+
+.sc-infobox dt {
+    font-weight: 600;
+    color: var(--sl-color-gray-2);
+}
+
+.sc-infobox dd {
+    margin: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.sc-infobox dd code {
+    word-break: break-all;
+}
+
+.sc-infobox-strains {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+}
+
+.sc-infobox-strains img {
+    image-rendering: pixelated;
+    object-fit: contain;
+}
+
+/* --- Wiki: item links, tables, process cards --- */
+.sc-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+}
+
+.sc-link-count {
+    font-weight: 600;
+}
+
+.sc-section h3 {
+    font-size: var(--sl-text-lg);
+}
+
+.sl-markdown-content .sc-table {
+    display: table;
+    width: 100%;
+    font-size: var(--sl-text-sm);
+}
+
+.sl-markdown-content .sc-table td {
+    vertical-align: middle;
+}
+
+.sc-table-scroll {
+    clear: both;
+    overflow-x: auto;
+}
+
+.sl-markdown-content .sc-growth th,
+.sl-markdown-content .sc-growth td {
+    text-align: center;
+}
+
+.sl-markdown-content .sc-growth td:first-child,
+.sl-markdown-content .sc-growth td:last-child {
+    text-align: start;
+}
+
+.sc-growth-image img {
+    margin: 0 auto;
+}
+
+.sc-process-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: 1rem;
+    margin-top: 0.75rem;
+}
+
+.sc-process {
+    padding: 0.75rem;
+    background: var(--sc-panel-bg);
+    border: 2px solid var(--sl-color-gray-5);
+    box-shadow: 4px 4px 0 var(--sl-color-gray-6);
+    font-size: var(--sl-text-sm);
+}
+
+.sc-process-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.sc-process-stations {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.sc-process-flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.sc-process-side {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.sc-process-inputs {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
+}
+
+.sc-growth-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin-top: 0.25rem;
+}
+
+.sc-growth-badges .sc-badge {
+    margin: 0;
+    font-weight: 500;
+    background: var(--sl-color-gray-5);
+    color: var(--sl-color-white);
+}
+
+.sc-process-arrow {
+    font-size: 1.25rem;
+    color: var(--sl-color-gray-3);
+}
+
+.sc-process ul {
+    margin: 0.5rem 0 0;
+    padding-inline-start: 1.1rem;
+    color: var(--sl-color-gray-2);
+}

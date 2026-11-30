@@ -3,7 +3,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { renderItemIcon } from './icons';
+import { renderBlockColumn, renderItemIcon } from './icons';
 
 export const REPO_URL = 'https://github.com/Meff1u/StonerCraft';
 const RELEASES_API = 'https://api.github.com/repos/Meff1u/StonerCraft/releases?per_page=100';
@@ -33,6 +33,7 @@ function langFile(lang: Lang): Record<string, string> {
 const VANILLA_NAMES: Record<string, [en: string, pl: string]> = {
     'minecraft:amethyst_shard': ['Amethyst Shard', 'Odłamek ametystu'],
     'minecraft:bone_meal': ['Bone Meal', 'Mączka kostna'],
+    'minecraft:brush': ['Brush', 'Pędzel'],
     'minecraft:bucket': ['Bucket', 'Wiadro'],
     'minecraft:charcoal': ['Charcoal', 'Węgiel drzewny'],
     'minecraft:comparator': ['Redstone Comparator', 'Komparator redstone'],
@@ -40,6 +41,8 @@ const VANILLA_NAMES: Record<string, [en: string, pl: string]> = {
     'minecraft:diamond': ['Diamond', 'Diament'],
     'minecraft:dirt': ['Dirt', 'Ziemia'],
     'minecraft:dried_kelp': ['Dried Kelp', 'Suszony wodorost'],
+    'minecraft:emerald': ['Emerald', 'Szmaragd'],
+    'minecraft:farmland': ['Farmland', 'Pole uprawne'],
     'minecraft:glass': ['Glass', 'Szkło'],
     'minecraft:glass_pane': ['Glass Pane', 'Szyba'],
     'minecraft:glowstone': ['Glowstone', 'Jasnogłaz'],
@@ -65,13 +68,19 @@ export function itemName(id: string, lang: Lang): string {
 
 // --- Icons ---
 
+/** Blocks without an item, pictured in one of their states. */
+const BLOCK_ICON_STATES: Record<string, Record<string, string>> = {
+    'stonercraft:hemp_plant': { age: '7', strain: 'plains' },
+};
+
 /**
- * Mod items are rendered from their item models (see icons.ts). Vanilla items use icons from
+ * Mod items are rendered from their item models (see icons.ts), in the strain's look when given. Vanilla items use icons from
  * public/icons/minecraft/<path>.png. Returns null when there is no icon yet, so the slot shows a text fallback.
  */
-export async function iconSrc(id: string): Promise<string | null> {
+export async function iconSrc(id: string, strain?: string): Promise<string | null> {
     const [ns, path] = id.replace(/^#/, '').split(':');
-    if (ns === 'stonercraft') return renderItemIcon(id);
+    if (BLOCK_ICON_STATES[id]) return renderBlockColumn(id, { ...BLOCK_ICON_STATES[id], ...(strain ? { strain } : {}) });
+    if (ns === 'stonercraft') return renderItemIcon(id, strain);
     if (existsSync(resolve(PUBLIC, `icons/${ns}/${path}.png`))) {
         return `${import.meta.env.BASE_URL.replace(/\/$/, '')}/icons/${ns}/${path}.png`;
     }
