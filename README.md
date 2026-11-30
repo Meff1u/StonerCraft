@@ -1,18 +1,58 @@
 <p align="center">
-  <img src=".github/logo.png" width="512" alt="StonerCraft">
+  <img src=".github/logo.png" width="618" alt="StonerCraft">
 </p>
 
-A Fabric mod about growing hemp in Minecraft: find wild hemp, collect its flowers, grow your own plants and roll a joint.
+Grow hemp from wild seeds to premium harvest: strains, crossbreeding, drying, curing, grow equipment, and effects worth feeling.
 
-> Early development. Currently: wild hemp, hemp flowers, joints and a StonerCraft creative tab.
+StonerCraft is a Fabric mod that leans towards realism where it adds depth, while staying relaxed to play.
+
+> No public release yet. The first beta is on the way.
+
+## Features
+
+**Wild hemp and strains**
+- Wild hemp grows in the world, with four strains tied to biome groups: Plains Gold, Highland Kush, Savanna Sun and Jungle Haze.
+- Each strain has its own look, traits and effect.
+- The wandering trader sells seeds.
+
+**Growing**
+- Hemp grows through several stages and becomes two blocks tall.
+- Light and water matter, and how well you look after a plant decides its quality: Common, Fine or Premium.
+- Brush pollen from a flowering plant and cross strains into 12 hybrids.
+
+**Equipment**
+- Grow Pot, Watering Can, Grow Fertilizer and Bloom Fertilizer. Fertilizers can also be bought from farmers or found in some chests.
+- Copper, Iron and Golden Grow Lamps, the LED Grow Panel and the Growbox. Better equipment gives better and faster results.
+- Electric equipment runs on a redstone signal or on energy (E) from other mods.
+
+**Drying and curing**
+- Dry flowers on the Drying Rack or in the Electric Dryer.
+- Cure them in a Curing Jar for a smoother smoke, or let the Climate Cabinet dry and cure in one go.
+
+**Smoking and effects**
+- Roll joints by hand, pack a Bong, or load the battery-powered Vaporizer and charge it on a Charger.
+- Every strain has its own effect, with screen visuals that follow the vanilla accessibility sliders.
+- Munchies, of course.
 
 ## Requirements
-- Minecraft 26.3
+- Minecraft 26.3 (Java 25)
 - [Fabric Loader](https://fabricmc.net/use/) 0.20.1+
 - [Fabric API](https://modrinth.com/mod/fabric-api)
 
+[Team Reborn Energy](https://github.com/TechReborn/Energy) is bundled with the mod, there is nothing extra to install.
+
+## Compatibility
+All optional:
+- [Jade](https://modrinth.com/mod/jade): growth, care, drying and power info on the blocks you look at. Hold the details key (Shift) for more.
+- [JEI](https://modrinth.com/mod/jei): drying, curing, growing, rolling and pollen recipes, plus info pages.
+- Mods that provide E can power the electric equipment, and item and fluid pipes can feed the machines.
+
 ## Languages
-English and Polish are maintained in the mod. More languages are welcome through community translations.
+English and Polish are maintained in the mod. More languages are welcome through community translations later on.
+
+## Changelog and bug reports
+- [Changelog](CHANGELOG.md)
+- [Issues](https://github.com/Meff1u/StonerCraft/issues)
 
 ## Building
 Requires JDK 25.
@@ -21,7 +61,7 @@ Requires JDK 25.
 ./gradlew build
 ```
 
-The mod jar ends up in `build/libs/`.
+The mod jar ends up in `build/libs/`. See [CONTRIBUTING.md](CONTRIBUTING.md) if you want to help.
 
 ## License
 [MIT](LICENSE)
