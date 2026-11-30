@@ -157,9 +157,9 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
         }
         int surplus = progress - requiredPoints(state, plant);
         if (surplus >= 0 && canAdvance(level, pos, state)) {
-            // Without carrying the surplus over, most of the LED bonus would be lost between stages.
-            // Capped below one tick, so a plant that waited for room does not bank progress.
-            advanceStage(level, pos, state, light == GrowthLight.LED ? Math.min(surplus, points - 1) : 0);
+            // Carried over, or whole growth ticks would swallow what fertilizers and the LED panel save.
+            // Capped below one tick (none in the dark), so a plant that waited for room does not bank progress.
+            advanceStage(level, pos, state, points > 0 ? Math.min(surplus, points - 1) : 0);
         }
     }
 

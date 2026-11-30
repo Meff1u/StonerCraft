@@ -39,25 +39,25 @@
     "ticksPerLevel": 3,
     "times": [
       {
-        "fertilizedTime": 17000,
+        "fertilizedTime": 13600,
         "nameKey": "strain.stonercraft.plains",
         "strain": "plains",
         "time": 17000
       },
       {
-        "fertilizedTime": 15300,
+        "fertilizedTime": 12750,
         "nameKey": "strain.stonercraft.highland",
         "strain": "highland",
-        "time": 17000
+        "time": 16150
       },
       {
-        "fertilizedTime": 17000,
+        "fertilizedTime": 15300,
         "nameKey": "strain.stonercraft.savanna",
         "strain": "savanna",
         "time": 18700
       },
       {
-        "fertilizedTime": 18700,
+        "fertilizedTime": 16150,
         "nameKey": "strain.stonercraft.jungle",
         "strain": "jungle",
         "time": 20400

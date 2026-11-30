@@ -149,9 +149,11 @@ public class GrowboxBlockEntity extends BlockEntity implements HempPlantHolder, 
             drinkTicks = 0;
             water--;
         }
-        if (progress >= requiredPoints()) {
+        int surplus = progress - requiredPoints();
+        if (surplus >= 0) {
             stage = stage.next();
-            plant.resetProgress(0);
+            // Carried over as in the field, still capped below one tick
+            plant.resetProgress(Math.min(surplus, GROWTH_POINTS - 1));
         }
         markUpdated();
     }

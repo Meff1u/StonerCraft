@@ -16,6 +16,7 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 ### Fixed
 - Hemp plants on farmland no longer float one pixel above the ground.
 - Polish JEI info for wild hemp now uses the in-game biome names.
+- Leftover growth points now carry into the next stage, so fertilizers always shorten growth.
 
 ## [0.4.0+26.3] - 2026-11-30
 

@@ -537,15 +537,13 @@ public class ModWikiDataProvider implements DataProvider {
         return growbox;
     }
 
-    // The growbox does not carry points over to the next stage, so each stage rounds up on its own
+    // Leftover points carry over between stages, so only the total rounds up to whole growth ticks
     private static int growboxTime(HempStrain strain, Set<Fertilizer> fed) {
-        int growthTicks = 0;
+        int points = 0;
         for (HempGrowthStage stage : HempGrowthStage.values()) {
-            if (!stage.isRipe()) {
-                growthTicks += Math.ceilDiv(stage.requiredPoints(strain.floweringSpeed(), fed), GrowboxBlockEntity.GROWTH_POINTS);
-            }
+            points += stage.requiredPoints(strain.floweringSpeed(), fed);
         }
-        return growthTicks * GrowboxBlockEntity.GROWTH_INTERVAL;
+        return Math.ceilDiv(points, GrowboxBlockEntity.GROWTH_POINTS) * GrowboxBlockEntity.GROWTH_INTERVAL;
     }
 
     private static JsonArray array(List<JsonObject> values) {
