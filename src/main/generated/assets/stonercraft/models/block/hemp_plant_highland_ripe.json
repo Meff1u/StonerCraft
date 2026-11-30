@@ -1,5 +1,5 @@
 {
-  "parent": "minecraft:block/cross",
+  "parent": "stonercraft:block/template_hemp_cross",
   "textures": {
     "cross": "stonercraft:block/hemp_plant_highland_ripe"
   }

@@ -62,7 +62,8 @@ public class GrowboxRenderer implements BlockEntityRenderer<GrowboxBlockEntity, 
         poseStack.pushPose();
         poseStack.translate(0.5f, SOIL_TOP, 0.5f);
         poseStack.scale(PLANT_SCALE, PLANT_SCALE, PLANT_SCALE);
-        poseStack.translate(-0.5f, 0.0f, -0.5f);
+        // The plant models sit 1 px low for farmland; lift them back onto the soil tray
+        poseStack.translate(-0.5f, 1.0f / 16.0f, -0.5f);
         submitPart(state.lowerPlant, state, poseStack, collector);
         poseStack.translate(0.0f, 1.0f, 0.0f);
         submitPart(state.upperPlant, state, poseStack, collector);

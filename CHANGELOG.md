@@ -4,6 +4,9 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 
 ## [Unreleased]
 
+### Fixed
+- Hemp plants on farmland no longer float one pixel above the ground.
+
 ## [0.4.0+26.3] - 2026-11-30
 
 ### Added

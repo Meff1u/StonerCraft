@@ -54,6 +54,10 @@ public class ModModelProvider extends FabricModelProvider {
     private static final ModelTemplate DRYING_RACK_TEMPLATE = new ModelTemplate(
             Optional.of(StonerCraft.id("block/template_drying_rack")), Optional.empty(), TextureSlot.TEXTURE);
 
+    // The vanilla cross lowered by 1 px, like vanilla crops, because farmland is only 15 px high
+    private static final ModelTemplate HEMP_CROSS_TEMPLATE = new ModelTemplate(
+            Optional.of(StonerCraft.id("block/template_hemp_cross")), Optional.empty(), TextureSlot.CROSS);
+
     private static final TextureSlot METAL = TextureSlot.create("metal");
     private static final TextureSlot TOP = TextureSlot.create("top");
     private static final TextureSlot PANEL = TextureSlot.create("panel");
@@ -193,7 +197,8 @@ public class ModModelProvider extends FabricModelProvider {
         Block block = ModBlocks.WILD_HEMP;
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block).with(
                 PropertyDispatch.initial(WildHempBlock.STRAIN).generate(
-                        strain -> createCross(blockModels, block, "_" + strain.getSerializedName()))));
+                        strain -> createCross(blockModels, BlockModelGenerators.PlantType.NOT_TINTED.getCross(),
+                                block, "_" + strain.getSerializedName()))));
 
         Item item = block.asItem();
         strainSelect(blockModels.itemModelOutput, item, strain -> {
@@ -215,9 +220,10 @@ public class ModModelProvider extends FabricModelProvider {
             Map<HempGrowthStage, MultiVariant> strainUpper = new EnumMap<>(HempGrowthStage.class);
             for (HempGrowthStage stage : HempGrowthStage.values()) {
                 String suffix = "_" + strain.getSerializedName() + "_" + stage.getSerializedName();
-                MultiVariant lowerModel = createCross(blockModels, block, suffix);
+                MultiVariant lowerModel = createCross(blockModels, HEMP_CROSS_TEMPLATE, block, suffix);
                 strainLower.put(stage, lowerModel);
-                strainUpper.put(stage, stage.isDouble() ? createCross(blockModels, block, suffix + "_top") : lowerModel);
+                strainUpper.put(stage, stage.isDouble()
+                        ? createCross(blockModels, HEMP_CROSS_TEMPLATE, block, suffix + "_top") : lowerModel);
             }
             lower.put(strain, strainLower);
             upper.put(strain, strainUpper);
@@ -470,9 +476,8 @@ public class ModModelProvider extends FabricModelProvider {
         return GROWBOX_UPPER_TEMPLATE.createWithSuffix(block, suffix, textures, blockModels.modelOutput);
     }
 
-    private static MultiVariant createCross(BlockModelGenerators blockModels, Block block, String suffix) {
+    private static MultiVariant createCross(BlockModelGenerators blockModels, ModelTemplate template, Block block, String suffix) {
         TextureMapping texture = TextureMapping.cross(TextureMapping.getBlockTexture(block, suffix));
-        return BlockModelGenerators.plainVariant(BlockModelGenerators.PlantType.NOT_TINTED.getCross()
-                .createWithSuffix(block, suffix, texture, blockModels.modelOutput));
+        return BlockModelGenerators.plainVariant(template.createWithSuffix(block, suffix, texture, blockModels.modelOutput));
     }
 }
