@@ -29,7 +29,7 @@ public enum HempQuality implements StringRepresentable, TooltipProvider {
     // Only sun and grow lamps count, so a pot under the open sky without a lamp stays around 58%
     public static final int HIGH_MIN_LIT = 80;
     // Rushing a plant with bone meal leaves too few ticks to earn the top tier
-    public static final int HIGH_MIN_TICKS = 15;
+    public static final int HIGH_MIN_TICKS = 10;
 
     public static final Codec<HempQuality> CODEC = StringRepresentable.fromEnum(HempQuality::values);
     private static final IntFunction<HempQuality> BY_ID =

@@ -100,7 +100,7 @@
     "fineMinHydrated": 75,
     "premiumMinHydrated": 90,
     "premiumMinLit": 80,
-    "premiumMinTicks": 15
+    "premiumMinTicks": 10
   },
   "wateringCan": {
     "uses": 16
