@@ -1,7 +1,6 @@
 package net.meffiu.stonercraft.worldgen;
 
 import java.util.List;
-import java.util.stream.Stream;
 
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
@@ -14,36 +13,34 @@ import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 
 /** Each hemp strain grows wild in its own group of biomes. */
 public class ModWorldGen {
-    private static final List<ResourceKey<Biome>> PLAINS_COMMON = List.of(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS);
-    private static final List<ResourceKey<Biome>> PLAINS_RARE =
-            List.of(Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.FLOWER_FOREST, Biomes.RIVER);
-    private static final List<ResourceKey<Biome>> HIGHLAND =
-            List.of(Biomes.MEADOW, Biomes.CHERRY_GROVE, Biomes.WINDSWEPT_HILLS);
-    private static final List<ResourceKey<Biome>> SAVANNA =
-            List.of(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, Biomes.WINDSWEPT_SAVANNA);
-    private static final List<ResourceKey<Biome>> JUNGLE =
-            List.of(Biomes.JUNGLE, Biomes.SPARSE_JUNGLE, Biomes.BAMBOO_JUNGLE);
+    /** A wild hemp placed feature and the biomes it is added to; also exported for the website by datagen. */
+    public record WildHempPlacement(HempStrain strain, ResourceKey<PlacedFeature> feature, List<ResourceKey<Biome>> biomes) {
+    }
+
+    public static final List<WildHempPlacement> WILD_HEMP = List.of(
+            new WildHempPlacement(HempStrain.PLAINS, ModPlacedFeatures.WILD_HEMP_PLAINS_COMMON,
+                    List.of(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS)),
+            new WildHempPlacement(HempStrain.PLAINS, ModPlacedFeatures.WILD_HEMP_PLAINS_RARE,
+                    List.of(Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.FLOWER_FOREST, Biomes.RIVER)),
+            new WildHempPlacement(HempStrain.HIGHLAND, ModPlacedFeatures.WILD_HEMP_HIGHLAND,
+                    List.of(Biomes.MEADOW, Biomes.CHERRY_GROVE, Biomes.WINDSWEPT_HILLS)),
+            new WildHempPlacement(HempStrain.SAVANNA, ModPlacedFeatures.WILD_HEMP_SAVANNA,
+                    List.of(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, Biomes.WINDSWEPT_SAVANNA)),
+            new WildHempPlacement(HempStrain.JUNGLE, ModPlacedFeatures.WILD_HEMP_JUNGLE,
+                    List.of(Biomes.JUNGLE, Biomes.SPARSE_JUNGLE, Biomes.BAMBOO_JUNGLE)));
 
     public static void initialize() {
-        addWildHemp(ModPlacedFeatures.WILD_HEMP_PLAINS_COMMON, PLAINS_COMMON);
-        addWildHemp(ModPlacedFeatures.WILD_HEMP_PLAINS_RARE, PLAINS_RARE);
-        addWildHemp(ModPlacedFeatures.WILD_HEMP_HIGHLAND, HIGHLAND);
-        addWildHemp(ModPlacedFeatures.WILD_HEMP_SAVANNA, SAVANNA);
-        addWildHemp(ModPlacedFeatures.WILD_HEMP_JUNGLE, JUNGLE);
+        for (WildHempPlacement placement : WILD_HEMP) {
+            BiomeModifications.addFeature(BiomeSelectors.includeByKey(placement.biomes()),
+                    GenerationStep.Decoration.VEGETAL_DECORATION, placement.feature());
+        }
     }
 
     /** Every biome where the strain can be found growing wild. */
     public static List<ResourceKey<Biome>> homeBiomes(HempStrain strain) {
-        return switch (strain) {
-            case PLAINS -> Stream.concat(PLAINS_COMMON.stream(), PLAINS_RARE.stream()).toList();
-            case HIGHLAND -> HIGHLAND;
-            case SAVANNA -> SAVANNA;
-            case JUNGLE -> JUNGLE;
-        };
-    }
-
-    private static void addWildHemp(ResourceKey<PlacedFeature> feature, List<ResourceKey<Biome>> biomes) {
-        BiomeModifications.addFeature(
-                BiomeSelectors.includeByKey(biomes), GenerationStep.Decoration.VEGETAL_DECORATION, feature);
+        return WILD_HEMP.stream()
+                .filter(placement -> placement.strain() == strain)
+                .flatMap(placement -> placement.biomes().stream())
+                .toList();
     }
 }

@@ -23,6 +23,7 @@ public class StonerCraftDataGenerator implements DataGeneratorEntrypoint {
         pack.addProvider(ModWorldGenProvider::new);
         pack.addProvider(ModTradeProvider::new);
         pack.addProvider(ModTradeTagProvider::new);
+        pack.addProvider(ModWikiDataProvider::new);
     }
 
     @Override

@@ -1,0 +1,147 @@
+{
+  "harvest": {
+    "fertilizerBonusFlowers": 1,
+    "fertilizerThresholdMultiplier": 0.8,
+    "flowersMax": 4,
+    "flowersMin": 2,
+    "minRipeFlowers": 1,
+    "pollinatedFlowerPenalty": 1,
+    "pollinatedSeedsMax": 5,
+    "pollinatedSeedsMin": 3,
+    "ripeSeedsMax": 2,
+    "ripeSeedsMin": 1
+  },
+  "pollen": {
+    "brushTicks": 15,
+    "perPlant": 3
+  },
+  "qualities": [
+    {
+      "name": "low",
+      "nameKey": "quality.stonercraft.low"
+    },
+    {
+      "name": "medium",
+      "nameKey": "quality.stonercraft.medium"
+    },
+    {
+      "name": "high",
+      "nameKey": "quality.stonercraft.high"
+    }
+  ],
+  "stages": [
+    {
+      "age": 0,
+      "blooming": false,
+      "double": false,
+      "fertilizer": "stonercraft:grow_fertilizer",
+      "flowering": false,
+      "height": 4,
+      "name": "germination",
+      "nameKey": "block.stonercraft.hemp_plant.stage.germination",
+      "points": 3
+    },
+    {
+      "age": 1,
+      "blooming": false,
+      "double": false,
+      "fertilizer": "stonercraft:grow_fertilizer",
+      "flowering": false,
+      "height": 6,
+      "name": "seedling",
+      "nameKey": "block.stonercraft.hemp_plant.stage.seedling",
+      "points": 6
+    },
+    {
+      "age": 2,
+      "blooming": false,
+      "double": false,
+      "fertilizer": "stonercraft:grow_fertilizer",
+      "flowering": false,
+      "height": 9,
+      "name": "vegetative_early",
+      "nameKey": "block.stonercraft.hemp_plant.stage.vegetative_early",
+      "points": 9
+    },
+    {
+      "age": 3,
+      "blooming": false,
+      "double": true,
+      "fertilizer": "stonercraft:grow_fertilizer",
+      "flowering": false,
+      "height": 22,
+      "name": "vegetative_late",
+      "nameKey": "block.stonercraft.hemp_plant.stage.vegetative_late",
+      "points": 9
+    },
+    {
+      "age": 4,
+      "blooming": true,
+      "double": true,
+      "fertilizer": "stonercraft:bloom_fertilizer",
+      "flowering": false,
+      "height": 26,
+      "name": "pre_flower",
+      "nameKey": "block.stonercraft.hemp_plant.stage.pre_flower",
+      "points": 9
+    },
+    {
+      "age": 5,
+      "blooming": true,
+      "double": true,
+      "fertilizer": "stonercraft:bloom_fertilizer",
+      "flowering": true,
+      "height": 28,
+      "name": "flowering_early",
+      "nameKey": "block.stonercraft.hemp_plant.stage.flowering_early",
+      "points": 12
+    },
+    {
+      "age": 6,
+      "blooming": true,
+      "double": true,
+      "fertilizer": "stonercraft:bloom_fertilizer",
+      "flowering": true,
+      "height": 30,
+      "name": "flowering_late",
+      "nameKey": "block.stonercraft.hemp_plant.stage.flowering_late",
+      "points": 12
+    },
+    {
+      "age": 7,
+      "blooming": false,
+      "double": true,
+      "flowering": false,
+      "height": 30,
+      "name": "ripe",
+      "nameKey": "block.stonercraft.hemp_plant.stage.ripe",
+      "points": 0
+    }
+  ],
+  "strains": [
+    {
+      "flowerYieldBonus": 0,
+      "floweringSpeed": 1.0,
+      "name": "plains",
+      "nameKey": "strain.stonercraft.plains"
+    },
+    {
+      "flowerYieldBonus": -1,
+      "floweringSpeed": 1.25,
+      "name": "highland",
+      "nameKey": "strain.stonercraft.highland"
+    },
+    {
+      "flowerYieldBonus": 1,
+      "floweringSpeed": 0.8,
+      "name": "savanna",
+      "nameKey": "strain.stonercraft.savanna"
+    },
+    {
+      "flowerYieldBonus": 0,
+      "floweringSpeed": 0.7,
+      "name": "jungle",
+      "nameKey": "strain.stonercraft.jungle"
+    }
+  ]
+}

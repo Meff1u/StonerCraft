@@ -65,6 +65,8 @@ processResources {
     filesMatching("fabric.mod.json") {
         expand "version": version
     }
+    // Website data from datagen (ModWikiDataProvider), not part of the mod
+    exclude "wiki/**"
 }
 
 tasks.withType(JavaCompile).configureEach {

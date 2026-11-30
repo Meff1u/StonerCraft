@@ -1,0 +1,299 @@
+package net.meffiu.stonercraft.datagen;
+
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
+import java.util.concurrent.CompletableFuture;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.meffiu.stonercraft.block.HempGrowthStage;
+import net.meffiu.stonercraft.block.ModBlocks;
+import net.meffiu.stonercraft.block.entity.BongBlockEntity;
+import net.meffiu.stonercraft.block.entity.ClimateCabinetBlockEntity;
+import net.meffiu.stonercraft.block.entity.CuringJarBlockEntity;
+import net.meffiu.stonercraft.block.entity.DryingRackBlockEntity;
+import net.meffiu.stonercraft.block.entity.ElectricDryerBlockEntity;
+import net.meffiu.stonercraft.block.entity.GrowboxBlockEntity;
+import net.meffiu.stonercraft.client.compat.jei.JeiTexts;
+import net.meffiu.stonercraft.item.Fertilizer;
+import net.meffiu.stonercraft.item.HempPollen;
+import net.meffiu.stonercraft.item.HempQuality;
+import net.meffiu.stonercraft.item.HempStrain;
+import net.meffiu.stonercraft.item.ModItems;
+import net.meffiu.stonercraft.item.RollingPaperItem;
+import net.meffiu.stonercraft.item.VaporizerItem;
+import net.meffiu.stonercraft.loot.HempHarvestFunction;
+import net.meffiu.stonercraft.loot.ModChestLoot;
+import net.meffiu.stonercraft.worldgen.ModWorldGen;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.data.CachedOutput;
+import net.minecraft.data.DataProvider;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.block.Block;
+
+/**
+ * Data for the website (site/) that only exists in code: processes, wild hemp biomes, chest loot and hemp stats.
+ * Written to src/main/generated/wiki/ and left out of the jar. Processes mirror the JEI plugin
+ * (client/compat/jei/StonerCraftJeiPlugin): a new JEI category or recipe belongs here too.
+ */
+public class ModWikiDataProvider implements DataProvider {
+    private final Path folder;
+
+    public ModWikiDataProvider(FabricPackOutput output) {
+        this.folder = output.getOutputFolder().resolve("wiki");
+    }
+
+    @Override
+    public CompletableFuture<?> run(CachedOutput cache) {
+        return CompletableFuture.allOf(
+                save(cache, "processes", processes()),
+                save(cache, "worldgen", worldgen()),
+                save(cache, "chest_loot", chestLoot()),
+                save(cache, "hemp", hemp()));
+    }
+
+    private CompletableFuture<?> save(CachedOutput cache, String name, JsonElement json) {
+        return DataProvider.saveStable(cache, json, folder.resolve(name + ".json"));
+    }
+
+    @Override
+    public String getName() {
+        return "Wiki data";
+    }
+
+    // --- Processes ---
+
+    private static JsonArray processes() {
+        JsonArray processes = new JsonArray();
+        processes.add(process("drying", JeiTexts.DRYING, List.of(ModBlocks.DRYING_RACK),
+                List.of(stack(ModItems.HEMP_FLOWER)), List.of(stack(ModItems.DRIED_HEMP_FLOWER)),
+                DryingRackBlockEntity.DRYING_TIME, 0, note(JeiTexts.PAUSES_IN_RAIN)));
+        processes.add(process("drying", JeiTexts.DRYING, List.of(ModBlocks.ELECTRIC_DRYER),
+                List.of(stack(ModItems.HEMP_FLOWER)), List.of(stack(ModItems.DRIED_HEMP_FLOWER)),
+                ElectricDryerBlockEntity.DRYING_TIME, ElectricDryerBlockEntity.ENERGY_PER_TICK));
+
+        processes.add(process("curing", JeiTexts.CURING, List.of(ModBlocks.CURING_JAR),
+                List.of(stack(ModItems.DRIED_HEMP_FLOWER)), List.of(cured(stack(ModItems.DRIED_HEMP_FLOWER))),
+                CuringJarBlockEntity.CURING_TIME, 0, note(JeiTexts.CURED_EFFECT)));
+        processes.add(process("curing", JeiTexts.CURING, List.of(ModBlocks.CLIMATE_CABINET),
+                List.of(stack(ModItems.DRIED_HEMP_FLOWER)), List.of(cured(stack(ModItems.DRIED_HEMP_FLOWER))),
+                ClimateCabinetBlockEntity.CURING_TIME, ClimateCabinetBlockEntity.ENERGY_PER_TICK, note(JeiTexts.CURED_EFFECT)));
+        processes.add(process("curing", JeiTexts.CURING, List.of(ModBlocks.CLIMATE_CABINET),
+                List.of(stack(ModItems.HEMP_FLOWER)), List.of(cured(stack(ModItems.DRIED_HEMP_FLOWER))),
+                ClimateCabinetBlockEntity.DRYING_TIME, ClimateCabinetBlockEntity.ENERGY_PER_TICK,
+                note(JeiTexts.DRIES_AND_CURES), note(JeiTexts.CURED_EFFECT)));
+
+        processes.add(growing(Items.FARMLAND, HempQuality.MEDIUM, 0, 0, note(JeiTexts.FARMLAND)));
+        processes.add(growing(ModBlocks.GROW_POT, HempQuality.HIGH, 0, 0, note(JeiTexts.GROW_POT)));
+        processes.add(growing(ModBlocks.GROWBOX, HempQuality.HIGH, GrowboxBlockEntity.BONUS_FLOWERS,
+                GrowboxBlockEntity.ENERGY_PER_TICK,
+                note(JeiTexts.GROWBOX, GrowboxBlockEntity.BONUS_FLOWERS), note(JeiTexts.GROWBOX_SELF_CARE)));
+
+        processes.add(process("rolling", JeiTexts.ROLLING, List.of(),
+                List.of(stack(ModItems.ROLLING_PAPER), stack(ModItems.DRIED_HEMP_FLOWER)), List.of(stack(ModItems.JOINT)),
+                RollingPaperItem.ROLL_TICKS, 0, note(JeiTexts.CARRIES_OVER)));
+
+        JsonObject brushing = process("brushing", JeiTexts.POLLEN, List.of(Items.BRUSH),
+                List.of(stack(ModBlocks.HEMP_PLANT), stack(ModBlocks.WILD_HEMP)),
+                List.of(stack(ModItems.HEMP_POLLEN)),
+                HempPollen.BRUSH_TICKS, 0, note(JeiTexts.BRUSH), note(JeiTexts.BRUSH_YIELD, HempPollen.POLLEN_PER_PLANT));
+        brushing.addProperty("anyInput", true);
+        processes.add(brushing);
+        JsonObject hybrid = stack(ModItems.HEMP_SEEDS);
+        hybrid.addProperty("hybrid", true);
+        processes.add(process("crossing", JeiTexts.POLLEN, List.of(),
+                List.of(stack(ModItems.HEMP_POLLEN), stack(ModItems.HEMP_SEEDS)),
+                List.of(range(hybrid, HempHarvestFunction.POLLINATED_SEEDS_MIN, HempHarvestFunction.POLLINATED_SEEDS_MAX)),
+                0, 0, note(JeiTexts.CROSS),
+                note(JeiTexts.CROSS_YIELD, HempHarvestFunction.POLLINATED_SEEDS_MIN, HempHarvestFunction.POLLINATED_SEEDS_MAX)));
+
+        JsonObject bong = process("smoking", null, List.of(ModBlocks.BONG),
+                List.of(stack(ModItems.DRIED_HEMP_FLOWER)), List.of(), 0, 0);
+        bong.addProperty("puffs", BongBlockEntity.HITS_PER_FLOWER);
+        processes.add(bong);
+        JsonObject vaporizer = process("smoking", null, List.of(ModItems.VAPORIZER),
+                List.of(stack(ModItems.DRIED_HEMP_FLOWER)), List.of(), 0, 0);
+        vaporizer.addProperty("puffs", VaporizerItem.PUFFS_PER_FLOWER);
+        vaporizer.addProperty("energyPerPuff", VaporizerItem.ENERGY_PER_PUFF);
+        processes.add(vaporizer);
+        return processes;
+    }
+
+    private static JsonObject growing(ItemLike station, HempQuality best, int bonusFlowers, int energyPerTick, JsonObject... notes) {
+        JsonObject process = process("growing", JeiTexts.GROWING, List.of(station),
+                List.of(stack(ModItems.HEMP_SEEDS)),
+                List.of(range(stack(ModItems.HEMP_FLOWER), HempHarvestFunction.FLOWERS_MIN + bonusFlowers,
+                                HempHarvestFunction.FLOWERS_MAX + bonusFlowers),
+                        range(stack(ModItems.HEMP_SEEDS), HempHarvestFunction.RIPE_SEEDS_MIN, HempHarvestFunction.RIPE_SEEDS_MAX)),
+                0, energyPerTick, notes);
+        process.addProperty("bestQuality", best.getSerializedName());
+        process.addProperty("strainYieldBonus", true);
+        return process;
+    }
+
+    private static JsonObject process(String type, String titleKey, List<? extends ItemLike> stations,
+            List<JsonObject> inputs, List<JsonObject> outputs, int time, int energyPerTick, JsonObject... notes) {
+        JsonObject process = new JsonObject();
+        process.addProperty("type", type);
+        if (titleKey != null) {
+            process.addProperty("titleKey", titleKey);
+        }
+        JsonArray stationIds = new JsonArray();
+        stations.forEach(station -> stationIds.add(id(station)));
+        process.add("stations", stationIds);
+        process.add("inputs", array(inputs));
+        process.add("outputs", array(outputs));
+        if (time > 0) {
+            process.addProperty("time", time);
+        }
+        process.addProperty("energyPerTick", energyPerTick);
+        process.add("notes", array(List.of(notes)));
+        return process;
+    }
+
+    private static JsonObject stack(ItemLike item) {
+        JsonObject stack = new JsonObject();
+        stack.addProperty("id", id(item));
+        return stack;
+    }
+
+    private static JsonObject range(JsonObject stack, int min, int max) {
+        stack.addProperty("min", min);
+        stack.addProperty("max", max);
+        return stack;
+    }
+
+    private static JsonObject cured(JsonObject stack) {
+        stack.addProperty("cured", true);
+        return stack;
+    }
+
+    private static JsonObject note(String key, Object... args) {
+        JsonObject note = new JsonObject();
+        note.addProperty("key", key);
+        JsonArray values = new JsonArray();
+        for (Object arg : args) {
+            values.add(String.valueOf(arg));
+        }
+        note.add("args", values);
+        return note;
+    }
+
+    // --- World ---
+
+    private static JsonArray worldgen() {
+        JsonArray placements = new JsonArray();
+        for (ModWorldGen.WildHempPlacement placement : ModWorldGen.WILD_HEMP) {
+            JsonObject entry = new JsonObject();
+            entry.addProperty("strain", placement.strain().getSerializedName());
+            entry.addProperty("feature", placement.feature().identifier().toString());
+            JsonArray biomes = new JsonArray();
+            placement.biomes().forEach(biome -> biomes.add(biome.identifier().toString()));
+            entry.add("biomes", biomes);
+            placements.add(entry);
+        }
+        return placements;
+    }
+
+    private static JsonArray chestLoot() {
+        JsonArray pools = new JsonArray();
+        for (ModChestLoot.ChestLoot loot : ModChestLoot.CHEST_LOOT) {
+            JsonObject pool = new JsonObject();
+            JsonArray tables = new JsonArray();
+            loot.tables().stream().map(table -> table.identifier().toString()).sorted().forEach(tables::add);
+            pool.add("tables", tables);
+            pool.addProperty("chance", loot.chance());
+            JsonArray entries = new JsonArray();
+            for (ModChestLoot.Entry entry : loot.entries()) {
+                JsonObject item = range(stack(entry.item()), entry.min(), entry.max());
+                item.addProperty("weight", entry.weight());
+                entries.add(item);
+            }
+            pool.add("entries", entries);
+            pools.add(pool);
+        }
+        return pools;
+    }
+
+    // --- Hemp ---
+
+    private static JsonObject hemp() {
+        JsonObject hemp = new JsonObject();
+        JsonArray stages = new JsonArray();
+        for (HempGrowthStage stage : HempGrowthStage.values()) {
+            JsonObject entry = new JsonObject();
+            entry.addProperty("name", stage.getSerializedName());
+            entry.addProperty("age", stage.age());
+            entry.addProperty("nameKey", stage.translationKey());
+            entry.addProperty("points", stage.requiredPoints(1.0f, Set.of()));
+            entry.addProperty("height", stage.height());
+            entry.addProperty("double", stage.isDouble());
+            entry.addProperty("flowering", stage.isFlowering());
+            entry.addProperty("blooming", stage.isBlooming());
+            Fertilizer fertilizer = Fertilizer.forStage(stage);
+            if (fertilizer != null) {
+                entry.addProperty("fertilizer", fertilizer == Fertilizer.GROWTH ? id(ModItems.GROW_FERTILIZER) : id(ModItems.BLOOM_FERTILIZER));
+            }
+            stages.add(entry);
+        }
+        hemp.add("stages", stages);
+
+        JsonArray strains = new JsonArray();
+        for (HempStrain strain : HempStrain.values()) {
+            JsonObject entry = new JsonObject();
+            entry.addProperty("name", strain.getSerializedName());
+            entry.addProperty("nameKey", strain.translationKey());
+            entry.addProperty("floweringSpeed", strain.floweringSpeed());
+            entry.addProperty("flowerYieldBonus", strain.flowerYieldBonus());
+            strains.add(entry);
+        }
+        hemp.add("strains", strains);
+
+        List<JsonObject> qualities = new ArrayList<>();
+        for (HempQuality quality : HempQuality.values()) {
+            JsonObject entry = new JsonObject();
+            entry.addProperty("name", quality.getSerializedName());
+            entry.addProperty("nameKey", quality.translationKey());
+            qualities.add(entry);
+        }
+        hemp.add("qualities", array(qualities));
+
+        JsonObject harvest = new JsonObject();
+        harvest.addProperty("flowersMin", HempHarvestFunction.FLOWERS_MIN);
+        harvest.addProperty("flowersMax", HempHarvestFunction.FLOWERS_MAX);
+        harvest.addProperty("minRipeFlowers", HempHarvestFunction.MIN_RIPE_FLOWERS);
+        harvest.addProperty("ripeSeedsMin", HempHarvestFunction.RIPE_SEEDS_MIN);
+        harvest.addProperty("ripeSeedsMax", HempHarvestFunction.RIPE_SEEDS_MAX);
+        harvest.addProperty("pollinatedSeedsMin", HempHarvestFunction.POLLINATED_SEEDS_MIN);
+        harvest.addProperty("pollinatedSeedsMax", HempHarvestFunction.POLLINATED_SEEDS_MAX);
+        harvest.addProperty("pollinatedFlowerPenalty", HempHarvestFunction.POLLINATED_FLOWER_PENALTY);
+        harvest.addProperty("fertilizerBonusFlowers", Fertilizer.BONUS_FLOWERS);
+        harvest.addProperty("fertilizerThresholdMultiplier", Fertilizer.THRESHOLD_MULTIPLIER);
+        hemp.add("harvest", harvest);
+
+        JsonObject pollen = new JsonObject();
+        pollen.addProperty("perPlant", HempPollen.POLLEN_PER_PLANT);
+        pollen.addProperty("brushTicks", HempPollen.BRUSH_TICKS);
+        hemp.add("pollen", pollen);
+        return hemp;
+    }
+
+    private static JsonArray array(List<JsonObject> values) {
+        JsonArray array = new JsonArray();
+        values.forEach(array::add);
+        return array;
+    }
+
+    // Blocks by their own id: the hemp plant's item is the seeds
+    private static String id(ItemLike item) {
+        if (item instanceof Block block) {
+            return BuiltInRegistries.BLOCK.getKey(block).toString();
+        }
+        return BuiltInRegistries.ITEM.getKey(item.asItem()).toString();
+    }
+}

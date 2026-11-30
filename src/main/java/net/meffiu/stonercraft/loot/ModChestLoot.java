@@ -1,5 +1,6 @@
 package net.meffiu.stonercraft.loot;
 
+import java.util.List;
 import java.util.Set;
 
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
@@ -10,7 +11,6 @@ import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
-import net.minecraft.world.level.storage.loot.entries.UniformContainerBase;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
@@ -18,18 +18,29 @@ import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntPr
 /**
  * Adds fertilizers to vanilla chests as an extra pool, so they can be found but are mostly crafted:
  * village houses (farmers), shipwreck supplies (grow, made from kelp), jungle temples (bloom).
+ * The table below is also exported for the website by datagen.
  */
 public class ModChestLoot {
-    private static final Set<ResourceKey<LootTable>> VILLAGE_HOUSES = Set.of(
-            BuiltInLootTables.VILLAGE_PLAINS_HOUSE,
-            BuiltInLootTables.VILLAGE_SAVANNA_HOUSE,
-            BuiltInLootTables.VILLAGE_TAIGA_HOUSE,
-            BuiltInLootTables.VILLAGE_SNOWY_HOUSE,
-            BuiltInLootTables.VILLAGE_DESERT_HOUSE);
+    /** One extra pool: rolled once with the chance, then one entry picked by weight. */
+    public record ChestLoot(Set<ResourceKey<LootTable>> tables, float chance, List<Entry> entries) {
+    }
 
-    private static final float VILLAGE_CHANCE = 0.35f;
-    private static final float SHIPWRECK_CHANCE = 0.25f;
-    private static final float JUNGLE_TEMPLE_CHANCE = 0.3f;
+    public record Entry(Item item, int min, int max, int weight) {
+    }
+
+    public static final List<ChestLoot> CHEST_LOOT = List.of(
+            new ChestLoot(Set.of(
+                    BuiltInLootTables.VILLAGE_PLAINS_HOUSE,
+                    BuiltInLootTables.VILLAGE_SAVANNA_HOUSE,
+                    BuiltInLootTables.VILLAGE_TAIGA_HOUSE,
+                    BuiltInLootTables.VILLAGE_SNOWY_HOUSE,
+                    BuiltInLootTables.VILLAGE_DESERT_HOUSE), 0.35f, List.of(
+                    new Entry(ModItems.GROW_FERTILIZER, 1, 3, 2),
+                    new Entry(ModItems.BLOOM_FERTILIZER, 1, 3, 1))),
+            new ChestLoot(Set.of(BuiltInLootTables.SHIPWRECK_SUPPLY), 0.25f, List.of(
+                    new Entry(ModItems.GROW_FERTILIZER, 1, 3, 1))),
+            new ChestLoot(Set.of(BuiltInLootTables.JUNGLE_TEMPLE), 0.3f, List.of(
+                    new Entry(ModItems.BLOOM_FERTILIZER, 2, 4, 1))));
 
     public static void initialize() {
         LootTableEvents.MODIFY.register((key, table, source, registries) -> {
@@ -37,23 +48,21 @@ public class ModChestLoot {
             if (!source.isBuiltin()) {
                 return;
             }
-            if (VILLAGE_HOUSES.contains(key)) {
-                table.withPool(chancePool(VILLAGE_CHANCE)
-                        .add(fertilizer(ModItems.GROW_FERTILIZER, 1, 3).setWeight(2))
-                        .add(fertilizer(ModItems.BLOOM_FERTILIZER, 1, 3).setWeight(1)));
-            } else if (BuiltInLootTables.SHIPWRECK_SUPPLY.equals(key)) {
-                table.withPool(chancePool(SHIPWRECK_CHANCE).add(fertilizer(ModItems.GROW_FERTILIZER, 1, 3)));
-            } else if (BuiltInLootTables.JUNGLE_TEMPLE.equals(key)) {
-                table.withPool(chancePool(JUNGLE_TEMPLE_CHANCE).add(fertilizer(ModItems.BLOOM_FERTILIZER, 2, 4)));
+            for (ChestLoot loot : CHEST_LOOT) {
+                if (loot.tables().contains(key)) {
+                    table.withPool(pool(loot));
+                }
             }
         });
     }
 
-    private static LootPool.Builder chancePool(float chance) {
-        return LootPool.lootPool().when(LootItemRandomChanceCondition.randomChance(chance));
-    }
-
-    private static UniformContainerBase.Builder<?> fertilizer(Item item, int min, int max) {
-        return LootItem.lootTableItem(item).apply(SetItemCountFunction.setCount(ContextIntProviders.between(min, max)));
+    private static LootPool.Builder pool(ChestLoot loot) {
+        LootPool.Builder pool = LootPool.lootPool().when(LootItemRandomChanceCondition.randomChance(loot.chance()));
+        for (Entry entry : loot.entries()) {
+            pool.add(LootItem.lootTableItem(entry.item())
+                    .apply(SetItemCountFunction.setCount(ContextIntProviders.between(entry.min(), entry.max())))
+                    .setWeight(entry.weight()));
+        }
+        return pool;
     }
 }

@@ -1,0 +1,54 @@
+[
+  {
+    "chance": 0.35,
+    "entries": [
+      {
+        "id": "stonercraft:grow_fertilizer",
+        "max": 3,
+        "min": 1,
+        "weight": 2
+      },
+      {
+        "id": "stonercraft:bloom_fertilizer",
+        "max": 3,
+        "min": 1,
+        "weight": 1
+      }
+    ],
+    "tables": [
+      "minecraft:chests/village/village_desert_house",
+      "minecraft:chests/village/village_plains_house",
+      "minecraft:chests/village/village_savanna_house",
+      "minecraft:chests/village/village_snowy_house",
+      "minecraft:chests/village/village_taiga_house"
+    ]
+  },
+  {
+    "chance": 0.25,
+    "entries": [
+      {
+        "id": "stonercraft:grow_fertilizer",
+        "max": 3,
+        "min": 1,
+        "weight": 1
+      }
+    ],
+    "tables": [
+      "minecraft:chests/shipwreck_supply"
+    ]
+  },
+  {
+    "chance": 0.3,
+    "entries": [
+      {
+        "id": "stonercraft:bloom_fertilizer",
+        "max": 4,
+        "min": 2,
+        "weight": 1
+      }
+    ],
+    "tables": [
+      "minecraft:chests/jungle_temple"
+    ]
+  }
+]

@@ -1,0 +1,361 @@
+[
+  {
+    "type": "drying",
+    "energyPerTick": 0,
+    "inputs": [
+      {
+        "id": "stonercraft:hemp_flower"
+      }
+    ],
+    "notes": [
+      {
+        "args": [],
+        "key": "jei.stonercraft.pauses_in_rain"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "stonercraft:dried_hemp_flower"
+      }
+    ],
+    "stations": [
+      "stonercraft:drying_rack"
+    ],
+    "time": 24000,
+    "titleKey": "jei.stonercraft.category.drying"
+  },
+  {
+    "type": "drying",
+    "energyPerTick": 8,
+    "inputs": [
+      {
+        "id": "stonercraft:hemp_flower"
+      }
+    ],
+    "notes": [],
+    "outputs": [
+      {
+        "id": "stonercraft:dried_hemp_flower"
+      }
+    ],
+    "stations": [
+      "stonercraft:electric_dryer"
+    ],
+    "time": 8000,
+    "titleKey": "jei.stonercraft.category.drying"
+  },
+  {
+    "type": "curing",
+    "energyPerTick": 0,
+    "inputs": [
+      {
+        "id": "stonercraft:dried_hemp_flower"
+      }
+    ],
+    "notes": [
+      {
+        "args": [],
+        "key": "jei.stonercraft.cured_effect"
+      }
+    ],
+    "outputs": [
+      {
+        "cured": true,
+        "id": "stonercraft:dried_hemp_flower"
+      }
+    ],
+    "stations": [
+      "stonercraft:curing_jar"
+    ],
+    "time": 48000,
+    "titleKey": "jei.stonercraft.category.curing"
+  },
+  {
+    "type": "curing",
+    "energyPerTick": 8,
+    "inputs": [
+      {
+        "id": "stonercraft:dried_hemp_flower"
+      }
+    ],
+    "notes": [
+      {
+        "args": [],
+        "key": "jei.stonercraft.cured_effect"
+      }
+    ],
+    "outputs": [
+      {
+        "cured": true,
+        "id": "stonercraft:dried_hemp_flower"
+      }
+    ],
+    "stations": [
+      "stonercraft:climate_cabinet"
+    ],
+    "time": 24000,
+    "titleKey": "jei.stonercraft.category.curing"
+  },
+  {
+    "type": "curing",
+    "energyPerTick": 8,
+    "inputs": [
+      {
+        "id": "stonercraft:hemp_flower"
+      }
+    ],
+    "notes": [
+      {
+        "args": [],
+        "key": "jei.stonercraft.dries_and_cures"
+      },
+      {
+        "args": [],
+        "key": "jei.stonercraft.cured_effect"
+      }
+    ],
+    "outputs": [
+      {
+        "cured": true,
+        "id": "stonercraft:dried_hemp_flower"
+      }
+    ],
+    "stations": [
+      "stonercraft:climate_cabinet"
+    ],
+    "time": 36000,
+    "titleKey": "jei.stonercraft.category.curing"
+  },
+  {
+    "type": "growing",
+    "bestQuality": "medium",
+    "energyPerTick": 0,
+    "inputs": [
+      {
+        "id": "stonercraft:hemp_seeds"
+      }
+    ],
+    "notes": [
+      {
+        "args": [],
+        "key": "jei.stonercraft.growing.farmland"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "stonercraft:hemp_flower",
+        "max": 4,
+        "min": 2
+      },
+      {
+        "id": "stonercraft:hemp_seeds",
+        "max": 2,
+        "min": 1
+      }
+    ],
+    "stations": [
+      "minecraft:farmland"
+    ],
+    "strainYieldBonus": true,
+    "titleKey": "jei.stonercraft.category.growing"
+  },
+  {
+    "type": "growing",
+    "bestQuality": "high",
+    "energyPerTick": 0,
+    "inputs": [
+      {
+        "id": "stonercraft:hemp_seeds"
+      }
+    ],
+    "notes": [
+      {
+        "args": [],
+        "key": "jei.stonercraft.growing.grow_pot"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "stonercraft:hemp_flower",
+        "max": 4,
+        "min": 2
+      },
+      {
+        "id": "stonercraft:hemp_seeds",
+        "max": 2,
+        "min": 1
+      }
+    ],
+    "stations": [
+      "stonercraft:grow_pot"
+    ],
+    "strainYieldBonus": true,
+    "titleKey": "jei.stonercraft.category.growing"
+  },
+  {
+    "type": "growing",
+    "bestQuality": "high",
+    "energyPerTick": 16,
+    "inputs": [
+      {
+        "id": "stonercraft:hemp_seeds"
+      }
+    ],
+    "notes": [
+      {
+        "args": [
+          "1"
+        ],
+        "key": "jei.stonercraft.growing.growbox"
+      },
+      {
+        "args": [],
+        "key": "jei.stonercraft.growing.growbox_self_care"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "stonercraft:hemp_flower",
+        "max": 5,
+        "min": 3
+      },
+      {
+        "id": "stonercraft:hemp_seeds",
+        "max": 2,
+        "min": 1
+      }
+    ],
+    "stations": [
+      "stonercraft:growbox"
+    ],
+    "strainYieldBonus": true,
+    "titleKey": "jei.stonercraft.category.growing"
+  },
+  {
+    "type": "rolling",
+    "energyPerTick": 0,
+    "inputs": [
+      {
+        "id": "stonercraft:rolling_paper"
+      },
+      {
+        "id": "stonercraft:dried_hemp_flower"
+      }
+    ],
+    "notes": [
+      {
+        "args": [],
+        "key": "jei.stonercraft.rolling.carries_over"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "stonercraft:joint"
+      }
+    ],
+    "stations": [],
+    "time": 30,
+    "titleKey": "jei.stonercraft.category.rolling"
+  },
+  {
+    "type": "brushing",
+    "anyInput": true,
+    "energyPerTick": 0,
+    "inputs": [
+      {
+        "id": "stonercraft:hemp_plant"
+      },
+      {
+        "id": "stonercraft:wild_hemp"
+      }
+    ],
+    "notes": [
+      {
+        "args": [],
+        "key": "jei.stonercraft.pollen.brush"
+      },
+      {
+        "args": [
+          "3"
+        ],
+        "key": "jei.stonercraft.pollen.brush_yield"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "stonercraft:hemp_pollen"
+      }
+    ],
+    "stations": [
+      "minecraft:brush"
+    ],
+    "time": 15,
+    "titleKey": "jei.stonercraft.category.pollen"
+  },
+  {
+    "type": "crossing",
+    "energyPerTick": 0,
+    "inputs": [
+      {
+        "id": "stonercraft:hemp_pollen"
+      },
+      {
+        "id": "stonercraft:hemp_seeds"
+      }
+    ],
+    "notes": [
+      {
+        "args": [],
+        "key": "jei.stonercraft.pollen.cross"
+      },
+      {
+        "args": [
+          "3",
+          "5"
+        ],
+        "key": "jei.stonercraft.pollen.cross_yield"
+      }
+    ],
+    "outputs": [
+      {
+        "hybrid": true,
+        "id": "stonercraft:hemp_seeds",
+        "max": 5,
+        "min": 3
+      }
+    ],
+    "stations": [],
+    "titleKey": "jei.stonercraft.category.pollen"
+  },
+  {
+    "type": "smoking",
+    "energyPerTick": 0,
+    "inputs": [
+      {
+        "id": "stonercraft:dried_hemp_flower"
+      }
+    ],
+    "notes": [],
+    "outputs": [],
+    "puffs": 2,
+    "stations": [
+      "stonercraft:bong"
+    ]
+  },
+  {
+    "type": "smoking",
+    "energyPerPuff": 200,
+    "energyPerTick": 0,
+    "inputs": [
+      {
+        "id": "stonercraft:dried_hemp_flower"
+      }
+    ],
+    "notes": [],
+    "outputs": [],
+    "puffs": 6,
+    "stations": [
+      "stonercraft:vaporizer"
+    ]
+  }
+]

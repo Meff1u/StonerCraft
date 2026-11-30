@@ -1,0 +1,47 @@
+[
+  {
+    "biomes": [
+      "minecraft:plains",
+      "minecraft:sunflower_plains"
+    ],
+    "feature": "stonercraft:wild_hemp_plains_common",
+    "strain": "plains"
+  },
+  {
+    "biomes": [
+      "minecraft:forest",
+      "minecraft:birch_forest",
+      "minecraft:flower_forest",
+      "minecraft:river"
+    ],
+    "feature": "stonercraft:wild_hemp_plains_rare",
+    "strain": "plains"
+  },
+  {
+    "biomes": [
+      "minecraft:meadow",
+      "minecraft:cherry_grove",
+      "minecraft:windswept_hills"
+    ],
+    "feature": "stonercraft:wild_hemp_highland",
+    "strain": "highland"
+  },
+  {
+    "biomes": [
+      "minecraft:savanna",
+      "minecraft:savanna_plateau",
+      "minecraft:windswept_savanna"
+    ],
+    "feature": "stonercraft:wild_hemp_savanna",
+    "strain": "savanna"
+  },
+  {
+    "biomes": [
+      "minecraft:jungle",
+      "minecraft:sparse_jungle",
+      "minecraft:bamboo_jungle"
+    ],
+    "feature": "stonercraft:wild_hemp_jungle",
+    "strain": "jungle"
+  }
+]
