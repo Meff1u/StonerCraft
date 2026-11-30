@@ -4,9 +4,11 @@ import java.util.concurrent.CompletableFuture;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
+import net.meffiu.stonercraft.block.BongBlock;
 import net.meffiu.stonercraft.block.HempGrowthStage;
 import net.meffiu.stonercraft.block.HempPlantBlock;
 import net.meffiu.stonercraft.block.ModBlocks;
+import net.meffiu.stonercraft.client.compat.jade.BongComponentProvider;
 import net.meffiu.stonercraft.client.compat.jade.DryingRackComponentProvider;
 import net.meffiu.stonercraft.client.compat.jade.HempPlantComponentProvider;
 import net.meffiu.stonercraft.effect.ModEffects;
@@ -36,6 +38,11 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
         translations.add(ModItems.LIT_JOINT, "Zapalony joint");
         translations.add(JointItem.TOOLTIP_KEY, "Odpal krzesiwem w drugiej ręce albo od ognia");
         translations.add(JointItem.PUFFS_LEFT_KEY, "Zostało buchów: %s/%s");
+        translations.add(ModBlocks.BONG, "Bongo");
+        translations.add(BongBlock.NEEDS_WATER_KEY, "Najpierw napełnij bongo butelką wody");
+        translations.add(BongBlock.Water.EMPTY.translationKey(), "Brak");
+        translations.add(BongBlock.Water.CLEAN.translationKey(), "Czysta");
+        translations.add(BongBlock.Water.DIRTY.translationKey(), "Brudna");
         translations.add(ModItems.ROLLING_PAPER, "Bibułka");
         translations.add(RollingPaperItem.TOOLTIP_KEY, "Przytrzymaj PPM z suszem konopi w drugiej ręce");
         translations.add(RollingPaperItem.NEEDS_DRYING_KEY, "Ten kwiat jest jeszcze świeży, najpierw go wysusz");
@@ -64,6 +71,8 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
         translations.add(DryingRackComponentProvider.DRYING_KEY, "Suszenie: %s");
         translations.add(DryingRackComponentProvider.DRIED_KEY, "Wysuszony");
         translations.add(DryingRackComponentProvider.PAUSED_KEY, "Suszenie wstrzymane: opady");
+        translations.add(BongComponentProvider.WATER_KEY, "Woda: %s");
+        translations.add(BongComponentProvider.HITS_LEFT_KEY, "Zostało buchów: %s/%s");
         translations.add(ModEffects.MELLOW.value(), "Wyluzowanie");
         translations.add(ModEffects.COUCH_LOCK.value(), "Zamuła");
         translations.add(ModEffects.RUSH.value(), "Pobudzenie");
@@ -74,5 +83,6 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
         translations.add("config.jade.plugin_stonercraft.hemp_plant", "Konopia");
         translations.add("config.jade.plugin_stonercraft.wild_hemp", "Dzika konopia");
         translations.add("config.jade.plugin_stonercraft.drying_rack", "Stojak do suszenia");
+        translations.add("config.jade.plugin_stonercraft.bong", "Bongo");
     }
 }

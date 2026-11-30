@@ -34,6 +34,16 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(Items.STRING), has(Items.STRING))
                         .save(output);
 
+                // A glass chamber and neck with a metal bowl on the side
+                shaped(RecipeCategory.DECORATIONS, ModBlocks.BONG)
+                        .pattern(" G ")
+                        .pattern(" GN")
+                        .pattern("GGG")
+                        .define('G', Items.GLASS)
+                        .define('N', Items.IRON_NUGGET)
+                        .unlockedBy(getHasName(ModItems.DRIED_HEMP_FLOWER), has(ModItems.DRIED_HEMP_FLOWER))
+                        .save(output);
+
                 shapeless(RecipeCategory.MISC, ModItems.ROLLING_PAPER, 3)
                         .requires(Items.PAPER)
                         .unlockedBy(getHasName(Items.PAPER), has(Items.PAPER))

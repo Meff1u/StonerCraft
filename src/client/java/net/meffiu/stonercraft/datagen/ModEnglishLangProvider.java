@@ -4,9 +4,11 @@ import java.util.concurrent.CompletableFuture;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
+import net.meffiu.stonercraft.block.BongBlock;
 import net.meffiu.stonercraft.block.HempGrowthStage;
 import net.meffiu.stonercraft.block.HempPlantBlock;
 import net.meffiu.stonercraft.block.ModBlocks;
+import net.meffiu.stonercraft.client.compat.jade.BongComponentProvider;
 import net.meffiu.stonercraft.client.compat.jade.DryingRackComponentProvider;
 import net.meffiu.stonercraft.client.compat.jade.HempPlantComponentProvider;
 import net.meffiu.stonercraft.effect.ModEffects;
@@ -36,6 +38,11 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         translations.add(ModItems.LIT_JOINT, "Lit Joint");
         translations.add(JointItem.TOOLTIP_KEY, "Light with flint and steel in the other hand, or from fire");
         translations.add(JointItem.PUFFS_LEFT_KEY, "Puffs left: %s/%s");
+        translations.add(ModBlocks.BONG, "Bong");
+        translations.add(BongBlock.NEEDS_WATER_KEY, "Fill the bong with a water bottle first");
+        translations.add(BongBlock.Water.EMPTY.translationKey(), "None");
+        translations.add(BongBlock.Water.CLEAN.translationKey(), "Clean");
+        translations.add(BongBlock.Water.DIRTY.translationKey(), "Dirty");
         translations.add(ModItems.ROLLING_PAPER, "Rolling Paper");
         translations.add(RollingPaperItem.TOOLTIP_KEY, "Hold use with dried hemp flower in the other hand");
         translations.add(RollingPaperItem.NEEDS_DRYING_KEY, "This flower is still fresh, dry it first");
@@ -63,6 +70,8 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         translations.add(DryingRackComponentProvider.DRYING_KEY, "Drying: %s");
         translations.add(DryingRackComponentProvider.DRIED_KEY, "Dried");
         translations.add(DryingRackComponentProvider.PAUSED_KEY, "Drying paused: rain or snow");
+        translations.add(BongComponentProvider.WATER_KEY, "Water: %s");
+        translations.add(BongComponentProvider.HITS_LEFT_KEY, "Hits left: %s/%s");
         translations.add(ModEffects.MELLOW.value(), "Mellow");
         translations.add(ModEffects.COUCH_LOCK.value(), "Couch-Lock");
         translations.add(ModEffects.RUSH.value(), "Rush");
@@ -73,5 +82,6 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         translations.add("config.jade.plugin_stonercraft.hemp_plant", "Hemp Plant");
         translations.add("config.jade.plugin_stonercraft.wild_hemp", "Wild Hemp");
         translations.add("config.jade.plugin_stonercraft.drying_rack", "Drying Rack");
+        translations.add("config.jade.plugin_stonercraft.bong", "Bong");
     }
 }

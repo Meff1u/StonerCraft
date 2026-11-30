@@ -10,6 +10,7 @@ import java.util.function.Function;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.meffiu.stonercraft.StonerCraft;
+import net.meffiu.stonercraft.block.BongBlock;
 import net.meffiu.stonercraft.block.HempGrowthStage;
 import net.meffiu.stonercraft.block.HempPlantBlock;
 import net.meffiu.stonercraft.block.ModBlocks;
@@ -21,6 +22,7 @@ import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ItemModelOutput;
 import net.minecraft.client.data.models.MultiVariant;
+import net.minecraft.client.data.models.blockstates.MultiPartGenerator;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.color.item.CustomModelDataSource;
@@ -30,9 +32,11 @@ import net.minecraft.client.data.models.model.ModelTemplate;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.data.models.model.TextureSlot;
+import net.minecraft.client.renderer.block.dispatch.VariantMutator;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.renderer.item.SelectItemModel;
 import net.minecraft.client.renderer.item.properties.select.ComponentContents;
+import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -41,6 +45,25 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 public class ModModelProvider extends FabricModelProvider {
     private static final ModelTemplate DRYING_RACK_TEMPLATE = new ModelTemplate(
             Optional.of(StonerCraft.id("block/template_drying_rack")), Optional.empty(), TextureSlot.TEXTURE);
+
+    private static final TextureSlot GLASS = TextureSlot.create("glass");
+    private static final TextureSlot METAL = TextureSlot.create("metal");
+    private static final TextureSlot WATER = TextureSlot.create("water");
+    private static final TextureSlot LOAD = TextureSlot.create("load");
+    private static final ModelTemplate BONG_TEMPLATE = new ModelTemplate(
+            Optional.of(StonerCraft.id("block/template_bong")), Optional.empty(), GLASS, METAL);
+    private static final ModelTemplate BONG_WATER_TEMPLATE = new ModelTemplate(
+            Optional.of(StonerCraft.id("block/template_bong_water")), Optional.empty(), WATER);
+    // The lit load glows on its own (light_emission in the template)
+    private static final Map<BongBlock.Bowl, ModelTemplate> BONG_LOAD_TEMPLATES = new EnumMap<>(Map.of(
+            BongBlock.Bowl.PACKED, new ModelTemplate(Optional.of(StonerCraft.id("block/template_bong_load_packed")), Optional.empty(), LOAD),
+            BongBlock.Bowl.LIT, new ModelTemplate(Optional.of(StonerCraft.id("block/template_bong_load_lit")), Optional.empty(), LOAD)));
+    // EnumMaps keep the generated blockstate in a stable order
+    private static final Map<Direction, VariantMutator> HORIZONTAL_ROTATION = new EnumMap<>(Map.of(
+            Direction.NORTH, BlockModelGenerators.NOP,
+            Direction.EAST, BlockModelGenerators.Y_ROT_90,
+            Direction.SOUTH, BlockModelGenerators.Y_ROT_180,
+            Direction.WEST, BlockModelGenerators.Y_ROT_270));
 
     public ModModelProvider(FabricPackOutput output) {
         super(output);
@@ -51,6 +74,7 @@ public class ModModelProvider extends FabricModelProvider {
         createWildHemp(blockModels);
         createHempPlant(blockModels);
         createDryingRack(blockModels);
+        createBong(blockModels);
     }
 
     @Override
@@ -136,6 +160,42 @@ public class ModModelProvider extends FabricModelProvider {
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block, BlockModelGenerators.plainVariant(model))
                 .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
         blockModels.registerSimpleItemModel(block, model);
+    }
+
+    // Multipart: the glass body always, plus the water and the bowl load when the state has them.
+    // The water sits in the middle, so only the body and the load turn with the facing.
+    private static void createBong(BlockModelGenerators blockModels) {
+        Block block = ModBlocks.BONG;
+        TextureMapping bodyTextures = new TextureMapping()
+                .put(GLASS, TextureMapping.getBlockTexture(block, "_glass"))
+                .put(METAL, TextureMapping.getBlockTexture(block, "_metal"));
+        Identifier body = BONG_TEMPLATE.create(block, bodyTextures, blockModels.modelOutput);
+        MultiPartGenerator generator = MultiPartGenerator.multiPart(block);
+
+        for (BongBlock.Water water : List.of(BongBlock.Water.CLEAN, BongBlock.Water.DIRTY)) {
+            String suffix = "_water_" + water.getSerializedName();
+            Identifier model = BONG_WATER_TEMPLATE.createWithSuffix(block, suffix,
+                    TextureMapping.singleSlot(WATER, TextureMapping.getBlockTexture(block, suffix)), blockModels.modelOutput);
+            generator.with(BlockModelGenerators.condition().term(BongBlock.WATER, water), BlockModelGenerators.plainVariant(model));
+        }
+
+        Map<BongBlock.Bowl, Identifier> loads = new EnumMap<>(BongBlock.Bowl.class);
+        BONG_LOAD_TEMPLATES.forEach((bowl, template) -> {
+            String suffix = "_bowl_" + bowl.getSerializedName();
+            loads.put(bowl, template.createWithSuffix(block, suffix,
+                    TextureMapping.singleSlot(LOAD, TextureMapping.getBlockTexture(block, suffix)), blockModels.modelOutput));
+        });
+
+        HORIZONTAL_ROTATION.forEach((facing, rotation) -> {
+            generator.with(BlockModelGenerators.condition().term(BongBlock.FACING, facing),
+                    BlockModelGenerators.plainVariant(body).with(rotation));
+            loads.forEach((bowl, model) -> generator.with(
+                    BlockModelGenerators.condition().term(BongBlock.FACING, facing).term(BongBlock.BOWL, bowl),
+                    BlockModelGenerators.plainVariant(model).with(rotation)));
+        });
+
+        blockModels.blockStateOutput.accept(generator);
+        blockModels.registerSimpleItemModel(block, body);
     }
 
     private static MultiVariant createCross(BlockModelGenerators blockModels, Block block, String suffix) {

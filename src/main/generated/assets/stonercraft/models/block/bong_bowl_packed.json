@@ -1,0 +1,6 @@
+{
+  "parent": "stonercraft:block/template_bong_load_packed",
+  "textures": {
+    "load": "stonercraft:block/bong_bowl_packed"
+  }
+}

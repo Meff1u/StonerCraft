@@ -15,6 +15,8 @@ public class StonerCraftJadePlugin implements IWailaPlugin {
     public static final Identifier HEMP_PLANT = StonerCraft.id("hemp_plant");
     public static final Identifier WILD_HEMP = StonerCraft.id("wild_hemp");
     public static final Identifier DRYING_RACK = StonerCraft.id("drying_rack");
+    // Client only: the bong block entity already syncs what the tooltip needs
+    public static final Identifier BONG = StonerCraft.id("bong");
 
     @Override
     public void register(IWailaCommonRegistration registration) {

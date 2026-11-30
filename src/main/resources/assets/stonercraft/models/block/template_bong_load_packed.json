@@ -1,0 +1,19 @@
+{
+    "textures": {
+        "particle": "#load"
+    },
+    "elements": [
+        {
+            "name": "load",
+            "from": [7, 6.75, 2],
+            "to": [9, 7.25, 4],
+            "faces": {
+                "north": {"uv": [0, 0, 2, 0.5], "texture": "#load"},
+                "south": {"uv": [0, 0, 2, 0.5], "texture": "#load"},
+                "east": {"uv": [0, 0, 2, 0.5], "texture": "#load"},
+                "west": {"uv": [0, 0, 2, 0.5], "texture": "#load"},
+                "up": {"uv": [0, 0, 2, 2], "texture": "#load"}
+            }
+        }
+    ]
+}

@@ -14,6 +14,8 @@ public class ModBlockEntities {
             register("hemp_plant", HempPlantBlockEntity::new, ModBlocks.HEMP_PLANT);
     public static final BlockEntityType<DryingRackBlockEntity> DRYING_RACK =
             register("drying_rack", DryingRackBlockEntity::new, ModBlocks.DRYING_RACK);
+    public static final BlockEntityType<BongBlockEntity> BONG =
+            register("bong", BongBlockEntity::new, ModBlocks.BONG);
 
     private static <T extends BlockEntity> BlockEntityType<T> register(
             String name, FabricBlockEntityTypeBuilder.Factory<? extends T> factory, Block... blocks) {

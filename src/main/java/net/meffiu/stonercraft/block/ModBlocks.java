@@ -60,6 +60,18 @@ public class ModBlocks {
                     .ignitedByLava()
     );
 
+    public static final Block BONG = registerWithItem(
+            "bong",
+            BongBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.NONE)
+                    .strength(0.3f)
+                    .sound(SoundType.GLASS)
+                    .noOcclusion()
+                    .lightLevel(state -> state.getValue(BongBlock.BOWL) == BongBlock.Bowl.LIT ? BongBlock.LIT_LIGHT : 0)
+                    .pushReaction(PushReaction.POPPED)
+    );
+
     private static Block register(String name, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties properties) {
         ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, StonerCraft.id(name));
         return Registry.register(BuiltInRegistries.BLOCK, key, factory.apply(properties.setId(key)));

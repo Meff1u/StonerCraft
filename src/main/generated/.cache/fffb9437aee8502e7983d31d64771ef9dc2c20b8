@@ -1,5 +1,7 @@
 // 26.3	-999999999-01-01T00:00:00	StonerCraft/Recipes
+6c385a8b069ac023dbb707a6cc11ccf99634819e data/stonercraft/advancement/recipes/decorations/bong.json
 878ae7dce97fcb1caea923fcad0ef58d658ce7d2 data/stonercraft/advancement/recipes/decorations/drying_rack.json
 cfa5b9702154bd016f68eb30388c94826c4a7917 data/stonercraft/advancement/recipes/misc/rolling_paper.json
+c9c662c8bcc1b7b55a3956bbd30894e5bacc56ed data/stonercraft/recipe/bong.json
 f7275eea1e24f51300e22696200de9be6ea97556 data/stonercraft/recipe/drying_rack.json
 7b93ce6f2d7a225626aef96cce8d24527ecd1b85 data/stonercraft/recipe/rolling_paper.json

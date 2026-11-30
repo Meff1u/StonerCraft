@@ -30,6 +30,7 @@ public class ModCreativeTabs {
                 output.accept(ModItems.ROLLING_PAPER);
                 output.accept(ModItems.JOINT);
                 output.accept(ModItems.LIT_JOINT);
+                output.accept(ModBlocks.BONG);
             })
             .build();
 

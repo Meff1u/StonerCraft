@@ -1,5 +1,6 @@
 package net.meffiu.stonercraft.client.compat.jade;
 
+import net.meffiu.stonercraft.block.BongBlock;
 import net.meffiu.stonercraft.block.DryingRackBlock;
 import net.meffiu.stonercraft.block.HempPlantBlock;
 import net.meffiu.stonercraft.block.WildHempBlock;
@@ -16,5 +17,6 @@ public class StonerCraftJadeClientPlugin implements IWailaPlugin {
         registration.registerBlockComponent(HempPlantComponentProvider.INSTANCE, HempPlantBlock.class);
         registration.registerBlockComponent(WildHempComponentProvider.INSTANCE, WildHempBlock.class);
         registration.registerBlockComponent(DryingRackComponentProvider.INSTANCE, DryingRackBlock.class);
+        registration.registerBlockComponent(BongComponentProvider.INSTANCE, BongBlock.class);
     }
 }
