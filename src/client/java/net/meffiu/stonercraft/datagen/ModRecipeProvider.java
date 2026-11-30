@@ -105,6 +105,28 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(Items.GLOWSTONE), has(Items.GLOWSTONE))
                         .save(output);
 
+                // A pen with a copper mouthpiece, a glass window over the chamber and a redstone heater
+                shaped(RecipeCategory.TOOLS, ModItems.VAPORIZER)
+                        .pattern(" G ")
+                        .pattern("CRC")
+                        .pattern(" I ")
+                        .define('G', Items.GLASS_PANE)
+                        .define('C', Items.COPPER_INGOT)
+                        .define('R', Items.REDSTONE)
+                        .define('I', Items.IRON_INGOT)
+                        .unlockedBy(getHasName(ModItems.DRIED_HEMP_FLOWER), has(ModItems.DRIED_HEMP_FLOWER))
+                        .save(output);
+
+                // A copper coil on an iron base
+                shaped(RecipeCategory.REDSTONE, ModBlocks.CHARGER)
+                        .pattern("CRC")
+                        .pattern("III")
+                        .define('C', Items.COPPER_INGOT)
+                        .define('R', Items.REDSTONE)
+                        .define('I', Items.IRON_INGOT)
+                        .unlockedBy(getHasName(Items.REDSTONE), has(Items.REDSTONE))
+                        .save(output);
+
                 // Bone meal with kelp (nitrogen) for vegetation, with charcoal (potash from ash) for flowering
                 shapeless(RecipeCategory.MISC, ModItems.GROW_FERTILIZER, 2)
                         .requires(Items.BONE_MEAL)

@@ -12,6 +12,7 @@ import net.meffiu.stonercraft.block.HempGrowthStage;
 import net.meffiu.stonercraft.block.HempPlantBlock;
 import net.meffiu.stonercraft.block.ModBlocks;
 import net.meffiu.stonercraft.client.compat.jade.BongComponentProvider;
+import net.meffiu.stonercraft.client.compat.jade.ChargerComponentProvider;
 import net.meffiu.stonercraft.client.compat.jade.CuringJarComponentProvider;
 import net.meffiu.stonercraft.client.compat.jade.DryingRackComponentProvider;
 import net.meffiu.stonercraft.client.compat.jade.GrowPotComponentProvider;
@@ -30,6 +31,7 @@ import net.meffiu.stonercraft.item.ModCreativeTabs;
 import net.meffiu.stonercraft.item.ModItems;
 import net.meffiu.stonercraft.item.PollenItem;
 import net.meffiu.stonercraft.item.RollingPaperItem;
+import net.meffiu.stonercraft.item.VaporizerItem;
 import net.meffiu.stonercraft.item.WateringCanItem;
 import net.minecraft.core.HolderLookup;
 
@@ -78,6 +80,17 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
         translations.add(PowerComponentProvider.REDSTONE_KEY, "redstone");
         translations.add(PowerComponentProvider.ENERGY_KEY, "E");
         translations.add(PowerComponentProvider.NONE_KEY, "brak");
+        translations.add(ModItems.VAPORIZER, "Waporyzator");
+        translations.add(VaporizerItem.TOOLTIP_KEY, "Upuść na niego susz, żeby załadować, potem przytrzymaj PPM, żeby zaciągnąć");
+        translations.add(VaporizerItem.BATTERY_KEY, "Bateria: %s/%s E");
+        translations.add(VaporizerItem.CHAMBER_KEY, "Komora: %s");
+        translations.add(VaporizerItem.CHAMBER_EMPTY_KEY, "pusta");
+        translations.add(VaporizerItem.PUFFS_LEFT_KEY, "buchy %s/%s");
+        translations.add(VaporizerItem.EMPTY_CHAMBER_MESSAGE_KEY, "Komora jest pusta: upuść susz na waporyzator");
+        translations.add(VaporizerItem.BATTERY_EMPTY_MESSAGE_KEY, "Bateria rozładowana, naładuj ją na ładowarce");
+        translations.add(ModBlocks.CHARGER, "Ładowarka");
+        translations.add(ChargerComponentProvider.CHARGING_KEY, "%s: %s");
+        translations.add(ChargerComponentProvider.EMPTY_KEY, "Pusta");
         translations.add(ModItems.JOINT, "Joint");
         translations.add(ModItems.LIT_JOINT, "Zapalony joint");
         translations.add(JointItem.TOOLTIP_KEY, "Odpal krzesiwem w drugiej ręce albo od ognia");
@@ -155,5 +168,6 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
         translations.add("config.jade.plugin_stonercraft.curing_jar", "Słoik do leżakowania");
         translations.add("config.jade.plugin_stonercraft.grow_pot", "Donica do uprawy");
         translations.add("config.jade.plugin_stonercraft.power", "Zasilanie");
+        translations.add("config.jade.plugin_stonercraft.charger", "Ładowarka");
     }
 }

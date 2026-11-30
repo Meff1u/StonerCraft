@@ -44,6 +44,7 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
         dropSelf(ModBlocks.CURING_JAR);
         dropSelf(ModBlocks.GROW_POT);
         ModBlocks.GROW_LAMPS.forEach(this::dropSelf);
+        dropSelf(ModBlocks.CHARGER);
     }
 
     // Shears keep the plant itself, otherwise it gives 1-2 seeds and maybe a flower; every drop keeps the strain

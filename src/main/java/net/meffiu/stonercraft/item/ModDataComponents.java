@@ -75,6 +75,17 @@ public class ModDataComponents {
                     .build()
     );
 
+    // No default: an empty chamber has no component. A puff should not replay the equip animation
+    public static final DataComponentType<VaporizerChamber> VAPORIZER_CHAMBER = Registry.register(
+            BuiltInRegistries.DATA_COMPONENT_TYPE,
+            StonerCraft.id("vaporizer_chamber"),
+            DataComponentType.<VaporizerChamber>builder()
+                    .persistent(VaporizerChamber.CODEC)
+                    .networkSynchronized(VaporizerChamber.STREAM_CODEC)
+                    .ignoreSwapAnimation()
+                    .build()
+    );
+
     public static void initialize() {
         // Strain above quality in the tooltip; the strain line also shows the father, so it has no line of its own
         ItemComponentTooltipProviderRegistry.addLast(HEMP_STRAIN);

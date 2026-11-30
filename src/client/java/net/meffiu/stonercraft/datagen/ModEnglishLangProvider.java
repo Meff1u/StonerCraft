@@ -12,6 +12,7 @@ import net.meffiu.stonercraft.block.HempGrowthStage;
 import net.meffiu.stonercraft.block.HempPlantBlock;
 import net.meffiu.stonercraft.block.ModBlocks;
 import net.meffiu.stonercraft.client.compat.jade.BongComponentProvider;
+import net.meffiu.stonercraft.client.compat.jade.ChargerComponentProvider;
 import net.meffiu.stonercraft.client.compat.jade.CuringJarComponentProvider;
 import net.meffiu.stonercraft.client.compat.jade.DryingRackComponentProvider;
 import net.meffiu.stonercraft.client.compat.jade.GrowPotComponentProvider;
@@ -30,6 +31,7 @@ import net.meffiu.stonercraft.item.ModCreativeTabs;
 import net.meffiu.stonercraft.item.ModItems;
 import net.meffiu.stonercraft.item.PollenItem;
 import net.meffiu.stonercraft.item.RollingPaperItem;
+import net.meffiu.stonercraft.item.VaporizerItem;
 import net.meffiu.stonercraft.item.WateringCanItem;
 import net.minecraft.core.HolderLookup;
 
@@ -78,6 +80,17 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         translations.add(PowerComponentProvider.REDSTONE_KEY, "redstone");
         translations.add(PowerComponentProvider.ENERGY_KEY, "E");
         translations.add(PowerComponentProvider.NONE_KEY, "none");
+        translations.add(ModItems.VAPORIZER, "Vaporizer");
+        translations.add(VaporizerItem.TOOLTIP_KEY, "Drop dried hemp flower onto it to load, then hold use to take a puff");
+        translations.add(VaporizerItem.BATTERY_KEY, "Battery: %s/%s E");
+        translations.add(VaporizerItem.CHAMBER_KEY, "Chamber: %s");
+        translations.add(VaporizerItem.CHAMBER_EMPTY_KEY, "empty");
+        translations.add(VaporizerItem.PUFFS_LEFT_KEY, "puffs %s/%s");
+        translations.add(VaporizerItem.EMPTY_CHAMBER_MESSAGE_KEY, "The chamber is empty: drop dried hemp flower onto the vaporizer");
+        translations.add(VaporizerItem.BATTERY_EMPTY_MESSAGE_KEY, "The battery is flat, charge it on a charger");
+        translations.add(ModBlocks.CHARGER, "Charger");
+        translations.add(ChargerComponentProvider.CHARGING_KEY, "%s: %s");
+        translations.add(ChargerComponentProvider.EMPTY_KEY, "Empty");
         translations.add(ModItems.JOINT, "Joint");
         translations.add(ModItems.LIT_JOINT, "Lit Joint");
         translations.add(JointItem.TOOLTIP_KEY, "Light with flint and steel in the other hand, or from fire");
@@ -154,5 +167,6 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         translations.add("config.jade.plugin_stonercraft.curing_jar", "Curing Jar");
         translations.add("config.jade.plugin_stonercraft.grow_pot", "Grow Pot");
         translations.add("config.jade.plugin_stonercraft.power", "Power");
+        translations.add("config.jade.plugin_stonercraft.charger", "Charger");
     }
 }

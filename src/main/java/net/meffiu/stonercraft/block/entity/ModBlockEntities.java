@@ -25,6 +25,8 @@ public class ModBlockEntities {
             register("grow_pot", GrowPotBlockEntity::new, ModBlocks.GROW_POT);
     public static final BlockEntityType<GrowLampBlockEntity> GROW_LAMP =
             register("grow_lamp", GrowLampBlockEntity::new, ModBlocks.GROW_LAMPS.toArray(Block[]::new));
+    public static final BlockEntityType<ChargerBlockEntity> CHARGER =
+            register("charger", ChargerBlockEntity::new, ModBlocks.CHARGER);
 
     private static <T extends BlockEntity> BlockEntityType<T> register(
             String name, FabricBlockEntityTypeBuilder.Factory<? extends T> factory, Block... blocks) {
@@ -38,5 +40,6 @@ public class ModBlockEntities {
     public static void initialize() {
         FluidStorage.SIDED.registerForBlockEntity((pot, side) -> pot.waterInput(), GROW_POT);
         EnergyStorage.SIDED.registerForBlockEntity((lamp, side) -> lamp.energyStorage(), GROW_LAMP);
+        EnergyStorage.SIDED.registerForBlockEntity((charger, side) -> charger.energyStorage(), CHARGER);
     }
 }

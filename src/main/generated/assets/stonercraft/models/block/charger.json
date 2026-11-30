@@ -1,0 +1,7 @@
+{
+  "parent": "stonercraft:block/template_charger",
+  "textures": {
+    "side": "stonercraft:block/charger_side",
+    "top": "stonercraft:block/charger_top"
+  }
+}

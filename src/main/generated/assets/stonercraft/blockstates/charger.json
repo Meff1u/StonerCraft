@@ -1,0 +1,87 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "stonercraft:block/charger"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/charger_led"
+      },
+      "when": {
+        "charging": "false",
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/charger_led_lit"
+      },
+      "when": {
+        "charging": "true",
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/charger_led",
+        "y": 180
+      },
+      "when": {
+        "charging": "false",
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/charger_led_lit",
+        "y": 180
+      },
+      "when": {
+        "charging": "true",
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/charger_led",
+        "y": 270
+      },
+      "when": {
+        "charging": "false",
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/charger_led_lit",
+        "y": 270
+      },
+      "when": {
+        "charging": "true",
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/charger_led",
+        "y": 90
+      },
+      "when": {
+        "charging": "false",
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/charger_led_lit",
+        "y": 90
+      },
+      "when": {
+        "charging": "true",
+        "facing": "east"
+      }
+    }
+  ]
+}

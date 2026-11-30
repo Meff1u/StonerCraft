@@ -99,6 +99,16 @@ public class ModBlocks {
                     .noOcclusion()
     );
 
+    public static final Block CHARGER = registerWithItem(
+            "charger",
+            ChargerBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .strength(1.5f)
+                    .sound(SoundType.COPPER)
+                    .noOcclusion()
+    );
+
     public static final String GROW_LAMP_POWER_KEY = "tooltip.stonercraft.grow_lamp.power";
     public static final String GROW_LAMP_REACH_KEY = "tooltip.stonercraft.grow_lamp.reach";
 

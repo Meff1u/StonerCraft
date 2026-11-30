@@ -11,6 +11,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import team.reborn.energy.api.EnergyStorage;
 
 public class ModCreativeTabs {
     public static final String STONERCRAFT_TAB_TITLE = "itemGroup.stonercraft";
@@ -39,6 +40,9 @@ public class ModCreativeTabs {
                 output.accept(ModItems.JOINT);
                 output.accept(ModItems.LIT_JOINT);
                 output.accept(ModBlocks.BONG);
+                output.accept(ModItems.VAPORIZER);
+                output.accept(chargedVaporizer());
+                output.accept(ModBlocks.CHARGER);
             })
             .build();
 
@@ -62,6 +66,12 @@ public class ModCreativeTabs {
                 }
             }
         }
+    }
+
+    private static ItemStack chargedVaporizer() {
+        ItemStack stack = new ItemStack(ModItems.VAPORIZER);
+        stack.set(EnergyStorage.ENERGY_COMPONENT, VaporizerItem.CAPACITY);
+        return stack;
     }
 
     public static void initialize() {

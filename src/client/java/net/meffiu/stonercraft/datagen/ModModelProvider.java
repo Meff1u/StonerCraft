@@ -11,6 +11,7 @@ import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.meffiu.stonercraft.StonerCraft;
 import net.meffiu.stonercraft.block.BongBlock;
+import net.meffiu.stonercraft.block.ChargerBlock;
 import net.meffiu.stonercraft.block.CuringJarBlock;
 import net.meffiu.stonercraft.block.GrowLampBlock;
 import net.meffiu.stonercraft.block.GrowPotBlock;
@@ -85,6 +86,14 @@ public class ModModelProvider extends FabricModelProvider {
     private static final TextureSlot SIDE = TextureSlot.create("side");
     private static final ModelTemplate GROW_POT_TEMPLATE = new ModelTemplate(
             Optional.of(StonerCraft.id("block/template_grow_pot")), Optional.empty(), SIDE, TOP);
+    private static final TextureSlot LED = TextureSlot.create("led");
+    private static final ModelTemplate CHARGER_TEMPLATE = new ModelTemplate(
+            Optional.of(StonerCraft.id("block/template_charger")), Optional.empty(), SIDE, TOP);
+    // The lit LED glows on its own (light_emission in the template)
+    private static final ModelTemplate CHARGER_LED_TEMPLATE = new ModelTemplate(
+            Optional.of(StonerCraft.id("block/template_charger_led")), Optional.empty(), LED);
+    private static final ModelTemplate CHARGER_LED_LIT_TEMPLATE = new ModelTemplate(
+            Optional.of(StonerCraft.id("block/template_charger_led_lit")), Optional.empty(), LED);
     // EnumMaps keep the generated blockstate in a stable order
     private static final Map<Direction, VariantMutator> HORIZONTAL_ROTATION = new EnumMap<>(Map.of(
             Direction.NORTH, BlockModelGenerators.NOP,
@@ -104,6 +113,7 @@ public class ModModelProvider extends FabricModelProvider {
         createBong(blockModels);
         createCuringJar(blockModels);
         createGrowPot(blockModels);
+        createCharger(blockModels);
         ModBlocks.GROW_LAMPS.forEach(lamp -> createGrowLamp(blockModels, lamp));
     }
 
@@ -128,6 +138,7 @@ public class ModModelProvider extends FabricModelProvider {
         itemModels.generateFlatItem(ModItems.ROLLING_PAPER, ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.JOINT, ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.LIT_JOINT, ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.VAPORIZER, ModelTemplates.FLAT_ITEM);
     }
 
     // Each strain item looks like its strain: a select on the hemp_strain component, plains as fallback
@@ -281,6 +292,29 @@ public class ModModelProvider extends FabricModelProvider {
                 .put(SIDE, TextureMapping.getBlockTexture(block, "_side"))
                 .put(TOP, TextureMapping.getBlockTexture(block, "_top" + soil));
         return GROW_POT_TEMPLATE.createWithSuffix(block, suffix, textures, blockModels.modelOutput);
+    }
+
+    // Multipart: the symmetric body, plus the LED on the front, turned with the facing and lit while charging
+    private static void createCharger(BlockModelGenerators blockModels) {
+        Block block = ModBlocks.CHARGER;
+        TextureMapping bodyTextures = new TextureMapping()
+                .put(SIDE, TextureMapping.getBlockTexture(block, "_side"))
+                .put(TOP, TextureMapping.getBlockTexture(block, "_top"));
+        Identifier body = CHARGER_TEMPLATE.create(block, bodyTextures, blockModels.modelOutput);
+        Identifier led = CHARGER_LED_TEMPLATE.createWithSuffix(block, "_led",
+                TextureMapping.singleSlot(LED, TextureMapping.getBlockTexture(block, "_led")), blockModels.modelOutput);
+        Identifier ledLit = CHARGER_LED_LIT_TEMPLATE.createWithSuffix(block, "_led_lit",
+                TextureMapping.singleSlot(LED, TextureMapping.getBlockTexture(block, "_led_lit")), blockModels.modelOutput);
+
+        MultiPartGenerator generator = MultiPartGenerator.multiPart(block).with(BlockModelGenerators.plainVariant(body));
+        HORIZONTAL_ROTATION.forEach((facing, rotation) -> {
+            for (boolean charging : new boolean[] {false, true}) {
+                generator.with(BlockModelGenerators.condition().term(ChargerBlock.FACING, facing).term(ChargerBlock.CHARGING, charging),
+                        BlockModelGenerators.plainVariant(charging ? ledLit : led).with(rotation));
+            }
+        });
+        blockModels.blockStateOutput.accept(generator);
+        blockModels.registerSimpleItemModel(block, body);
     }
 
     // Hanging and standing geometry, each with a dark and a glowing panel; the item shows it switched on.

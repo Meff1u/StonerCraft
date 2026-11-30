@@ -40,6 +40,11 @@ public class PowerInput {
         return source != PowerSource.NONE;
     }
 
+    /** For a tick with nothing to do: records what would power the device without drawing any energy. */
+    public void standby(boolean redstone) {
+        source = redstone ? PowerSource.REDSTONE : buffer.amount > 0 ? PowerSource.ENERGY : PowerSource.NONE;
+    }
+
     public PowerSource source() {
         return source;
     }

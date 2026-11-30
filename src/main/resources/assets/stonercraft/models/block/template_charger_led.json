@@ -1,0 +1,19 @@
+{
+    "textures": {
+        "particle": "#led"
+    },
+    "elements": [
+        {
+            "name": "led",
+            "from": [7, 1, 0.5],
+            "to": [9, 2, 1],
+            "faces": {
+                "north": {"uv": [0, 0, 2, 1], "texture": "#led"},
+                "east": {"uv": [0, 0, 0.5, 1], "texture": "#led"},
+                "west": {"uv": [0, 0, 0.5, 1], "texture": "#led"},
+                "up": {"uv": [0, 0, 2, 0.5], "texture": "#led"},
+                "down": {"uv": [0, 0, 2, 0.5], "texture": "#led"}
+            }
+        }
+    ]
+}
