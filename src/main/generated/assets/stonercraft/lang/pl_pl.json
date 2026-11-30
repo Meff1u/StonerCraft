@@ -120,7 +120,7 @@
   "jei.stonercraft.info.grow_lamp": "Oświetla rośliny pod sobą, gdy dostaje sygnał redstone albo prąd E. Do jakości liczy się tylko słońce i lampy do uprawy: inne światło pozwala rosnąć, ale nie da Premium. Lampa nie przyspiesza wzrostu.",
   "jei.stonercraft.info.led_grow_panel": "Wisi pod sufitem i oświetla obszar %s×%s do %s bloków w dół. Liczy się do jakości jak lampa i przyspiesza wzrost. Zasilanie: redstone albo %s E/t.",
   "jei.stonercraft.info.watering_can": "Napełnij przy dowolnym źródle wody (%s użyć). Każde użycie dodaje poziom wody w donicy albo growboxie albo nawadnia ziemię uprawną 3×3.",
-  "jei.stonercraft.info.wild_hemp": "Rośnie dziko w trawiastych biomach, a każda grupa biomów ma swoją odmianę: Plains na równinach (rzadziej w lasach i nad rzekami), Highland na łąkach, w wiśniowych gajach i na wietrznych wzgórzach, Savanna na sawannach, Jungle w dżunglach. Zniszcz ją, żeby dostać nasiona i czasem kwiat, albo zetnij nożycami, żeby zachować roślinę.",
+  "jei.stonercraft.info.wild_hemp": "Rośnie dziko w trawiastych biomach, a każda grupa biomów ma swoją odmianę: Plains na równinach (rzadziej w lasach i nad rzekami), Highland na górskich łąkach, w wiśniowych gajach i na wyżynach, Savanna na sawannach, Jungle w dżunglach. Zniszcz ją, żeby dostać nasiona i czasem kwiat, albo zetnij nożycami, żeby zachować roślinę.",
   "jei.stonercraft.no_power": "Bez zasilania",
   "jei.stonercraft.pauses_in_rain": "Pod gołym niebem deszcz wstrzymuje suszenie",
   "jei.stonercraft.pollen.brush": "Użyj pędzla na kwitnącej roślinie, dzikiej albo z uprawy",

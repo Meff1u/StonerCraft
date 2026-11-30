@@ -222,7 +222,7 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
         translations.add(JeiTexts.BRUSH_YIELD, "Pyłek: %s z rośliny z uprawy, 1 z dzikiej (odrasta)");
         translations.add(JeiTexts.CROSS, "Użyj pyłku na kwitnącej roślinie wyhodowanej z tych nasion");
         translations.add(JeiTexts.CROSS_YIELD, "Po dojrzeniu: %s-%s nasion hybrydy, o jeden kwiat mniej");
-        translations.add(JeiTexts.INFO_WILD_HEMP, "Rośnie dziko w trawiastych biomach, a każda grupa biomów ma swoją odmianę: Plains na równinach (rzadziej w lasach i nad rzekami), Highland na łąkach, w wiśniowych gajach i na wietrznych wzgórzach, Savanna na sawannach, Jungle w dżunglach. Zniszcz ją, żeby dostać nasiona i czasem kwiat, albo zetnij nożycami, żeby zachować roślinę.");
+        translations.add(JeiTexts.INFO_WILD_HEMP, "Rośnie dziko w trawiastych biomach, a każda grupa biomów ma swoją odmianę: Plains na równinach (rzadziej w lasach i nad rzekami), Highland na górskich łąkach, w wiśniowych gajach i na wyżynach, Savanna na sawannach, Jungle w dżunglach. Zniszcz ją, żeby dostać nasiona i czasem kwiat, albo zetnij nożycami, żeby zachować roślinę.");
         translations.add(JeiTexts.INFO_GROW_FERTILIZER, "Użyj na konopi od kiełkowania do późnej wegetacji: te fazy potrzebują mniej punktów wzrostu, a zbiór daje %s kwiat więcej. Działa raz na roślinę.");
         translations.add(JeiTexts.INFO_BLOOM_FERTILIZER, "Użyj na konopi od przedkwitnienia do późnego kwitnienia: te fazy potrzebują mniej punktów wzrostu, a zbiór daje %s kwiat więcej. Działa raz na roślinę.");
         translations.add(JeiTexts.INFO_WATERING_CAN, "Napełnij przy dowolnym źródle wody (%s użyć). Każde użycie dodaje poziom wody w donicy albo growboxie albo nawadnia ziemię uprawną 3×3.");
