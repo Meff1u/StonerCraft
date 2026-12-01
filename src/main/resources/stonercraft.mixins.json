@@ -5,6 +5,7 @@
     "mixins": [
         "BrushItemMixin",
         "FoodPropertiesMixin",
+        "LivingEntityMixin",
         "PlayerMixin",
         "WanderingTraderMixin"
     ],

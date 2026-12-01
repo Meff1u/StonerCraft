@@ -19,6 +19,10 @@ public final class HighEffects {
     public static final int TICKS_PER_PUFF_HIGH = 45 * 20;
     public static final int MAX_TICKS = 4 * 60 * 20;
     public static final float CURED_DURATION_MULTIPLIER = 1.25f;
+    // Nirvana: all four strain effects at level III, fixed 3 minutes, then 1 minute of Mellow I
+    public static final int NIRVANA_AMPLIFIER = 2;
+    public static final int NIRVANA_TICKS = 3 * 60 * 20;
+    public static final int SOFT_LANDING_TICKS = 60 * 20;
 
     private HighEffects() {
     }
@@ -33,12 +37,36 @@ public final class HighEffects {
         }
         HempStrain father = HempStrain.fatherOf(strain, flower.get(ModDataComponents.HEMP_FATHER));
         ticks = Math.round(ticks * StrainTraits.of(strain, father).effectDuration());
+        build(user, ModEffects.MUNCHIES, 0, ticks);
+        if (user.hasEffect(ModEffects.NIRVANA)) {
+            // Nirvana has a fixed length; the way back starts after it ends
+            return;
+        }
         int cap = maxAmplifier(quality);
         build(user, effectOf(strain), cap, ticks);
         if (father != null) {
             build(user, effectOf(father), fatherAmplifier(cap), fatherTicks(cap, ticks));
         }
-        build(user, ModEffects.MUNCHIES, 0, ticks);
+        tryReachNirvana(user);
+    }
+
+    /** All four strain effects at level III merge into Nirvana. */
+    private static void tryReachNirvana(LivingEntity user) {
+        for (HempStrain strain : HempStrain.values()) {
+            MobEffectInstance effect = user.getEffect(effectOf(strain));
+            if (effect == null || effect.getAmplifier() < NIRVANA_AMPLIFIER) {
+                return;
+            }
+        }
+        for (HempStrain strain : HempStrain.values()) {
+            user.removeEffect(effectOf(strain));
+        }
+        user.addEffect(new MobEffectInstance(ModEffects.NIRVANA, NIRVANA_TICKS));
+    }
+
+    /** Called once Nirvana runs out on its own (not after milk or death). */
+    public static void softLanding(LivingEntity user) {
+        user.addEffect(new MobEffectInstance(ModEffects.MELLOW, SOFT_LANDING_TICKS));
     }
 
     /** The father comes through one level weaker than the mother's cap. */

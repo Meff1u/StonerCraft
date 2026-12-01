@@ -9,8 +9,9 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 
 /**
- * One effect per strain, the shared munchies and the cough. Amounts are per level: vanilla multiplies
- * them by (amplifier + 1), so level III of ours lands around vanilla Speed or Haste I-II.
+ * One effect per strain, Nirvana (all four at once), the shared munchies and the cough. Amounts are
+ * per level: vanilla multiplies them by (amplifier + 1), so level III of ours lands around vanilla
+ * Speed or Haste I-II.
  */
 public class ModEffects {
     // Mellow (plains): exhaustion multiplier is applied in PlayerMixin
@@ -30,6 +31,8 @@ public class ModEffects {
     private static final double TRIP_SAFE_FALL = 1.0;
     // Munchies: extra share of a food's saturation, applied in FoodPropertiesMixin
     public static final float MUNCHIES_SATURATION_BONUS = 0.5f;
+    // Nirvana: the carried-over parts of the four effects at their level III strength
+    public static final int NIRVANA_CARRIED_LEVEL = 3;
     // Client visuals fade in over 3 s and out over the last 10 s (vanilla blend, like Darkness)
     public static final int BLEND_IN_TICKS = 3 * 20;
     public static final int BLEND_OUT_TICKS = 10 * 20;
@@ -57,6 +60,19 @@ public class ModEffects {
     public static final Holder<MobEffect> TRIP = register("trip", new HighEffect(0x3FC9B8)
             .addAttributeModifier(Attributes.GRAVITY, StonerCraft.id("effect.trip"), TRIP_GRAVITY, Operation.ADD_MULTIPLIED_BASE)
             .addAttributeModifier(Attributes.SAFE_FALL_DISTANCE, StonerCraft.id("effect.trip"), TRIP_SAFE_FALL, Operation.ADD_VALUE)
+            .setBlendDuration(BLEND_IN_TICKS, BLEND_OUT_TICKS, BLEND_OUT_TICKS));
+
+    public static final Holder<MobEffect> NIRVANA = register("nirvana", new NirvanaEffect(0xE8A6F0)
+            .addAttributeModifier(Attributes.LUCK, StonerCraft.id("effect.nirvana"),
+                    MELLOW_LUCK * NIRVANA_CARRIED_LEVEL, Operation.ADD_VALUE)
+            .addAttributeModifier(Attributes.KNOCKBACK_RESISTANCE, StonerCraft.id("effect.nirvana"),
+                    COUCH_LOCK_KNOCKBACK_RESISTANCE * NIRVANA_CARRIED_LEVEL, Operation.ADD_VALUE)
+            .addAttributeModifier(Attributes.ARMOR, StonerCraft.id("effect.nirvana"),
+                    COUCH_LOCK_ARMOR * NIRVANA_CARRIED_LEVEL, Operation.ADD_VALUE)
+            .addAttributeModifier(Attributes.BLOCK_BREAK_SPEED, StonerCraft.id("effect.nirvana"),
+                    RUSH_BREAK_SPEED * NIRVANA_CARRIED_LEVEL, Operation.ADD_MULTIPLIED_BASE)
+            .addAttributeModifier(Attributes.JUMP_STRENGTH, StonerCraft.id("effect.nirvana"),
+                    RUSH_JUMP * NIRVANA_CARRIED_LEVEL, Operation.ADD_VALUE)
             .setBlendDuration(BLEND_IN_TICKS, BLEND_OUT_TICKS, BLEND_OUT_TICKS));
 
     public static final Holder<MobEffect> MUNCHIES = register("munchies", new HighEffect(0xB5774A));

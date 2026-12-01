@@ -28,6 +28,8 @@ public final class HighVisuals {
             ModEffects.MELLOW, ModEffects.COUCH_LOCK, ModEffects.RUSH, ModEffects.TRIP);
     private static final float[] LEVEL_STRENGTH = {0.4f, 0.7f, 1.0f};
     private static final float LEVEL_EASE_PER_TICK = 0.02f;
+    // When Nirvana replaces the four effects they fade out over 2 s instead of snapping off
+    private static final float NIRVANA_HANDOVER_PER_TICK = 1.0f / (2 * 20);
 
     // Rush: slow FOV "heartbeat"
     private static final float RUSH_FOV_PULSE = 0.03f;
@@ -43,6 +45,7 @@ public final class HighVisuals {
 
     private static final float[] level = new float[EFFECTS.size()];
     private static final float[] levelO = new float[EFFECTS.size()];
+    private static final boolean[] handingOver = new boolean[EFFECTS.size()];
     private static final RandomSource random = RandomSource.create();
     private static double turnSpeedX;
     private static double turnSpeedY;
@@ -60,9 +63,13 @@ public final class HighVisuals {
             levelO[i] = level[i];
             MobEffectInstance instance = player == null ? null : player.getEffect(EFFECTS.get(i));
             if (instance == null) {
-                level[i] = 0.0f;
+                boolean handover = player != null && level[i] > 0.0f && player.hasEffect(ModEffects.NIRVANA);
+                // Removed effects have no blend factor left, so the fade runs on the level alone
+                handingOver[i] = handover;
+                level[i] = handover ? Math.max(0.0f, level[i] - NIRVANA_HANDOVER_PER_TICK) : 0.0f;
                 continue;
             }
+            handingOver[i] = false;
             float target = LEVEL_STRENGTH[Math.min(instance.getAmplifier(), LEVEL_STRENGTH.length - 1)];
             if (level[i] == 0.0f) {
                 // A fresh effect fades in through the blend factor, so its level starts right away
@@ -83,8 +90,8 @@ public final class HighVisuals {
         if (player == null || level[effect] == 0.0f) {
             return 0.0f;
         }
-        return Mth.lerp(partialTicks, levelO[effect], level[effect])
-                * player.getEffectBlendFactor(EFFECTS.get(effect), partialTicks);
+        float blend = handingOver[effect] ? 1.0f : player.getEffectBlendFactor(EFFECTS.get(effect), partialTicks);
+        return Mth.lerp(partialTicks, levelO[effect], level[effect]) * blend;
     }
 
     /** Strength for anything that moves or tints the screen, scaled by Distortion Effects. */
@@ -125,8 +132,15 @@ public final class HighVisuals {
         return new double[] {turnSpeedX * seconds, turnSpeedY * seconds};
     }
 
+    /** Night vision from Trip, or from Nirvana as Trip at level III. */
     public static float tripNightVision(float partialTicks) {
-        return TRIP_NIGHT_VISION * strength(TRIP, partialTicks);
+        return TRIP_NIGHT_VISION * Math.max(strength(TRIP, partialTicks), nirvanaStrength(partialTicks));
+    }
+
+    /** Nirvana's fade in and out, without accessibility scaling. */
+    public static float nirvanaStrength(float partialTicks) {
+        LocalPlayer player = Minecraft.getInstance().player;
+        return player == null ? 0.0f : player.getEffectBlendFactor(ModEffects.NIRVANA, partialTicks);
     }
 
     public static boolean anyScreenEffect(float partialTicks) {

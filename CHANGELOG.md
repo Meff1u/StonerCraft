@@ -4,6 +4,9 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 
 ## [Unreleased]
 
+### Added
+- Nirvana: reach Mellow, Couch-Lock, Rush and Trip at level III at the same time and they merge into one 3-minute effect that keeps their best parts (luck, slower hunger, armor, healing, faster mining, higher jumps, night vision). More puffs do not extend it, and it ends with a minute of Mellow I.
+
 ## [1.0.0-beta.3+26.3] - 2026-12-01
 
 ### Changed

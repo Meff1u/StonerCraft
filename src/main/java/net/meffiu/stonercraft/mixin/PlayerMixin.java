@@ -9,16 +9,23 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** Mellow slows down hunger; the munchies let you eat even when full. */
+/** Mellow (and Nirvana) slow down hunger; the munchies let you eat even when full. */
 @Mixin(Player.class)
 public abstract class PlayerMixin {
     @ModifyVariable(method = "causeFoodExhaustion", at = @At("HEAD"), argsOnly = true)
     private float stonercraft$mellowExhaustion(float amount) {
-        MobEffectInstance mellow = ((Player) (Object) this).getEffect(ModEffects.MELLOW);
-        if (mellow == null) {
-            return amount;
+        Player player = (Player) (Object) this;
+        int levels;
+        if (player.hasEffect(ModEffects.NIRVANA)) {
+            levels = ModEffects.NIRVANA_CARRIED_LEVEL;
+        } else {
+            MobEffectInstance mellow = player.getEffect(ModEffects.MELLOW);
+            if (mellow == null) {
+                return amount;
+            }
+            levels = mellow.getAmplifier() + 1;
         }
-        float reduction = ModEffects.MELLOW_EXHAUSTION_REDUCTION * (mellow.getAmplifier() + 1);
+        float reduction = ModEffects.MELLOW_EXHAUSTION_REDUCTION * levels;
         return amount * Math.max(0.0f, 1.0f - reduction);
     }
 

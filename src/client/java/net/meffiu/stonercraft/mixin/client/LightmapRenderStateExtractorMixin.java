@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** Trip gives a weak night vision; vanilla only checks its own Night Vision effect here. */
+/** Trip and Nirvana give a weak night vision; vanilla only checks its own Night Vision effect here. */
 @Mixin(LightmapRenderStateExtractor.class)
 public abstract class LightmapRenderStateExtractorMixin {
     @Inject(method = "extract", at = @At(value = "FIELD", opcode = Opcodes.PUTFIELD,

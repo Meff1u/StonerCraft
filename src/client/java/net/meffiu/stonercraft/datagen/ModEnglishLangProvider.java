@@ -197,6 +197,7 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         translations.add(ModEffects.COUCH_LOCK.value(), "Couch-Lock");
         translations.add(ModEffects.RUSH.value(), "Rush");
         translations.add(ModEffects.TRIP.value(), "Trip");
+        translations.add(ModEffects.NIRVANA.value(), "Nirvana");
         translations.add(ModEffects.MUNCHIES.value(), "Munchies");
         translations.add(ModEffects.COUGH.value(), "Coughing");
         translations.add("subtitles.stonercraft.cough", "Someone coughs");

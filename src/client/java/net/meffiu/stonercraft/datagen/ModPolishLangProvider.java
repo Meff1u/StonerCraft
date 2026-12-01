@@ -198,6 +198,7 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
         translations.add(ModEffects.COUCH_LOCK.value(), "Zamuła");
         translations.add(ModEffects.RUSH.value(), "Pobudzenie");
         translations.add(ModEffects.TRIP.value(), "Odlot");
+        translations.add(ModEffects.NIRVANA.value(), "Nirwana");
         translations.add(ModEffects.MUNCHIES.value(), "Gastrofaza");
         translations.add(ModEffects.COUGH.value(), "Kaszel");
         translations.add("subtitles.stonercraft.cough", "Ktoś kaszle");
