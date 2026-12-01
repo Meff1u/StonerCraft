@@ -85,6 +85,7 @@ public final class HighVisuals {
             }
         }
         BadTripVisuals.tick(minecraft, player);
+        BadTripSounds.tick(minecraft, player);
         playNirvanaSound(minecraft, player);
         if (player != null && !minecraft.isPaused()) {
             spawnSpecks(minecraft, player, screenStrength(TRIP, 1.0f), TRIP_SPECKS);

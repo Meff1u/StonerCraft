@@ -215,6 +215,7 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
                 "Smoking too much can cause a bad trip");
         translations.add("subtitles.stonercraft.cough", "Someone coughs");
         translations.add("subtitles.stonercraft.nirvana_ambient", "Nirvana hums");
+        translations.add("subtitles.stonercraft.heartbeat", "Your heart pounds");
         translations.add("advancements.stonercraft.root.title", "StonerCraft");
         translations.add("advancements.stonercraft.root.description", "Get your first hemp seeds");
         translations.add("advancements.stonercraft.nirvana.title", "Nirvana");

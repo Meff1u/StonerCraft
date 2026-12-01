@@ -8,6 +8,15 @@
     ],
     "subtitle": "subtitles.stonercraft.cough"
   },
+  "heartbeat": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:entity.warden.heartbeat"
+      }
+    ],
+    "subtitle": "subtitles.stonercraft.heartbeat"
+  },
   "nirvana_ambient": {
     "sounds": [
       {

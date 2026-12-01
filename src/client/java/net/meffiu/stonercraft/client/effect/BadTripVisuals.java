@@ -66,6 +66,11 @@ public final class BadTripVisuals {
         return BadTrips.strainOf(player) == HempStrain.SAVANNA ? RACING_BEAT_SECONDS : TRIP_BEAT_SECONDS;
     }
 
+    /** True on the tick a new heartbeat begins, including the very first one. */
+    static boolean beatStarted() {
+        return beats > beatsO && (beatsO == 0.0f || Mth.floor(beats) > Mth.floor(beatsO));
+    }
+
     /** The trip's fade times the Distortion Effects slider; milder for Plains. */
     public static float tripStrength(float partialTicks) {
         LocalPlayer player = Minecraft.getInstance().player;

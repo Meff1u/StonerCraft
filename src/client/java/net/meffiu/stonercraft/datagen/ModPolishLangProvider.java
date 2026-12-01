@@ -216,6 +216,7 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
                 "Przesada z paleniem może wywołać bad trip");
         translations.add("subtitles.stonercraft.cough", "Ktoś kaszle");
         translations.add("subtitles.stonercraft.nirvana_ambient", "Szumi Nirwana");
+        translations.add("subtitles.stonercraft.heartbeat", "Serce ci wali");
         translations.add("advancements.stonercraft.root.title", "StonerCraft");
         translations.add("advancements.stonercraft.root.description", "Zdobądź pierwsze nasiona konopi");
         translations.add("advancements.stonercraft.nirvana.title", "Nirwana");

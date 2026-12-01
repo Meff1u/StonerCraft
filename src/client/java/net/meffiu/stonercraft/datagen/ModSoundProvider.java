@@ -22,6 +22,9 @@ public class ModSoundProvider extends FabricSoundsProvider {
         // The conduit's hum, slowed down by the sound instance, until we have our own loop
         exporter.add(ModSounds.NIRVANA_AMBIENT, SoundTypeBuilder.of(ModSounds.NIRVANA_AMBIENT)
                 .sound(SoundTypeBuilder.RegistrationBuilder.ofEvent(SoundEvents.CONDUIT_AMBIENT)));
+        // Bad trip: the warden's heartbeat, until we have our own
+        exporter.add(ModSounds.HEARTBEAT, SoundTypeBuilder.of(ModSounds.HEARTBEAT)
+                .sound(SoundTypeBuilder.RegistrationBuilder.ofEvent(SoundEvents.WARDEN_HEARTBEAT)));
     }
 
     @Override
