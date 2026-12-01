@@ -4,6 +4,8 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 
 ## [Unreleased]
 
+## [1.0.0-beta.6+26.3] - 2026-12-01
+
 ### Added
 - Bad trip sounds, heard only by you: a heartbeat in time with the dark edges (faster on a Savanna trip), and during the trip footsteps or a creeper hiss from behind. A Jungle trip has more of them, a Plains trip fewer.
 - A new hidden advancement.
@@ -99,7 +101,8 @@ First public beta: wild hemp with four strains and 12 hybrids, growing and quali
 - First version for Minecraft 26.3: wild hemp, hemp flower, joint and a StonerCraft creative tab.
 - English and Polish translations.
 
-[Unreleased]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.5+26.3...HEAD
+[Unreleased]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.6+26.3...HEAD
+[1.0.0-beta.6+26.3]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.5+26.3...v1.0.0-beta.6+26.3
 [1.0.0-beta.5+26.3]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.4+26.3...v1.0.0-beta.5+26.3
 [1.0.0-beta.4+26.3]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.3+26.3...v1.0.0-beta.4+26.3
 [1.0.0-beta.3+26.3]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.2+26.3...v1.0.0-beta.3+26.3
