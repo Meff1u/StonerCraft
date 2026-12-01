@@ -50,7 +50,7 @@ All optional:
 - Mods that provide E can power the electric equipment, and item and fluid pipes can feed the machines.
 
 ## Languages
-English and Polish are maintained in the mod. More languages are welcome through community translations later on.
+English and Polish are maintained in the mod. Other languages are translated by the community on [Crowdin](https://crowdin.com/project/stonercraft).
 
 ## Wiki, changelog and bug reports
 - [Wiki](https://meff1u.github.io/StonerCraft/)

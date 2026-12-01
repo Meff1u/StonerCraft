@@ -58,7 +58,7 @@ npm run dev
 - Do not edit `site/src/content/docs/changelog.md`: it is generated from `CHANGELOG.md`.
 
 ## Translations
-Only the mod is translated, not the website. English is the source language, and English and Polish are maintained with the code. Other languages will be collected through Crowdin, which is not set up yet, so please do not open pull requests that add language files.
+Only the mod is translated, not the website. English is the source language, and English and Polish are maintained with the code. Other languages are translated on [Crowdin](https://crowdin.com/project/stonercraft), so please do not open pull requests that add or edit their language files. If your language is missing there, open an issue.
 
 ## License
 By contributing you agree that your work is released under the [MIT License](LICENSE).
