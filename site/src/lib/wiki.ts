@@ -76,7 +76,7 @@ export interface Note {
 }
 
 export interface Process {
-    type: 'drying' | 'curing' | 'growing' | 'rolling' | 'brushing' | 'crossing' | 'smoking';
+    type: 'drying' | 'curing' | 'growing' | 'rolling' | 'brushing' | 'crossing' | 'smoking' | 'cooking';
     titleKey?: string;
     stations: string[];
     inputs: Stack[];
@@ -200,6 +200,16 @@ export interface SmokingData {
     cough: Record<string, number>;
     nirvana: Record<string, number>;
     badTrip: Record<string, number>;
+    edibles: {
+        onsetTicks: number;
+        maxTicks: number;
+        premiumDurationMultiplier: number;
+        level1Points: number;
+        level2Points: number;
+        level3Points: number;
+        cookie: Record<string, number>;
+        brownie: Record<string, number>;
+    };
     rolling: Record<string, number>;
     joint: Record<string, number>;
     bong: Record<string, number>;
@@ -270,6 +280,7 @@ export interface EquipmentData {
     electricDryer: Record<string, number>;
     climateCabinet: Record<string, number>;
     charger: Record<string, number>;
+    cookingPot: Record<string, number>;
 }
 
 export const equipment = () => exported<EquipmentData>('equipment');

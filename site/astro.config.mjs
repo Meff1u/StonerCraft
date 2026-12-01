@@ -55,6 +55,10 @@ export default defineConfig({
                     items: [{ autogenerate: { directory: 'wiki/smoking' } }],
                 },
                 {
+                    label: 'Kitchen',
+                    items: [{ autogenerate: { directory: 'wiki/kitchen' } }],
+                },
+                {
                     label: 'Growing',
                     items: [{ autogenerate: { directory: 'wiki/growing' } }],
                 },

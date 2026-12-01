@@ -14,7 +14,7 @@ const title = process.titleKey ? translate(process.titleKey) : t(`sc.wiki.proces
 
 const lines: string[] = [];
 if (process.time) lines.push(translate('jei.stonercraft.time', [duration(process.time)]));
-if (process.type !== 'smoking' && process.type !== 'crossing' && process.type !== 'brushing' && process.type !== 'rolling') {
+if (process.type !== 'smoking' && process.type !== 'crossing' && process.type !== 'brushing' && process.type !== 'rolling' && process.type !== 'cooking') {
     lines.push(process.energyPerTick > 0
         ? translate('jei.stonercraft.power', [process.energyPerTick])
         : translate('jei.stonercraft.no_power'));

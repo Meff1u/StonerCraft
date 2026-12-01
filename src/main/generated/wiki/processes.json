@@ -127,6 +127,44 @@
     "titleKey": "jei.stonercraft.category.curing"
   },
   {
+    "type": "cooking",
+    "energyPerTick": 0,
+    "inputs": [
+      {
+        "id": "minecraft:milk_bucket"
+      },
+      {
+        "id": "stonercraft:dried_hemp_flower"
+      }
+    ],
+    "notes": [
+      {
+        "args": [
+          "4"
+        ],
+        "key": "jei.stonercraft.cooking.batch"
+      },
+      {
+        "args": [],
+        "key": "jei.stonercraft.cooking.needs_heat"
+      },
+      {
+        "args": [],
+        "key": "jei.stonercraft.cooking.carries_over"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "stonercraft:hemp_butter"
+      }
+    ],
+    "stations": [
+      "stonercraft:cooking_pot"
+    ],
+    "time": 2400,
+    "titleKey": "jei.stonercraft.category.cooking"
+  },
+  {
     "type": "growing",
     "bestQuality": "medium",
     "energyPerTick": 0,

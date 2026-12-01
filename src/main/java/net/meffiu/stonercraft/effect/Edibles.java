@@ -70,6 +70,11 @@ public final class Edibles {
     private Edibles() {
     }
 
+    /** The points a strain needs for level I, II and III. */
+    public static int pointsFor(int amplifier) {
+        return LEVEL_POINTS[amplifier];
+    }
+
     public static void eat(ServerPlayer player, ItemStack food) {
         List<PendingDose> doses = new ArrayList<>(player.getAttachedOrElse(ModAttachments.PENDING_DOSES, List.of()));
         if (!doses.isEmpty()) {

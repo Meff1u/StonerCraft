@@ -1,0 +1,53 @@
+---
+title: Edibles
+description: Hemp food - when it kicks in, how portions add up and how it differs from smoking.
+sidebar:
+  order: 3.5
+---
+
+import EffectLink from '@components/wiki/EffectLink.astro';
+import ItemLink from '@components/wiki/ItemLink.astro';
+import Value from '@components/wiki/Value.astro';
+
+[Hemp cookies](/StonerCraft/wiki/kitchen/hemp-cookie/) and [brownies](/StonerCraft/wiki/kitchen/hemp-brownie/) are the other way to use dried flower: slower than smoking, much longer, and without any coughing.
+
+## From flower to food
+
+1. Cook <ItemLink id="stonercraft:hemp_butter" /> in a <ItemLink id="stonercraft:cooking_pot" />.
+2. Bake <ItemLink id="stonercraft:hemp_cookie" /> or <ItemLink id="stonercraft:hemp_brownie" /> at a crafting table.
+
+Strain, father strain, quality and curing carry over the whole way.
+
+## Waiting for it
+
+Nothing happens for <Value of="edibles.onsetTicks" as="time" /> after eating. Then a message appears and the effect starts. Logging out does not lose the portion.
+
+Drinking milk before it kicks in washes it out, and so does dying.
+
+## Portions add up
+
+Every portion gives points for its strain: a cookie <Value of="edibles.cookie.points" />, a brownie <Value of="edibles.brownie.points" />.
+
+| Level | Points | Needs quality |
+|---|---|---|
+| I | <Value of="edibles.level1Points" /> | Common |
+| II | <Value of="edibles.level2Points" /> | Fine |
+| III | <Value of="edibles.level3Points" /> | Premium |
+
+- A portion only counts up to the level its quality allows, so common food cannot be saved up for a premium bite.
+- The points last as long as the effect they built.
+- More portions also add time, up to <Value of="edibles.maxTicks" as="time" />.
+
+## Duration
+
+A cookie lasts <Value of="edibles.cookie.ticks" as="time" />, a brownie <Value of="edibles.brownie.ticks" as="time" />. Premium multiplies that by <Value of="edibles.premiumDurationMultiplier" />, curing by <Value of="puff.curedDurationMultiplier" />, and the strain's effect duration applies as it does to smoking.
+
+## What you get
+
+- The effect of the strain (<EffectLink id="stonercraft:mellow" />, <EffectLink id="stonercraft:couch_lock" />, <EffectLink id="stonercraft:rush" /> or <EffectLink id="stonercraft:trip" />), and for a hybrid the father's too, one level lower.
+- <EffectLink id="stonercraft:munchies" />.
+
+## Limits
+
+- Food alone never brings [Nirvana](/StonerCraft/wiki/effects/nirvana/), but a puff afterwards can. During Nirvana it only gives the Munchies.
+- Eating too much can bring on a [bad trip](/StonerCraft/wiki/effects/bad-trip/): a portion counts when it kicks in, a cookie like <Value of="edibles.cookie.intensity" /> joint puffs and a brownie like <Value of="edibles.brownie.intensity" />.

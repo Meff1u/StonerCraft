@@ -4,6 +4,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
@@ -23,6 +24,7 @@ import net.meffiu.stonercraft.block.ModBlocks;
 import net.meffiu.stonercraft.block.entity.BongBlockEntity;
 import net.meffiu.stonercraft.block.entity.ChargerBlockEntity;
 import net.meffiu.stonercraft.block.entity.ClimateCabinetBlockEntity;
+import net.meffiu.stonercraft.block.entity.CookingPotBlockEntity;
 import net.meffiu.stonercraft.block.entity.CuringJarBlockEntity;
 import net.meffiu.stonercraft.block.entity.DryingRackBlockEntity;
 import net.meffiu.stonercraft.block.entity.ElectricDryerBlockEntity;
@@ -32,6 +34,7 @@ import net.meffiu.stonercraft.client.effect.BadTripVisuals;
 import net.meffiu.stonercraft.client.effect.HighVisuals;
 import net.meffiu.stonercraft.effect.BadTrips;
 import net.meffiu.stonercraft.effect.CouchLockEffect;
+import net.meffiu.stonercraft.effect.Edibles;
 import net.meffiu.stonercraft.effect.HighEffects;
 import net.meffiu.stonercraft.effect.ModEffects;
 import net.meffiu.stonercraft.effect.NirvanaAbilities;
@@ -116,6 +119,11 @@ public class ModWikiDataProvider implements DataProvider {
                 List.of(stack(ModItems.HEMP_FLOWER)), List.of(cured(stack(ModItems.DRIED_HEMP_FLOWER))),
                 ClimateCabinetBlockEntity.DRYING_TIME, ClimateCabinetBlockEntity.ENERGY_PER_TICK,
                 note(JeiTexts.DRIES_AND_CURES), note(JeiTexts.CURED_EFFECT)));
+
+        processes.add(process("cooking", JeiTexts.COOKING, List.of(ModBlocks.COOKING_POT),
+                List.of(stack(Items.MILK_BUCKET), stack(ModItems.DRIED_HEMP_FLOWER)), List.of(stack(ModItems.HEMP_BUTTER)),
+                CookingPotBlockEntity.COOKING_TIME, 0, note(JeiTexts.COOKING_BATCH, CookingPotBlockEntity.CAPACITY),
+                note(JeiTexts.NEEDS_HEAT), note(JeiTexts.CARRIES_TO_BUTTER)));
 
         processes.add(growing(Items.FARMLAND, HempQuality.MEDIUM, 0, 0, note(JeiTexts.FARMLAND)));
         processes.add(growing(ModBlocks.GROW_POT, HempQuality.HIGH, 0, 0, note(JeiTexts.GROW_POT)));
@@ -446,8 +454,27 @@ public class ModWikiDataProvider implements DataProvider {
         effects.add(effect(ModEffects.BAD_TRIP, null));
         smoking.add("effects", array(effects));
         smoking.add("badTrip", badTrip());
+        smoking.add("edibles", edibles());
         smoking.add("nirvana", nirvana());
         return smoking;
+    }
+
+    private static JsonObject edibles() {
+        JsonObject edibles = new JsonObject();
+        edibles.addProperty("onsetTicks", Edibles.ONSET_TICKS);
+        edibles.addProperty("maxTicks", Edibles.MAX_TICKS);
+        edibles.addProperty("premiumDurationMultiplier", Edibles.DURATION_MULTIPLIER_HIGH);
+        for (int amplifier = 0; amplifier <= HighEffects.maxAmplifier(HempQuality.HIGH); amplifier++) {
+            edibles.addProperty("level" + (amplifier + 1) + "Points", Edibles.pointsFor(amplifier));
+        }
+        for (Edibles.Kind kind : Edibles.Kind.values()) {
+            JsonObject entry = new JsonObject();
+            entry.addProperty("points", kind.points());
+            entry.addProperty("ticks", kind.ticks());
+            entry.addProperty("intensity", kind.intensity());
+            edibles.add(kind.name().toLowerCase(Locale.ROOT), entry);
+        }
+        return edibles;
     }
 
     private static JsonObject nirvana() {
@@ -606,6 +633,11 @@ public class ModWikiDataProvider implements DataProvider {
         equipment.add("ledPanel", ledPanel);
 
         equipment.add("growbox", growbox());
+
+        JsonObject cookingPot = new JsonObject();
+        cookingPot.addProperty("capacity", CookingPotBlockEntity.CAPACITY);
+        cookingPot.addProperty("time", CookingPotBlockEntity.COOKING_TIME);
+        equipment.add("cookingPot", cookingPot);
 
         JsonObject dryingRack = new JsonObject();
         dryingRack.addProperty("slots", DryingRackBlockEntity.SLOTS);

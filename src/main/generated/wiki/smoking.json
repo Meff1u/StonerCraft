@@ -53,6 +53,24 @@
     "vaporizerIntensity": 0.5
   },
   "curedCoughMultiplier": 0.5,
+  "edibles": {
+    "brownie": {
+      "intensity": 2.0,
+      "points": 3,
+      "ticks": 7200
+    },
+    "cookie": {
+      "intensity": 1.0,
+      "points": 1,
+      "ticks": 3600
+    },
+    "level1Points": 1,
+    "level2Points": 3,
+    "level3Points": 6,
+    "maxTicks": 14400,
+    "onsetTicks": 1800,
+    "premiumDurationMultiplier": 1.5
+  },
   "effects": [
     {
       "color": "#F2D04B",

@@ -1,0 +1,46 @@
+---
+title: Cooking Pot
+description: The cooking pot - hemp butter from milk and dried flowers over a fire.
+item: stonercraft:cooking_pot
+sidebar:
+  order: 1
+---
+
+import ItemInfobox from '@components/wiki/ItemInfobox.astro';
+import ItemLink from '@components/wiki/ItemLink.astro';
+import Obtaining from '@components/wiki/Obtaining.astro';
+import UsedIn from '@components/wiki/UsedIn.astro';
+import Value from '@components/wiki/Value.astro';
+
+<ItemInfobox />
+
+A pot that cooks <ItemLink id="stonercraft:hemp_butter" /> from milk and <ItemLink id="stonercraft:dried_hemp_flower" />, the first step of the kitchen.
+
+## Obtaining
+
+<Obtaining />
+
+## Usage
+
+<UsedIn />
+
+## Mechanics
+
+### Heat
+
+The pot cooks only with something hot right below it: a lit campfire, a lit soul campfire or a magma block. Without heat the progress pauses and nothing is lost. Over a campfire the pot stands on a tripod.
+
+### Cooking
+
+- Pour in a milk bucket first; you get the empty bucket back. An empty bucket takes the milk out again while there are no flowers in it.
+- Add dried flowers one by one, up to <Value of="cookingPot.capacity" />. They must be identical: same strain, parents, quality and curing.
+- A batch takes <Value of="cookingPot.time" as="time" />, however many flowers are in it. Adding a flower starts it over.
+- Each flower becomes one butter, and the milk is used up.
+- An empty hand takes the butter. Before it is done, it shows the progress.
+- Sneak with an empty hand to take the flowers back early. The milk is lost.
+
+A full batch makes the most of one bucket of milk.
+
+### Automation
+
+Hoppers can put in milk buckets and then flowers. They cannot take anything out, because the place below the pot belongs to the heat source. Item pipes from other mods can take the butter and the empty bucket from the sides.

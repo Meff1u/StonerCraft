@@ -1,0 +1,32 @@
+---
+title: Hemp Brownie
+description: Hemp Brownie - how strong it is and how long it lasts.
+item: stonercraft:hemp_brownie
+sidebar:
+  order: 4
+---
+
+import ItemInfobox from '@components/wiki/ItemInfobox.astro';
+import ItemLink from '@components/wiki/ItemLink.astro';
+import Obtaining from '@components/wiki/Obtaining.astro';
+import UsedIn from '@components/wiki/UsedIn.astro';
+import Value from '@components/wiki/Value.astro';
+
+<ItemInfobox />
+
+The strong portion: more effect and a longer one, and it counts for more towards a bad trip.
+
+## Obtaining
+
+<Obtaining />
+
+## Mechanics
+
+| | |
+|---|---|
+| Points towards the effect level | <Value of="edibles.brownie.points" /> |
+| Duration | <Value of="edibles.brownie.ticks" as="time" /> |
+| Counts towards a bad trip as much as joint puffs | <Value of="edibles.brownie.intensity" /> |
+| Kicks in after | <Value of="edibles.onsetTicks" as="time" /> |
+
+It can be eaten even with a full hunger bar. How portions add up and what strain and quality change: [Edibles](/StonerCraft/wiki/guides/edibles/).
