@@ -19,6 +19,9 @@ public class ModSoundProvider extends FabricSoundsProvider {
         // subtitles.stonercraft.cough
         exporter.add(ModSounds.COUGH, SoundTypeBuilder.of(ModSounds.COUGH)
                 .sound(SoundTypeBuilder.RegistrationBuilder.ofEvent(SoundEvents.DONKEY_HURT)));
+        // The conduit's hum, slowed down by the sound instance, until we have our own loop
+        exporter.add(ModSounds.NIRVANA_AMBIENT, SoundTypeBuilder.of(ModSounds.NIRVANA_AMBIENT)
+                .sound(SoundTypeBuilder.RegistrationBuilder.ofEvent(SoundEvents.CONDUIT_AMBIENT)));
     }
 
     @Override

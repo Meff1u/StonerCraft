@@ -8,6 +8,7 @@ import net.minecraft.sounds.SoundEvent;
 
 public class ModSounds {
     public static final SoundEvent COUGH = register("cough");
+    public static final SoundEvent NIRVANA_AMBIENT = register("nirvana_ambient");
 
     private static SoundEvent register(String name) {
         Identifier id = StonerCraft.id(name);

@@ -202,6 +202,7 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
         translations.add(ModEffects.MUNCHIES.value(), "Gastrofaza");
         translations.add(ModEffects.COUGH.value(), "Kaszel");
         translations.add("subtitles.stonercraft.cough", "Ktoś kaszle");
+        translations.add("subtitles.stonercraft.nirvana_ambient", "Szumi Nirwana");
         // JEI plugin (client/compat/jei)
         translations.add(JeiTexts.DRYING, "Suszenie");
         translations.add(JeiTexts.CURING, "Leżakowanie");

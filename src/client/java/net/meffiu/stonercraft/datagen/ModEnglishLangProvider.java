@@ -201,6 +201,7 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         translations.add(ModEffects.MUNCHIES.value(), "Munchies");
         translations.add(ModEffects.COUGH.value(), "Coughing");
         translations.add("subtitles.stonercraft.cough", "Someone coughs");
+        translations.add("subtitles.stonercraft.nirvana_ambient", "Nirvana hums");
         // JEI plugin (client/compat/jei)
         translations.add(JeiTexts.DRYING, "Drying");
         translations.add(JeiTexts.CURING, "Curing");

@@ -53,6 +53,7 @@ public final class HighVisuals {
     private static final RandomSource random = RandomSource.create();
     private static double turnSpeedX;
     private static double turnSpeedY;
+    private static NirvanaSoundInstance nirvanaSound;
 
     private HighVisuals() {
     }
@@ -83,9 +84,19 @@ public final class HighVisuals {
                 level[i] += Mth.clamp(target - level[i], -LEVEL_EASE_PER_TICK, LEVEL_EASE_PER_TICK);
             }
         }
+        playNirvanaSound(minecraft, player);
         if (player != null && !minecraft.isPaused()) {
             spawnSpecks(minecraft, player, screenStrength(TRIP, 1.0f), TRIP_SPECKS);
             spawnSpecks(minecraft, player, nirvanaScreenStrength(1.0f), NIRVANA_SPECKS);
+        }
+    }
+
+    /** Also restarts the loop after anything that stops all sounds, like a resource reload. */
+    private static void playNirvanaSound(Minecraft minecraft, LocalPlayer player) {
+        if (player != null && player.hasEffect(ModEffects.NIRVANA)
+                && (nirvanaSound == null || !minecraft.getSoundManager().isActive(nirvanaSound))) {
+            nirvanaSound = new NirvanaSoundInstance();
+            minecraft.getSoundManager().play(nirvanaSound);
         }
     }
 

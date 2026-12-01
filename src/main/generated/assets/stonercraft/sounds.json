@@ -7,5 +7,14 @@
       }
     ],
     "subtitle": "subtitles.stonercraft.cough"
+  },
+  "nirvana_ambient": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:block.conduit.ambient"
+      }
+    ],
+    "subtitle": "subtitles.stonercraft.nirvana_ambient"
   }
 }
