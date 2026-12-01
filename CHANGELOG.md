@@ -4,6 +4,8 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 
 ## [Unreleased]
 
+## [1.0.0-beta.5+26.3] - 2026-12-01
+
 ### Added
 - Bongs in all 16 stained glass colours, crafted with stained glass instead of clear glass.
 - Six new advancements, four of them hidden.
@@ -93,7 +95,8 @@ First public beta: wild hemp with four strains and 12 hybrids, growing and quali
 - First version for Minecraft 26.3: wild hemp, hemp flower, joint and a StonerCraft creative tab.
 - English and Polish translations.
 
-[Unreleased]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.4+26.3...HEAD
+[Unreleased]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.5+26.3...HEAD
+[1.0.0-beta.5+26.3]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.4+26.3...v1.0.0-beta.5+26.3
 [1.0.0-beta.4+26.3]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.3+26.3...v1.0.0-beta.4+26.3
 [1.0.0-beta.3+26.3]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.2+26.3...v1.0.0-beta.3+26.3
 [1.0.0-beta.2+26.3]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.1+26.3...v1.0.0-beta.2+26.3

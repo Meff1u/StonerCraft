@@ -13,7 +13,7 @@ body:
     id: mod_version
     attributes:
       label: StonerCraft version
-      placeholder: 1.0.0-beta.4+26.3
+      placeholder: 1.0.0-beta.5+26.3
     validations:
       required: true
   - type: input
