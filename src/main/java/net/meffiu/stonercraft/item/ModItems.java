@@ -4,11 +4,13 @@ import java.util.function.Function;
 
 import net.meffiu.stonercraft.StonerCraft;
 import net.meffiu.stonercraft.block.ModBlocks;
+import net.meffiu.stonercraft.effect.Edibles;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.Unit;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
@@ -35,6 +37,23 @@ public class ModItems {
             "hemp_butter",
             Item::new,
             new Item.Properties()
+                    .component(ModDataComponents.HEMP_STRAIN, HempStrain.DEFAULT)
+                    .component(ModDataComponents.HEMP_QUALITY, HempQuality.LOW)
+    );
+    // Always edible: they are taken for the effect, not against hunger
+    public static final Item HEMP_COOKIE = register(
+            "hemp_cookie",
+            properties -> new HempEdibleItem(Edibles.Kind.COOKIE, properties),
+            new Item.Properties()
+                    .food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.1f).alwaysEdible().build())
+                    .component(ModDataComponents.HEMP_STRAIN, HempStrain.DEFAULT)
+                    .component(ModDataComponents.HEMP_QUALITY, HempQuality.LOW)
+    );
+    public static final Item HEMP_BROWNIE = register(
+            "hemp_brownie",
+            properties -> new HempEdibleItem(Edibles.Kind.BROWNIE, properties),
+            new Item.Properties()
+                    .food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.4f).alwaysEdible().build())
                     .component(ModDataComponents.HEMP_STRAIN, HempStrain.DEFAULT)
                     .component(ModDataComponents.HEMP_QUALITY, HempQuality.LOW)
     );

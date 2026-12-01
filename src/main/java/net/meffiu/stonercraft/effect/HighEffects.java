@@ -9,9 +9,10 @@ import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
+import org.jspecify.annotations.Nullable;
 
 /**
- * What a puff does to the smoker; shared by joints and, later, the bong. Strength builds on
+ * What a puff or eaten hemp does; puffs are shared by joints, the bong and the vaporizer. Strength builds on
  * the effect the smoker already has, so mixing joints or switching to a bong just stacks.
  */
 public final class HighEffects {
@@ -50,6 +51,33 @@ public final class HighEffects {
         tryReachNirvana(user);
     }
 
+    /**
+     * Eaten hemp kicking in: the level comes from the points of everything eaten, the time adds up.
+     * Food alone never leads to Nirvana; the next puff can.
+     */
+    static void applyEdible(LivingEntity user, DataComponentGetter food, Edibles.Kind kind) {
+        HempStrain strain = food.getOrDefault(ModDataComponents.HEMP_STRAIN, HempStrain.DEFAULT);
+        HempQuality quality = food.getOrDefault(ModDataComponents.HEMP_QUALITY, HempQuality.LOW);
+        float time = kind.ticks();
+        if (quality == HempQuality.HIGH) {
+            time *= Edibles.DURATION_MULTIPLIER_HIGH;
+        }
+        if (food.get(ModDataComponents.HEMP_CURED) != null) {
+            time *= CURED_DURATION_MULTIPLIER;
+        }
+        HempStrain father = HempStrain.fatherOf(strain, food.get(ModDataComponents.HEMP_FATHER));
+        int ticks = Math.min(Edibles.MAX_TICKS, Math.round(time * StrainTraits.of(strain, father).effectDuration()));
+        extend(user, ModEffects.MUNCHIES, 0, ticks, Edibles.MAX_TICKS);
+        if (user.hasEffect(ModEffects.NIRVANA)) {
+            return;
+        }
+        int level = Edibles.addPoints(user, strain, kind.points(), maxAmplifier(quality));
+        extend(user, effectOf(strain), level, ticks, Edibles.MAX_TICKS);
+        if (father != null) {
+            extend(user, effectOf(father), fatherAmplifier(level), fatherTicks(level, ticks), Edibles.MAX_TICKS);
+        }
+    }
+
     /** All four strain effects at level III merge into Nirvana. */
     private static void tryReachNirvana(LivingEntity user) {
         for (HempStrain strain : HempStrain.values()) {
@@ -85,13 +113,27 @@ public final class HighEffects {
     /** Adds one level up to the cap and extends the time, never weakening a stronger effect. */
     private static void build(LivingEntity user, Holder<MobEffect> effect, int maxAmplifier, int ticks) {
         MobEffectInstance current = user.getEffect(effect);
-        int amplifier = 0;
+        int amplifier = current == null
+                ? 0
+                : Math.max(current.getAmplifier(), Math.min(current.getAmplifier() + 1, maxAmplifier));
+        addTime(user, effect, current, amplifier, ticks, MAX_TICKS);
+    }
+
+    /** Raises the effect to the given level and extends the time, never weakening a stronger effect. */
+    private static void extend(LivingEntity user, Holder<MobEffect> effect, int amplifier, int ticks, int maxTicks) {
+        MobEffectInstance current = user.getEffect(effect);
+        addTime(user, effect, current, current == null ? amplifier : Math.max(current.getAmplifier(), amplifier),
+                ticks, maxTicks);
+    }
+
+    // The limit stops growth only: a longer effect from elsewhere is never cut
+    private static void addTime(LivingEntity user, Holder<MobEffect> effect, @Nullable MobEffectInstance current,
+            int amplifier, int ticks, int maxTicks) {
         int duration = ticks;
         if (current != null) {
-            amplifier = Math.max(current.getAmplifier(), Math.min(current.getAmplifier() + 1, maxAmplifier));
             duration = current.isInfiniteDuration()
                     ? current.getDuration()
-                    : Math.max(current.getDuration(), Math.min(current.getDuration() + ticks, MAX_TICKS));
+                    : Math.max(current.getDuration(), Math.min(current.getDuration() + ticks, maxTicks));
         }
         user.addEffect(new MobEffectInstance(effect, duration, amplifier));
     }

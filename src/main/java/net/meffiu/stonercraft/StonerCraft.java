@@ -12,6 +12,7 @@ import net.meffiu.stonercraft.effect.NirvanaAbilities;
 import net.meffiu.stonercraft.item.ModCreativeTabs;
 import net.meffiu.stonercraft.item.ModDataComponents;
 import net.meffiu.stonercraft.item.ModItems;
+import net.meffiu.stonercraft.item.crafting.ModRecipeSerializers;
 import net.meffiu.stonercraft.loot.ModChestLoot;
 import net.meffiu.stonercraft.loot.ModLootFunctions;
 import net.meffiu.stonercraft.network.ModNetworking;
@@ -34,6 +35,7 @@ public class StonerCraft implements ModInitializer {
         NirvanaAbilities.initialize();
         ModItems.initialize();
         ModBlocks.initialize();
+        ModRecipeSerializers.initialize();
         ModBlockEntities.initialize();
         ModCreativeTabs.initialize();
         ModWorldGen.initialize();

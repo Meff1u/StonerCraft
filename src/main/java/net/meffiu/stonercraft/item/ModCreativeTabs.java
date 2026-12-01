@@ -52,6 +52,8 @@ public class ModCreativeTabs {
                 output.accept(ModBlocks.CLIMATE_CABINET);
                 output.accept(ModBlocks.COOKING_POT);
                 output.accept(ModItems.HEMP_BUTTER);
+                output.accept(ModItems.HEMP_COOKIE);
+                output.accept(ModItems.HEMP_BROWNIE);
                 output.accept(ModItems.ROLLING_PAPER);
                 output.accept(ModItems.JOINT);
                 output.accept(ModItems.LIT_JOINT);

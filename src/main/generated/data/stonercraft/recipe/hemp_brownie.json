@@ -1,0 +1,14 @@
+{
+  "type": "stonercraft:hemp_food",
+  "ingredients": [
+    "stonercraft:hemp_butter",
+    "minecraft:cocoa_beans",
+    "minecraft:sugar",
+    "#minecraft:eggs",
+    "minecraft:wheat"
+  ],
+  "result": {
+    "count": 2,
+    "id": "stonercraft:hemp_brownie"
+  }
+}

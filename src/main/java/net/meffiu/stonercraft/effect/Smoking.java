@@ -131,7 +131,7 @@ public final class Smoking {
             // The first fit comes with the exhale; the item is mid-finish here, so nothing to interrupt
             fit(level, user, amplifier);
         }
-        BadTrips.onPuff(level, user, flower, tool);
+        BadTrips.onDose(level, user, flower, tool.intensity(), true);
     }
 
     private static float coughChance(DataComponentGetter flower, Tool tool, float intensity) {

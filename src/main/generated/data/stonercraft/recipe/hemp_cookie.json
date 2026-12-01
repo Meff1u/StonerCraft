@@ -1,0 +1,13 @@
+{
+  "type": "stonercraft:hemp_food",
+  "ingredients": [
+    "stonercraft:hemp_butter",
+    "minecraft:wheat",
+    "minecraft:wheat",
+    "minecraft:cocoa_beans"
+  ],
+  "result": {
+    "count": 4,
+    "id": "stonercraft:hemp_cookie"
+  }
+}

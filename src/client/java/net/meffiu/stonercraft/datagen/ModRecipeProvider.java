@@ -1,18 +1,28 @@
 package net.meffiu.stonercraft.datagen;
 
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.meffiu.stonercraft.block.ModBlocks;
 import net.meffiu.stonercraft.item.ModItems;
+import net.meffiu.stonercraft.item.crafting.HempFoodRecipe;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.data.recipes.RecipeBuilder;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.recipes.RecipeUnlockAdvancementBuilder;
 import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.block.ColorCollection;
 
@@ -212,10 +222,32 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(ModItems.HEMP_SEEDS), has(ModItems.HEMP_SEEDS))
                         .save(output);
 
+                // Hemp butter in the dough; the food inherits its strain and quality
+                hempFood(ModItems.HEMP_COOKIE, 4,
+                        Ingredient.of(ModItems.HEMP_BUTTER), Ingredient.of(Items.WHEAT), Ingredient.of(Items.WHEAT),
+                        Ingredient.of(Items.COCOA_BEANS));
+                hempFood(ModItems.HEMP_BROWNIE, 2,
+                        Ingredient.of(ModItems.HEMP_BUTTER), Ingredient.of(Items.COCOA_BEANS), Ingredient.of(Items.SUGAR),
+                        tag(ItemTags.EGGS), Ingredient.of(Items.WHEAT));
+
                 shapeless(RecipeCategory.MISC, ModItems.ROLLING_PAPER, 3)
                         .requires(Items.PAPER)
                         .unlockedBy(getHasName(Items.PAPER), has(Items.PAPER))
                         .save(output);
+            }
+
+            // Vanilla builders only make vanilla recipe classes
+            private void hempFood(Item result, int count, Ingredient... ingredients) {
+                ResourceKey<Recipe<?>> key =
+                        ResourceKey.create(Registries.RECIPE, BuiltInRegistries.ITEM.getKey(result));
+                RecipeUnlockAdvancementBuilder unlock = new RecipeUnlockAdvancementBuilder();
+                unlock.unlockedBy(getHasName(ModItems.HEMP_BUTTER), has(ModItems.HEMP_BUTTER));
+                HempFoodRecipe recipe = new HempFoodRecipe(
+                        RecipeBuilder.createCraftingCommonInfo(true),
+                        RecipeBuilder.createCraftingBookInfo(RecipeCategory.FOOD, null),
+                        new ItemStackTemplate(result, count),
+                        List.of(ingredients));
+                output.accept(key, recipe, unlock.build(output, key, RecipeCategory.FOOD));
             }
         };
     }

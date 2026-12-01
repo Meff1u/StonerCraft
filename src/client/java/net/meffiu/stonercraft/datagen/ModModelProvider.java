@@ -179,6 +179,8 @@ public class ModModelProvider extends FabricModelProvider {
         itemModels.generateFlatItem(ModItems.BLOOM_FERTILIZER, ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.WATERING_CAN, ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.HEMP_BUTTER, ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.HEMP_COOKIE, ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.HEMP_BROWNIE, ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.ROLLING_PAPER, ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.JOINT, ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.LIT_JOINT, ModelTemplates.FLAT_ITEM);

@@ -27,6 +27,7 @@ const VANILLA_NAMES: Record<string, string> = {
     'minecraft:brush': 'Brush',
     'minecraft:bucket': 'Bucket',
     'minecraft:charcoal': 'Charcoal',
+    'minecraft:cocoa_beans': 'Cocoa Beans',
     'minecraft:comparator': 'Redstone Comparator',
     'minecraft:copper_ingot': 'Copper Ingot',
     'minecraft:diamond': 'Diamond',
@@ -61,8 +62,11 @@ const VANILLA_NAMES: Record<string, string> = {
     'minecraft:magenta_stained_glass': 'Magenta Stained Glass',
     'minecraft:pink_stained_glass': 'Pink Stained Glass',
     'minecraft:string': 'String',
+    'minecraft:sugar': 'Sugar',
     'minecraft:terracotta': 'Terracotta',
+    'minecraft:wheat': 'Wheat',
     '#minecraft:wooden_slabs': 'Any Wooden Slab',
+    '#minecraft:eggs': 'Any Egg',
 };
 
 export function itemName(id: string): string {
@@ -83,6 +87,7 @@ const BLOCK_ICON_STATES: Record<string, Record<string, string>> = {
 /** Item shown for a tag: the first one the game cycles through. */
 const TAG_ICONS: Record<string, string> = {
     '#minecraft:wooden_slabs': 'minecraft:oak_slab',
+    '#minecraft:eggs': 'minecraft:egg',
 };
 
 /**
@@ -110,19 +115,22 @@ export function recipe(id: string): Recipe {
     const grid: (string | null)[] = Array(9).fill(null);
     const ingredient = (value: string | string[]) => (Array.isArray(value) ? value[0] : value);
 
+    // hemp_food is the mod's shapeless recipe that carries the strain over
+    const shapeless = json.type === 'minecraft:crafting_shapeless' || json.type === 'stonercraft:hemp_food';
+
     if (json.type === 'minecraft:crafting_shaped') {
         (json.pattern as string[]).forEach((row, y) =>
             [...row].forEach((key, x) => {
                 if (key !== ' ') grid[y * 3 + x] = ingredient(json.key[key]);
             }),
         );
-    } else if (json.type === 'minecraft:crafting_shapeless') {
+    } else if (shapeless) {
         (json.ingredients as (string | string[])[]).forEach((value, i) => (grid[i] = ingredient(value)));
     } else {
         throw new Error(`Unsupported recipe type ${json.type} in ${id}`);
     }
     return {
-        shapeless: json.type === 'minecraft:crafting_shapeless',
+        shapeless,
         grid,
         result: { id: json.result.id, count: json.result.count ?? 1 },
     };

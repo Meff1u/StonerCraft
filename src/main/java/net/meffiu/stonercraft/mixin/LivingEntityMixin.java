@@ -3,6 +3,7 @@ package net.meffiu.stonercraft.mixin;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import java.util.Collection;
 import net.meffiu.stonercraft.effect.BadTrips;
+import net.meffiu.stonercraft.effect.Edibles;
 import net.meffiu.stonercraft.effect.HighEffects;
 import net.meffiu.stonercraft.effect.ModEffects;
 import net.meffiu.stonercraft.effect.NirvanaAbilities;
@@ -16,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
- * Nirvana's gliding, and what follows an effect that ran out: Nirvana's soft landing and the stages of a
+ * Nirvana's gliding, eaten doses kicking in, and what follows an effect that ran out: Nirvana's soft landing and the stages of a
  * bad trip. Natural expiry is reported while vanilla iterates the active effects, so new effects are
  * added after the loop instead of from the removal callback.
  */
@@ -46,6 +47,7 @@ public abstract class LivingEntityMixin {
     @Inject(method = "onEffectsRemoved", at = @At("HEAD"))
     private void stonercraft$noteRunOut(Collection<MobEffectInstance> effects, CallbackInfo ci) {
         for (MobEffectInstance effect : effects) {
+            Edibles.onEffectRemoved((LivingEntity) (Object) this, effect);
             // Milk and /effect clear remove it with time left; only running out counts
             if (effect.isInfiniteDuration() || effect.getDuration() > 0) {
                 continue;
@@ -76,6 +78,7 @@ public abstract class LivingEntityMixin {
                 BadTrips.onSatOut(player);
             }
             BadTrips.tick(player);
+            Edibles.tick(player);
         }
     }
 }

@@ -4,6 +4,7 @@ import net.meffiu.stonercraft.advancement.DeedTrigger;
 import net.meffiu.stonercraft.advancement.ModCriteria;
 import net.meffiu.stonercraft.effect.BadTrips;
 import net.meffiu.stonercraft.effect.ModEffects;
+import net.meffiu.stonercraft.item.HempEdibleItem;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -31,7 +32,7 @@ public abstract class FoodPropertiesMixin {
 
     @Inject(method = "onConsume", at = @At("TAIL"))
     private void stonercraft$calmDown(Level level, LivingEntity user, ItemStack stack, Consumable consumable, CallbackInfo ci) {
-        if (user instanceof ServerPlayer player) {
+        if (user instanceof ServerPlayer player && !stack.is(HempEdibleItem.TAG)) {
             BadTrips.onAte(player);
         }
     }

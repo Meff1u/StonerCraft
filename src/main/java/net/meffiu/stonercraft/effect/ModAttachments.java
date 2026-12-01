@@ -1,5 +1,7 @@
 package net.meffiu.stonercraft.effect;
 
+import com.mojang.serialization.Codec;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
@@ -9,8 +11,8 @@ import net.meffiu.stonercraft.StonerCraft;
 import net.meffiu.stonercraft.item.HempStrain;
 
 /**
- * Effect state. Nothing is kept on death, and only the strain of a bad trip is saved: a relog clears
- * the lungs, but the effect itself survives it.
+ * Effect state. Nothing is kept on death. Only the strain of a bad trip and eaten food are saved: a
+ * relog clears the lungs, but the effect itself and the food in the stomach survive it.
  */
 public class ModAttachments {
     /** How much someone has smoked lately, as of {@code time}; it fades from there. */
@@ -48,6 +50,15 @@ public class ModAttachments {
     /** On a mob: players in Nirvana who attacked its kind nearby, and until what game time it counts. */
     public static final AttachmentType<Map<UUID, Long>> PROVOKED_BY =
             AttachmentRegistry.create(StonerCraft.id("provoked_by"));
+
+    /** Eaten hemp that has not kicked in yet. */
+    public static final AttachmentType<List<Edibles.PendingDose>> PENDING_DOSES = AttachmentRegistry.create(
+            StonerCraft.id("pending_doses"), builder -> builder.persistent(Edibles.PendingDose.CODEC.listOf()));
+
+    /** Points of eaten food behind each strain effect; they set its level. */
+    public static final AttachmentType<Map<HempStrain, Integer>> EDIBLE_POINTS = AttachmentRegistry.create(
+            StonerCraft.id("edible_points"),
+            builder -> builder.persistent(Codec.unboundedMap(HempStrain.CODEC, Codec.INT)));
 
     public static void initialize() {
     }

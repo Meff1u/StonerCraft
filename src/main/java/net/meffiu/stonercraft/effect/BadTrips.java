@@ -60,13 +60,17 @@ public final class BadTrips {
     private BadTrips() {
     }
 
-    /** Counts one puff, then starts, worsens or rolls for a bad trip. */
-    static void onPuff(ServerLevel level, LivingEntity user, DataComponentGetter flower, Smoking.Tool tool) {
+    /**
+     * Counts one puff or eaten dose, then starts, worsens or rolls for a bad trip. Only a puff
+     * ({@code endsWarning}) turns a running Unease into the trip.
+     */
+    static void onDose(ServerLevel level, LivingEntity user, DataComponentGetter flower, float intensity,
+            boolean endsWarning) {
         if (!(user instanceof ServerPlayer player)) {
             return;
         }
         long now = level.getGameTime();
-        float excess = excess(player, now) + tool.intensity();
+        float excess = excess(player, now) + intensity;
         player.setAttached(ModAttachments.SMOKE_EXCESS, new ModAttachments.SmokeExcess(excess, now));
         if (!level.getGameRules().get(ModGameRules.BAD_TRIPS) || player.hasEffect(ModEffects.NIRVANA)) {
             return;
@@ -78,9 +82,11 @@ public final class BadTrips {
             int duration = Math.min(trip.getDuration() + PUFF_EXTENDS_TICKS, scaled(MAX_TICKS, strainOf(player)));
             player.addEffect(new MobEffectInstance(ModEffects.BAD_TRIP, duration));
         } else if (player.hasEffect(ModEffects.UNEASE)) {
-            player.setAttached(ModAttachments.BAD_TRIP_STRAIN, strain);
-            player.removeEffect(ModEffects.UNEASE);
-            startTrip(player);
+            if (endsWarning) {
+                player.setAttached(ModAttachments.BAD_TRIP_STRAIN, strain);
+                player.removeEffect(ModEffects.UNEASE);
+                startTrip(player);
+            }
         } else if (level.getRandom().nextFloat() < chance(level, player, flower, excess)) {
             player.setAttached(ModAttachments.BAD_TRIP_STRAIN, strain);
             player.addEffect(new MobEffectInstance(ModEffects.UNEASE, UNEASE_TICKS));
