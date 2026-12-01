@@ -14,6 +14,7 @@ import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.level.block.ColorCollection;
 
 public class ModRecipeProvider extends FabricRecipeProvider {
     public ModRecipeProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
@@ -67,6 +68,18 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .define('N', Items.IRON_NUGGET)
                         .unlockedBy(getHasName(ModItems.DRIED_HEMP_FLOWER), has(ModItems.DRIED_HEMP_FLOWER))
                         .save(output);
+
+                // The same shape in stained glass; there is no re-dyeing
+                ColorCollection.VALUES.forEach(color ->
+                        shaped(RecipeCategory.DECORATIONS, ModBlocks.DYED_BONGS.pick(color))
+                                .pattern(" G ")
+                                .pattern(" GN")
+                                .pattern("GGG")
+                                .define('G', Items.STAINED_GLASS.pick(color))
+                                .define('N', Items.IRON_NUGGET)
+                                .group("dyed_bong")
+                                .unlockedBy(getHasName(ModItems.DRIED_HEMP_FLOWER), has(ModItems.DRIED_HEMP_FLOWER))
+                                .save(output));
 
                 // A glass jar with a wooden lid
                 shaped(RecipeCategory.DECORATIONS, ModBlocks.CURING_JAR)

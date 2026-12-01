@@ -41,6 +41,7 @@ import net.meffiu.stonercraft.item.RollingPaperItem;
 import net.meffiu.stonercraft.item.VaporizerItem;
 import net.meffiu.stonercraft.item.WateringCanItem;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.world.level.block.ColorCollection;
 
 public class ModPolishLangProvider extends FabricLanguageProvider {
     public ModPolishLangProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
@@ -124,6 +125,11 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
         translations.add(JointItem.TOOLTIP_KEY, "Odpal krzesiwem w drugiej ręce albo od ognia");
         translations.add(JointItem.PUFFS_LEFT_KEY, "Zostało buchów: %s/%s");
         translations.add(ModBlocks.BONG, "Bongo");
+        ColorCollection.zipApply(ModBlocks.DYED_BONGS, new ColorCollection<>(
+                "Białe bongo", "Pomarańczowe bongo", "Purpurowe bongo", "Jasnoniebieskie bongo",
+                "Żółte bongo", "Jasnozielone bongo", "Różowe bongo", "Szare bongo",
+                "Jasnoszare bongo", "Błękitne bongo", "Fioletowe bongo", "Niebieskie bongo",
+                "Brązowe bongo", "Zielone bongo", "Czerwone bongo", "Czarne bongo"), translations::add);
         translations.add(BongBlock.NEEDS_WATER_KEY, "Najpierw napełnij bongo butelką wody");
         translations.add(BongBlock.Water.EMPTY.translationKey(), "Brak");
         translations.add(BongBlock.Water.CLEAN.translationKey(), "Czysta");

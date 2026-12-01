@@ -3,6 +3,7 @@ package net.meffiu.stonercraft.block;
 import java.util.List;
 import java.util.function.Function;
 import java.util.function.UnaryOperator;
+import java.util.stream.Stream;
 
 import net.meffiu.stonercraft.StonerCraft;
 import net.meffiu.stonercraft.block.entity.ClimateCabinetBlockEntity;
@@ -24,6 +25,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.ColorCollection;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
@@ -70,17 +72,11 @@ public class ModBlocks {
                     .ignitedByLava()
     );
 
-    public static final Block BONG = registerWithItem(
-            "bong",
-            BongBlock::new,
-            BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.NONE)
-                    .strength(0.3f)
-                    .sound(SoundType.GLASS)
-                    .noOcclusion()
-                    .lightLevel(state -> state.getValue(BongBlock.BOWL) == BongBlock.Bowl.LIT ? BongBlock.LIT_LIGHT : 0)
-                    .pushReaction(PushReaction.POPPED)
-    );
+    public static final Block BONG = registerBong("bong", MapColor.NONE);
+    // Only the look differs: each is crafted with its stained glass instead of clear glass
+    public static final ColorCollection<Block> DYED_BONGS =
+            ColorCollection.VALUES.map(color -> registerBong(color.getName() + "_bong", color.getMapColor()));
+    public static final List<Block> BONGS = Stream.concat(Stream.of(BONG), DYED_BONGS.asList().stream()).toList();
 
     public static final Block CURING_JAR = registerWithItem(
             "curing_jar",
@@ -183,6 +179,19 @@ public class ModBlocks {
             item -> item.component(DataComponents.LORE, new ItemLore(List.of(
                     tooltipLine(Component.translatable(GROWBOX_TOOLTIP_KEY, GrowboxBlockEntity.BONUS_FLOWERS)),
                     tooltipLine(Component.translatable(POWER_TOOLTIP_KEY, GrowboxBlockEntity.ENERGY_PER_TICK))))));
+
+    private static Block registerBong(String name, MapColor color) {
+        return registerWithItem(
+                name,
+                BongBlock::new,
+                BlockBehaviour.Properties.of()
+                        .mapColor(color)
+                        .strength(0.3f)
+                        .sound(SoundType.GLASS)
+                        .noOcclusion()
+                        .lightLevel(state -> state.getValue(BongBlock.BOWL) == BongBlock.Bowl.LIT ? BongBlock.LIT_LIGHT : 0)
+                        .pushReaction(PushReaction.POPPED));
+    }
 
     private static Block registerGrowLamp(String name, GrowLampBlock.Tier tier, MapColor color) {
         // The reach differs between tiers and cannot be seen on the block, so the item says it

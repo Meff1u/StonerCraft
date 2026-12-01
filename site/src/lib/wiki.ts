@@ -558,6 +558,20 @@ export function strainVariants(id: string): string[] {
     return [];
 }
 
+// The sixteen dye colours, in the order the game's creative menu lists them
+const DYE_COLORS = [
+    'white', 'light_gray', 'gray', 'black', 'brown', 'red', 'orange', 'yellow',
+    'lime', 'green', 'cyan', 'light_blue', 'blue', 'purple', 'magenta', 'pink',
+];
+
+/** The dyed versions of a block (<color>_<name>), which share its wiki page. */
+export function colorVariants(id: string): string[] {
+    const [ns, path] = id.split(':');
+    if (ns !== 'stonercraft') return [];
+    return DYE_COLORS.filter((color) => existsSync(resolve(ASSETS, `blockstates/${color}_${path}.json`)))
+        .map((color) => `${ns}:${color}_${path}`);
+}
+
 // --- Names of vanilla things the wiki mentions ---
 
 // Names as the game's own en_us translation writes them (biome.minecraft.*, merchant.level.*)
@@ -634,7 +648,8 @@ export async function pageFor(id: string): Promise<string | null> {
         for (const entry of entries) {
             const data = entry.data as { item?: string; variants?: string[]; effect?: string; strain?: string; hybrids?: boolean };
             const strain = data.strain && `strain:${data.strain}`;
-            for (const id of [data.item, ...(data.variants ?? []), data.effect, strain, data.hybrids && 'hybrids']) {
+            const colors = data.item ? colorVariants(data.item) : [];
+            for (const id of [data.item, ...colors, ...(data.variants ?? []), data.effect, strain, data.hybrids && 'hybrids']) {
                 if (id) pages.set(id, entry.id);
             }
         }

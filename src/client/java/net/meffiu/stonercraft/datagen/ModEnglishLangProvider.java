@@ -41,6 +41,7 @@ import net.meffiu.stonercraft.item.RollingPaperItem;
 import net.meffiu.stonercraft.item.VaporizerItem;
 import net.meffiu.stonercraft.item.WateringCanItem;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.world.level.block.ColorCollection;
 
 public class ModEnglishLangProvider extends FabricLanguageProvider {
     public ModEnglishLangProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
@@ -124,6 +125,11 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         translations.add(JointItem.TOOLTIP_KEY, "Light with flint and steel in the other hand, or from fire");
         translations.add(JointItem.PUFFS_LEFT_KEY, "Puffs left: %s/%s");
         translations.add(ModBlocks.BONG, "Bong");
+        ColorCollection.zipApply(ModBlocks.DYED_BONGS, new ColorCollection<>(
+                "White Bong", "Orange Bong", "Magenta Bong", "Light Blue Bong",
+                "Yellow Bong", "Lime Bong", "Pink Bong", "Gray Bong",
+                "Light Gray Bong", "Cyan Bong", "Purple Bong", "Blue Bong",
+                "Brown Bong", "Green Bong", "Red Bong", "Black Bong"), translations::add);
         translations.add(BongBlock.NEEDS_WATER_KEY, "Fill the bong with a water bottle first");
         translations.add(BongBlock.Water.EMPTY.translationKey(), "None");
         translations.add(BongBlock.Water.CLEAN.translationKey(), "Clean");

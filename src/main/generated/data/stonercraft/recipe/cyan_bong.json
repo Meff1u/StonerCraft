@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "dyed_bong",
+  "key": {
+    "G": "minecraft:cyan_stained_glass",
+    "N": "minecraft:iron_nugget"
+  },
+  "pattern": [
+    " G ",
+    " GN",
+    "GGG"
+  ],
+  "result": {
+    "id": "stonercraft:cyan_bong"
+  }
+}

@@ -1,8 +1,9 @@
 ---
 // The crafting recipes of one wiki group. Every recipe of the mod has to be in a group,
 // so a new one stops the build instead of silently missing from the recipes page.
+// Dyed versions count as listed with their plain recipe.
 import Recipe from '../Recipe.astro';
-import { allRecipes } from '../../lib/wiki';
+import { allRecipes, colorVariants } from '../../lib/wiki';
 
 const GROUPS = {
     smoking: ['rolling_paper', 'bong', 'vaporizer'],
@@ -18,7 +19,8 @@ interface Props {
     group: keyof typeof GROUPS;
 }
 
-const listed = new Set(Object.values(GROUPS).flat());
+const listed = new Set(Object.values(GROUPS).flat().flatMap((id) =>
+    [id, ...colorVariants(`stonercraft:${id}`).map((color) => color.split(':')[1])]));
 const missing = allRecipes().filter((recipe) => !listed.has(recipe.id));
 if (missing.length) throw new Error(`[wiki] Recipes without a group: ${missing.map((recipe) => recipe.id).join(', ')}`);
 ---

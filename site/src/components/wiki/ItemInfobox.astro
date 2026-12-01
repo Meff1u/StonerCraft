@@ -1,7 +1,7 @@
 ---
 // The box at the top right of a wiki page: picture, name, id, kind and strain looks.
 import { iconSrc, itemName } from '../../lib/modData';
-import { hasItemModel, hemp, isBlock, strainVariants, translate } from '../../lib/wiki';
+import { colorVariants, hasItemModel, hemp, isBlock, strainVariants, translate } from '../../lib/wiki';
 import { itemIdOf } from './itemId';
 
 interface Props {
@@ -23,6 +23,9 @@ const strains = await Promise.all(
         name: translate(hemp().strains.find((s) => s.name === strain)?.nameKey ?? `strain.stonercraft.${strain}`),
         src: await iconSrc(id, strain),
     })),
+);
+const colors = await Promise.all(
+    colorVariants(id).map(async (color) => ({ name: itemName(color), src: await iconSrc(color) })),
 );
 // Other forms of the same thing described on this page
 const own = Astro.props.id ? [] : ((Astro.locals.starlightRoute.entry.data as { variants?: string[] }).variants ?? []);
@@ -50,6 +53,14 @@ const variants = await Promise.all(own.map(async (v) => ({ id: v, name: itemName
                 <dt>{t('sc.wiki.infobox.strains')}</dt>
                 <dd class="sc-infobox-strains">
                     {strains.map((s) => s.src && <img src={s.src} alt={s.name} title={s.name} width={tall ? 16 : 32} height={32} />)}
+                </dd>
+            </>
+        )}
+        {colors.length > 0 && (
+            <>
+                <dt>{t('sc.wiki.infobox.colors')}</dt>
+                <dd class="sc-infobox-strains">
+                    {colors.map((c) => c.src && <img src={c.src} alt={c.name} title={c.name} width={32} height={32} />)}
                 </dd>
             </>
         )}

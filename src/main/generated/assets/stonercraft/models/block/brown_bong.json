@@ -1,0 +1,7 @@
+{
+  "parent": "stonercraft:block/template_bong",
+  "textures": {
+    "glass": "stonercraft:block/brown_bong_glass",
+    "metal": "stonercraft:block/bong_metal"
+  }
+}

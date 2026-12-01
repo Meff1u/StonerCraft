@@ -26,7 +26,7 @@ public class ModBlockEntities {
     public static final BlockEntityType<DryingRackBlockEntity> DRYING_RACK =
             register("drying_rack", DryingRackBlockEntity::new, ModBlocks.DRYING_RACK);
     public static final BlockEntityType<BongBlockEntity> BONG =
-            register("bong", BongBlockEntity::new, ModBlocks.BONG);
+            register("bong", BongBlockEntity::new, ModBlocks.BONGS.toArray(Block[]::new));
     public static final BlockEntityType<CuringJarBlockEntity> CURING_JAR =
             register("curing_jar", CuringJarBlockEntity::new, ModBlocks.CURING_JAR);
 

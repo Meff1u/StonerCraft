@@ -1,0 +1,133 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "stonercraft:block/bong_water_clean"
+      },
+      "when": {
+        "water": "clean"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/bong_water_dirty"
+      },
+      "when": {
+        "water": "dirty"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/light_blue_bong"
+      },
+      "when": {
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/bong_bowl_packed"
+      },
+      "when": {
+        "bowl": "packed",
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/bong_bowl_lit"
+      },
+      "when": {
+        "bowl": "lit",
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/light_blue_bong",
+        "y": 180
+      },
+      "when": {
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/bong_bowl_packed",
+        "y": 180
+      },
+      "when": {
+        "bowl": "packed",
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/bong_bowl_lit",
+        "y": 180
+      },
+      "when": {
+        "bowl": "lit",
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/light_blue_bong",
+        "y": 270
+      },
+      "when": {
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/bong_bowl_packed",
+        "y": 270
+      },
+      "when": {
+        "bowl": "packed",
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/bong_bowl_lit",
+        "y": 270
+      },
+      "when": {
+        "bowl": "lit",
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/light_blue_bong",
+        "y": 90
+      },
+      "when": {
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/bong_bowl_packed",
+        "y": 90
+      },
+      "when": {
+        "bowl": "packed",
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/bong_bowl_lit",
+        "y": 90
+      },
+      "when": {
+        "bowl": "lit",
+        "facing": "east"
+      }
+    }
+  ]
+}

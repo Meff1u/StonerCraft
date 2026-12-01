@@ -4,6 +4,9 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 
 ## [Unreleased]
 
+### Added
+- Bongs in all 16 stained glass colours, crafted with stained glass instead of clear glass.
+
 ### Changed
 - The grow pot is now half a block tall, and the plant in it sits lower. Plants potted earlier move down by themselves within a few minutes.
 - Nirvana's third eye no longer shows other players, only mobs.

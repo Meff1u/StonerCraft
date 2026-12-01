@@ -137,7 +137,7 @@ public class ModModelProvider extends FabricModelProvider {
         createWildHemp(blockModels);
         createHempPlant(blockModels);
         createDryingRack(blockModels);
-        createBong(blockModels);
+        createBongs(blockModels);
         createCuringJar(blockModels);
         createGrowPot(blockModels);
         createCharger(blockModels);
@@ -266,19 +266,14 @@ public class ModModelProvider extends FabricModelProvider {
 
     // Multipart: the glass body always, plus the water and the bowl load when the state has them.
     // The water sits in the middle, so only the body and the load turn with the facing.
-    private static void createBong(BlockModelGenerators blockModels) {
+    // Every colour shares the water, load and metal of the plain bong; only the glass body differs.
+    private static void createBongs(BlockModelGenerators blockModels) {
         Block block = ModBlocks.BONG;
-        TextureMapping bodyTextures = new TextureMapping()
-                .put(GLASS, TextureMapping.getBlockTexture(block, "_glass"))
-                .put(METAL, TextureMapping.getBlockTexture(block, "_metal"));
-        Identifier body = BONG_TEMPLATE.create(block, bodyTextures, blockModels.modelOutput);
-        MultiPartGenerator generator = MultiPartGenerator.multiPart(block);
-
+        Map<BongBlock.Water, Identifier> waters = new EnumMap<>(BongBlock.Water.class);
         for (BongBlock.Water water : List.of(BongBlock.Water.CLEAN, BongBlock.Water.DIRTY)) {
             String suffix = "_water_" + water.getSerializedName();
-            Identifier model = BONG_WATER_TEMPLATE.createWithSuffix(block, suffix,
-                    TextureMapping.singleSlot(WATER, TextureMapping.getBlockTexture(block, suffix)), blockModels.modelOutput);
-            generator.with(BlockModelGenerators.condition().term(BongBlock.WATER, water), BlockModelGenerators.plainVariant(model));
+            waters.put(water, BONG_WATER_TEMPLATE.createWithSuffix(block, suffix,
+                    TextureMapping.singleSlot(WATER, TextureMapping.getBlockTexture(block, suffix)), blockModels.modelOutput));
         }
 
         Map<BongBlock.Bowl, Identifier> loads = new EnumMap<>(BongBlock.Bowl.class);
@@ -288,6 +283,19 @@ public class ModModelProvider extends FabricModelProvider {
                     TextureMapping.singleSlot(LOAD, TextureMapping.getBlockTexture(block, suffix)), blockModels.modelOutput));
         });
 
+        ModBlocks.BONGS.forEach(bong -> createBong(blockModels, bong, waters, loads));
+    }
+
+    private static void createBong(BlockModelGenerators blockModels, Block block,
+            Map<BongBlock.Water, Identifier> waters, Map<BongBlock.Bowl, Identifier> loads) {
+        TextureMapping bodyTextures = new TextureMapping()
+                .put(GLASS, TextureMapping.getBlockTexture(block, "_glass"))
+                .put(METAL, TextureMapping.getBlockTexture(ModBlocks.BONG, "_metal"));
+        Identifier body = BONG_TEMPLATE.create(block, bodyTextures, blockModels.modelOutput);
+        MultiPartGenerator generator = MultiPartGenerator.multiPart(block);
+
+        waters.forEach((water, model) -> generator.with(
+                BlockModelGenerators.condition().term(BongBlock.WATER, water), BlockModelGenerators.plainVariant(model)));
         HORIZONTAL_ROTATION.forEach((facing, rotation) -> {
             generator.with(BlockModelGenerators.condition().term(BongBlock.FACING, facing),
                     BlockModelGenerators.plainVariant(body).with(rotation));

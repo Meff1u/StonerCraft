@@ -1,5 +1,7 @@
 package net.meffiu.stonercraft.item;
 
+import java.util.List;
+
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.meffiu.stonercraft.StonerCraft;
 import net.meffiu.stonercraft.block.ModBlocks;
@@ -9,6 +11,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import team.reborn.energy.api.EnergyStorage;
@@ -18,6 +21,13 @@ public class ModCreativeTabs {
 
     public static final ResourceKey<CreativeModeTab> STONERCRAFT_TAB_KEY =
             ResourceKey.create(Registries.CREATIVE_MODE_TAB, StonerCraft.id("stonercraft"));
+
+    // The order vanilla's creative menu lists colours in
+    private static final List<DyeColor> DYED_BONG_ORDER = List.of(
+            DyeColor.WHITE, DyeColor.LIGHT_GRAY, DyeColor.GRAY, DyeColor.BLACK,
+            DyeColor.BROWN, DyeColor.RED, DyeColor.ORANGE, DyeColor.YELLOW,
+            DyeColor.LIME, DyeColor.GREEN, DyeColor.CYAN, DyeColor.LIGHT_BLUE,
+            DyeColor.BLUE, DyeColor.PURPLE, DyeColor.MAGENTA, DyeColor.PINK);
 
     public static final CreativeModeTab STONERCRAFT_TAB = FabricCreativeModeTab.builder()
             .icon(() -> new ItemStack(ModItems.HEMP_FLOWER))
@@ -47,6 +57,8 @@ public class ModCreativeTabs {
                 output.accept(ModItems.VAPORIZER);
                 output.accept(chargedVaporizer());
                 output.accept(ModBlocks.CHARGER);
+                // Last, so 16 colours do not push the rest of the tab apart
+                DYED_BONG_ORDER.forEach(color -> output.accept(ModBlocks.DYED_BONGS.pick(color)));
             })
             .build();
 
