@@ -20,6 +20,8 @@ loom {
 fabricApi {
     configureDataGeneration() {
         client = true
+        // Otherwise generators shipped by local testing mods run too and wipe our output
+        modId = "stonercraft"
     }
 }
 
@@ -56,6 +58,8 @@ dependencies {
     localRuntime "maven.modrinth:mezzconfig:${project.mezzconfig_version}"
     localRuntime "maven.modrinth:techreborn:${project.techreborn_version}"
     localRuntime "maven.modrinth:pipster:${project.pipster_version}"
+    localRuntime "maven.modrinth:cooking-for-blockheads:${project.cookingforblockheads_version}"
+    localRuntime "maven.modrinth:balm:${project.balm_version}"
 }
 
 processResources {
