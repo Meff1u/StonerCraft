@@ -6,6 +6,7 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 
 ### Added
 - Bad trip sounds, heard only by you: a heartbeat in time with the dark edges (faster on a Savanna trip), and during the trip footsteps or a creeper hiss from behind. A Jungle trip has more of them, a Plains trip fewer.
+- A new hidden advancement.
 
 ## [1.0.0-beta.5+26.3] - 2026-12-01
 

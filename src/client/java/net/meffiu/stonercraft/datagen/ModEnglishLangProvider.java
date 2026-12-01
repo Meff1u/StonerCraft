@@ -262,6 +262,8 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         translations.add("advancements.stonercraft.wake_and_bake.description", "Take a puff at sunrise");
         translations.add("advancements.stonercraft.peace_pipe.title", "Peace Pipe");
         translations.add("advancements.stonercraft.peace_pipe.description", "Take a puff near the Ender Dragon");
+        translations.add("advancements.stonercraft.ride_it_out.title", "Ride It Out");
+        translations.add("advancements.stonercraft.ride_it_out.description", "Sit out a bad trip without milk or sleep");
         // JEI plugin (client/compat/jei)
         translations.add(JeiTexts.DRYING, "Drying");
         translations.add(JeiTexts.CURING, "Curing");

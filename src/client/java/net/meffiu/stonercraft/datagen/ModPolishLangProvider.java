@@ -263,6 +263,8 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
         translations.add("advancements.stonercraft.wake_and_bake.description", "Weź bucha o wschodzie słońca");
         translations.add("advancements.stonercraft.peace_pipe.title", "Fajka pokoju");
         translations.add("advancements.stonercraft.peace_pipe.description", "Weź bucha w pobliżu Smoka Endu");
+        translations.add("advancements.stonercraft.ride_it_out.title", "Przeczekać to");
+        translations.add("advancements.stonercraft.ride_it_out.description", "Przeczekaj bad trip bez mleka i spania");
         // JEI plugin (client/compat/jei)
         translations.add(JeiTexts.DRYING, "Suszenie");
         translations.add(JeiTexts.CURING, "Leżakowanie");

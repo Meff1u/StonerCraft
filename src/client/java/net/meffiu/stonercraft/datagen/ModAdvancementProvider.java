@@ -189,6 +189,9 @@ public class ModAdvancementProvider extends FabricAdvancementProvider {
         save(consumer, "peace_pipe", hidden(handRolled, "peace_pipe", Items.DRAGON_BREATH)
                 .addCriterion("puff", DeedTrigger.TriggerInstance.did(DeedTrigger.Deed.PUFF_NEAR_DRAGON)));
 
+        save(consumer, "ride_it_out", hidden(handRolled, "ride_it_out", Items.CLOCK)
+                .addCriterion("endured", DeedTrigger.TriggerInstance.did(DeedTrigger.Deed.BAD_TRIP_ENDURED)));
+
         AdvancementHolder nirvana = save(consumer, "nirvana", Advancement.Builder.advancement()
                 .parent(handRolled)
                 .display(ModItems.LIT_JOINT, title("nirvana"), description("nirvana"),

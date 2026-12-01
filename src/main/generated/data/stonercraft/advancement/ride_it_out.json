@@ -1,0 +1,29 @@
+{
+  "parent": "stonercraft:hand_rolled",
+  "criteria": {
+    "endured": {
+      "conditions": {
+        "deed": "bad_trip_endured"
+      },
+      "trigger": "stonercraft:deed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stonercraft.ride_it_out.description"
+    },
+    "hidden": true,
+    "icon": {
+      "id": "minecraft:clock"
+    },
+    "title": {
+      "translate": "advancements.stonercraft.ride_it_out.title"
+    }
+  },
+  "requirements": [
+    [
+      "endured"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
