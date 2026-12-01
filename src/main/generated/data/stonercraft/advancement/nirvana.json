@@ -1,0 +1,32 @@
+{
+  "parent": "stonercraft:root",
+  "criteria": {
+    "nirvana": {
+      "conditions": {
+        "effects": {
+          "stonercraft:nirvana": {}
+        }
+      },
+      "trigger": "minecraft:effects_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stonercraft.nirvana.description"
+    },
+    "frame": "challenge",
+    "hidden": true,
+    "icon": {
+      "id": "stonercraft:lit_joint"
+    },
+    "title": {
+      "translate": "advancements.stonercraft.nirvana.title"
+    }
+  },
+  "requirements": [
+    [
+      "nirvana"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -203,6 +203,10 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
         translations.add(ModEffects.COUGH.value(), "Kaszel");
         translations.add("subtitles.stonercraft.cough", "Ktoś kaszle");
         translations.add("subtitles.stonercraft.nirvana_ambient", "Szumi Nirwana");
+        translations.add("advancements.stonercraft.root.title", "StonerCraft");
+        translations.add("advancements.stonercraft.root.description", "Zdobądź pierwsze nasiona konopi");
+        translations.add("advancements.stonercraft.nirvana.title", "Nirwana");
+        translations.add("advancements.stonercraft.nirvana.description", "Miej naraz wszystkie cztery efekty odmian na III poziomie");
         // JEI plugin (client/compat/jei)
         translations.add(JeiTexts.DRYING, "Suszenie");
         translations.add(JeiTexts.CURING, "Leżakowanie");

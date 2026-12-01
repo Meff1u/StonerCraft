@@ -202,6 +202,10 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         translations.add(ModEffects.COUGH.value(), "Coughing");
         translations.add("subtitles.stonercraft.cough", "Someone coughs");
         translations.add("subtitles.stonercraft.nirvana_ambient", "Nirvana hums");
+        translations.add("advancements.stonercraft.root.title", "StonerCraft");
+        translations.add("advancements.stonercraft.root.description", "Get your first hemp seeds");
+        translations.add("advancements.stonercraft.nirvana.title", "Nirvana");
+        translations.add("advancements.stonercraft.nirvana.description", "Have all four strain effects at level III at once");
         // JEI plugin (client/compat/jei)
         translations.add(JeiTexts.DRYING, "Drying");
         translations.add(JeiTexts.CURING, "Curing");

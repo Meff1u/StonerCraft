@@ -6,6 +6,7 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 
 ### Added
 - Nirvana: reach Mellow, Couch-Lock, Rush and Trip at level III at the same time and they merge into one 3-minute effect that keeps their best parts (luck, slower hunger, armor, healing, faster mining, higher jumps, night vision). More puffs do not extend it, and it ends with a minute of Mellow I. While it lasts, hold jump in the air to glide down without fall damage, and nearby living things glow through walls, visible only to you. Endermen, wolves, bees and piglins stay calm around you unless you attack them, and animals walk up to you. It also has its own dreamy look: slowly flowing colours, a soft kaleidoscope at the edges of the screen, light trails and drifting colourful specks (all follow the Distortion Effects slider). A calm ambient sound fades in and out with it (Ambient/Environment volume).
+- A StonerCraft advancements tab: it opens with your first hemp seeds, and reaching Nirvana is a hidden challenge in it.
 
 ## [1.0.0-beta.3+26.3] - 2026-12-01
 
