@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class GameRendererMixin {
     @Inject(method = "update", at = @At("TAIL"))
     private void stonercraft$requestHighEffect(DeltaTracker deltaTracker, CallbackInfo ci) {
-        if (HighPostEffect.prepare(deltaTracker.getGameTimeDeltaPartialTick(false))) {
+        if (HighPostEffect.prepare(deltaTracker.getGameTimeDeltaPartialTick(false), deltaTracker.getRealtimeDeltaTicks())) {
             ((GameRenderer) (Object) this).getRequestedPostEffects().add(HighPostEffect.ID);
         }
     }

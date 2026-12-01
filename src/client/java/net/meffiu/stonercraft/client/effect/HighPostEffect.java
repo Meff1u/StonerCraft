@@ -16,7 +16,11 @@ import org.jspecify.annotations.Nullable;
 public final class HighPostEffect {
     public static final Identifier ID = StonerCraft.id("high");
     public static final String UNIFORM_BLOCK = "HighConfig";
-    private static final int SIZE = new Std140SizeCalculator().putVec4().putFloat().get();
+    private static final int SIZE = new Std140SizeCalculator().putVec4().putFloat().putFloat().putFloat().get();
+
+    // Nirvana trails: time for the previous frame's ghost to fade to 1/e at full strength
+    private static final float TRAIL_SECONDS = 0.06f;
+    private static final float MIN_FRAME_SECONDS = 0.001f;
 
     private static @Nullable MappableRingBuffer buffer;
     private static @Nullable GpuBuffer current;
@@ -25,17 +29,21 @@ public final class HighPostEffect {
     }
 
     /** Called once per frame before rendering; returns false when no effect is visible. */
-    public static boolean prepare(float partialTicks) {
+    public static boolean prepare(float partialTicks, float realtimeDeltaTicks) {
         if (!HighVisuals.anyScreenEffect(partialTicks)) {
             current = null;
             return false;
         }
+        // The persistent "previous" frame is stale if the chain skipped the last frame
+        boolean ranLastFrame = current != null;
         if (buffer == null) {
             buffer = new MappableRingBuffer(() -> "StonerCraft HighConfig", GpuBuffer.USAGE_MAP_WRITE | GpuBuffer.USAGE_UNIFORM, SIZE);
-        } else if (current != null) {
+        } else if (ranLastFrame) {
             // The previous frame's commands are submitted by now; fence them and move on
             buffer.rotate();
         }
+        float nirvana = HighVisuals.nirvanaScreenStrength(partialTicks);
+        float trail = ranLastFrame ? trail(nirvana, realtimeDeltaTicks / 20.0f) : 0.0f;
         current = buffer.currentBuffer();
         try (GpuBufferSlice.MappedView view = current.map(false, true)) {
             Std140Builder.intoBuffer(view.data())
@@ -44,9 +52,22 @@ public final class HighPostEffect {
                             HighVisuals.screenStrength(HighVisuals.COUCH_LOCK, partialTicks),
                             HighVisuals.screenStrength(HighVisuals.RUSH, partialTicks),
                             HighVisuals.screenStrength(HighVisuals.TRIP, partialTicks))
+                    .putFloat(nirvana)
+                    .putFloat(trail)
                     .putFloat(HighVisuals.time(partialTicks));
         }
         return true;
+    }
+
+    /**
+     * Share of the previous frame kept this frame. Exponential in frame time, so the ghost fades
+     * equally fast at any frame rate; weaker Nirvana means a shorter fade.
+     */
+    private static float trail(float nirvana, float frameSeconds) {
+        if (nirvana <= 0.0f) {
+            return 0.0f;
+        }
+        return (float) Math.exp(-Math.max(frameSeconds, MIN_FRAME_SECONDS) / (TRAIL_SECONDS * nirvana));
     }
 
     public static @Nullable GpuBuffer currentBuffer() {

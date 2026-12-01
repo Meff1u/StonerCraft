@@ -39,9 +39,9 @@ public final class HighVisuals {
     private static final double COUCH_LOCK_RATE_MAX = 40.0;
     // Trip: weaker than vanilla Night Vision (1.0)
     public static final float TRIP_NIGHT_VISION = 0.6f;
-    private static final float TRIP_PARTICLE_CHANCE = 0.6f;
-    private static final double TRIP_PARTICLE_MIN_DISTANCE = 1.5;
-    private static final double TRIP_PARTICLE_MAX_DISTANCE = 3.5;
+    private static final Specks TRIP_SPECKS = new Specks(0.6f, 0.6f, 1.0f, 0.02, 1.5, 3.5);
+    // Nirvana: more specks, softer and half see-through, rising slowly
+    private static final Specks NIRVANA_SPECKS = new Specks(2.0f, 0.45f, 0.75f, 0.01, 1.5, 4.5);
 
     // Third eye: outline hue goes once around the wheel in 20 s, slow enough not to flash
     private static final float THIRD_EYE_HUE_CYCLES_PER_SECOND = 0.05f;
@@ -84,7 +84,8 @@ public final class HighVisuals {
             }
         }
         if (player != null && !minecraft.isPaused()) {
-            spawnTripParticles(minecraft, player);
+            spawnSpecks(minecraft, player, screenStrength(TRIP, 1.0f), TRIP_SPECKS);
+            spawnSpecks(minecraft, player, nirvanaScreenStrength(1.0f), NIRVANA_SPECKS);
         }
     }
 
@@ -100,7 +101,11 @@ public final class HighVisuals {
 
     /** Strength for anything that moves or tints the screen, scaled by Distortion Effects. */
     public static float screenStrength(int effect, float partialTicks) {
-        return strength(effect, partialTicks) * Minecraft.getInstance().options.screenEffectScale().get().floatValue();
+        return strength(effect, partialTicks) * distortionScale();
+    }
+
+    private static float distortionScale() {
+        return Minecraft.getInstance().options.screenEffectScale().get().floatValue();
     }
 
     public static float time(float partialTicks) {
@@ -147,6 +152,11 @@ public final class HighVisuals {
         return player == null ? 0.0f : player.getEffectBlendFactor(ModEffects.NIRVANA, partialTicks);
     }
 
+    /** Nirvana's shader and specks, scaled by Distortion Effects. */
+    public static float nirvanaScreenStrength(float partialTicks) {
+        return nirvanaStrength(partialTicks) * distortionScale();
+    }
+
     /** Slowly drifting colour of the third eye's outlines. */
     public static int thirdEyeColor(float partialTicks) {
         float hue = time(partialTicks) * THIRD_EYE_HUE_CYCLES_PER_SECOND % 1.0f;
@@ -154,6 +164,9 @@ public final class HighVisuals {
     }
 
     public static boolean anyScreenEffect(float partialTicks) {
+        if (nirvanaScreenStrength(partialTicks) > 0.0f) {
+            return true;
+        }
         for (int i = 0; i < EFFECTS.size(); i++) {
             if (screenStrength(i, partialTicks) > 0.0f) {
                 return true;
@@ -162,17 +175,27 @@ public final class HighVisuals {
         return false;
     }
 
-    /** Colored specks only the tripping player sees: spawned client-side, never sent to others. */
-    private static void spawnTripParticles(Minecraft minecraft, LocalPlayer player) {
-        float trip = screenStrength(TRIP, 1.0f);
-        if (trip == 0.0f || random.nextFloat() >= TRIP_PARTICLE_CHANCE * trip) {
+    /**
+     * Colored specks only the affected player sees: spawned client-side, never sent to others.
+     * The expected count per tick is {@code perTick * strength}, so rates above 1 spawn several.
+     */
+    private static void spawnSpecks(Minecraft minecraft, LocalPlayer player, float strength, Specks specks) {
+        if (strength == 0.0f) {
             return;
         }
-        Vec3 direction = new Vec3(random.nextGaussian(), random.nextGaussian() * 0.5, random.nextGaussian()).normalize();
-        double distance = Mth.lerp(random.nextDouble(), TRIP_PARTICLE_MIN_DISTANCE, TRIP_PARTICLE_MAX_DISTANCE);
-        Vec3 pos = player.getEyePosition().add(direction.scale(distance));
-        int color = Mth.hsvToArgb(random.nextFloat(), 0.6f, 1.0f, 255);
-        minecraft.level.addParticle(ColorParticleOption.create(ParticleTypes.ENTITY_EFFECT, color),
-                pos.x, pos.y, pos.z, 0.0, 0.02, 0.0);
+        float expected = specks.perTick() * strength;
+        int count = (int) expected + (random.nextFloat() < expected % 1.0f ? 1 : 0);
+        int alpha = Math.round(specks.alpha() * 255);
+        for (int i = 0; i < count; i++) {
+            Vec3 direction = new Vec3(random.nextGaussian(), random.nextGaussian() * 0.5, random.nextGaussian()).normalize();
+            double distance = Mth.lerp(random.nextDouble(), specks.minDistance(), specks.maxDistance());
+            Vec3 pos = player.getEyePosition().add(direction.scale(distance));
+            int color = Mth.hsvToArgb(random.nextFloat(), specks.saturation(), 1.0f, alpha);
+            minecraft.level.addParticle(ColorParticleOption.create(ParticleTypes.ENTITY_EFFECT, color),
+                    pos.x, pos.y, pos.z, 0.0, specks.rise(), 0.0);
+        }
+    }
+
+    private record Specks(float perTick, float saturation, float alpha, double rise, double minDistance, double maxDistance) {
     }
 }
