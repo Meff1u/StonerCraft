@@ -12,7 +12,9 @@ files:
     skip_untranslated_strings: true
     languages_mapping:
       locale_with_underscore:
+        af: af_za
         ar: ar_sa
+        ca: ca_es
         bg: bg_bg
         cs: cs_cz
         da: da_dk
@@ -39,6 +41,7 @@ files:
         ro: ro_ro
         ru: ru_ru
         sk: sk_sk
+        sr: sr_sp
         sv-SE: sv_se
         th: th_th
         tr: tr_tr
