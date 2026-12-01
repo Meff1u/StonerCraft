@@ -14,6 +14,7 @@ public class StonerCraftDataGenerator implements DataGeneratorEntrypoint {
         FabricDataGenerator.Pack pack = generator.createPack();
 
         pack.addProvider(ModModelProvider::new);
+        pack.addProvider(ModSoundProvider::new);
         pack.addProvider(ModBlockLootTableProvider::new);
         pack.addProvider(ModBlockTagProvider::new);
         pack.addProvider(ModItemTagProvider::new);

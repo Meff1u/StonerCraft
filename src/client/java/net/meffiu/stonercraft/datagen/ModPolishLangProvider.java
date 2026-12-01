@@ -114,6 +114,7 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
         translations.add(VaporizerItem.PUFFS_LEFT_KEY, "buchy %s/%s");
         translations.add(VaporizerItem.EMPTY_CHAMBER_MESSAGE_KEY, "Komora jest pusta: upuść susz na waporyzator");
         translations.add(VaporizerItem.BATTERY_EMPTY_MESSAGE_KEY, "Bateria rozładowana, naładuj ją na ładowarce");
+        translations.add(VaporizerItem.DIRTY_KEY, "Brudny: wyczyść go pędzlem");
         translations.add(ModBlocks.CHARGER, "Ładowarka");
         translations.add(ChargerComponentProvider.CHARGING_KEY, "%s: %s");
         translations.add(ChargerComponentProvider.EMPTY_KEY, "Pusta");
@@ -194,6 +195,8 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
         translations.add(ModEffects.RUSH.value(), "Pobudzenie");
         translations.add(ModEffects.TRIP.value(), "Odlot");
         translations.add(ModEffects.MUNCHIES.value(), "Gastrofaza");
+        translations.add(ModEffects.COUGH.value(), "Kaszel");
+        translations.add("subtitles.stonercraft.cough", "Ktoś kaszle");
         // JEI plugin (client/compat/jei)
         translations.add(JeiTexts.DRYING, "Suszenie");
         translations.add(JeiTexts.CURING, "Leżakowanie");

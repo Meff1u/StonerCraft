@@ -86,6 +86,17 @@ public class ModDataComponents {
                     .build()
     );
 
+    // Puffs since the last brushing; a clean vaporizer has no component
+    public static final DataComponentType<Integer> VAPORIZER_RESIDUE = Registry.register(
+            BuiltInRegistries.DATA_COMPONENT_TYPE,
+            StonerCraft.id("vaporizer_residue"),
+            DataComponentType.<Integer>builder()
+                    .persistent(ExtraCodecs.NON_NEGATIVE_INT)
+                    .networkSynchronized(ByteBufCodecs.VAR_INT)
+                    .ignoreSwapAnimation()
+                    .build()
+    );
+
     public static void initialize() {
         // Strain above quality in the tooltip; the strain line also shows the father, so it has no line of its own
         ItemComponentTooltipProviderRegistry.addLast(HEMP_STRAIN);

@@ -14,6 +14,7 @@ import ItemLink from '../../../../../components/wiki/ItemLink.astro';
 import Value from '../../../../../components/wiki/Value.astro';
 import StrainEffects from '../../../../../components/wiki/StrainEffects.astro';
 import CoughTable from '../../../../../components/wiki/CoughTable.astro';
+import EffectLink from '../../../../../components/wiki/EffectLink.astro';
 
 <ItemInfobox />
 
@@ -51,6 +52,8 @@ Kucnij i użyj bonga pustą ręką, żeby wyjąć susz, dopóki nikt z niego nie
 
 ### Brudna woda i kaszel
 
-Każdy buch może wywołać kaszel, częściej niż joint. Liczba buchów, po której woda się brudzi: <Value of="bong.hitsUntilDirty" />. Dym robi się wtedy szary i kaszlesz jeszcze częściej, ale efekty nie słabną. Wodę wymienisz kolejną butelką.
+Każdy buch może wywołać kaszel, częściej niż joint, i szybciej się to nawarstwia. Liczba buchów, po której woda się brudzi: <Value of="bong.hitsUntilDirty" />. Dym robi się wtedy szary i kaszlesz jeszcze częściej, ale efekty nie słabną. Wodę wymienisz kolejną butelką. Co robi kaszel, opisuje strona <EffectLink id="stonercraft:cough" />.
+
+Szansa przy pierwszym buchu:
 
 <CoughTable source="bong" />

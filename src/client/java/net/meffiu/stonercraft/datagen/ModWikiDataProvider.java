@@ -53,6 +53,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
@@ -372,6 +373,7 @@ public class ModWikiDataProvider implements DataProvider {
         }
         smoking.add("qualities", array(qualities));
         smoking.addProperty("curedCoughMultiplier", Smoking.COUGH_MULTIPLIER_CURED);
+        smoking.add("cough", cough());
 
         JsonObject rolling = new JsonObject();
         rolling.addProperty("ticks", RollingPaperItem.ROLL_TICKS);
@@ -389,8 +391,8 @@ public class ModWikiDataProvider implements DataProvider {
         bong.addProperty("puffsPerHit", BongBlockEntity.PUFFS_PER_HIT);
         bong.addProperty("inhaleTicks", BongBlockEntity.INHALE_TICKS);
         bong.addProperty("hitsUntilDirty", BongBlockEntity.HITS_UNTIL_DIRTY);
-        bong.addProperty("coughMultiplier", BongBlockEntity.COUGH_CHANCE_MULTIPLIER);
-        bong.addProperty("dirtyCoughMultiplier", BongBlockEntity.COUGH_CHANCE_MULTIPLIER_DIRTY);
+        bong.addProperty("coughMultiplier", Smoking.Tool.BONG.coughMultiplier());
+        bong.addProperty("dirtyCoughMultiplier", Smoking.Tool.DIRTY_BONG.coughMultiplier());
         bong.addProperty("burnOutTicks", BongBlock.BURN_OUT_TICKS);
         smoking.add("bong", bong);
 
@@ -400,6 +402,8 @@ public class ModWikiDataProvider implements DataProvider {
         vaporizer.addProperty("capacity", VaporizerItem.CAPACITY);
         vaporizer.addProperty("energyPerPuff", VaporizerItem.ENERGY_PER_PUFF);
         vaporizer.addProperty("batteryPuffs", VaporizerItem.CAPACITY / VaporizerItem.ENERGY_PER_PUFF);
+        vaporizer.addProperty("puffsUntilDirty", VaporizerItem.PUFFS_UNTIL_DIRTY);
+        vaporizer.addProperty("dirtyCoughMultiplier", Smoking.Tool.DIRTY_VAPORIZER.coughMultiplier());
         smoking.add("vaporizer", vaporizer);
 
         JsonObject visuals = new JsonObject();
@@ -424,8 +428,30 @@ public class ModWikiDataProvider implements DataProvider {
             effects.add(effect(HighEffects.effectOf(strain), strain));
         }
         effects.add(effect(ModEffects.MUNCHIES, null));
+        effects.add(effect(ModEffects.COUGH, null));
         smoking.add("effects", array(effects));
         return smoking;
+    }
+
+    private static JsonObject cough() {
+        JsonObject cough = new JsonObject();
+        cough.addProperty("jointMultiplier", Smoking.Tool.JOINT.coughMultiplier());
+        cough.addProperty("jointIntensity", Smoking.Tool.JOINT.intensity());
+        cough.addProperty("bongIntensity", Smoking.Tool.BONG.intensity());
+        cough.addProperty("vaporizerIntensity", Smoking.Tool.VAPORIZER.intensity());
+        cough.addProperty("chancePerIntensity", Smoking.CHANCE_PER_INTENSITY);
+        cough.addProperty("maxChance", Smoking.MAX_COUGH_CHANCE);
+        cough.addProperty("intensityDecayTicks", Smoking.INTENSITY_DECAY_TICKS);
+        cough.addProperty("baseTicks", Smoking.COUGH_BASE_TICKS);
+        cough.addProperty("ticksPerIntensity", Smoking.COUGH_TICKS_PER_INTENSITY);
+        cough.addProperty("randomTicks", Smoking.COUGH_RANDOM_TICKS);
+        cough.addProperty("maxTicks", Smoking.COUGH_MAX_TICKS);
+        cough.addProperty("strongIntensity", Smoking.STRONG_COUGH_INTENSITY);
+        cough.addProperty("fitMinTicks", Smoking.FIT_MIN_TICKS);
+        cough.addProperty("fitMaxTicks", Smoking.FIT_MAX_TICKS);
+        cough.addProperty("strongFitMinTicks", Smoking.STRONG_FIT_MIN_TICKS);
+        cough.addProperty("strongFitMaxTicks", Smoking.STRONG_FIT_MAX_TICKS);
+        return cough;
     }
 
     /** An effect with its attribute modifiers at every level a flower can reach. */
@@ -438,8 +464,10 @@ public class ModWikiDataProvider implements DataProvider {
         if (strain != null) {
             entry.addProperty("strain", strain.getSerializedName());
         }
-        // Munchies never builds past level I
-        int levels = strain == null ? 1 : HighEffects.maxAmplifier(HempQuality.HIGH) + 1;
+        // Munchies never builds past level I; the cough has two
+        boolean cough = holder == ModEffects.COUGH;
+        int levels = cough ? 2 : strain == null ? 1 : HighEffects.maxAmplifier(HempQuality.HIGH) + 1;
+        entry.addProperty("harmful", effect.getCategory() == MobEffectCategory.HARMFUL);
         entry.addProperty("levels", levels);
 
         // Sorted, so the file does not change between runs

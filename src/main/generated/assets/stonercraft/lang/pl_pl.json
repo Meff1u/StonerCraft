@@ -34,6 +34,7 @@
   "config.jade.plugin_stonercraft.power": "Zasilanie",
   "config.jade.plugin_stonercraft.wild_hemp": "Dzika konopia",
   "effect.stonercraft.couch_lock": "Zamuła",
+  "effect.stonercraft.cough": "Kaszel",
   "effect.stonercraft.mellow": "Wyluzowanie",
   "effect.stonercraft.munchies": "Gastrofaza",
   "effect.stonercraft.rush": "Pobudzenie",
@@ -167,6 +168,7 @@
   "strain.stonercraft.jungle": "Jungle Haze",
   "strain.stonercraft.plains": "Plains Gold",
   "strain.stonercraft.savanna": "Savanna Sun",
+  "subtitles.stonercraft.cough": "Ktoś kaszle",
   "tooltip.stonercraft.cured": "Leżakowany",
   "tooltip.stonercraft.grow_lamp.reach": "Zasięg %s×%s, do %s bloków nad dołem rośliny",
   "tooltip.stonercraft.growbox": "Zawsze Premium, +%s kwiat przy zbiorze",
@@ -183,6 +185,7 @@
   "tooltip.stonercraft.vaporizer.battery": "Bateria: %s/%s E",
   "tooltip.stonercraft.vaporizer.chamber": "Komora: %s",
   "tooltip.stonercraft.vaporizer.chamber_empty": "pusta",
+  "tooltip.stonercraft.vaporizer.dirty": "Brudny: wyczyść go pędzlem",
   "tooltip.stonercraft.vaporizer.puffs_left": "buchy %s/%s",
   "tooltip.stonercraft.watering_can": "Napełnij ze źródła wody, potem podlewaj donice i grządki",
   "tooltip.stonercraft.watering_can_water": "Woda: %s/%s"

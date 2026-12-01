@@ -1,0 +1,30 @@
+---
+title: Coughing
+description: Coughing - what too much or too harsh smoke does.
+effect: stonercraft:cough
+sidebar:
+  order: 6
+---
+
+import EffectInfobox from '../../../../components/wiki/EffectInfobox.astro';
+import EffectLevels from '../../../../components/wiki/EffectLevels.astro';
+import ItemLink from '../../../../components/wiki/ItemLink.astro';
+import Value from '../../../../components/wiki/Value.astro';
+
+<EffectInfobox />
+
+The price of smoking too much or too harsh. It comes in fits of one to three coughs: each cough jerks the camera, puffs out smoke, and the fit breaks off the puff you were taking. A sculk sensor hears it. It does no damage and does not stop you from eating or drawing a bow.
+
+## Levels
+
+<EffectLevels />
+
+## How you get it
+
+Every puff can start it: from a <ItemLink id="stonercraft:joint" />, <ItemLink id="stonercraft:bong" /> or a dirty <ItemLink id="stonercraft:vaporizer" />. The chance depends on:
+
+- **quality**: better flowers are smoother, and cured ones cause it <Value of="curedCoughMultiplier" as="percent" /> as often,
+- **what you smoke with**: a bong is harsher than a joint, more so with dirty water; a clean vaporizer never causes it,
+- **how much you smoked lately**: a joint puff counts <Value of="cough.jointIntensity" />, a bong hit <Value of="cough.bongIntensity" />, a vaporizer puff <Value of="cough.vaporizerIntensity" />. One point wears off every <Value of="cough.intensityDecayTicks" as="time" />, and each raises the chance by <Value of="cough.chancePerIntensity" as="percent" />, up to <Value of="cough.maxChance" as="percent" />.
+
+The cough lasts at least <Value of="cough.baseTicks" as="time" />, longer the more you smoked, at most <Value of="cough.maxTicks" as="time" />. From <Value of="cough.strongIntensity" /> points it is level II. Drinking milk removes it, and a short break lets your lungs recover.

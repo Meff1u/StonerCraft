@@ -1,6 +1,6 @@
 ---
 title: Waporyzator
-description: Waporyzator na baterię - ładowanie suszem i prądem, palenie bez kaszlu.
+description: Waporyzator na baterię - ładowanie suszem i prądem, palenie i czyszczenie.
 item: stonercraft:vaporizer
 sidebar:
   order: 4
@@ -12,10 +12,12 @@ import UsedIn from '../../../../../components/wiki/UsedIn.astro';
 import ItemLink from '../../../../../components/wiki/ItemLink.astro';
 import Value from '../../../../../components/wiki/Value.astro';
 import StrainEffects from '../../../../../components/wiki/StrainEffects.astro';
+import CoughTable from '../../../../../components/wiki/CoughTable.astro';
+import EffectLink from '../../../../../components/wiki/EffectLink.astro';
 
 <ItemInfobox />
 
-Waporyzator na baterię. Daje z suszu więcej buchów niż joint i nigdy nie wywołuje kaszlu, ale trzeba go ładować.
+Waporyzator na baterię. Daje z suszu więcej buchów niż joint a czysty nigdy nie wywołuje kaszlu, ale trzeba go ładować i czyścić.
 
 ## Zdobywanie
 
@@ -36,9 +38,18 @@ Waporyzator na baterię. Daje z suszu więcej buchów niż joint i nigdy nie wyw
 ### Palenie
 
 - Przytrzymaj PPM przez <Value of="vaporizer.puffTicks" as="time" />, żeby wziąć bucha. Buch jest tak samo mocny jak z jointa (<ItemLink id="stonercraft:joint" />).
-- Para nigdy nie wywołuje kaszlu, niezależnie od jakości.
+- Para z czystego waporyzatora nigdy nie wywołuje kaszlu, niezależnie od jakości.
 
 <StrainEffects />
+
+### Czyszczenie
+
+- Liczba buchów, po której waporyzator jest brudny: <Value of="vaporizer.puffsUntilDirty" />. Widać to w opisie przedmiotu. Działa jak wcześniej, ale buch może już wywołać kaszel.
+- Żeby go wyczyścić, trzymaj <ItemLink id="minecraft:brush" /> w drugiej ręce i użyj waporyzatora albo w ekwipunku kliknij jednym na drugi. Pędzel traci 1 punkt wytrzymałości.
+
+Szansa przy pierwszym buchu z brudnego (zobacz <EffectLink id="stonercraft:cough" />):
+
+<CoughTable source="vaporizer" />
 
 ### Bateria
 

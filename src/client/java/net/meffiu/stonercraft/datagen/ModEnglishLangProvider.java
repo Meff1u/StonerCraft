@@ -114,6 +114,7 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         translations.add(VaporizerItem.PUFFS_LEFT_KEY, "puffs %s/%s");
         translations.add(VaporizerItem.EMPTY_CHAMBER_MESSAGE_KEY, "The chamber is empty: drop dried hemp flower onto the vaporizer");
         translations.add(VaporizerItem.BATTERY_EMPTY_MESSAGE_KEY, "The battery is flat, charge it on a charger");
+        translations.add(VaporizerItem.DIRTY_KEY, "Dirty: brush it clean");
         translations.add(ModBlocks.CHARGER, "Charger");
         translations.add(ChargerComponentProvider.CHARGING_KEY, "%s: %s");
         translations.add(ChargerComponentProvider.EMPTY_KEY, "Empty");
@@ -193,6 +194,8 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         translations.add(ModEffects.RUSH.value(), "Rush");
         translations.add(ModEffects.TRIP.value(), "Trip");
         translations.add(ModEffects.MUNCHIES.value(), "Munchies");
+        translations.add(ModEffects.COUGH.value(), "Coughing");
+        translations.add("subtitles.stonercraft.cough", "Someone coughs");
         // JEI plugin (client/compat/jei)
         translations.add(JeiTexts.DRYING, "Drying");
         translations.add(JeiTexts.CURING, "Curing");

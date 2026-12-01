@@ -9,7 +9,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 
 /**
- * One effect per strain plus the shared munchies. Amounts are per level: vanilla multiplies
+ * One effect per strain, the shared munchies and the cough. Amounts are per level: vanilla multiplies
  * them by (amplifier + 1), so level III of ours lands around vanilla Speed or Haste I-II.
  */
 public class ModEffects {
@@ -60,6 +60,8 @@ public class ModEffects {
             .setBlendDuration(BLEND_IN_TICKS, BLEND_OUT_TICKS, BLEND_OUT_TICKS));
 
     public static final Holder<MobEffect> MUNCHIES = register("munchies", new HighEffect(0xB5774A));
+
+    public static final Holder<MobEffect> COUGH = register("cough", new CoughEffect(0xA8AC9C));
 
     private static Holder<MobEffect> register(String name, MobEffect effect) {
         return Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, StonerCraft.id(name), effect);

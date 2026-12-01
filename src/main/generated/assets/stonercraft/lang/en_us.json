@@ -34,6 +34,7 @@
   "config.jade.plugin_stonercraft.power": "Power",
   "config.jade.plugin_stonercraft.wild_hemp": "Wild Hemp",
   "effect.stonercraft.couch_lock": "Couch-Lock",
+  "effect.stonercraft.cough": "Coughing",
   "effect.stonercraft.mellow": "Mellow",
   "effect.stonercraft.munchies": "Munchies",
   "effect.stonercraft.rush": "Rush",
@@ -167,6 +168,7 @@
   "strain.stonercraft.jungle": "Jungle Haze",
   "strain.stonercraft.plains": "Plains Gold",
   "strain.stonercraft.savanna": "Savanna Sun",
+  "subtitles.stonercraft.cough": "Someone coughs",
   "tooltip.stonercraft.cured": "Cured",
   "tooltip.stonercraft.grow_lamp.reach": "Covers %s×%s, up to %s blocks above a plant's base",
   "tooltip.stonercraft.growbox": "Always Premium, +%s flower per harvest",
@@ -183,6 +185,7 @@
   "tooltip.stonercraft.vaporizer.battery": "Battery: %s/%s E",
   "tooltip.stonercraft.vaporizer.chamber": "Chamber: %s",
   "tooltip.stonercraft.vaporizer.chamber_empty": "empty",
+  "tooltip.stonercraft.vaporizer.dirty": "Dirty: brush it clean",
   "tooltip.stonercraft.vaporizer.puffs_left": "puffs %s/%s",
   "tooltip.stonercraft.watering_can": "Fill at a water source, then water pots or farmland",
   "tooltip.stonercraft.watering_can_water": "Water: %s/%s"

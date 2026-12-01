@@ -5,7 +5,7 @@ import StrainLink from './StrainLink.astro';
 import { smoking } from '../../lib/wiki';
 
 const t = Astro.locals.t;
-const { effects } = smoking();
+const effects = smoking().effects.filter((effect) => !effect.harmful);
 ---
 
 <table class="sc-table">

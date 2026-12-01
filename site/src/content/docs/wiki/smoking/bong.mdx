@@ -14,6 +14,7 @@ import ItemLink from '../../../../components/wiki/ItemLink.astro';
 import Value from '../../../../components/wiki/Value.astro';
 import StrainEffects from '../../../../components/wiki/StrainEffects.astro';
 import CoughTable from '../../../../components/wiki/CoughTable.astro';
+import EffectLink from '../../../../components/wiki/EffectLink.astro';
 
 <ItemInfobox />
 
@@ -51,6 +52,8 @@ Sneak and use it with an empty hand to take the flower back out, as long as nobo
 
 ### Dirty water and coughing
 
-Every hit can make you cough, more often than a joint. After <Value of="bong.hitsUntilDirty" /> hits the water turns dirty: the smoke is grey and you cough even more, but the effects are not weaker. Use another water bottle to change the water.
+Every hit can make you cough, more often than a joint, and it builds up faster. After <Value of="bong.hitsUntilDirty" /> hits the water turns dirty: the smoke is grey and you cough even more, but the effects are not weaker. Use another water bottle to change the water. What a cough does is on the <EffectLink id="stonercraft:cough" /> page.
+
+The chance on the first hit:
 
 <CoughTable source="bong" />

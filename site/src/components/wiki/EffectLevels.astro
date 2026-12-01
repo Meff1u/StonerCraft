@@ -7,7 +7,7 @@ const id = (Astro.locals.starlightRoute.entry.data as { effect?: string }).effec
 const lang = langOf(Astro.locals);
 const t = Astro.locals.t;
 const effect = effectInfo(id);
-const { extras } = smoking();
+const { extras, cough } = smoking();
 const levels = Array.from({ length: effect.levels }, (_, i) => i);
 const percent = (value: number) => `${formatNumber(value * 100, lang)}%`;
 
@@ -24,6 +24,12 @@ const rows = levels.map((level) => {
     }
     if (id === 'stonercraft:munchies') {
         lines.push(t('sc.wiki.effect.saturation', { amount: percent(extras.munchiesSaturationBonus) }));
+    }
+    if (id === 'stonercraft:cough') {
+        const [min, max] = level === 0
+            ? [cough.fitMinTicks, cough.fitMaxTicks]
+            : [cough.strongFitMinTicks, cough.strongFitMaxTicks];
+        lines.push(t('sc.wiki.effect.fits', { min: formatNumber(min / 20, lang), max: duration(max, lang) }));
     }
     return { level: ['I', 'II', 'III'][level], lines };
 });

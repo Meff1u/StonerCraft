@@ -45,8 +45,6 @@ public class BongBlockEntity extends BlockEntity {
     private static final int HIT_COOLDOWN = 20;
     // Dirty water makes grey smoke and more coughing, but never a weaker effect
     public static final int HITS_UNTIL_DIRTY = 6;
-    public static final float COUGH_CHANCE_MULTIPLIER = 1.5f;
-    public static final float COUGH_CHANCE_MULTIPLIER_DIRTY = 2.0f;
     private static final int EXHALE_PARTICLES = 24;
     private static final int COUGH_PARTICLES = 32;
 
@@ -113,6 +111,11 @@ public class BongBlockEntity extends BlockEntity {
     /** One use of a held inhale; finishes a hit once the player has held long enough. */
     public void inhale(ServerLevel level, Player player) {
         long now = level.getGameTime();
+        // A coughing fit loses the inhale
+        if (Smoking.isInCoughingFit(player)) {
+            inhaler = null;
+            return;
+        }
         if (!player.getUUID().equals(inhaler) || now - lastInhale > MAX_INHALE_GAP) {
             inhaler = player.getUUID();
             inhaleStart = now;
@@ -136,16 +139,11 @@ public class BongBlockEntity extends BlockEntity {
             HighEffects.applyPuff(player, load);
         }
 
-        // Bong smoke is harsh: a chance to cough on every hit, not only the first
         boolean dirty = isWaterDirty();
-        float coughMultiplier = dirty ? COUGH_CHANCE_MULTIPLIER_DIRTY : COUGH_CHANCE_MULTIPLIER;
-        boolean cough = level.getRandom().nextFloat() < Smoking.coughChance(load) * coughMultiplier;
-        Smoking.exhale(level, player, cough ? COUGH_PARTICLES : EXHALE_PARTICLES, cough, smokeParticle(dirty));
+        Smoking.puff(level, player, load, dirty ? Smoking.Tool.DIRTY_BONG : Smoking.Tool.BONG,
+                EXHALE_PARTICLES, COUGH_PARTICLES, smokeParticle(dirty));
         Vec3 mouth = Smoking.mouth(player);
         level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, mouth.x, mouth.y, mouth.z, 2, 0.1, 0.05, 0.1, 0.005);
-        if (cough) {
-            Smoking.cough(level, player);
-        }
 
         hitsLeft--;
         hitsSinceClean++;

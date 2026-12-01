@@ -1,6 +1,6 @@
 ---
 title: Vaporizer
-description: The battery vaporizer - loading, charging and smoking without coughing.
+description: The battery vaporizer - loading, charging, smoking and cleaning.
 item: stonercraft:vaporizer
 sidebar:
   order: 4
@@ -12,10 +12,12 @@ import UsedIn from '../../../../components/wiki/UsedIn.astro';
 import ItemLink from '../../../../components/wiki/ItemLink.astro';
 import Value from '../../../../components/wiki/Value.astro';
 import StrainEffects from '../../../../components/wiki/StrainEffects.astro';
+import CoughTable from '../../../../components/wiki/CoughTable.astro';
+import EffectLink from '../../../../components/wiki/EffectLink.astro';
 
 <ItemInfobox />
 
-A battery-powered vaporizer. It gets more puffs out of a flower than a joint and never makes you cough, but it has to be charged.
+A battery-powered vaporizer. It gets more puffs out of a flower than a joint and a clean one never makes you cough, but it has to be charged and cleaned.
 
 ## Obtaining
 
@@ -36,9 +38,18 @@ A battery-powered vaporizer. It gets more puffs out of a flower than a joint and
 ### Smoking
 
 - Hold use for <Value of="vaporizer.puffTicks" as="time" /> to take a puff. A puff is as strong as a <ItemLink id="stonercraft:joint" /> puff.
-- Vapour never makes you cough, whatever the quality.
+- Vapour from a clean vaporizer never makes you cough, whatever the quality.
 
 <StrainEffects />
+
+### Cleaning
+
+- After <Value of="vaporizer.puffsUntilDirty" /> puffs the vaporizer is dirty, which its tooltip shows. It works as before, but now a puff can make you cough.
+- To clean it, hold a <ItemLink id="minecraft:brush" /> in the other hand and use the vaporizer, or in the inventory click one onto the other. The brush loses 1 durability.
+
+The chance on the first puff from a dirty one (see <EffectLink id="stonercraft:cough" />):
+
+<CoughTable source="vaporizer" />
 
 ### Battery
 

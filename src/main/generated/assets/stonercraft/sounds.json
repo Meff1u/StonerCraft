@@ -1,0 +1,11 @@
+{
+  "cough": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:entity.donkey.hurt"
+      }
+    ],
+    "subtitle": "subtitles.stonercraft.cough"
+  }
+}

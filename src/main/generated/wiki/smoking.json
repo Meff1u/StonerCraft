@@ -2,16 +2,35 @@
   "bong": {
     "burnOutTicks": 600,
     "coughMultiplier": 1.5,
-    "dirtyCoughMultiplier": 2.0,
+    "dirtyCoughMultiplier": 2.5,
     "hits": 3,
     "hitsUntilDirty": 6,
     "inhaleTicks": 40,
     "puffsPerHit": 2
   },
+  "cough": {
+    "baseTicks": 60,
+    "bongIntensity": 2.0,
+    "chancePerIntensity": 0.25,
+    "fitMaxTicks": 80,
+    "fitMinTicks": 40,
+    "intensityDecayTicks": 160,
+    "jointIntensity": 1.0,
+    "jointMultiplier": 1.0,
+    "maxChance": 0.85,
+    "maxTicks": 300,
+    "randomTicks": 80,
+    "strongFitMaxTicks": 50,
+    "strongFitMinTicks": 30,
+    "strongIntensity": 6.0,
+    "ticksPerIntensity": 20,
+    "vaporizerIntensity": 0.5
+  },
   "curedCoughMultiplier": 0.5,
   "effects": [
     {
       "color": "#F2D04B",
+      "harmful": false,
       "id": "stonercraft:mellow",
       "levels": 3,
       "modifiers": [
@@ -30,6 +49,7 @@
     },
     {
       "color": "#8E5BB5",
+      "harmful": false,
       "id": "stonercraft:couch_lock",
       "levels": 3,
       "modifiers": [
@@ -66,6 +86,7 @@
     },
     {
       "color": "#F07A3A",
+      "harmful": false,
       "id": "stonercraft:rush",
       "levels": 3,
       "modifiers": [
@@ -111,6 +132,7 @@
     },
     {
       "color": "#3FC9B8",
+      "harmful": false,
       "id": "stonercraft:trip",
       "levels": 3,
       "modifiers": [
@@ -138,10 +160,19 @@
     },
     {
       "color": "#B5774A",
+      "harmful": false,
       "id": "stonercraft:munchies",
       "levels": 1,
       "modifiers": [],
       "nameKey": "effect.stonercraft.munchies"
+    },
+    {
+      "color": "#A8AC9C",
+      "harmful": true,
+      "id": "stonercraft:cough",
+      "levels": 2,
+      "modifiers": [],
+      "nameKey": "effect.stonercraft.cough"
     }
   ],
   "extras": {
@@ -168,7 +199,7 @@
   },
   "qualities": [
     {
-      "coughChance": 0.4,
+      "coughChance": 0.25,
       "fatherDurationMultiplier": 0.5,
       "fatherMaxLevel": 1,
       "maxLevel": 1,
@@ -176,7 +207,7 @@
       "nameKey": "quality.stonercraft.low"
     },
     {
-      "coughChance": 0.2,
+      "coughChance": 0.12,
       "fatherDurationMultiplier": 1.0,
       "fatherMaxLevel": 1,
       "maxLevel": 2,
@@ -198,9 +229,11 @@
   "vaporizer": {
     "batteryPuffs": 40,
     "capacity": 8000,
+    "dirtyCoughMultiplier": 1.0,
     "energyPerPuff": 200,
     "puffTicks": 24,
-    "puffs": 6
+    "puffs": 6,
+    "puffsUntilDirty": 18
   },
   "visuals": {
     "fadeInTicks": 60,

@@ -7,6 +7,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -20,6 +21,7 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUseAnimation;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
@@ -28,9 +30,9 @@ import org.jspecify.annotations.Nullable;
 import team.reborn.energy.api.base.SimpleEnergyItem;
 
 /**
- * A battery vaporizer: one dried flower gives more puffs than a joint and never makes the user
- * cough, but every puff takes energy. The flower is loaded like a bundle (dropped onto the item in
- * the inventory). The battery lives in Team Reborn Energy's item component, so chargers from other
+ * A battery vaporizer: one dried flower gives more puffs than a joint and a clean one never makes
+ * the user cough, but every puff takes energy and leaves residue to brush out. The flower is loaded
+ * like a bundle (dropped onto the item in the inventory). The battery lives in Team Reborn Energy's item component, so chargers from other
  * mods fill it too.
  */
 public class VaporizerItem extends Item implements SimpleEnergyItem {
@@ -40,12 +42,15 @@ public class VaporizerItem extends Item implements SimpleEnergyItem {
     // Chargers from other mods may fill it faster than our own
     public static final long MAX_INPUT = 128;
     public static final int PUFFS_PER_FLOWER = 6;
+    // Three flowers
+    public static final int PUFFS_UNTIL_DIRTY = 18;
 
     public static final String TOOLTIP_KEY = "tooltip.stonercraft.vaporizer";
     public static final String BATTERY_KEY = "tooltip.stonercraft.vaporizer.battery";
     public static final String CHAMBER_KEY = "tooltip.stonercraft.vaporizer.chamber";
     public static final String CHAMBER_EMPTY_KEY = "tooltip.stonercraft.vaporizer.chamber_empty";
     public static final String PUFFS_LEFT_KEY = "tooltip.stonercraft.vaporizer.puffs_left";
+    public static final String DIRTY_KEY = "tooltip.stonercraft.vaporizer.dirty";
     public static final String EMPTY_CHAMBER_MESSAGE_KEY = "message.stonercraft.vaporizer_empty_chamber";
     public static final String BATTERY_EMPTY_MESSAGE_KEY = "message.stonercraft.vaporizer_battery_empty";
 
@@ -53,6 +58,7 @@ public class VaporizerItem extends Item implements SimpleEnergyItem {
     private static final int PUFF_COOLDOWN = 20;
     private static final int HEAT_INTERVAL = 6;
     private static final int VAPOR_PARTICLES = 6;
+    private static final int COUGH_PARTICLES = 12;
     private static final int BAR_COLOR = 0x5CD6E0;
 
     public VaporizerItem(Properties properties) {
@@ -62,10 +68,16 @@ public class VaporizerItem extends Item implements SimpleEnergyItem {
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         ItemStack vaporizer = player.getItemInHand(hand);
+        InteractionHand otherHand = JointItem.opposite(hand);
+        ItemStack other = player.getItemInHand(otherHand);
+        if (isDirty(vaporizer) && other.is(Items.BRUSH)) {
+            clean(vaporizer, player);
+            other.hurtAndBreak(1, player, otherHand);
+            return InteractionResult.SUCCESS;
+        }
         VaporizerChamber chamber = vaporizer.get(ModDataComponents.VAPORIZER_CHAMBER);
         if (chamber == null) {
             // Dried flower in the other hand loads the empty chamber, like rolling paper
-            ItemStack other = player.getItemInHand(JointItem.opposite(hand));
             if (canLoad(other)) {
                 vaporizer.set(ModDataComponents.VAPORIZER_CHAMBER, VaporizerChamber.fresh(other));
                 other.consume(1, player);
@@ -122,8 +134,11 @@ public class VaporizerItem extends Item implements SimpleEnergyItem {
                 return stack;
             }
             HighEffects.applyPuff(user, chamber.createFlower());
-            // Vapour instead of smoke, and never a cough
-            Smoking.exhale(serverLevel, user, VAPOR_PARTICLES, false, ParticleTypes.CLOUD);
+            // Vapour instead of smoke; only a dirty chamber makes it harsh
+            Smoking.puff(serverLevel, user, chamber.createFlower(),
+                    isDirty(stack) ? Smoking.Tool.DIRTY_VAPORIZER : Smoking.Tool.VAPORIZER,
+                    VAPOR_PARTICLES, COUGH_PARTICLES, ParticleTypes.CLOUD);
+            stack.set(ModDataComponents.VAPORIZER_RESIDUE, Math.min(PUFFS_UNTIL_DIRTY, residue(stack) + 1));
             stack.set(ModDataComponents.VAPORIZER_CHAMBER, chamber.puffsLeft() > 1
                     ? new VaporizerChamber(chamber.flower(), chamber.puffsLeft() - 1)
                     : null);
@@ -138,6 +153,12 @@ public class VaporizerItem extends Item implements SimpleEnergyItem {
     @Override
     public boolean overrideOtherStackedOnMe(
             ItemStack self, ItemStack other, Slot slot, ClickAction clickAction, Player player, SlotAccess carriedItem) {
+        if (clickAction == ClickAction.PRIMARY && other.is(Items.BRUSH) && isDirty(self) && slot.allowModification(player)) {
+            clean(self, player);
+            wearBrush(other, player);
+            broadcastChanges(player);
+            return true;
+        }
         if (clickAction == ClickAction.PRIMARY && canLoad(other)) {
             if (slot.allowModification(player) && !self.has(ModDataComponents.VAPORIZER_CHAMBER)) {
                 self.set(ModDataComponents.VAPORIZER_CHAMBER, VaporizerChamber.fresh(other));
@@ -166,6 +187,13 @@ public class VaporizerItem extends Item implements SimpleEnergyItem {
     @Override
     public boolean overrideStackedOnOther(ItemStack self, Slot slot, ClickAction clickAction, Player player) {
         ItemStack other = slot.getItem();
+        if (clickAction == ClickAction.PRIMARY && other.is(Items.BRUSH) && isDirty(self) && slot.allowModification(player)) {
+            clean(self, player);
+            wearBrush(other, player);
+            slot.setChanged();
+            broadcastChanges(player);
+            return true;
+        }
         if (clickAction == ClickAction.PRIMARY && canLoad(other)) {
             if (!self.has(ModDataComponents.VAPORIZER_CHAMBER)) {
                 ItemStack taken = slot.safeTake(1, 1, player);
@@ -211,6 +239,26 @@ public class VaporizerItem extends Item implements SimpleEnergyItem {
         return chamber.createFlower();
     }
 
+    private static int residue(ItemStack vaporizer) {
+        return vaporizer.getOrDefault(ModDataComponents.VAPORIZER_RESIDUE, 0);
+    }
+
+    private static boolean isDirty(ItemStack vaporizer) {
+        return residue(vaporizer) >= PUFFS_UNTIL_DIRTY;
+    }
+
+    private static void clean(ItemStack vaporizer, Player player) {
+        vaporizer.remove(ModDataComponents.VAPORIZER_RESIDUE);
+        player.playSound(SoundEvents.BRUSH_GENERIC, 1.0f, 1.0f);
+    }
+
+    private static void wearBrush(ItemStack brush, Player player) {
+        if (player instanceof ServerPlayer serverPlayer) {
+            brush.hurtAndBreak(1, serverPlayer.level(), serverPlayer, item -> {
+            });
+        }
+    }
+
     private static void playInsertSound(Entity entity) {
         entity.playSound(SoundEvents.BUNDLE_INSERT, 0.8f, 0.8f + entity.level().getRandom().nextFloat() * 0.4f);
     }
@@ -235,6 +283,9 @@ public class VaporizerItem extends Item implements SimpleEnergyItem {
             ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> builder, TooltipFlag flag) {
         builder.accept(Component.translatable(BATTERY_KEY, getStoredEnergy(stack), CAPACITY).withStyle(ChatFormatting.GRAY));
         builder.accept(chamberLine(stack.get(ModDataComponents.VAPORIZER_CHAMBER)));
+        if (isDirty(stack)) {
+            builder.accept(Component.translatable(DIRTY_KEY).withStyle(ChatFormatting.GOLD));
+        }
         builder.accept(Component.translatable(TOOLTIP_KEY).withStyle(ChatFormatting.GRAY));
     }
 

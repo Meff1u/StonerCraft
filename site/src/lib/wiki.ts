@@ -175,8 +175,9 @@ export interface EffectInfo {
     id: string;
     nameKey: string;
     color: string;
-    /** Absent for the effect every strain gives. */
+    /** Absent for the effects that do not come from one strain. */
     strain?: string;
+    harmful: boolean;
     levels: number;
     /** Attribute modifiers as the game's AttributeModifier.Operation ids; one amount per level. */
     modifiers: { attribute: string; operation: number; amounts: number[] }[];
@@ -186,6 +187,7 @@ export interface SmokingData {
     puff: { ticks: number; premiumTicks: number; maxTicks: number; curedDurationMultiplier: number };
     qualities: { name: string; nameKey: string; maxLevel: number; fatherMaxLevel: number; fatherDurationMultiplier: number; coughChance: number }[];
     curedCoughMultiplier: number;
+    cough: Record<string, number>;
     rolling: Record<string, number>;
     joint: Record<string, number>;
     bong: Record<string, number>;

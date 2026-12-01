@@ -1,0 +1,30 @@
+---
+title: Kaszel
+description: Kaszel - skutek zbyt częstego albo zbyt ostrego dymu.
+effect: stonercraft:cough
+sidebar:
+  order: 6
+---
+
+import EffectInfobox from '../../../../../components/wiki/EffectInfobox.astro';
+import EffectLevels from '../../../../../components/wiki/EffectLevels.astro';
+import ItemLink from '../../../../../components/wiki/ItemLink.astro';
+import Value from '../../../../../components/wiki/Value.astro';
+
+<EffectInfobox />
+
+Cena za zbyt dużo albo zbyt ostry dym. Przychodzi napadami po jednym do trzech kaszlnięć: każde szarpie kamerą, wyrzuca obłoczek dymu, a napad przerywa branego właśnie bucha. Słyszy go czujnik sculk. Nie zadaje obrażeń i nie przeszkadza w jedzeniu ani w naciąganiu łuku.
+
+## Poziomy
+
+<EffectLevels />
+
+## Skąd się bierze
+
+Może go wywołać każdy buch: <ItemLink id="stonercraft:joint" />, <ItemLink id="stonercraft:bong" /> albo brudny <ItemLink id="stonercraft:vaporizer" />. Szansa zależy od:
+
+- **jakości**: lepszy susz jest łagodniejszy, a po leżakowanym szansa spada do <Value of="curedCoughMultiplier" as="percent" /> zwykłej,
+- **tego, z czego palisz**: bongo jest ostrzejsze niż joint, a z brudną wodą jeszcze bardziej; czysty waporyzator nigdy go nie wywołuje,
+- **tego, ile ostatnio wypalono**: buch z jointa liczy się za <Value of="cough.jointIntensity" /> pkt, z bonga za <Value of="cough.bongIntensity" /> pkt, z waporyzatora za <Value of="cough.vaporizerIntensity" /> pkt. Jeden punkt znika co <Value of="cough.intensityDecayTicks" as="time" />, a każdy podnosi szansę o <Value of="cough.chancePerIntensity" as="percent" />, najwyżej do <Value of="cough.maxChance" as="percent" />.
+
+Kaszel trwa co najmniej <Value of="cough.baseTicks" as="time" />, tym dłużej, im więcej wypalono, najwyżej <Value of="cough.maxTicks" as="time" />. Od <Value of="cough.strongIntensity" /> pkt ma poziom II. Mleko go usuwa, a krótka przerwa pozwala płucom odpocząć.

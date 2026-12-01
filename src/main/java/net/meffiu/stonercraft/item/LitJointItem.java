@@ -84,12 +84,8 @@ public class LitJointItem extends Item {
         int puffs = JointItem.puffs(stack);
         if (level instanceof ServerLevel serverLevel) {
             HighEffects.applyPuff(user, stack);
-            // Coughing only on the first puff
-            boolean cough = puffs == 0 && serverLevel.getRandom().nextFloat() < Smoking.coughChance(stack);
-            Smoking.exhale(serverLevel, user, cough ? COUGH_PARTICLES : EXHALE_PARTICLES, cough);
-            if (cough) {
-                Smoking.cough(serverLevel, user);
-            }
+            Smoking.puff(serverLevel, user, stack, Smoking.Tool.JOINT,
+                    EXHALE_PARTICLES, COUGH_PARTICLES, ParticleTypes.WHITE_SMOKE);
         }
         if (user instanceof Player player) {
             player.getCooldowns().addCooldown(stack, PUFF_COOLDOWN);
