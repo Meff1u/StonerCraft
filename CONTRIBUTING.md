@@ -53,6 +53,7 @@ npm run dev
 ```
 
 - English pages are in `site/src/content/docs`, Polish ones in `site/src/content/docs/pl` with the same file names. An English page is enough for a pull request; Polish is added by the maintainer.
+- Import components in pages through the `@components/` alias, not a relative path, so a translated copy of the page still builds.
 - Recipes, item names, icons, versions and the changelog are read from the mod at build time. Use the `Recipe` and `ItemIcon` components instead of copying numbers or pictures into a page.
 - Do not edit `site/src/content/docs/changelog.md`: it is generated from `CHANGELOG.md`.
 
