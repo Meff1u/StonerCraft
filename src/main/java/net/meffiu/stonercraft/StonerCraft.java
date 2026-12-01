@@ -6,6 +6,7 @@ import net.meffiu.stonercraft.block.entity.ModBlockEntities;
 import net.meffiu.stonercraft.effect.ModAttachments;
 import net.meffiu.stonercraft.effect.ModEffects;
 import net.meffiu.stonercraft.effect.ModSounds;
+import net.meffiu.stonercraft.effect.NirvanaAbilities;
 import net.meffiu.stonercraft.item.ModCreativeTabs;
 import net.meffiu.stonercraft.item.ModDataComponents;
 import net.meffiu.stonercraft.item.ModItems;
@@ -27,6 +28,7 @@ public class StonerCraft implements ModInitializer {
         ModEffects.initialize();
         ModAttachments.initialize();
         ModSounds.initialize();
+        NirvanaAbilities.initialize();
         ModItems.initialize();
         ModBlocks.initialize();
         ModBlockEntities.initialize();

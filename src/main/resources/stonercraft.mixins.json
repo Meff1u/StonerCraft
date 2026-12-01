@@ -6,7 +6,10 @@
         "BrushItemMixin",
         "FoodPropertiesMixin",
         "LivingEntityMixin",
+        "MobMixin",
         "PlayerMixin",
+        "TemptGoalMixin",
+        "TemptingSensorMixin",
         "WanderingTraderMixin"
     ],
     "injectors": {

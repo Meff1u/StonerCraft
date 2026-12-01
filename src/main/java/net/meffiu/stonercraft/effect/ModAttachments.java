@@ -1,10 +1,12 @@
 package net.meffiu.stonercraft.effect;
 
+import java.util.Map;
+import java.util.UUID;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.meffiu.stonercraft.StonerCraft;
 
-/** Short-lived smoker state. Neither saved nor kept on death: a relog or respawn clears the lungs. */
+/** Short-lived effect state. Neither saved nor kept on death: a relog or respawn clears the lungs. */
 public class ModAttachments {
     /** How much someone has smoked lately, as of {@code time}; it fades from there. */
     public record SmokeIntensity(float value, long time) {
@@ -20,6 +22,10 @@ public class ModAttachments {
     public static final AttachmentType<SmokeIntensity> SMOKE_INTENSITY =
             AttachmentRegistry.create(StonerCraft.id("smoke_intensity"));
     public static final AttachmentType<CoughFit> COUGH_FIT = AttachmentRegistry.create(StonerCraft.id("cough_fit"));
+
+    /** On a mob: players in Nirvana who attacked its kind nearby, and until what game time it counts. */
+    public static final AttachmentType<Map<UUID, Long>> PROVOKED_BY =
+            AttachmentRegistry.create(StonerCraft.id("provoked_by"));
 
     public static void initialize() {
     }
