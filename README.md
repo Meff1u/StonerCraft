@@ -46,7 +46,8 @@ StonerCraft is a Fabric mod that leans towards realism where it adds depth, whil
 ## Compatibility
 All optional:
 - [Jade](https://modrinth.com/mod/jade): growth, care, drying and power info on the blocks you look at. Hold the details key (Shift) for more.
-- [JEI](https://modrinth.com/mod/jei): drying, curing, growing, rolling and pollen recipes, plus info pages.
+- [JEI](https://modrinth.com/mod/jei): drying, curing, growing, rolling, cooking and pollen recipes, plus info pages.
+- [Cooking for Blockheads](https://modrinth.com/mod/cooking-for-blockheads): hemp cookies and brownies can be made at the Cooking Table.
 - Mods that provide E can power the electric equipment, and item and fluid pipes can feed the machines.
 
 ## Languages
