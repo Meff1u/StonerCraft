@@ -5,7 +5,7 @@ import { duration, effectInfo, formatNumber, modifierLine, smoking } from '../..
 const id = (Astro.locals.starlightRoute.entry.data as { effect?: string }).effect!;
 const t = Astro.locals.t;
 const effect = effectInfo(id);
-const { extras, cough, nirvana } = smoking();
+const { extras, cough, nirvana, badTrip } = smoking();
 const levels = Array.from({ length: effect.levels }, (_, i) => i);
 const percent = (value: number) => `${formatNumber(value * 100)}%`;
 
@@ -35,6 +35,12 @@ const rows = levels.map((level) => {
             ? [cough.fitMinTicks, cough.fitMaxTicks]
             : [cough.strongFitMinTicks, cough.strongFitMaxTicks];
         lines.push(t('sc.wiki.effect.fits', { min: formatNumber(min / 20), max: duration(max) }));
+    }
+    if (id === 'stonercraft:unease' || id === 'stonercraft:bad_trip') {
+        lines.push(t('sc.wiki.effect.noSprint'));
+    }
+    if (id === 'stonercraft:bad_trip') {
+        lines.push(t('sc.wiki.effect.fog', { blocks: formatNumber(badTrip.fogBlocks) }));
     }
     return { level: ['I', 'II', 'III'][level], lines };
 });

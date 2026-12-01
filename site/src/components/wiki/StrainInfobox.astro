@@ -37,6 +37,8 @@ const biomes = worldgen().filter((place) => place.strain === strain.name).flatMa
         <dd>×{formatNumber(strain.effectDuration)}</dd>
         <dt>{t('sc.wiki.col.harshness')}</dt>
         <dd>×{formatNumber(strain.harshness)}</dd>
+        <dt>{t('sc.wiki.col.paranoia')}</dt>
+        <dd>×{formatNumber(strain.paranoia)}</dd>
         <dt>{t('sc.wiki.col.totalPoints')}</dt>
         <dd>{growthPoints(strain.stagePoints).total}</dd>
         <dt>{t('sc.wiki.col.biomes')}</dt>

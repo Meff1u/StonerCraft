@@ -1,0 +1,79 @@
+---
+title: Bad Trip
+description: Bad Trip - what brings it on, what it does, how to get out of it and how each strain changes it.
+effect: stonercraft:bad_trip
+sidebar:
+  order: 9
+---
+
+import EffectInfobox from '@components/wiki/EffectInfobox.astro';
+import EffectLevels from '@components/wiki/EffectLevels.astro';
+import EffectLink from '@components/wiki/EffectLink.astro';
+import ItemLink from '@components/wiki/ItemLink.astro';
+import StrainLink from '@components/wiki/StrainLink.astro';
+import Value from '@components/wiki/Value.astro';
+
+<EffectInfobox />
+
+What overdoing it can lead to. It is unpleasant and leaves you weak for a while, but it does no damage and passes by itself.
+
+## What brings it on
+
+Every puff from a <ItemLink id="stonercraft:joint" />, <ItemLink id="stonercraft:bong" /> or <ItemLink id="stonercraft:vaporizer" /> can bring on <EffectLink id="stonercraft:unease" />, the warning. It becomes a bad trip if you take another puff or let it run out.
+
+The game counts how much you smoked lately: a joint puff adds <Value of="cough.jointIntensity" />, a bong hit <Value of="cough.bongIntensity" />, a vaporizer puff <Value of="cough.vaporizerIntensity" />. One point wears off every <Value of="badTrip.excessDecayTicks" as="time" />, much slower than for the [cough](/StonerCraft/wiki/effects/cough/).
+
+Each puff has a chance of <Value of="badTrip.baseChance" as="percent" />, plus <Value of="badTrip.chancePerExcess" as="percent" /> for every point above <Value of="badTrip.safeExcess" />. That chance is then changed by:
+
+| What | Chance |
+|---|---|
+| Common flower | ×<Value of="badTrip.commonMultiplier" /> |
+| Fine flower | ×<Value of="badTrip.fineMultiplier" /> |
+| Premium flower | ×<Value of="badTrip.premiumMultiplier" /> |
+| Cured flower | ×<Value of="badTrip.curedMultiplier" /> |
+| The strain's paranoia (a hybrid is in between its parents) | see below |
+| Darkness (light below <Value of="badTrip.darkBelowLight" />) | ×<Value of="badTrip.darkMultiplier" /> |
+| A monster within <Value of="badTrip.monsterRange" /> blocks | ×<Value of="badTrip.monsterMultiplier" /> |
+
+It is never higher than <Value of="badTrip.maxChance" as="percent" />. There is none during [Nirvana](/StonerCraft/wiki/effects/nirvana/).
+
+## How long it lasts
+
+From <Value of="badTrip.minTicks" as="time" /> to <Value of="badTrip.maxTicks" as="time" />, longer the more you smoked. A puff during the trip makes it longer by <Value of="badTrip.puffExtendsTicks" as="time" />, up to that maximum.
+
+The last <Value of="badTrip.comeDownTicks" as="time" /> are the come-down: the picture and the heartbeat fade, and nothing creeps up on you any more. A trip that runs out by itself leaves you with <EffectLink id="stonercraft:munchies" /> for <Value of="badTrip.munchiesTicks" as="time" />.
+
+## What it does
+
+<EffectLevels />
+
+Your hands shake and the camera lags behind the mouse.
+
+## What you see and hear
+
+A pale, wavy picture with double vision and a dark tunnel that pulses with your heartbeat, and thick fog. From behind come footsteps or the hiss of a creeper. There is nothing there: only you hear it. So a real creeper is easy to mistake for one of them.
+
+Lowering **Distortion Effects** in the accessibility settings weakens the picture, but not the fog. The sounds follow the volume sliders: **Ambient/Environment** for the heartbeat, **Players** for the footsteps and **Hostile Creatures** for the hiss.
+
+## How to get out of it
+
+- **Food** takes <Value of="badTrip.foodReliefTicks" as="time" /> off, as far as the start of the come-down.
+- **Milk** ends it at once.
+- **Sleeping** through the night ends it.
+
+## Strains
+
+The strain of the flower behind the warning decides what the trip is like; for a hybrid, its mother.
+
+| Strain | The trip |
+|---|---|
+| <StrainLink strain="plains" /> | Milder and shorter: <Value of="badTrip.plainsMinTicks" as="time" /> to <Value of="badTrip.plainsMaxTicks" as="time" />, a weaker picture, fewer sounds. |
+| <StrainLink strain="highland" /> | Stuck in the chair: Slowness (level <Value of="badTrip.highlandSlownessLevel" />) on top, and the camera lags the most. |
+| <StrainLink strain="savanna" /> | Racing heart: the picture shakes and the heart beats fast. |
+| <StrainLink strain="jungle" /> | Paranoia: many more footsteps and hisses. |
+
+How likely a strain is to cause one is its **Paranoia**, shown on the seeds and on the strain pages.
+
+## Turning it off
+
+`/gamerule stonercraft:bad_trips false` stops new warnings and trips in a world.

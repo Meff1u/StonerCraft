@@ -115,6 +115,7 @@ export interface StrainTraits {
     flowerBonus: number;
     effectDuration: number;
     harshness: number;
+    paranoia: number;
 }
 
 export interface HempStrainInfo extends StrainTraits {
@@ -198,6 +199,7 @@ export interface SmokingData {
     curedCoughMultiplier: number;
     cough: Record<string, number>;
     nirvana: Record<string, number>;
+    badTrip: Record<string, number>;
     rolling: Record<string, number>;
     joint: Record<string, number>;
     bong: Record<string, number>;
@@ -225,6 +227,7 @@ export function effectIcon(id: string): string {
 // Attribute names and modifier lines as the game's own en_us writes them (attribute.*)
 const ATTRIBUTE_NAMES: Record<string, string> = {
     'attribute.name.armor': 'Armor',
+    'attribute.name.attack_damage': 'Attack Damage',
     'attribute.name.block_break_speed': 'Block Break Speed',
     'attribute.name.gravity': 'Gravity',
     'attribute.name.jump_strength': 'Jump Strength',

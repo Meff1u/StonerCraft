@@ -28,7 +28,9 @@ import net.meffiu.stonercraft.block.entity.DryingRackBlockEntity;
 import net.meffiu.stonercraft.block.entity.ElectricDryerBlockEntity;
 import net.meffiu.stonercraft.block.entity.GrowboxBlockEntity;
 import net.meffiu.stonercraft.client.compat.jei.JeiTexts;
+import net.meffiu.stonercraft.client.effect.BadTripVisuals;
 import net.meffiu.stonercraft.client.effect.HighVisuals;
+import net.meffiu.stonercraft.effect.BadTrips;
 import net.meffiu.stonercraft.effect.CouchLockEffect;
 import net.meffiu.stonercraft.effect.HighEffects;
 import net.meffiu.stonercraft.effect.ModEffects;
@@ -341,6 +343,7 @@ public class ModWikiDataProvider implements DataProvider {
         entry.addProperty("flowerBonus", traits.flowerBonus());
         entry.addProperty("effectDuration", traits.effectDuration());
         entry.addProperty("harshness", traits.harshness());
+        entry.addProperty("paranoia", traits.paranoia());
     }
 
     /** Growth points of every stage, in stage order, without fertilizers. */
@@ -439,7 +442,10 @@ public class ModWikiDataProvider implements DataProvider {
         effects.add(effect(ModEffects.MUNCHIES, null));
         effects.add(effect(ModEffects.COUGH, null));
         effects.add(effect(ModEffects.NIRVANA, null));
+        effects.add(effect(ModEffects.UNEASE, null));
+        effects.add(effect(ModEffects.BAD_TRIP, null));
         smoking.add("effects", array(effects));
+        smoking.add("badTrip", badTrip());
         smoking.add("nirvana", nirvana());
         return smoking;
     }
@@ -455,6 +461,39 @@ public class ModWikiDataProvider implements DataProvider {
         // Being attacked lifts the calm for as long as a whole Nirvana lasts
         nirvana.addProperty("provokedTicks", HighEffects.NIRVANA_TICKS);
         return nirvana;
+    }
+
+    private static JsonObject badTrip() {
+        JsonObject badTrip = new JsonObject();
+        badTrip.addProperty("excessDecayTicks", BadTrips.EXCESS_DECAY_TICKS);
+        badTrip.addProperty("safeExcess", BadTrips.SAFE_EXCESS);
+        badTrip.addProperty("baseChance", BadTrips.BASE_CHANCE);
+        badTrip.addProperty("chancePerExcess", BadTrips.CHANCE_PER_EXCESS);
+        badTrip.addProperty("maxChance", BadTrips.MAX_CHANCE);
+        badTrip.addProperty("commonMultiplier", BadTrips.CHANCE_MULTIPLIER_LOW);
+        badTrip.addProperty("fineMultiplier", BadTrips.CHANCE_MULTIPLIER_MEDIUM);
+        badTrip.addProperty("premiumMultiplier", BadTrips.CHANCE_MULTIPLIER_HIGH);
+        badTrip.addProperty("curedMultiplier", BadTrips.CHANCE_MULTIPLIER_CURED);
+        badTrip.addProperty("darkMultiplier", BadTrips.CHANCE_MULTIPLIER_DARK);
+        badTrip.addProperty("darkBelowLight", BadTrips.DARK_BELOW_LIGHT);
+        badTrip.addProperty("monsterMultiplier", BadTrips.CHANCE_MULTIPLIER_MONSTERS);
+        badTrip.addProperty("monsterRange", BadTrips.MONSTER_RANGE);
+        badTrip.addProperty("uneaseTicks", BadTrips.UNEASE_TICKS);
+        badTrip.addProperty("minTicks", BadTrips.MIN_TICKS);
+        badTrip.addProperty("maxTicks", BadTrips.MAX_TICKS);
+        badTrip.addProperty("plainsMinTicks", wholeSeconds(BadTrips.scaled(BadTrips.MIN_TICKS, HempStrain.PLAINS)));
+        badTrip.addProperty("plainsMaxTicks", wholeSeconds(BadTrips.scaled(BadTrips.MAX_TICKS, HempStrain.PLAINS)));
+        badTrip.addProperty("puffExtendsTicks", BadTrips.PUFF_EXTENDS_TICKS);
+        badTrip.addProperty("foodReliefTicks", BadTrips.FOOD_RELIEF_TICKS);
+        badTrip.addProperty("comeDownTicks", BadTrips.COME_DOWN_TICKS);
+        badTrip.addProperty("munchiesTicks", BadTrips.MUNCHIES_AFTER_TICKS);
+        badTrip.addProperty("fogBlocks", BadTripVisuals.FOG_END);
+        badTrip.addProperty("highlandSlownessLevel", BadTrips.HIGHLAND_SLOWNESS_AMPLIFIER + 1);
+        return badTrip;
+    }
+
+    private static int wholeSeconds(int ticks) {
+        return Math.round(ticks / 20.0f) * 20;
     }
 
     private static JsonObject cough() {

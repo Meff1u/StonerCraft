@@ -1,4 +1,30 @@
 {
+  "badTrip": {
+    "baseChance": 0.01,
+    "chancePerExcess": 0.08,
+    "comeDownTicks": 600,
+    "commonMultiplier": 1.2,
+    "curedMultiplier": 0.7,
+    "darkBelowLight": 8,
+    "darkMultiplier": 1.25,
+    "excessDecayTicks": 1200,
+    "fineMultiplier": 1.0,
+    "fogBlocks": 16.0,
+    "foodReliefTicks": 300,
+    "highlandSlownessLevel": 2,
+    "maxChance": 0.6,
+    "maxTicks": 1800,
+    "minTicks": 900,
+    "monsterMultiplier": 1.25,
+    "monsterRange": 16.0,
+    "munchiesTicks": 1200,
+    "plainsMaxTicks": 1400,
+    "plainsMinTicks": 800,
+    "premiumMultiplier": 0.7,
+    "puffExtendsTicks": 200,
+    "safeExcess": 5.0,
+    "uneaseTicks": 400
+  },
   "bong": {
     "burnOutTicks": 600,
     "coughMultiplier": 1.5,
@@ -217,6 +243,44 @@
         }
       ],
       "nameKey": "effect.stonercraft.nirvana"
+    },
+    {
+      "color": "#6B7F8E",
+      "harmful": true,
+      "id": "stonercraft:unease",
+      "levels": 1,
+      "modifiers": [],
+      "nameKey": "effect.stonercraft.unease"
+    },
+    {
+      "color": "#4B4363",
+      "harmful": true,
+      "id": "stonercraft:bad_trip",
+      "levels": 1,
+      "modifiers": [
+        {
+          "amounts": [
+            -3.0
+          ],
+          "attribute": "attribute.name.attack_damage",
+          "operation": 0
+        },
+        {
+          "amounts": [
+            -0.4
+          ],
+          "attribute": "attribute.name.block_break_speed",
+          "operation": 2
+        },
+        {
+          "amounts": [
+            -0.15
+          ],
+          "attribute": "attribute.name.movement_speed",
+          "operation": 2
+        }
+      ],
+      "nameKey": "effect.stonercraft.bad_trip"
     }
   ],
   "extras": {

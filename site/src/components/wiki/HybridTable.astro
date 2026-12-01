@@ -28,6 +28,7 @@ const crosses = hemp().crosses.filter((cross) => !mother || cross.mother === mot
                 <th>{t('sc.wiki.col.flowers')}</th>
                 <th>{t('sc.wiki.col.effectTime')}</th>
                 <th>{t('sc.wiki.col.harshness')}</th>
+                <th>{t('sc.wiki.col.paranoia')}</th>
                 <th>{t('sc.wiki.col.effects')}</th>
             </tr>
         </thead>
@@ -45,6 +46,7 @@ const crosses = hemp().crosses.filter((cross) => !mother || cross.mother === mot
                         <td>{flowerRange(cross.flowerBonus)}</td>
                         <td>×{formatNumber(cross.effectDuration)}</td>
                         <td>×{formatNumber(cross.harshness)}</td>
+                        <td>×{formatNumber(cross.paranoia)}</td>
                         {/* The mother's effect first, then the father's weaker one */}
                         <td>
                             <div><EffectLink id={strainInfo(cross.mother).effect} /></div>

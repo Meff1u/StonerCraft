@@ -124,7 +124,7 @@ public final class BadTrips {
     }
 
     // Plains shortens only the trip itself: the come-down is where the picture fades, so it stays whole
-    private static int scaled(int ticks, HempStrain strain) {
+    public static int scaled(int ticks, HempStrain strain) {
         if (strain != HempStrain.PLAINS) {
             return ticks;
         }
