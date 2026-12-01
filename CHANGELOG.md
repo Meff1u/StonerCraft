@@ -4,6 +4,8 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 
 ## [Unreleased]
 
+## [1.0.0-beta.7+26.3] - 2026-12-01
+
 ### Added
 - Cooking pot: put it on a lit campfire or magma block, pour in milk, add up to four dried flowers and after two minutes you get hemp butter that keeps their strain and quality.
 - Hemp cookies and brownies, baked from hemp butter. They can be eaten on a full hunger bar, take a minute and a half to kick in, last much longer than smoking and bring Munchies without any coughing. Portions add up: one cookie gives level I, three give II and six give III, and a brownie counts as three cookies. Quality still limits the level. Food alone never brings Nirvana. Eating too much can bring on a bad trip, and milk drunk before they kick in washes them out.
@@ -110,7 +112,8 @@ First public beta: wild hemp with four strains and 12 hybrids, growing and quali
 - First version for Minecraft 26.3: wild hemp, hemp flower, joint and a StonerCraft creative tab.
 - English and Polish translations.
 
-[Unreleased]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.6+26.3...HEAD
+[Unreleased]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.7+26.3...HEAD
+[1.0.0-beta.7+26.3]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.6+26.3...v1.0.0-beta.7+26.3
 [1.0.0-beta.6+26.3]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.5+26.3...v1.0.0-beta.6+26.3
 [1.0.0-beta.5+26.3]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.4+26.3...v1.0.0-beta.5+26.3
 [1.0.0-beta.4+26.3]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.3+26.3...v1.0.0-beta.4+26.3
