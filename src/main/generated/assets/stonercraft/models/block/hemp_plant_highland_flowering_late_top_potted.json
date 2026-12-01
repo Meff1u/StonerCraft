@@ -1,0 +1,6 @@
+{
+  "parent": "stonercraft:block/template_hemp_cross_potted",
+  "textures": {
+    "cross": "stonercraft:block/hemp_plant_highland_flowering_late_top"
+  }
+}

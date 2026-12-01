@@ -39,6 +39,7 @@ import net.minecraft.world.level.block.VegetationBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
@@ -58,18 +59,24 @@ import org.jspecify.annotations.Nullable;
  *
  * The strain is a block state (taken from the seeds), so the loot table can scale the harvest by it.
  * It is the mother strain; the father of a hybrid is kept in the block entity.
+ *
+ * A grow pot is lower than a block, so a plant in one is drawn that much lower ({@link #POTTED}).
  */
 public class HempPlantBlock extends VegetationBlock implements BonemealableBlock, EntityBlock, PollenSource {
     // A vanilla age property (one value per growth stage), so tools like Jade can read the progress
     public static final IntegerProperty AGE = BlockStateProperties.AGE_7;
     public static final EnumProperty<DoubleBlockHalf> HALF = BlockStateProperties.DOUBLE_BLOCK_HALF;
     public static final EnumProperty<HempStrain> STRAIN = WildHempBlock.STRAIN;
+    public static final BooleanProperty POTTED = BooleanProperty.create("potted");
 
     private static final int HYDRATED_POINTS = 3;
     public static final int LED_BONUS_POINTS = 1;
     public static final int LED_SPEED_PERCENT = 100 * LED_BONUS_POINTS / HYDRATED_POINTS;
     private static final int DRY_POINTS = 1;
     private static final double SHAPE_WIDTH = 12.0;
+    private static final int POT_SINK = 16 - GrowPotBlock.HEIGHT;
+    // A small plant in a pot stands wholly below its block; its outline reaches in so it can still be aimed at
+    private static final int MIN_POTTED_TOP = 2;
 
     private final Function<BlockState, VoxelShape> shapes = makeShapes();
 
@@ -78,15 +85,18 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
         registerDefaultState(stateDefinition.any()
                 .setValue(AGE, HempGrowthStage.GERMINATION.age())
                 .setValue(HALF, DoubleBlockHalf.LOWER)
-                .setValue(STRAIN, HempStrain.DEFAULT));
+                .setValue(STRAIN, HempStrain.DEFAULT)
+                .setValue(POTTED, false));
     }
 
     private Function<BlockState, VoxelShape> makeShapes() {
         return getShapeForEachState(state -> {
             int height = stageOf(state).height();
+            int sink = state.getValue(POTTED) ? POT_SINK : 0;
             return switch (state.getValue(HALF)) {
-                case LOWER -> Block.column(SHAPE_WIDTH, 0.0, Math.min(16, height));
-                case UPPER -> Block.column(SHAPE_WIDTH, 0.0, Math.max(0, height - 16));
+                case LOWER -> Block.column(SHAPE_WIDTH, -sink,
+                        Math.max(Math.min(16, height) - sink, sink > 0 ? MIN_POTTED_TOP : 0));
+                case UPPER -> Block.column(SHAPE_WIDTH, -sink, Math.max(0, height - 16) - sink);
             };
         });
     }
@@ -124,18 +134,31 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
                 return Blocks.AIR.defaultBlockState();
             }
         }
-        return super.updateShape(state, level, ticks, pos, directionToNeighbour, neighbourPos, neighbourState, random);
+        BlockState updated = super.updateShape(state, level, ticks, pos, directionToNeighbour, neighbourPos, neighbourState, random);
+        if (!updated.is(this)) {
+            return updated;
+        }
+        // Checked on any neighbour change, which also lowers plants potted before this property existed
+        BlockState below = level.getBlockState(pos.below());
+        boolean potted = isLower(updated) ? below.getBlock() instanceof GrowPotBlock : below.is(this) && below.getValue(POTTED);
+        return updated.setValue(POTTED, potted);
     }
 
     @Override
     protected boolean isRandomlyTicking(BlockState state) {
-        return isLower(state) && !stageOf(state).isRipe();
+        // Ripe plants no longer grow, but one in a pot from before POTTED existed still has to move down
+        return isLower(state) && (!stageOf(state).isRipe() || !state.getValue(POTTED));
     }
 
     @Override
     protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        if (!state.getValue(POTTED) && level.getBlockState(pos.below()).getBlock() instanceof GrowPotBlock) {
+            state = state.setValue(POTTED, true);
+            // The upper half copies it through its shape update
+            level.setBlockAndUpdate(pos, state);
+        }
         HempPlantBlockEntity plant = getBlockEntity(level, pos);
-        if (plant == null) {
+        if (plant == null || stageOf(state).isRipe()) {
             return;
         }
 
@@ -218,7 +241,8 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
     /** Moves the plant to its next stage, grows the upper half if needed, and restarts the stage progress. */
     private void advanceStage(Level level, BlockPos lowerPos, BlockState lowerState, int carriedProgress) {
         HempGrowthStage next = stageOf(lowerState).next();
-        BlockState newLower = lowerState.setValue(AGE, next.age());
+        BlockState newLower = lowerState.setValue(AGE, next.age())
+                .setValue(POTTED, level.getBlockState(lowerPos.below()).getBlock() instanceof GrowPotBlock);
 
         level.setBlock(lowerPos, newLower, Block.UPDATE_CLIENTS);
         if (next.isDouble()) {
@@ -280,7 +304,11 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
     @Override
     public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
         BlockState state = super.getStateForPlacement(context);
-        return state == null ? null : state.setValue(STRAIN, WildHempBlock.strainOf(context.getItemInHand()));
+        if (state == null) {
+            return null;
+        }
+        boolean potted = context.getLevel().getBlockState(context.getClickedPos().below()).getBlock() instanceof GrowPotBlock;
+        return state.setValue(STRAIN, WildHempBlock.strainOf(context.getItemInHand())).setValue(POTTED, potted);
     }
 
     @Override
@@ -340,7 +368,7 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(AGE, HALF, STRAIN);
+        builder.add(AGE, HALF, STRAIN, POTTED);
     }
 
     public enum GrowthPause {

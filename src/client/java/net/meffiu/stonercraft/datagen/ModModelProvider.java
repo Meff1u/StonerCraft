@@ -57,6 +57,9 @@ public class ModModelProvider extends FabricModelProvider {
     // The vanilla cross lowered by 1 px, like vanilla crops, because farmland is only 15 px high
     private static final ModelTemplate HEMP_CROSS_TEMPLATE = new ModelTemplate(
             Optional.of(StonerCraft.id("block/template_hemp_cross")), Optional.empty(), TextureSlot.CROSS);
+    // The same cross, lowered onto the soil of a grow pot
+    private static final ModelTemplate POTTED_HEMP_CROSS_TEMPLATE = new ModelTemplate(
+            Optional.of(StonerCraft.id("block/template_hemp_cross_potted")), Optional.empty(), TextureSlot.CROSS);
 
     private static final TextureSlot METAL = TextureSlot.create("metal");
     private static final TextureSlot TOP = TextureSlot.create("top");
@@ -209,7 +212,21 @@ public class ModModelProvider extends FabricModelProvider {
     // for the upper half of two-block stages. An upper half never exists in one-block stages, but the
     // dispatch must cover every state, so it reuses the lower model there.
     private static void createHempPlant(BlockModelGenerators blockModels) {
-        Block block = ModBlocks.HEMP_PLANT;
+        HempPlantModels field = hempPlantModels(blockModels, HEMP_CROSS_TEMPLATE, "");
+        HempPlantModels potted = hempPlantModels(blockModels, POTTED_HEMP_CROSS_TEMPLATE, "_potted");
+
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.HEMP_PLANT).with(
+                PropertyDispatch.initial(HempPlantBlock.STRAIN, HempPlantBlock.AGE, HempPlantBlock.HALF, HempPlantBlock.POTTED)
+                        .generate((HempStrain strain, Integer age, DoubleBlockHalf half, Boolean inPot) -> {
+                            HempPlantModels models = inPot ? potted : field;
+                            return (half == DoubleBlockHalf.LOWER ? models.lower() : models.upper())
+                                    .get(strain).get(HempGrowthStage.byAge(age));
+                        })
+        ));
+    }
+
+    /** A cross model per strain, stage and half; {@code ending} tells the model files of two templates apart. */
+    private static HempPlantModels hempPlantModels(BlockModelGenerators blockModels, ModelTemplate template, String ending) {
         Map<HempStrain, Map<HempGrowthStage, MultiVariant>> lower = new EnumMap<>(HempStrain.class);
         Map<HempStrain, Map<HempGrowthStage, MultiVariant>> upper = new EnumMap<>(HempStrain.class);
         for (HempStrain strain : HempStrain.values()) {
@@ -217,20 +234,25 @@ public class ModModelProvider extends FabricModelProvider {
             Map<HempGrowthStage, MultiVariant> strainUpper = new EnumMap<>(HempGrowthStage.class);
             for (HempGrowthStage stage : HempGrowthStage.values()) {
                 String suffix = "_" + strain.getSerializedName() + "_" + stage.getSerializedName();
-                MultiVariant lowerModel = createCross(blockModels, HEMP_CROSS_TEMPLATE, block, suffix);
+                MultiVariant lowerModel = hempCross(blockModels, template, suffix, ending);
                 strainLower.put(stage, lowerModel);
                 strainUpper.put(stage, stage.isDouble()
-                        ? createCross(blockModels, HEMP_CROSS_TEMPLATE, block, suffix + "_top") : lowerModel);
+                        ? hempCross(blockModels, template, suffix + "_top", ending) : lowerModel);
             }
             lower.put(strain, strainLower);
             upper.put(strain, strainUpper);
         }
+        return new HempPlantModels(lower, upper);
+    }
 
-        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block).with(
-                PropertyDispatch.initial(HempPlantBlock.STRAIN, HempPlantBlock.AGE, HempPlantBlock.HALF).generate(
-                        (HempStrain strain, Integer age, DoubleBlockHalf half) ->
-                                (half == DoubleBlockHalf.LOWER ? lower : upper).get(strain).get(HempGrowthStage.byAge(age)))
-        ));
+    private static MultiVariant hempCross(BlockModelGenerators blockModels, ModelTemplate template, String suffix, String ending) {
+        Block block = ModBlocks.HEMP_PLANT;
+        TextureMapping texture = TextureMapping.cross(TextureMapping.getBlockTexture(block, suffix));
+        return BlockModelGenerators.plainVariant(template.createWithSuffix(block, suffix + ending, texture, blockModels.modelOutput));
+    }
+
+    private record HempPlantModels(Map<HempStrain, Map<HempGrowthStage, MultiVariant>> lower,
+            Map<HempStrain, Map<HempGrowthStage, MultiVariant>> upper) {
     }
 
     // The frame geometry lives in the hand-written template; datagen only fills in the texture

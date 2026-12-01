@@ -38,10 +38,12 @@ public class GrowPotBlock extends Block implements EntityBlock {
     // A full pot lasts about 12 of the 20 or so growth ticks of a plant, so one refill per cycle
     public static final int TICKS_PER_LEVEL = 3;
 
+    // In pixels; a hemp plant sinks by the rest of the block to stand on the soil
+    public static final int HEIGHT = 8;
     // Matches models/block/template_grow_pot.json
     private static final VoxelShape SHAPE = Shapes.or(
-            Block.box(3.0, 0.0, 3.0, 13.0, 12.0, 13.0),
-            Block.box(2.0, 12.0, 2.0, 14.0, 16.0, 14.0));
+            Block.box(3.0, 0.0, 3.0, 13.0, 6.0, 13.0),
+            Block.box(2.0, 6.0, 2.0, 14.0, HEIGHT, 14.0));
 
     public GrowPotBlock(Properties properties) {
         super(properties);
@@ -70,7 +72,8 @@ public class GrowPotBlock extends Block implements EntityBlock {
 
     /** Drops of water over the soil of a pot or farmland block. */
     public static void splash(ServerLevel level, BlockPos pos) {
-        level.sendParticles(ParticleTypes.SPLASH, pos.getX() + 0.5, pos.getY() + 1.05, pos.getZ() + 0.5, 12, 0.25, 0.0, 0.25, 0.0);
+        double top = level.getBlockState(pos).getBlock() instanceof GrowPotBlock ? HEIGHT / 16.0 : 1.0;
+        level.sendParticles(ParticleTypes.SPLASH, pos.getX() + 0.5, pos.getY() + top + 0.05, pos.getZ() + 0.5, 12, 0.25, 0.0, 0.25, 0.0);
     }
 
     @Override
