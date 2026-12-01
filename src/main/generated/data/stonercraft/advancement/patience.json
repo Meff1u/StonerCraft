@@ -1,0 +1,32 @@
+{
+  "parent": "stonercraft:first_harvest",
+  "criteria": {
+    "dried": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stonercraft:dried_hemp_flower"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stonercraft.patience.description"
+    },
+    "icon": {
+      "id": "stonercraft:drying_rack"
+    },
+    "title": {
+      "translate": "advancements.stonercraft.patience.title"
+    }
+  },
+  "requirements": [
+    [
+      "dried"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

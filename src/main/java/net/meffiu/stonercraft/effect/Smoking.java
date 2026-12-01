@@ -1,6 +1,8 @@
 package net.meffiu.stonercraft.effect;
 
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.meffiu.stonercraft.advancement.DeedTrigger;
+import net.meffiu.stonercraft.advancement.ModCriteria;
 import net.meffiu.stonercraft.item.HempQuality;
 import net.meffiu.stonercraft.item.HempStrain;
 import net.meffiu.stonercraft.item.LitJointItem;
@@ -99,6 +101,14 @@ public final class Smoking {
      */
     public static void puff(ServerLevel level, LivingEntity user, DataComponentGetter flower, Tool tool,
             int particles, int coughParticles, ParticleOptions smoke) {
+        if (user instanceof ServerPlayer player) {
+            switch (tool) {
+                case BONG, DIRTY_BONG -> ModCriteria.DEED.trigger(player, DeedTrigger.Deed.BONG_HIT);
+                case VAPORIZER, DIRTY_VAPORIZER -> ModCriteria.DEED.trigger(player, DeedTrigger.Deed.VAPE_PUFF);
+                case JOINT -> {
+                }
+            }
+        }
         RandomSource random = level.getRandom();
         long now = level.getGameTime();
         // The puff just taken only counts from the next one on

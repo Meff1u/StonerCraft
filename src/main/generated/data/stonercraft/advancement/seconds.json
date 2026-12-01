@@ -1,0 +1,29 @@
+{
+  "parent": "stonercraft:hand_rolled",
+  "criteria": {
+    "ate": {
+      "conditions": {
+        "deed": "second_helping"
+      },
+      "trigger": "stonercraft:deed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stonercraft.seconds.description"
+    },
+    "hidden": true,
+    "icon": {
+      "id": "minecraft:cookie"
+    },
+    "title": {
+      "translate": "advancements.stonercraft.seconds.title"
+    }
+  },
+  "requirements": [
+    [
+      "ate"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

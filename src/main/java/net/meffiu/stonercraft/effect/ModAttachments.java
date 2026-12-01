@@ -19,6 +19,11 @@ public class ModAttachments {
     public record CoughFit(long time, long next, int coughsLeft, long coughAt, float pitch, float volume) {
     }
 
+    /** A glide in progress: the height a tick ago and how far down it has carried the player. */
+    public record Glide(double lastY, double descended) {
+    }
+
+    public static final AttachmentType<Glide> GLIDE = AttachmentRegistry.create(StonerCraft.id("glide"));
     public static final AttachmentType<SmokeIntensity> SMOKE_INTENSITY =
             AttachmentRegistry.create(StonerCraft.id("smoke_intensity"));
     public static final AttachmentType<CoughFit> COUGH_FIT = AttachmentRegistry.create(StonerCraft.id("cough_fit"));

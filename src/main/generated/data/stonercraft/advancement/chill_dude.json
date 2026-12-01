@@ -1,0 +1,29 @@
+{
+  "parent": "stonercraft:nirvana",
+  "criteria": {
+    "stare": {
+      "conditions": {
+        "deed": "stared_at_enderman"
+      },
+      "trigger": "stonercraft:deed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stonercraft.chill_dude.description"
+    },
+    "hidden": true,
+    "icon": {
+      "id": "minecraft:ender_pearl"
+    },
+    "title": {
+      "translate": "advancements.stonercraft.chill_dude.title"
+    }
+  },
+  "requirements": [
+    [
+      "stare"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

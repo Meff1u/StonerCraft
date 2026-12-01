@@ -1,0 +1,212 @@
+{
+  "parent": "stonercraft:matchmaker",
+  "criteria": {
+    "highland_x_jungle": {
+      "conditions": {
+        "items": [
+          {
+            "components": {
+              "stonercraft:hemp_father": "jungle",
+              "stonercraft:hemp_strain": "highland"
+            },
+            "items": "stonercraft:hemp_seeds"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "highland_x_plains": {
+      "conditions": {
+        "items": [
+          {
+            "components": {
+              "stonercraft:hemp_father": "plains",
+              "stonercraft:hemp_strain": "highland"
+            },
+            "items": "stonercraft:hemp_seeds"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "highland_x_savanna": {
+      "conditions": {
+        "items": [
+          {
+            "components": {
+              "stonercraft:hemp_father": "savanna",
+              "stonercraft:hemp_strain": "highland"
+            },
+            "items": "stonercraft:hemp_seeds"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "jungle_x_highland": {
+      "conditions": {
+        "items": [
+          {
+            "components": {
+              "stonercraft:hemp_father": "highland",
+              "stonercraft:hemp_strain": "jungle"
+            },
+            "items": "stonercraft:hemp_seeds"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "jungle_x_plains": {
+      "conditions": {
+        "items": [
+          {
+            "components": {
+              "stonercraft:hemp_father": "plains",
+              "stonercraft:hemp_strain": "jungle"
+            },
+            "items": "stonercraft:hemp_seeds"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "jungle_x_savanna": {
+      "conditions": {
+        "items": [
+          {
+            "components": {
+              "stonercraft:hemp_father": "savanna",
+              "stonercraft:hemp_strain": "jungle"
+            },
+            "items": "stonercraft:hemp_seeds"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "plains_x_highland": {
+      "conditions": {
+        "items": [
+          {
+            "components": {
+              "stonercraft:hemp_father": "highland",
+              "stonercraft:hemp_strain": "plains"
+            },
+            "items": "stonercraft:hemp_seeds"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "plains_x_jungle": {
+      "conditions": {
+        "items": [
+          {
+            "components": {
+              "stonercraft:hemp_father": "jungle",
+              "stonercraft:hemp_strain": "plains"
+            },
+            "items": "stonercraft:hemp_seeds"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "plains_x_savanna": {
+      "conditions": {
+        "items": [
+          {
+            "components": {
+              "stonercraft:hemp_father": "savanna",
+              "stonercraft:hemp_strain": "plains"
+            },
+            "items": "stonercraft:hemp_seeds"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "savanna_x_highland": {
+      "conditions": {
+        "items": [
+          {
+            "components": {
+              "stonercraft:hemp_father": "highland",
+              "stonercraft:hemp_strain": "savanna"
+            },
+            "items": "stonercraft:hemp_seeds"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "savanna_x_jungle": {
+      "conditions": {
+        "items": [
+          {
+            "components": {
+              "stonercraft:hemp_father": "jungle",
+              "stonercraft:hemp_strain": "savanna"
+            },
+            "items": "stonercraft:hemp_seeds"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "savanna_x_plains": {
+      "conditions": {
+        "items": [
+          {
+            "components": {
+              "stonercraft:hemp_father": "plains",
+              "stonercraft:hemp_strain": "savanna"
+            },
+            "items": "stonercraft:hemp_seeds"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stonercraft.master_breeder.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "minecraft:brush"
+    },
+    "title": {
+      "translate": "advancements.stonercraft.master_breeder.title"
+    }
+  },
+  "requirements": [
+    [
+      "plains_x_highland",
+      "highland_x_plains"
+    ],
+    [
+      "plains_x_savanna",
+      "savanna_x_plains"
+    ],
+    [
+      "plains_x_jungle",
+      "jungle_x_plains"
+    ],
+    [
+      "highland_x_savanna",
+      "savanna_x_highland"
+    ],
+    [
+      "highland_x_jungle",
+      "jungle_x_highland"
+    ],
+    [
+      "savanna_x_jungle",
+      "jungle_x_savanna"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

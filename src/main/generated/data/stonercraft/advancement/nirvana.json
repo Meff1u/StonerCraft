@@ -1,5 +1,5 @@
 {
-  "parent": "stonercraft:root",
+  "parent": "stonercraft:hand_rolled",
   "criteria": {
     "nirvana": {
       "conditions": {

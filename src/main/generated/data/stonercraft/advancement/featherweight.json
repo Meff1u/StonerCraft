@@ -1,0 +1,29 @@
+{
+  "parent": "stonercraft:nirvana",
+  "criteria": {
+    "glide": {
+      "conditions": {
+        "deed": "long_glide"
+      },
+      "trigger": "stonercraft:deed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stonercraft.featherweight.description"
+    },
+    "hidden": true,
+    "icon": {
+      "id": "minecraft:feather"
+    },
+    "title": {
+      "translate": "advancements.stonercraft.featherweight.title"
+    }
+  },
+  "requirements": [
+    [
+      "glide"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "stonercraft:root",
+  "criteria": {
+    "flower": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stonercraft:hemp_flower"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stonercraft.first_harvest.description"
+    },
+    "icon": {
+      "id": "stonercraft:hemp_flower"
+    },
+    "title": {
+      "translate": "advancements.stonercraft.first_harvest.title"
+    }
+  },
+  "requirements": [
+    [
+      "flower"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

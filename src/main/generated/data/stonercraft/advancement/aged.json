@@ -1,0 +1,35 @@
+{
+  "parent": "stonercraft:patience",
+  "criteria": {
+    "cured": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stonercraft:dried_hemp_flower",
+            "predicates": {
+              "stonercraft:hemp_cured": {}
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stonercraft.aged.description"
+    },
+    "icon": {
+      "id": "stonercraft:curing_jar"
+    },
+    "title": {
+      "translate": "advancements.stonercraft.aged.title"
+    }
+  },
+  "requirements": [
+    [
+      "cured"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

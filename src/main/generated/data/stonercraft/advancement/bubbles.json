@@ -1,0 +1,28 @@
+{
+  "parent": "stonercraft:hand_rolled",
+  "criteria": {
+    "hit": {
+      "conditions": {
+        "deed": "bong_hit"
+      },
+      "trigger": "stonercraft:deed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stonercraft.bubbles.description"
+    },
+    "icon": {
+      "id": "stonercraft:bong"
+    },
+    "title": {
+      "translate": "advancements.stonercraft.bubbles.title"
+    }
+  },
+  "requirements": [
+    [
+      "hit"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

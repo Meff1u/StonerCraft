@@ -1,0 +1,83 @@
+{
+  "parent": "stonercraft:root",
+  "criteria": {
+    "highland": {
+      "conditions": {
+        "items": [
+          {
+            "components": {
+              "stonercraft:hemp_strain": "highland"
+            },
+            "items": "stonercraft:hemp_seeds"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "jungle": {
+      "conditions": {
+        "items": [
+          {
+            "components": {
+              "stonercraft:hemp_strain": "jungle"
+            },
+            "items": "stonercraft:hemp_seeds"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "plains": {
+      "conditions": {
+        "items": [
+          {
+            "components": {
+              "stonercraft:hemp_strain": "plains"
+            },
+            "items": "stonercraft:hemp_seeds"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "savanna": {
+      "conditions": {
+        "items": [
+          {
+            "components": {
+              "stonercraft:hemp_strain": "savanna"
+            },
+            "items": "stonercraft:hemp_seeds"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stonercraft.world_tour.description"
+    },
+    "icon": {
+      "id": "stonercraft:wild_hemp"
+    },
+    "title": {
+      "translate": "advancements.stonercraft.world_tour.title"
+    }
+  },
+  "requirements": [
+    [
+      "plains"
+    ],
+    [
+      "highland"
+    ],
+    [
+      "savanna"
+    ],
+    [
+      "jungle"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

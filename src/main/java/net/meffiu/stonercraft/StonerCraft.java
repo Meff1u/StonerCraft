@@ -1,6 +1,7 @@
 package net.meffiu.stonercraft;
 
 import net.fabricmc.api.ModInitializer;
+import net.meffiu.stonercraft.advancement.ModCriteria;
 import net.meffiu.stonercraft.block.ModBlocks;
 import net.meffiu.stonercraft.block.entity.ModBlockEntities;
 import net.meffiu.stonercraft.effect.ModAttachments;
@@ -35,6 +36,7 @@ public class StonerCraft implements ModInitializer {
         ModCreativeTabs.initialize();
         ModWorldGen.initialize();
         ModLootFunctions.initialize();
+        ModCriteria.initialize();
         ModChestLoot.initialize();
         ModNetworking.initialize();
     }

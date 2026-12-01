@@ -1,0 +1,31 @@
+{
+  "parent": "stonercraft:top_shelf",
+  "criteria": {
+    "growbox": {
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "stonercraft:growbox"
+        }
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stonercraft.hands_off.description"
+    },
+    "icon": {
+      "id": "stonercraft:growbox"
+    },
+    "title": {
+      "translate": "advancements.stonercraft.hands_off.title"
+    }
+  },
+  "requirements": [
+    [
+      "growbox"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -32,8 +32,8 @@ public abstract class LivingEntityMixin {
     }
 
     @Inject(method = "aiStep", at = @At("HEAD"))
-    private void stonercraft$glide(CallbackInfo ci) {
-        NirvanaAbilities.tickGlide((LivingEntity) (Object) this);
+    private void stonercraft$nirvanaTick(CallbackInfo ci) {
+        NirvanaAbilities.tick((LivingEntity) (Object) this);
     }
 
     @Inject(method = "onEffectsRemoved", at = @At("HEAD"))

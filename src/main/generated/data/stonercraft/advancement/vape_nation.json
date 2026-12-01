@@ -1,0 +1,28 @@
+{
+  "parent": "stonercraft:bubbles",
+  "criteria": {
+    "puff": {
+      "conditions": {
+        "deed": "vape_puff"
+      },
+      "trigger": "stonercraft:deed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stonercraft.vape_nation.description"
+    },
+    "icon": {
+      "id": "stonercraft:vaporizer"
+    },
+    "title": {
+      "translate": "advancements.stonercraft.vape_nation.title"
+    }
+  },
+  "requirements": [
+    [
+      "puff"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

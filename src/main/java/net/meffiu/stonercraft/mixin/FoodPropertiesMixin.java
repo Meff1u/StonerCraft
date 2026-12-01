@@ -1,6 +1,9 @@
 package net.meffiu.stonercraft.mixin;
 
+import net.meffiu.stonercraft.advancement.DeedTrigger;
+import net.meffiu.stonercraft.advancement.ModCriteria;
 import net.meffiu.stonercraft.effect.ModEffects;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodData;
@@ -13,9 +16,18 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** Munchies make food more filling. */
+/** Munchies make food more filling; eating on a full bar with them is a deed. */
 @Mixin(FoodProperties.class)
 public abstract class FoodPropertiesMixin {
+    @Inject(method = "onConsume", at = @At("HEAD"))
+    private void stonercraft$secondHelping(Level level, LivingEntity user, ItemStack stack, Consumable consumable, CallbackInfo ci) {
+        // Golden apples and the like can always be eaten, munchies or not
+        if (user instanceof ServerPlayer player && player.hasEffect(ModEffects.MUNCHIES)
+                && !player.getFoodData().needsFood() && !((FoodProperties) (Object) this).canAlwaysEat()) {
+            ModCriteria.DEED.trigger(player, DeedTrigger.Deed.SECOND_HELPING);
+        }
+    }
+
     @Inject(method = "onConsume", at = @At("TAIL"))
     private void stonercraft$munchiesSaturation(Level level, LivingEntity user, ItemStack stack, Consumable consumable, CallbackInfo ci) {
         if (!(user instanceof Player player) || !player.hasEffect(ModEffects.MUNCHIES)) {

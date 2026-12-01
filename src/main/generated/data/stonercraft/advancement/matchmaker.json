@@ -1,0 +1,35 @@
+{
+  "parent": "stonercraft:world_tour",
+  "criteria": {
+    "hybrid": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stonercraft:hemp_seeds",
+            "predicates": {
+              "stonercraft:hemp_father": {}
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stonercraft.matchmaker.description"
+    },
+    "icon": {
+      "id": "stonercraft:hemp_pollen"
+    },
+    "title": {
+      "translate": "advancements.stonercraft.matchmaker.title"
+    }
+  },
+  "requirements": [
+    [
+      "hybrid"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

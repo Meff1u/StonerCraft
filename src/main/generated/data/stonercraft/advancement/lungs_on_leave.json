@@ -1,0 +1,35 @@
+{
+  "parent": "stonercraft:hand_rolled",
+  "criteria": {
+    "cough": {
+      "conditions": {
+        "effects": {
+          "stonercraft:cough": {
+            "amplifier": {
+              "min": 1
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:effects_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stonercraft.lungs_on_leave.description"
+    },
+    "hidden": true,
+    "icon": {
+      "id": "minecraft:milk_bucket"
+    },
+    "title": {
+      "translate": "advancements.stonercraft.lungs_on_leave.title"
+    }
+  },
+  "requirements": [
+    [
+      "cough"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -6,11 +6,14 @@ import java.util.UUID;
 import java.util.function.Predicate;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.meffiu.stonercraft.StonerCraft;
+import net.meffiu.stonercraft.advancement.DeedTrigger;
+import net.meffiu.stonercraft.advancement.ModCriteria;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -30,6 +33,11 @@ public final class NirvanaAbilities {
     public static final TagKey<EntityType<?>> CALM_MOBS =
             TagKey.create(Registries.ENTITY_TYPE, StonerCraft.id("nirvana_calm"));
     private static final double PACK_HEIGHT = 10.0;
+    // Advancement deeds: a glide this far down, and a stare checked as strictly as the enderman does
+    private static final double LONG_GLIDE_BLOCKS = 30.0;
+    private static final double STARE_RANGE = 32.0;
+    private static final double STARE_CONE = 0.025;
+    private static final int STARE_CHECK_TICKS = 10;
 
     // Only the client knows its own keys before the server does, so the client plugs this in
     private static Predicate<Player> clientJumpHeld = player -> false;
@@ -66,8 +74,17 @@ public final class NirvanaAbilities {
                 : clientJumpHeld.test(player);
     }
 
-    /** Every tick while gliding: no fall damage builds up and a fast fall slows down. */
-    public static void tickGlide(LivingEntity entity) {
+    /** Every tick of every living entity. */
+    public static void tick(LivingEntity entity) {
+        if (entity instanceof ServerPlayer player) {
+            trackLongGlide(player);
+            trackStare(player);
+        }
+        tickGlide(entity);
+    }
+
+    /** While gliding no fall damage builds up and a fast fall slows down. */
+    private static void tickGlide(LivingEntity entity) {
         if (!isGliding(entity)) {
             return;
         }
@@ -76,6 +93,36 @@ public final class NirvanaAbilities {
         if (movement.y < -GLIDE_MAX_FALL_SPEED) {
             double y = movement.y + (-GLIDE_MAX_FALL_SPEED - movement.y) * GLIDE_BRAKE;
             entity.setDeltaMovement(movement.x, y, movement.z);
+        }
+    }
+
+    /** Height lost while gliding adds up until the player lands. */
+    private static void trackLongGlide(ServerPlayer player) {
+        if (!player.hasEffect(ModEffects.NIRVANA) || player.onGround() || player.isInWater()) {
+            player.removeAttached(ModAttachments.GLIDE);
+            return;
+        }
+        ModAttachments.Glide glide = player.getAttached(ModAttachments.GLIDE);
+        double descended = glide == null ? 0.0 : glide.descended();
+        if (glide != null && isGliding(player)) {
+            descended += Math.max(0.0, glide.lastY() - player.getY());
+        }
+        if (descended >= LONG_GLIDE_BLOCKS) {
+            ModCriteria.DEED.trigger(player, DeedTrigger.Deed.LONG_GLIDE);
+        }
+        player.setAttached(ModAttachments.GLIDE, new ModAttachments.Glide(player.getY(), descended));
+    }
+
+    /** Looking a calm enderman in the eyes. */
+    private static void trackStare(ServerPlayer player) {
+        if (player.tickCount % STARE_CHECK_TICKS != 0 || !player.hasEffect(ModEffects.NIRVANA)) {
+            return;
+        }
+        boolean stared = !player.level().getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(STARE_RANGE),
+                mob -> mob.is(EntityTypes.ENDERMAN) && isCalmedBy(mob, player)
+                        && mob.isLookingAtMe(player, STARE_CONE, true, false, mob.getEyeY())).isEmpty();
+        if (stared) {
+            ModCriteria.DEED.trigger(player, DeedTrigger.Deed.STARED_AT_ENDERMAN);
         }
     }
 

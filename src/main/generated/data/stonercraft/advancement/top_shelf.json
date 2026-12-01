@@ -1,0 +1,49 @@
+{
+  "parent": "stonercraft:first_harvest",
+  "criteria": {
+    "dried": {
+      "conditions": {
+        "items": [
+          {
+            "components": {
+              "stonercraft:hemp_quality": "high"
+            },
+            "items": "stonercraft:dried_hemp_flower"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "fresh": {
+      "conditions": {
+        "items": [
+          {
+            "components": {
+              "stonercraft:hemp_quality": "high"
+            },
+            "items": "stonercraft:hemp_flower"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stonercraft.top_shelf.description"
+    },
+    "icon": {
+      "id": "stonercraft:dried_hemp_flower"
+    },
+    "title": {
+      "translate": "advancements.stonercraft.top_shelf.title"
+    }
+  },
+  "requirements": [
+    [
+      "fresh",
+      "dried"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
