@@ -1,0 +1,45 @@
+---
+title: Powering equipment
+description: How electric equipment is powered - a redstone signal or energy (E), and what each device uses.
+sidebar:
+  order: 4
+---
+
+import ItemLink from '../../../../components/wiki/ItemLink.astro';
+import Value from '../../../../components/wiki/Value.astro';
+import LampTiers from '../../../../components/wiki/LampTiers.astro';
+
+Electric equipment needs power: a plain redstone signal, or energy (E) from a mod that uses Team Reborn Energy.
+
+## Redstone or energy
+
+- A redstone signal powers a device for free.
+- Without a signal, the device takes E from its own buffer. The buffer holds <Value of="power.buffer" /> E and takes up to <Value of="power.maxInsert" /> E/t from cables.
+- Redstone always comes first, so the buffer is not drained while a signal is on.
+- Energy gives no bonus over redstone.
+
+## What uses power
+
+| Device | Uses E | When |
+|---|---|---|
+| <ItemLink id="stonercraft:led_grow_panel" /> | <Value of="ledPanel.energyPerTick" /> E/t | whenever it is on |
+| <ItemLink id="stonercraft:growbox" /> | <Value of="growbox.energyPerTick" /> E/t | while a plant is growing and the tank has water |
+| <ItemLink id="stonercraft:electric_dryer" /> | <Value of="electricDryer.energyPerTick" /> E/t | while something is drying |
+| <ItemLink id="stonercraft:climate_cabinet" /> | <Value of="climateCabinet.energyPerTick" /> E/t | while something is drying or curing |
+| <ItemLink id="stonercraft:charger" /> | up to <Value of="charger.rate" /> E/t | while the item on it is charging |
+
+Grow lamps use power whenever they are on:
+
+<LampTiers />
+
+A growbox accepts a signal or cables on either half. Without power a device only waits and keeps its progress.
+
+## Lamps on cables
+
+A grow lamp or LED panel can also be held by a block that accepts energy, such as a cable, where a normal support is missing.
+
+## Batteries
+
+The <ItemLink id="stonercraft:vaporizer" /> runs on its own battery. Charge it on a charger, ours or one from another mod.
+
+With [Jade](/StonerCraft/compatibility/) installed, looking at a device shows what powers it and how much energy it holds.

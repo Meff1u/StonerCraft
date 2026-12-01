@@ -1,0 +1,44 @@
+---
+title: Automation
+description: What hoppers and pipes can do with each StonerCraft machine.
+sidebar:
+  order: 5
+---
+
+import ItemLink from '../../../../components/wiki/ItemLink.astro';
+import Value from '../../../../components/wiki/Value.astro';
+
+Hoppers and pipes of other mods (through the Fabric Transfer API) work with the growbox, both electric drying machines and, for water, the grow pot.
+
+## Growbox
+
+Every side of both halves of a <ItemLink id="stonercraft:growbox" />:
+
+- takes <ItemLink id="stonercraft:hemp_seeds" /> into its seed slot, one waiting seed at a time,
+- takes one <ItemLink id="stonercraft:grow_fertilizer" /> and one <ItemLink id="stonercraft:bloom_fertilizer" /> into their slots,
+- gives out the harvest,
+- accepts water and energy.
+
+It then works on its own:
+
+- An empty box plants the waiting seed.
+- The plant gets the stocked fertilizers once each, as soon as it is in the right stage.
+- A ripe plant is harvested into <Value of="growbox.outputSlots" /> output slots. When they are full, the ripe plant waits and nothing is lost.
+
+Seeds from the harvest go to the output slots, not back into the seed slot. A hopper above feeds seeds, a hopper below takes the harvest.
+
+## Electric dryer and climate cabinet
+
+An <ItemLink id="stonercraft:electric_dryer" /> and a <ItemLink id="stonercraft:climate_cabinet" /> hold one flower per slot.
+
+- From the top or the sides they take flowers they can still work on.
+- From the bottom they give out finished ones.
+- Neither passes redstone through, so a lever on the machine does not block a hopper under it.
+
+## Grow pot
+
+A <ItemLink id="stonercraft:grow_pot" /> accepts water from fluid pipes. Plants in the ground or in a pot are still planted and harvested by hand.
+
+## Done by hand
+
+The <ItemLink id="stonercraft:drying_rack" />, <ItemLink id="stonercraft:curing_jar" />, <ItemLink id="stonercraft:charger" /> and <ItemLink id="stonercraft:bong" /> do not take items from hoppers or pipes.

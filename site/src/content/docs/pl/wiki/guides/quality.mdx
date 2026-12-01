@@ -1,0 +1,41 @@
+---
+title: Jakość
+description: Zwykła, Dobra i Premium - od czego zależy jakość zbioru i co zmienia przy paleniu.
+sidebar:
+  order: 2
+---
+
+import ItemLink from '../../../../../components/wiki/ItemLink.astro';
+import Value from '../../../../../components/wiki/Value.astro';
+import PuffTable from '../../../../../components/wiki/PuffTable.astro';
+import CoughTable from '../../../../../components/wiki/CoughTable.astro';
+
+Każdy kwiat jest Zwykły, Dobry albo Premium. O jakości decyduje przy zbiorze opieka z całego życia rośliny, liczona przy każdym ticku wzrostu.
+
+## Wymagania poziomów
+
+| Jakość | Wymaga |
+|---|---|
+| Zwykła | niczego |
+| Dobra | mokrego podłoża przez co najmniej <Value of="quality.fineMinHydrated" />% ticków |
+| Premium | donicy (<ItemLink id="stonercraft:grow_pot" />) albo bloku <ItemLink id="stonercraft:growbox" />, mokrego podłoża przez co najmniej <Value of="quality.premiumMinHydrated" />% ticków, dobrego światła przez co najmniej <Value of="quality.premiumMinLit" />% i łącznie co najmniej <Value of="quality.premiumMinTicks" /> ticków |
+
+- Dobre światło to światło nieba w dzień, lampa do uprawy albo panel LED. Nocne ticki też się liczą, więc donica pod gołym niebem bez lampy nie da Premium.
+- Na polu uprawnym roślina osiąga najwyżej jakość Dobrą.
+- Growbox zawsze daje Premium.
+- Nawozy nie zmieniają jakości.
+- Dzika konopia daje kwiaty Zwykłej jakości.
+
+## Co zmienia jakość
+
+Lepszy kwiat pozwala na mocniejszy efekt i rzadziej wywołuje kaszel. Suszenie i leżakowanie zachowują jakość.
+
+<PuffTable />
+
+Szansa na kaszel przy paleniu (<ItemLink id="stonercraft:joint" />):
+
+<CoughTable source="joint" />
+
+## Sprawdzanie rośliny
+
+Z modem [Jade](/StonerCraft/pl/compatibility/) po spojrzeniu na roślinę widać jakość, jaką miałaby w tej chwili. Przytrzymaj klawisz szczegółów (domyślnie Shift), żeby zobaczyć udział światła i wody, z których to wynika.

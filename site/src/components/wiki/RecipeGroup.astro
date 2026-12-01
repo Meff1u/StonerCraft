@@ -1,0 +1,28 @@
+---
+// The crafting recipes of one wiki group. Every recipe of the mod has to be in a group,
+// so a new one stops the build instead of silently missing from the recipes page.
+import Recipe from '../Recipe.astro';
+import { allRecipes } from '../../lib/wiki';
+
+const GROUPS = {
+    smoking: ['rolling_paper', 'bong', 'vaporizer'],
+    growing: [
+        'grow_pot', 'watering_can', 'grow_fertilizer', 'bloom_fertilizer',
+        'copper_grow_lamp', 'iron_grow_lamp', 'golden_grow_lamp', 'led_grow_panel', 'growbox',
+    ],
+    drying: ['drying_rack', 'curing_jar', 'electric_dryer', 'climate_cabinet'],
+    power: ['charger'],
+};
+
+interface Props {
+    group: keyof typeof GROUPS;
+}
+
+const listed = new Set(Object.values(GROUPS).flat());
+const missing = allRecipes().filter((recipe) => !listed.has(recipe.id));
+if (missing.length) throw new Error(`[wiki] Recipes without a group: ${missing.map((recipe) => recipe.id).join(', ')}`);
+---
+
+<div class="sc-recipe-list not-content">
+    {GROUPS[Astro.props.group].map((id) => <Recipe id={id} />)}
+</div>

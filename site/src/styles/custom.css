@@ -144,6 +144,18 @@
     box-shadow: 4px 4px 0 var(--sl-color-gray-6);
 }
 
+.sc-recipe-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.sc-recipe-list .sc-recipe {
+    margin: 0;
+}
+
 .sc-recipe-grid {
     grid-area: grid;
     display: grid;

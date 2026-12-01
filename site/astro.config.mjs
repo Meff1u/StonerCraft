@@ -34,7 +34,7 @@ export default defineConfig({
                 {
                     label: 'Guides',
                     translations: { pl: 'Poradniki' },
-                    items: [{ slug: 'wiki/getting-started' }],
+                    items: [{ slug: 'wiki/getting-started' }, { autogenerate: { directory: 'wiki/guides' } }],
                 },
                 // Item pages: one folder per group, ordered by sidebar.order in each page.
                 {

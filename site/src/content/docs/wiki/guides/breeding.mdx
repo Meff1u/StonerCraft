@@ -1,0 +1,34 @@
+---
+title: Breeding
+description: Crossing hemp strains - collecting pollen, pollinating a plant and growing hybrid seeds.
+sidebar:
+  order: 3
+---
+
+import ItemLink from '../../../../components/wiki/ItemLink.astro';
+import Value from '../../../../components/wiki/Value.astro';
+
+Crossing two strains gives a hybrid with the effects of both. All twelve, with their names and traits: [Hybrids](/StonerCraft/wiki/strains/hybrids/).
+
+## 1. Collect pollen
+
+Hold use with a brush on the father strain until <ItemLink id="stonercraft:hemp_pollen" /> drops:
+
+- a grown plant between pre-flowering and late flowering, which gives pollen <Value of="pollen.perPlant" /> times in its life, or
+- <ItemLink id="stonercraft:wild_hemp" />, which gives one and grows it back after a while.
+
+## 2. Pollinate the mother
+
+Use the pollen on a plant between pre-flowering and late flowering, in the ground, in a pot or in a <ItemLink id="stonercraft:growbox" />. New pollen replaces the earlier one.
+
+## 3. Harvest
+
+Break the ripe plant; a growbox harvests it on its own. Instead of the usual seeds it gives <Value of="harvest.pollinatedSeedsMin" /> to <Value of="harvest.pollinatedSeedsMax" /> hybrid <ItemLink id="stonercraft:hemp_seeds" />, and <Value of="harvest.pollinatedFlowerPenalty" /> flower less. The flowers of this harvest are still the mother's own.
+
+## 4. Grow the hybrid
+
+Plant the new seeds. Their flowers are the hybrid.
+
+## What a hybrid inherits
+
+The look, the flower bonus and the main effect come from the mother, the second effect from the father, and the flowering speed is the average of both. So the order matters: Savanna Sun as the mother with Highland Kush as the father flowers faster than pure Savanna Sun and keeps its flower bonus. The full rules are under [Hybrids](/StonerCraft/wiki/strains/hybrids/#inheritance).

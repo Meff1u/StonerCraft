@@ -8,6 +8,7 @@ sidebar:
 import Recipe from '../../../components/Recipe.astro';
 import ItemIcon from '../../../components/ItemIcon.astro';
 import ItemLink from '../../../components/wiki/ItemLink.astro';
+import Value from '../../../components/wiki/Value.astro';
 
 The whole loop in short: find wild hemp, grow it, dry the flowers, roll a joint. The rest of the wiki goes deeper into every step.
 
@@ -21,11 +22,11 @@ Break it by hand to get 1-2 <ItemLink id="stonercraft:hemp_seeds" /> and sometim
 
 Plant the seeds on farmland. Hemp needs light to grow, so it rests at night, and it becomes two blocks tall halfway through, so leave room above it. Keep the farmland wet and the plant in daylight for better quality. All stages and rules: <ItemLink id="stonercraft:hemp_plant" />.
 
-When the plant is ripe, break it for 2-4 flowers and 1-2 seeds. Breaking it earlier only gives the seed back.
+When the plant is ripe, break it for <Value of="harvest.flowersMin" />-<Value of="harvest.flowersMax" /> flowers and <Value of="harvest.ripeSeedsMin" />-<Value of="harvest.ripeSeedsMax" /> seeds. Breaking it earlier only gives the seed back.
 
 ## 3. Dry the flowers
 
-Fresh flowers cannot be smoked: they have to become <ItemLink id="stonercraft:dried_hemp_flower" /> first. Hang up to four of them on a <ItemLink id="stonercraft:drying_rack" /> and wait one Minecraft day. Rain pauses drying if the rack stands under the open sky.
+Fresh flowers cannot be smoked: they have to become <ItemLink id="stonercraft:dried_hemp_flower" /> first. Hang up to <Value of="dryingRack.slots" /> of them on a <ItemLink id="stonercraft:drying_rack" /> and wait <Value of="dryingRack.time" as="time" /> (one Minecraft day). Rain pauses drying if the rack stands under the open sky.
 
 <Recipe id="drying_rack" />
 
@@ -36,3 +37,11 @@ Craft <ItemLink id="stonercraft:rolling_paper" /> from paper. Hold the paper in 
 <Recipe id="rolling_paper" />
 
 Light the joint with flint and steel or a fire charge in your other hand, or by using it on fire, lava, a lit campfire or a lit candle. Hold use to take a puff. Every strain has its own effect, and better quality makes it stronger. Later you can also smoke with a <ItemLink id="stonercraft:bong" /> or a <ItemLink id="stonercraft:vaporizer" />.
+
+## What next
+
+- [How growing works](/StonerCraft/wiki/guides/growing-guide/): light, water, fertilizers, drying and curing.
+- [Quality](/StonerCraft/wiki/guides/quality/): how to get from Common to Premium.
+- [Breeding](/StonerCraft/wiki/guides/breeding/): cross two strains.
+- [Powering equipment](/StonerCraft/wiki/guides/power/) and [Automation](/StonerCraft/wiki/guides/automation/): lamps, machines and hoppers.
+- [Recipes](/StonerCraft/wiki/guides/recipes/) and [FAQ](/StonerCraft/wiki/guides/faq/).

@@ -1,0 +1,55 @@
+---
+title: How growing works
+description: The rules of growing hemp - stages, light, water, soil, fertilizers, harvest, drying and curing.
+sidebar:
+  order: 1
+---
+
+import ItemLink from '../../../../components/wiki/ItemLink.astro';
+import Value from '../../../../components/wiki/Value.astro';
+
+How a plant gets from seed to a flower you can smoke. Numbers for each thing are on its own page; the pictures and points of every stage are under <ItemLink id="stonercraft:hemp_plant" />.
+
+## Stages
+
+A plant goes through germination, seedling, early and late vegetation, pre-flowering, early and late flowering, and then it is ripe. It grows on random ticks, like vanilla crops. From late vegetation on it is two blocks tall; while the block above is taken, it waits.
+
+A plant never dies of bad care. Bad conditions only slow it down or pause it.
+
+## Soil
+
+Seeds go on farmland, into a <ItemLink id="stonercraft:grow_pot" /> or into a <ItemLink id="stonercraft:growbox" />. Only a grow pot and a growbox can give Premium flowers, see [Quality](/StonerCraft/wiki/guides/quality/).
+
+## Light
+
+| Light | Growth | Counts for quality |
+|---|---|---|
+| Sky light, by day | yes | yes |
+| [Grow lamps](/StonerCraft/wiki/growing/grow-lamps/) | yes | yes |
+| <ItemLink id="stonercraft:led_grow_panel" /> | yes, faster | yes |
+| Other light of level 9 or more | yes | no |
+| Anything dimmer | no | no |
+
+The LED panel speeds plants up even in daylight. Lamps do not.
+
+## Water
+
+Wet soil makes a plant grow three times as fast as dry soil, and it counts for quality. Farmland gets water as in vanilla, or from a <ItemLink id="stonercraft:watering_can" />. A grow pot holds <Value of="growPot.waterLevels" /> water levels of its own: fill it with a water bucket, a watering can, rain or fluid pipes.
+
+## Fertilizers and bone meal
+
+A plant takes <ItemLink id="stonercraft:grow_fertilizer" /> once, from germination to late vegetation, and <ItemLink id="stonercraft:bloom_fertilizer" /> once, from pre-flowering to late flowering. Each shortens the stages it works in and adds <Value of="fertilizer.bonusFlowers" /> flower to the harvest.
+
+Bone meal moves a plant to the next stage at once. It adds no care, so a rushed plant can miss Premium.
+
+## Harvest
+
+Break a ripe plant for <Value of="harvest.flowersMin" /> to <Value of="harvest.flowersMax" /> flowers and <Value of="harvest.ripeSeedsMin" /> to <Value of="harvest.ripeSeedsMax" /> seeds, before the bonus of its strain, fertilizers and equipment. A plant that is not ripe gives only its seed back. A pollinated plant gives more seeds instead, see [Breeding](/StonerCraft/wiki/guides/breeding/).
+
+## Drying
+
+Fresh flowers cannot be smoked. A <ItemLink id="stonercraft:drying_rack" /> dries up to <Value of="dryingRack.slots" /> of them in <Value of="dryingRack.time" as="time" />, and rain or snow on it pauses the drying. An <ItemLink id="stonercraft:electric_dryer" /> does <Value of="electricDryer.slots" /> in <Value of="electricDryer.time" as="time" />. Strain, quality and father stay on the dried flower.
+
+## Curing
+
+Curing is optional. A cured flower makes you cough less and its effect lasts longer. A <ItemLink id="stonercraft:curing_jar" /> cures dried flowers in <Value of="curingJar.time" as="time" />; a <ItemLink id="stonercraft:climate_cabinet" /> dries and cures on its own.

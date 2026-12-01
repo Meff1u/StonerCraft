@@ -1,0 +1,41 @@
+---
+title: Quality
+description: Common, Fine and Premium - what decides the quality of a harvest and what it changes when you smoke.
+sidebar:
+  order: 2
+---
+
+import ItemLink from '../../../../components/wiki/ItemLink.astro';
+import Value from '../../../../components/wiki/Value.astro';
+import PuffTable from '../../../../components/wiki/PuffTable.astro';
+import CoughTable from '../../../../components/wiki/CoughTable.astro';
+
+Every flower is Common, Fine or Premium. The quality is decided at harvest from the care the plant got over its whole life, counted on every growth tick.
+
+## What each level needs
+
+| Quality | Needs |
+|---|---|
+| Common | nothing |
+| Fine | wet soil on at least <Value of="quality.fineMinHydrated" />% of the ticks |
+| Premium | a <ItemLink id="stonercraft:grow_pot" /> or a <ItemLink id="stonercraft:growbox" />, wet soil on at least <Value of="quality.premiumMinHydrated" />% of the ticks, good light on at least <Value of="quality.premiumMinLit" />% and at least <Value of="quality.premiumMinTicks" /> ticks in total |
+
+- Good light means sky light by day, a grow lamp or an LED panel. Night ticks count too, so a pot under the open sky without a lamp does not reach Premium.
+- On farmland the best a plant can reach is Fine.
+- A growbox always gives Premium.
+- Fertilizers do not change quality.
+- Wild hemp gives Common flowers.
+
+## What quality changes
+
+A better flower allows a stronger effect and makes you cough less. Drying and curing keep the quality.
+
+<PuffTable />
+
+Chance to cough with a <ItemLink id="stonercraft:joint" />:
+
+<CoughTable source="joint" />
+
+## Checking a plant
+
+With [Jade](/StonerCraft/compatibility/) installed, looking at a plant shows the quality it would have now. Hold the details key (Shift by default) to see the shares of light and water behind it.
