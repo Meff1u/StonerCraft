@@ -243,6 +243,18 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
         translations.add("advancements.stonercraft.chill_dude.description", "Spójrz endermanowi w oczy i zostańcie kumplami");
         translations.add("advancements.stonercraft.featherweight.title", "Piórko");
         translations.add("advancements.stonercraft.featherweight.description", "Poszybuj długo w dół");
+        translations.add("advancements.stonercraft.interdimensional.title", "Międzywymiarowy odlot");
+        translations.add("advancements.stonercraft.interdimensional.description", "Weź bucha w Nadziemiu, Netherze i Endzie");
+        translations.add("advancements.stonercraft.connoisseur.title", "Piwniczka konesera");
+        translations.add("advancements.stonercraft.connoisseur.description", "Zdobądź leżakowany susz Premium każdej z czterech odmian");
+        translations.add("advancements.stonercraft.pass_it_on.title", "Puść w koło");
+        translations.add("advancements.stonercraft.pass_it_on.description", "Podzielcie się bongiem z innym graczem");
+        translations.add("advancements.stonercraft.head_in_the_clouds.title", "Z głową w chmurach");
+        translations.add("advancements.stonercraft.head_in_the_clouds.description", "Weź bucha ponad chmurami");
+        translations.add("advancements.stonercraft.wake_and_bake.title", "Poranny rytuał");
+        translations.add("advancements.stonercraft.wake_and_bake.description", "Weź bucha o wschodzie słońca");
+        translations.add("advancements.stonercraft.peace_pipe.title", "Fajka pokoju");
+        translations.add("advancements.stonercraft.peace_pipe.description", "Weź bucha w pobliżu Smoka Endu");
         // JEI plugin (client/compat/jei)
         translations.add(JeiTexts.DRYING, "Suszenie");
         translations.add(JeiTexts.CURING, "Leżakowanie");

@@ -1,0 +1,64 @@
+{
+  "parent": "stonercraft:hand_rolled",
+  "criteria": {
+    "puff": {
+      "conditions": {
+        "deed": "puff",
+        "player": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "type": "minecraft:entity_properties",
+              "entity": "this",
+              "predicate": {
+                "minecraft:location": {
+                  "dimension": "minecraft:overworld"
+                }
+              }
+            },
+            {
+              "type": "minecraft:any_of",
+              "terms": [
+                {
+                  "type": "minecraft:time_check",
+                  "clock": "minecraft:overworld",
+                  "period": 24000,
+                  "value": {
+                    "min": 23000
+                  }
+                },
+                {
+                  "type": "minecraft:time_check",
+                  "clock": "minecraft:overworld",
+                  "period": 24000,
+                  "value": {
+                    "max": 1000
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "trigger": "stonercraft:deed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stonercraft.wake_and_bake.description"
+    },
+    "hidden": true,
+    "icon": {
+      "id": "minecraft:sunflower"
+    },
+    "title": {
+      "translate": "advancements.stonercraft.wake_and_bake.title"
+    }
+  },
+  "requirements": [
+    [
+      "puff"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

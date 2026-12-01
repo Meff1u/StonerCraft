@@ -13,6 +13,10 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 /** One trigger for everything vanilla criteria cannot see; the code that notices a deed reports it. */
 public class DeedTrigger extends SimpleCriterionTrigger<DeedTrigger.TriggerInstance> {
     public enum Deed implements StringRepresentable {
+        // A puff from anything smoked; conditions on the player narrow it down
+        PUFF("puff"),
+        PUFF_NEAR_DRAGON("puff_near_dragon"),
+        SHARED_BONG("shared_bong"),
         BONG_HIT("bong_hit"),
         VAPE_PUFF("vape_puff"),
         SECOND_HELPING("second_helping"),
@@ -51,6 +55,10 @@ public class DeedTrigger extends SimpleCriterionTrigger<DeedTrigger.TriggerInsta
 
         public static Criterion<TriggerInstance> did(Deed deed) {
             return ModCriteria.DEED.createCriterion(new TriggerInstance(Optional.empty(), deed));
+        }
+
+        public static Criterion<TriggerInstance> did(Deed deed, LootItemCondition.Builder player) {
+            return ModCriteria.DEED.createCriterion(new TriggerInstance(Optional.of(Holder.direct(player.build())), deed));
         }
     }
 }

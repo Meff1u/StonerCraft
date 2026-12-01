@@ -1,0 +1,29 @@
+{
+  "parent": "stonercraft:bubbles",
+  "criteria": {
+    "shared": {
+      "conditions": {
+        "deed": "shared_bong"
+      },
+      "trigger": "stonercraft:deed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stonercraft.pass_it_on.description"
+    },
+    "hidden": true,
+    "icon": {
+      "id": "minecraft:cake"
+    },
+    "title": {
+      "translate": "advancements.stonercraft.pass_it_on.title"
+    }
+  },
+  "requirements": [
+    [
+      "shared"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

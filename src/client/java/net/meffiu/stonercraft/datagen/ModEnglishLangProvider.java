@@ -242,6 +242,18 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         translations.add("advancements.stonercraft.chill_dude.description", "Look an enderman in the eyes and stay friends");
         translations.add("advancements.stonercraft.featherweight.title", "Featherweight");
         translations.add("advancements.stonercraft.featherweight.description", "Glide a long way down");
+        translations.add("advancements.stonercraft.interdimensional.title", "Interdimensional Trip");
+        translations.add("advancements.stonercraft.interdimensional.description", "Take a puff in the Overworld, the Nether and the End");
+        translations.add("advancements.stonercraft.connoisseur.title", "Connoisseur's Cellar");
+        translations.add("advancements.stonercraft.connoisseur.description", "Get cured Premium dried flower of all four strains");
+        translations.add("advancements.stonercraft.pass_it_on.title", "Puff, Puff, Pass");
+        translations.add("advancements.stonercraft.pass_it_on.description", "Share a bong with another player");
+        translations.add("advancements.stonercraft.head_in_the_clouds.title", "Head in the Clouds");
+        translations.add("advancements.stonercraft.head_in_the_clouds.description", "Take a puff above the clouds");
+        translations.add("advancements.stonercraft.wake_and_bake.title", "Wake and Bake");
+        translations.add("advancements.stonercraft.wake_and_bake.description", "Take a puff at sunrise");
+        translations.add("advancements.stonercraft.peace_pipe.title", "Peace Pipe");
+        translations.add("advancements.stonercraft.peace_pipe.description", "Take a puff near the Ender Dragon");
         // JEI plugin (client/compat/jei)
         translations.add(JeiTexts.DRYING, "Drying");
         translations.add(JeiTexts.CURING, "Curing");

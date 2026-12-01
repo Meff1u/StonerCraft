@@ -1,0 +1,100 @@
+{
+  "parent": "stonercraft:aged",
+  "criteria": {
+    "highland": {
+      "conditions": {
+        "items": [
+          {
+            "components": {
+              "stonercraft:hemp_quality": "high",
+              "stonercraft:hemp_strain": "highland"
+            },
+            "items": "stonercraft:dried_hemp_flower",
+            "predicates": {
+              "stonercraft:hemp_cured": {}
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "jungle": {
+      "conditions": {
+        "items": [
+          {
+            "components": {
+              "stonercraft:hemp_quality": "high",
+              "stonercraft:hemp_strain": "jungle"
+            },
+            "items": "stonercraft:dried_hemp_flower",
+            "predicates": {
+              "stonercraft:hemp_cured": {}
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "plains": {
+      "conditions": {
+        "items": [
+          {
+            "components": {
+              "stonercraft:hemp_quality": "high",
+              "stonercraft:hemp_strain": "plains"
+            },
+            "items": "stonercraft:dried_hemp_flower",
+            "predicates": {
+              "stonercraft:hemp_cured": {}
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "savanna": {
+      "conditions": {
+        "items": [
+          {
+            "components": {
+              "stonercraft:hemp_quality": "high",
+              "stonercraft:hemp_strain": "savanna"
+            },
+            "items": "stonercraft:dried_hemp_flower",
+            "predicates": {
+              "stonercraft:hemp_cured": {}
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stonercraft.connoisseur.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "minecraft:barrel"
+    },
+    "title": {
+      "translate": "advancements.stonercraft.connoisseur.title"
+    }
+  },
+  "requirements": [
+    [
+      "plains"
+    ],
+    [
+      "highland"
+    ],
+    [
+      "savanna"
+    ],
+    [
+      "jungle"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

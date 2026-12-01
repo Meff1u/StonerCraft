@@ -6,6 +6,7 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 
 ### Added
 - Bongs in all 16 stained glass colours, crafted with stained glass instead of clear glass.
+- Six new advancements, four of them hidden.
 
 ### Changed
 - The grow pot is now half a block tall, and the plant in it sits lower. Plants potted earlier move down by themselves within a few minutes.

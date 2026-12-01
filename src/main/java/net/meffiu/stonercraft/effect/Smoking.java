@@ -64,6 +64,7 @@ public final class Smoking {
     private static final float RUN_PITCH_STEP = 0.86f;
     private static final float COUGH_VOLUME = 0.8f;
     private static final float RUN_VOLUME_STEP = 0.85f;
+    private static final double DRAGON_RANGE = 64.0;
 
     /** What the smoke comes out of: how harsh it is and how much it adds to the intensity. */
     public enum Tool {
@@ -102,6 +103,11 @@ public final class Smoking {
     public static void puff(ServerLevel level, LivingEntity user, DataComponentGetter flower, Tool tool,
             int particles, int coughParticles, ParticleOptions smoke) {
         if (user instanceof ServerPlayer player) {
+            ModCriteria.DEED.trigger(player, DeedTrigger.Deed.PUFF);
+            // No player condition can look for another entity nearby
+            if (level.getDragons().stream().anyMatch(dragon -> dragon.closerThan(player, DRAGON_RANGE))) {
+                ModCriteria.DEED.trigger(player, DeedTrigger.Deed.PUFF_NEAR_DRAGON);
+            }
             switch (tool) {
                 case BONG, DIRTY_BONG -> ModCriteria.DEED.trigger(player, DeedTrigger.Deed.BONG_HIT);
                 case VAPORIZER, DIRTY_VAPORIZER -> ModCriteria.DEED.trigger(player, DeedTrigger.Deed.VAPE_PUFF);

@@ -2,6 +2,8 @@ package net.meffiu.stonercraft.block.entity;
 
 import com.mojang.logging.LogUtils;
 import java.util.UUID;
+import net.meffiu.stonercraft.advancement.DeedTrigger;
+import net.meffiu.stonercraft.advancement.ModCriteria;
 import net.meffiu.stonercraft.block.BongBlock;
 import net.meffiu.stonercraft.effect.HighEffects;
 import net.meffiu.stonercraft.effect.Smoking;
@@ -12,6 +14,7 @@ import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.ProblemReporter;
@@ -47,6 +50,8 @@ public class BongBlockEntity extends BlockEntity {
     public static final int HITS_UNTIL_DIRTY = 6;
     private static final int EXHALE_PARTICLES = 24;
     private static final int COUGH_PARTICLES = 32;
+    // A hit this soon after another player's counts as passing the bong
+    private static final int SHARE_WINDOW_TICKS = 30 * 20;
 
     private static final Logger LOGGER = LogUtils.getLogger();
 
@@ -60,6 +65,9 @@ public class BongBlockEntity extends BlockEntity {
     private @Nullable UUID inhaler;
     private long inhaleStart;
     private long lastInhale;
+    // Not saved either: passing the bong only counts within seconds
+    private @Nullable UUID lastHitter;
+    private long lastHit;
 
     public BongBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.BONG, pos, state);
@@ -152,6 +160,7 @@ public class BongBlockEntity extends BlockEntity {
                 EXHALE_PARTICLES, COUGH_PARTICLES, smokeParticle(dirty));
         Vec3 mouth = Smoking.mouth(player);
         level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, mouth.x, mouth.y, mouth.z, 2, 0.1, 0.05, 0.1, 0.005);
+        shareHit(level, player, now);
 
         hitsLeft--;
         hitsSinceClean++;
@@ -168,6 +177,20 @@ public class BongBlockEntity extends BlockEntity {
         level.setBlock(worldPosition, state, Block.UPDATE_ALL);
         level.gameEvent(GameEvent.BLOCK_CHANGE, worldPosition, GameEvent.Context.of(player, state));
         markUpdated();
+    }
+
+    /** Rewards both players when one takes a hit shortly after the other. */
+    private void shareHit(ServerLevel level, Player player, long now) {
+        if (lastHitter != null && !lastHitter.equals(player.getUUID()) && now - lastHit <= SHARE_WINDOW_TICKS
+                && player instanceof ServerPlayer second) {
+            ModCriteria.DEED.trigger(second, DeedTrigger.Deed.SHARED_BONG);
+            ServerPlayer first = level.getServer().getPlayerList().getPlayer(lastHitter);
+            if (first != null) {
+                ModCriteria.DEED.trigger(first, DeedTrigger.Deed.SHARED_BONG);
+            }
+        }
+        lastHitter = player.getUUID();
+        lastHit = now;
     }
 
     /** Bubbles in the water and smoke filling the neck, getting busier as the inhale goes on. */

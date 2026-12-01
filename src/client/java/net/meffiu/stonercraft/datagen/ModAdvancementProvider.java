@@ -22,24 +22,45 @@ import net.minecraft.advancements.AdvancementRequirements;
 import net.minecraft.advancements.AdvancementType;
 import net.minecraft.advancements.predicates.DataComponentMatchers;
 import net.minecraft.advancements.predicates.ItemPredicate;
+import net.minecraft.advancements.predicates.LocationPredicate;
 import net.minecraft.advancements.predicates.MinMaxBounds;
 import net.minecraft.advancements.predicates.MobEffectsPredicate;
+import net.minecraft.advancements.predicates.entity.EntityPredicate;
 import net.minecraft.advancements.triggers.Criterion;
 import net.minecraft.advancements.triggers.EffectsChangedTrigger;
 import net.minecraft.advancements.triggers.InventoryChangeTrigger;
 import net.minecraft.advancements.triggers.ItemUsedOnLocationTrigger;
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentExactPredicate;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.clock.WorldClock;
+import net.minecraft.world.clock.WorldClocks;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.dimension.DimensionDefaults;
+import net.minecraft.world.level.storage.loot.IntRangePredicate;
+import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.predicates.AllOfCondition;
+import net.minecraft.world.level.storage.loot.predicates.AnyOfCondition;
+import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
+import net.minecraft.world.level.storage.loot.predicates.LootItemEntityPropertyCondition;
+import net.minecraft.world.level.storage.loot.predicates.TimeCheck;
 
 /** The StonerCraft advancements tab: farming, genetics and smoking branches, plus a few hidden jokes. */
 public class ModAdvancementProvider extends FabricAdvancementProvider {
+    private static final int DAY_TICKS = 24000;
+    // Day time around sunrise, while the sky still glows
+    private static final int SUNRISE_START = 23000;
+    private static final int SUNRISE_END = 1000;
+    private static final int CLOUD_THICKNESS = 4;
+
     public ModAdvancementProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
         super(output, registries);
     }
@@ -58,7 +79,7 @@ public class ModAdvancementProvider extends FabricAdvancementProvider {
 
         farming(consumer, items, registries, root);
         genetics(consumer, items, root);
-        smoking(consumer, root);
+        smoking(consumer, registries, root);
     }
 
     private static void farming(Consumer<AdvancementHolder> consumer, HolderGetter<Item> items,
@@ -68,8 +89,21 @@ public class ModAdvancementProvider extends FabricAdvancementProvider {
         AdvancementHolder patience = save(consumer, "patience",
                 task(harvest, "patience", ModBlocks.DRYING_RACK).addCriterion("dried", has(ModItems.DRIED_HEMP_FLOWER)));
         DataComponentMatchers cured = DataComponentMatchers.Builder.components().any(ModDataComponents.HEMP_CURED).build();
-        save(consumer, "aged", task(patience, "aged", ModBlocks.CURING_JAR)
+        AdvancementHolder aged = save(consumer, "aged", task(patience, "aged", ModBlocks.CURING_JAR)
                 .addCriterion("cured", has(items, ModItems.DRIED_HEMP_FLOWER, cured)));
+        // One criterion per strain, so the four jars never have to be carried at once
+        Advancement.Builder cellar = challenge(aged, "connoisseur", Items.BARREL);
+        for (HempStrain strain : HempStrain.values()) {
+            DataComponentMatchers finest = DataComponentMatchers.Builder.components()
+                    .exact(DataComponentExactPredicate.builder()
+                            .expect(ModDataComponents.HEMP_STRAIN, strain)
+                            .expect(ModDataComponents.HEMP_QUALITY, HempQuality.HIGH)
+                            .build())
+                    .any(ModDataComponents.HEMP_CURED)
+                    .build();
+            cellar.addCriterion(strain.getSerializedName(), has(items, ModItems.DRIED_HEMP_FLOWER, finest));
+        }
+        save(consumer, "connoisseur", cellar);
 
         DataComponentMatchers premium = exact(DataComponentExactPredicate.expect(ModDataComponents.HEMP_QUALITY, HempQuality.HIGH));
         AdvancementHolder topShelf = save(consumer, "top_shelf", task(harvest, "top_shelf", ModItems.DRIED_HEMP_FLOWER)
@@ -94,10 +128,7 @@ public class ModAdvancementProvider extends FabricAdvancementProvider {
                 .addCriterion("hybrid", has(items, ModItems.HEMP_SEEDS, anyFather)));
 
         // Six hybrids, and either parent may be the mother
-        Advancement.Builder breeder = Advancement.Builder.advancement()
-                .parent(matchmaker)
-                .display(Items.BRUSH, title("master_breeder"), description("master_breeder"),
-                        AdvancementType.CHALLENGE, true, true, false);
+        Advancement.Builder breeder = challenge(matchmaker, "master_breeder", Items.BRUSH);
         List<List<String>> pairs = new ArrayList<>();
         HempStrain[] strains = HempStrain.values();
         for (int a = 0; a < strains.length; a++) {
@@ -120,13 +151,18 @@ public class ModAdvancementProvider extends FabricAdvancementProvider {
         return name;
     }
 
-    private static void smoking(Consumer<AdvancementHolder> consumer, AdvancementHolder root) {
+    private static void smoking(Consumer<AdvancementHolder> consumer, HolderLookup.Provider registries,
+            AdvancementHolder root) {
         AdvancementHolder handRolled = save(consumer, "hand_rolled",
                 task(root, "hand_rolled", ModItems.JOINT).addCriterion("joint", has(ModItems.JOINT)));
         AdvancementHolder bubbles = save(consumer, "bubbles", task(handRolled, "bubbles", ModBlocks.BONG)
                 .addCriterion("hit", DeedTrigger.TriggerInstance.did(DeedTrigger.Deed.BONG_HIT)));
         save(consumer, "vape_nation", task(bubbles, "vape_nation", ModItems.VAPORIZER)
                 .addCriterion("puff", DeedTrigger.TriggerInstance.did(DeedTrigger.Deed.VAPE_PUFF)));
+        save(consumer, "interdimensional", challenge(handRolled, "interdimensional", Items.ENDER_EYE)
+                .addCriterion("overworld", puffWhere(in(Level.OVERWORLD)))
+                .addCriterion("nether", puffWhere(in(Level.NETHER)))
+                .addCriterion("end", puffWhere(in(Level.END))));
 
         // Hidden ones show up in the tab only once reached
         MobEffectsPredicate.MobEffectInstancePredicate secondLevel = new MobEffectsPredicate.MobEffectInstancePredicate(
@@ -136,6 +172,22 @@ public class ModAdvancementProvider extends FabricAdvancementProvider {
                         MobEffectsPredicate.Builder.effects().and(ModEffects.COUGH, secondLevel))));
         save(consumer, "seconds", hidden(handRolled, "seconds", Items.COOKIE)
                 .addCriterion("ate", DeedTrigger.TriggerInstance.did(DeedTrigger.Deed.SECOND_HELPING)));
+
+        save(consumer, "pass_it_on", hidden(bubbles, "pass_it_on", Items.CAKE)
+                .addCriterion("shared", DeedTrigger.TriggerInstance.did(DeedTrigger.Deed.SHARED_BONG)));
+        double aboveClouds = Math.ceil(DimensionDefaults.OVERWORLD_CLOUD_HEIGHT + CLOUD_THICKNESS);
+        save(consumer, "head_in_the_clouds", hidden(handRolled, "head_in_the_clouds", Items.PHANTOM_MEMBRANE)
+                .addCriterion("puff", puffWhere(playerAt(LocationPredicate.Builder.inDimension(Level.OVERWORLD)
+                        .setY(MinMaxBounds.Doubles.atLeast(aboveClouds))))));
+        Holder<WorldClock> clock = registries.lookupOrThrow(Registries.WORLD_CLOCK).getOrThrow(WorldClocks.OVERWORLD);
+        // The window wraps around the end of the day, hence two ranges
+        LootItemCondition.Builder sunrise = AnyOfCondition.anyOf(
+                TimeCheck.time(clock, IntRangePredicate.lowerBound(SUNRISE_START)).setPeriod(DAY_TICKS),
+                TimeCheck.time(clock, IntRangePredicate.upperBound(SUNRISE_END)).setPeriod(DAY_TICKS));
+        save(consumer, "wake_and_bake", hidden(handRolled, "wake_and_bake", Items.SUNFLOWER)
+                .addCriterion("puff", puffWhere(AllOfCondition.allOf(in(Level.OVERWORLD), sunrise))));
+        save(consumer, "peace_pipe", hidden(handRolled, "peace_pipe", Items.DRAGON_BREATH)
+                .addCriterion("puff", DeedTrigger.TriggerInstance.did(DeedTrigger.Deed.PUFF_NEAR_DRAGON)));
 
         AdvancementHolder nirvana = save(consumer, "nirvana", Advancement.Builder.advancement()
                 .parent(handRolled)
@@ -159,6 +211,25 @@ public class ModAdvancementProvider extends FabricAdvancementProvider {
         return Advancement.Builder.advancement()
                 .parent(parent)
                 .display(icon.asItem(), title(name), description(name), AdvancementType.TASK, true, true, true);
+    }
+
+    private static Advancement.Builder challenge(AdvancementHolder parent, String name, ItemLike icon) {
+        return Advancement.Builder.advancement()
+                .parent(parent)
+                .display(icon.asItem(), title(name), description(name), AdvancementType.CHALLENGE, true, true, false);
+    }
+
+    private static Criterion<?> puffWhere(LootItemCondition.Builder player) {
+        return DeedTrigger.TriggerInstance.did(DeedTrigger.Deed.PUFF, player);
+    }
+
+    private static LootItemCondition.Builder in(ResourceKey<Level> dimension) {
+        return playerAt(LocationPredicate.Builder.inDimension(dimension));
+    }
+
+    private static LootItemCondition.Builder playerAt(LocationPredicate.Builder location) {
+        return LootItemEntityPropertyCondition.hasProperties(LootContext.EntityTarget.THIS,
+                EntityPredicate.Builder.entity().located(location));
     }
 
     private static AdvancementHolder save(Consumer<AdvancementHolder> consumer, String name, Advancement.Builder builder) {

@@ -1,0 +1,29 @@
+{
+  "parent": "stonercraft:hand_rolled",
+  "criteria": {
+    "puff": {
+      "conditions": {
+        "deed": "puff_near_dragon"
+      },
+      "trigger": "stonercraft:deed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stonercraft.peace_pipe.description"
+    },
+    "hidden": true,
+    "icon": {
+      "id": "minecraft:dragon_breath"
+    },
+    "title": {
+      "translate": "advancements.stonercraft.peace_pipe.title"
+    }
+  },
+  "requirements": [
+    [
+      "puff"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

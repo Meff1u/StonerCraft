@@ -1,0 +1,74 @@
+{
+  "parent": "stonercraft:hand_rolled",
+  "criteria": {
+    "end": {
+      "conditions": {
+        "deed": "puff",
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "dimension": "minecraft:the_end"
+            }
+          }
+        }
+      },
+      "trigger": "stonercraft:deed"
+    },
+    "nether": {
+      "conditions": {
+        "deed": "puff",
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "dimension": "minecraft:the_nether"
+            }
+          }
+        }
+      },
+      "trigger": "stonercraft:deed"
+    },
+    "overworld": {
+      "conditions": {
+        "deed": "puff",
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "dimension": "minecraft:overworld"
+            }
+          }
+        }
+      },
+      "trigger": "stonercraft:deed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stonercraft.interdimensional.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "minecraft:ender_eye"
+    },
+    "title": {
+      "translate": "advancements.stonercraft.interdimensional.title"
+    }
+  },
+  "requirements": [
+    [
+      "overworld"
+    ],
+    [
+      "nether"
+    ],
+    [
+      "end"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
