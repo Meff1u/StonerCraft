@@ -53,6 +53,19 @@
     "vaporizerIntensity": 0.5
   },
   "curedCoughMultiplier": 0.5,
+  "dryMouth": {
+    "baseChance": 0.002,
+    "chancePerExcess": 0.025,
+    "commonMultiplier": 1.2,
+    "curedMultiplier": 0.7,
+    "exhaustion": 0.08,
+    "fineMultiplier": 1.0,
+    "maxChance": 0.3,
+    "maxLevel": 5,
+    "noSprintLevel": 3,
+    "premiumMultiplier": 0.7,
+    "safeExcess": 10.0
+  },
   "edibles": {
     "brownie": {
       "intensity": 2.0,
@@ -299,6 +312,37 @@
         }
       ],
       "nameKey": "effect.stonercraft.bad_trip"
+    },
+    {
+      "color": "#C9B48A",
+      "harmful": true,
+      "id": "stonercraft:dry_mouth",
+      "levels": 5,
+      "modifiers": [
+        {
+          "amounts": [
+            -0.06,
+            -0.12,
+            -0.18,
+            -0.24,
+            -0.3
+          ],
+          "attribute": "attribute.name.block_break_speed",
+          "operation": 2
+        },
+        {
+          "amounts": [
+            -0.025,
+            -0.05,
+            -0.07500000000000001,
+            -0.1,
+            -0.125
+          ],
+          "attribute": "attribute.name.movement_speed",
+          "operation": 2
+        }
+      ],
+      "nameKey": "effect.stonercraft.dry_mouth"
     }
   ],
   "extras": {

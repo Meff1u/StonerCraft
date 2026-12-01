@@ -7,6 +7,7 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 import net.meffiu.stonercraft.block.BongBlock;
 import net.meffiu.stonercraft.block.ClimateCabinetBlock;
 import net.meffiu.stonercraft.block.CookingPotBlock;
+import net.meffiu.stonercraft.effect.DryMouth;
 import net.meffiu.stonercraft.effect.Edibles;
 import net.meffiu.stonercraft.item.HempEdibleItem;
 import net.meffiu.stonercraft.block.CuringJarBlock;
@@ -229,6 +230,11 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         translations.add(ModEffects.COUGH.value(), "Coughing");
         translations.add(ModEffects.UNEASE.value(), "Unease");
         translations.add(ModEffects.BAD_TRIP.value(), "Bad Trip");
+        translations.add(ModEffects.DRY_MOUTH.value(), "Cottonmouth");
+        translations.add(DryMouth.DRY_KEY, "Your mouth is dry. Drink some water");
+        translations.add(ModGameRules.DRY_MOUTH.getDescriptionId(), "Cottonmouth");
+        translations.add(ModGameRules.DRY_MOUTH.getDescriptionId() + ".description",
+                "Smoking too much can leave you with a dry mouth until you drink water");
         translations.add(ModGameRules.BAD_TRIPS.getDescriptionId(), "Bad trips");
         translations.add(ModGameRules.BAD_TRIPS.getDescriptionId() + ".description",
                 "Smoking too much can cause a bad trip");

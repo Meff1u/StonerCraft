@@ -34,6 +34,7 @@ import net.meffiu.stonercraft.client.effect.BadTripVisuals;
 import net.meffiu.stonercraft.client.effect.HighVisuals;
 import net.meffiu.stonercraft.effect.BadTrips;
 import net.meffiu.stonercraft.effect.CouchLockEffect;
+import net.meffiu.stonercraft.effect.DryMouth;
 import net.meffiu.stonercraft.effect.Edibles;
 import net.meffiu.stonercraft.effect.HighEffects;
 import net.meffiu.stonercraft.effect.ModEffects;
@@ -452,8 +453,10 @@ public class ModWikiDataProvider implements DataProvider {
         effects.add(effect(ModEffects.NIRVANA, null));
         effects.add(effect(ModEffects.UNEASE, null));
         effects.add(effect(ModEffects.BAD_TRIP, null));
+        effects.add(effect(ModEffects.DRY_MOUTH, null));
         smoking.add("effects", array(effects));
         smoking.add("badTrip", badTrip());
+        smoking.add("dryMouth", dryMouth());
         smoking.add("edibles", edibles());
         smoking.add("nirvana", nirvana());
         return smoking;
@@ -519,6 +522,22 @@ public class ModWikiDataProvider implements DataProvider {
         return badTrip;
     }
 
+    private static JsonObject dryMouth() {
+        JsonObject dryMouth = new JsonObject();
+        dryMouth.addProperty("safeExcess", DryMouth.SAFE_EXCESS);
+        dryMouth.addProperty("baseChance", DryMouth.BASE_CHANCE);
+        dryMouth.addProperty("chancePerExcess", DryMouth.CHANCE_PER_EXCESS);
+        dryMouth.addProperty("maxChance", DryMouth.MAX_CHANCE);
+        dryMouth.addProperty("commonMultiplier", DryMouth.CHANCE_MULTIPLIER_LOW);
+        dryMouth.addProperty("fineMultiplier", DryMouth.CHANCE_MULTIPLIER_MEDIUM);
+        dryMouth.addProperty("premiumMultiplier", DryMouth.CHANCE_MULTIPLIER_HIGH);
+        dryMouth.addProperty("curedMultiplier", DryMouth.CHANCE_MULTIPLIER_CURED);
+        dryMouth.addProperty("maxLevel", DryMouth.MAX_AMPLIFIER + 1);
+        dryMouth.addProperty("exhaustion", DryMouth.EXHAUSTION);
+        dryMouth.addProperty("noSprintLevel", DryMouth.NO_SPRINT_AMPLIFIER + 1);
+        return dryMouth;
+    }
+
     private static int wholeSeconds(int ticks) {
         return Math.round(ticks / 20.0f) * 20;
     }
@@ -554,9 +573,11 @@ public class ModWikiDataProvider implements DataProvider {
         if (strain != null) {
             entry.addProperty("strain", strain.getSerializedName());
         }
-        // Munchies never builds past level I; the cough has two
+        // Munchies never builds past level I; the cough has two, a dry mouth five
         boolean cough = holder == ModEffects.COUGH;
-        int levels = cough ? 2 : strain == null ? 1 : HighEffects.maxAmplifier(HempQuality.HIGH) + 1;
+        int levels = cough ? 2
+                : holder == ModEffects.DRY_MOUTH ? DryMouth.MAX_AMPLIFIER + 1
+                : strain == null ? 1 : HighEffects.maxAmplifier(HempQuality.HIGH) + 1;
         entry.addProperty("harmful", effect.getCategory() == MobEffectCategory.HARMFUL);
         entry.addProperty("levels", levels);
 

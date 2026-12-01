@@ -1,0 +1,49 @@
+---
+title: Cottonmouth
+description: Cottonmouth - the dry mouth that follows overdoing it, how it gets worse, and how to cure it with water.
+effect: stonercraft:dry_mouth
+sidebar:
+  order: 10
+---
+
+import EffectInfobox from '@components/wiki/EffectInfobox.astro';
+import EffectLevels from '@components/wiki/EffectLevels.astro';
+import EffectLink from '@components/wiki/EffectLink.astro';
+import ItemLink from '@components/wiki/ItemLink.astro';
+import Value from '@components/wiki/Value.astro';
+
+<EffectInfobox />
+
+A dry throat after smoking too much, and a strong urge to drink. It never runs out by itself, and it does no damage. It only goes away when you drink.
+
+## What brings it on
+
+Every puff from a <ItemLink id="stonercraft:joint" />, <ItemLink id="stonercraft:bong" /> or <ItemLink id="stonercraft:vaporizer" />, and every [hemp food](/StonerCraft/wiki/guides/edibles/) as it kicks in, can leave you with a dry mouth. It is rolled on its own, so you can get it together with <EffectLink id="stonercraft:unease" />, or without it.
+
+It counts the same smoking excess as a [bad trip](/StonerCraft/wiki/effects/bad-trip/#what-brings-it-on) and is just as rare. Each puff has a chance of <Value of="dryMouth.baseChance" as="percent" />, plus <Value of="dryMouth.chancePerExcess" as="percent" /> for every point above <Value of="dryMouth.safeExcess" />. That chance is then changed by:
+
+| What | Chance |
+|---|---|
+| Common flower | ×<Value of="dryMouth.commonMultiplier" /> |
+| Fine flower | ×<Value of="dryMouth.fineMultiplier" /> |
+| Premium flower | ×<Value of="dryMouth.premiumMultiplier" /> |
+| Cured flower | ×<Value of="dryMouth.curedMultiplier" /> |
+
+It is never higher than <Value of="dryMouth.maxChance" as="percent" />. There is none during [Nirvana](/StonerCraft/wiki/effects/nirvana/).
+
+## It gets worse if you ignore it
+
+While you have it, every further puff or dose raises it by one level, with no roll, up to level <Value of="dryMouth.maxLevel" />. The higher the level, the bigger the penalties:
+
+<EffectLevels />
+
+## How to cure it
+
+- **Drink a bottle of water.** Any other potion does not count.
+- **Drink milk**, which clears every effect.
+
+Nothing else ends it: not food, and not time. Reaching [Nirvana](/StonerCraft/wiki/effects/nirvana/) lifts it too.
+
+## Turning it off
+
+`/gamerule stonercraft:dry_mouth false` stops new cases in a world.

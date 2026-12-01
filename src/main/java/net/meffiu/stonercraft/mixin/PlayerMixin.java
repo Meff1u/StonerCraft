@@ -1,5 +1,6 @@
 package net.meffiu.stonercraft.mixin;
 
+import net.meffiu.stonercraft.effect.DryMouth;
 import net.meffiu.stonercraft.effect.ModEffects;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.player.Player;
@@ -9,12 +10,19 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** Mellow (and Nirvana) slow down hunger; the munchies let you eat even when full; a bad trip stops sprinting. */
+/**
+ * Mellow (and Nirvana) slow down hunger and a dry mouth speeds it up; the munchies let you eat even when full; a bad trip
+ * and a very dry mouth stop sprinting.
+ */
 @Mixin(Player.class)
 public abstract class PlayerMixin {
     @ModifyVariable(method = "causeFoodExhaustion", at = @At("HEAD"), argsOnly = true)
     private float stonercraft$mellowExhaustion(float amount) {
         Player player = (Player) (Object) this;
+        MobEffectInstance dry = player.getEffect(ModEffects.DRY_MOUTH);
+        if (dry != null) {
+            amount *= 1.0f + DryMouth.EXHAUSTION * (dry.getAmplifier() + 1);
+        }
         int levels;
         if (player.hasEffect(ModEffects.NIRVANA)) {
             levels = ModEffects.NIRVANA_CARRIED_LEVEL;
@@ -33,7 +41,9 @@ public abstract class PlayerMixin {
     @Inject(method = "isMobilityRestricted", at = @At("HEAD"), cancellable = true)
     private void stonercraft$badTripNoSprint(CallbackInfoReturnable<Boolean> callback) {
         Player player = (Player) (Object) this;
-        if (player.hasEffect(ModEffects.UNEASE) || player.hasEffect(ModEffects.BAD_TRIP)) {
+        MobEffectInstance dry = player.getEffect(ModEffects.DRY_MOUTH);
+        if (player.hasEffect(ModEffects.UNEASE) || player.hasEffect(ModEffects.BAD_TRIP)
+                || dry != null && dry.getAmplifier() >= DryMouth.NO_SPRINT_AMPLIFIER) {
             callback.setReturnValue(true);
         }
     }

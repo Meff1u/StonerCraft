@@ -92,6 +92,7 @@ public final class HighEffects {
         // Nirvana leaves no room for a bad trip
         user.removeEffect(ModEffects.UNEASE);
         user.removeEffect(ModEffects.BAD_TRIP);
+        user.removeEffect(ModEffects.DRY_MOUTH);
         user.addEffect(new MobEffectInstance(ModEffects.NIRVANA, NIRVANA_TICKS));
     }
 

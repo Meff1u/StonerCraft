@@ -5,6 +5,7 @@
     "mixins": [
         "BrushItemMixin",
         "ClearAllStatusEffectsMixin",
+        "ConsumableMixin",
         "FoodPropertiesMixin",
         "LivingEntityMixin",
         "MobMixin",

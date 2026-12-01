@@ -132,6 +132,7 @@ public final class Smoking {
             fit(level, user, amplifier);
         }
         BadTrips.onDose(level, user, flower, tool.intensity(), true);
+        DryMouth.onDose(level, user, flower);
     }
 
     private static float coughChance(DataComponentGetter flower, Tool tool, float intensity) {

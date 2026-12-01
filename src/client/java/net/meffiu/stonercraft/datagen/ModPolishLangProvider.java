@@ -7,6 +7,7 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 import net.meffiu.stonercraft.block.BongBlock;
 import net.meffiu.stonercraft.block.ClimateCabinetBlock;
 import net.meffiu.stonercraft.block.CookingPotBlock;
+import net.meffiu.stonercraft.effect.DryMouth;
 import net.meffiu.stonercraft.effect.Edibles;
 import net.meffiu.stonercraft.item.HempEdibleItem;
 import net.meffiu.stonercraft.block.CuringJarBlock;
@@ -230,6 +231,11 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
         translations.add(ModEffects.COUGH.value(), "Kaszel");
         translations.add(ModEffects.UNEASE.value(), "Niepokój");
         translations.add(ModEffects.BAD_TRIP.value(), "Bad trip");
+        translations.add(ModEffects.DRY_MOUTH.value(), "Susza");
+        translations.add(DryMouth.DRY_KEY, "Zaschło ci w gardle. Napij się wody");
+        translations.add(ModGameRules.DRY_MOUTH.getDescriptionId(), "Susza");
+        translations.add(ModGameRules.DRY_MOUTH.getDescriptionId() + ".description",
+                "Przesada z paleniem może zostawić suchość w gardle, dopóki nie napijesz się wody");
         translations.add(ModGameRules.BAD_TRIPS.getDescriptionId(), "Bad tripy");
         translations.add(ModGameRules.BAD_TRIPS.getDescriptionId() + ".description",
                 "Przesada z paleniem może wywołać bad trip");

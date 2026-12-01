@@ -92,6 +92,13 @@ public class ModEffects {
                     BadTrips.ATTACK_DAMAGE, Operation.ADD_VALUE)
             .setBlendDuration(BadTrips.BLEND_IN_TICKS, BadTrips.COME_DOWN_TICKS, BadTrips.COME_DOWN_TICKS));
 
+    // Cottonmouth: never runs out; exhaustion is applied in PlayerMixin, sprinting stops from level III
+    public static final Holder<MobEffect> DRY_MOUTH = register("dry_mouth", new BadTripEffect(0xC9B48A)
+            .addAttributeModifier(Attributes.MOVEMENT_SPEED, StonerCraft.id("effect.dry_mouth"),
+                    DryMouth.SPEED, Operation.ADD_MULTIPLIED_TOTAL)
+            .addAttributeModifier(Attributes.BLOCK_BREAK_SPEED, StonerCraft.id("effect.dry_mouth"),
+                    DryMouth.BREAK_SPEED, Operation.ADD_MULTIPLIED_TOTAL));
+
     private static Holder<MobEffect> register(String name, MobEffect effect) {
         return Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, StonerCraft.id(name), effect);
     }

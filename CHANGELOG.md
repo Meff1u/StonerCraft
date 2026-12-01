@@ -4,6 +4,9 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 
 ## [Unreleased]
 
+### Added
+- Cottonmouth: now and then, overdoing it leaves your mouth dry. It never runs out by itself, and every further puff or bite while it lasts makes it worse, up to level V: slower walking and mining, hunger that comes faster, and from level III no sprinting. A bottle of water or milk cures it. It is as rare as Unease, and the `stonercraft:dry_mouth` game rule turns it off.
+
 ## [1.0.0-beta.7+26.3] - 2026-12-01
 
 ### Added

@@ -5,7 +5,7 @@ import { duration, effectInfo, formatNumber, modifierLine, smoking } from '../..
 const id = (Astro.locals.starlightRoute.entry.data as { effect?: string }).effect!;
 const t = Astro.locals.t;
 const effect = effectInfo(id);
-const { extras, cough, nirvana, badTrip } = smoking();
+const { extras, cough, nirvana, badTrip, dryMouth } = smoking();
 const levels = Array.from({ length: effect.levels }, (_, i) => i);
 const percent = (value: number) => `${formatNumber(value * 100)}%`;
 
@@ -42,7 +42,13 @@ const rows = levels.map((level) => {
     if (id === 'stonercraft:bad_trip') {
         lines.push(t('sc.wiki.effect.fog', { blocks: formatNumber(badTrip.fogBlocks) }));
     }
-    return { level: ['I', 'II', 'III'][level], lines };
+    if (id === 'stonercraft:dry_mouth') {
+        lines.push(t('sc.wiki.effect.moreHunger', { amount: percent(dryMouth.exhaustion * (level + 1)) }));
+        if (level + 1 >= dryMouth.noSprintLevel) {
+            lines.push(t('sc.wiki.effect.noSprint'));
+        }
+    }
+    return { level: ['I', 'II', 'III', 'IV', 'V'][level], lines };
 });
 ---
 

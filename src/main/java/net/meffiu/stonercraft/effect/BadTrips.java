@@ -115,7 +115,7 @@ public final class BadTrips {
         return Math.min(MAX_CHANCE, chance);
     }
 
-    private static float excess(ServerPlayer player, long now) {
+    static float excess(ServerPlayer player, long now) {
         ModAttachments.SmokeExcess last = player.getAttached(ModAttachments.SMOKE_EXCESS);
         if (last == null) {
             return 0.0f;

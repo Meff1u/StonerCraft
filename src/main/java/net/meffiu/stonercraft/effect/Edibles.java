@@ -146,5 +146,6 @@ public final class Edibles {
         HighEffects.applyEdible(player, food, edible.kind());
         // Food kicks in on its own, so it never cuts a warning short
         BadTrips.onDose(player.level(), player, food, edible.kind().intensity(), false);
+        DryMouth.onDose(player.level(), player, food);
     }
 }

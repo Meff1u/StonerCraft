@@ -10,6 +10,10 @@ public class ModGameRules {
             .category(GameRuleCategory.PLAYER)
             .buildAndRegister(StonerCraft.id("bad_trips"));
 
+    public static final GameRule<Boolean> DRY_MOUTH = GameRuleBuilder.forBoolean(true)
+            .category(GameRuleCategory.PLAYER)
+            .buildAndRegister(StonerCraft.id("dry_mouth"));
+
     public static void initialize() {
     }
 }

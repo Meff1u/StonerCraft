@@ -200,6 +200,7 @@ export interface SmokingData {
     cough: Record<string, number>;
     nirvana: Record<string, number>;
     badTrip: Record<string, number>;
+    dryMouth: Record<string, number>;
     edibles: {
         onsetTicks: number;
         maxTicks: number;
