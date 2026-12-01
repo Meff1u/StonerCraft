@@ -12,6 +12,7 @@ public final class JeiTexts {
     public static final String GROWING = "jei.stonercraft.category.growing";
     public static final String ROLLING = "jei.stonercraft.category.rolling";
     public static final String POLLEN = "jei.stonercraft.category.pollen";
+    public static final String COOKING = "jei.stonercraft.category.cooking";
 
     public static final String TIME = "jei.stonercraft.time";
     public static final String MINUTES = "jei.stonercraft.time.minutes";
@@ -36,6 +37,11 @@ public final class JeiTexts {
     public static final String CROSS = "jei.stonercraft.pollen.cross";
     public static final String CROSS_YIELD = "jei.stonercraft.pollen.cross_yield";
 
+    public static final String COOKING_BATCH = "jei.stonercraft.cooking.batch";
+    public static final String NEEDS_HEAT = "jei.stonercraft.cooking.needs_heat";
+    public static final String CARRIES_TO_BUTTER = "jei.stonercraft.cooking.carries_over";
+
+    public static final String INFO_EDIBLES = "jei.stonercraft.info.edibles";
     public static final String INFO_WILD_HEMP = "jei.stonercraft.info.wild_hemp";
     public static final String INFO_GROW_FERTILIZER = "jei.stonercraft.info.grow_fertilizer";
     public static final String INFO_BLOOM_FERTILIZER = "jei.stonercraft.info.bloom_fertilizer";

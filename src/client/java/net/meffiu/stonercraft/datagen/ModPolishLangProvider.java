@@ -320,6 +320,11 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
         translations.add(JeiTexts.BRUSH_YIELD, "Pyłek: %s z rośliny z uprawy, 1 z dzikiej (odrasta)");
         translations.add(JeiTexts.CROSS, "Użyj pyłku na kwitnącej roślinie wyhodowanej z tych nasion");
         translations.add(JeiTexts.CROSS_YIELD, "Po dojrzeniu: %s-%s nasion hybrydy, o jeden kwiat mniej");
+        translations.add(JeiTexts.COOKING, "Gotowanie");
+        translations.add(JeiTexts.COOKING_BATCH, "Do %s kwiatów na wiadro mleka");
+        translations.add(JeiTexts.NEEDS_HEAT, "Potrzebuje zapalonego ogniska albo bloku magmy pod spodem");
+        translations.add(JeiTexts.CARRIES_TO_BUTTER, "Odmiana, jakość i leżakowanie przechodzą na masło");
+        translations.add(JeiTexts.INFO_EDIBLES, "Działa po %s od zjedzenia. Porcje się sumują: brownie liczy się jak %s ciastka, a jakość ogranicza poziom. Mleko wypite przed zadziałaniem kasuje porcję.");
         translations.add(JeiTexts.INFO_WILD_HEMP, "Rośnie dziko w trawiastych biomach, a każda grupa biomów ma swoją odmianę: Plains na równinach (rzadziej w lasach i nad rzekami), Highland na górskich łąkach, w wiśniowych gajach i na wyżynach, Savanna na sawannach, Jungle w dżunglach. Zniszcz ją, żeby dostać nasiona i czasem kwiat, albo zetnij nożycami, żeby zachować roślinę.");
         translations.add(JeiTexts.INFO_GROW_FERTILIZER, "Użyj na konopi od kiełkowania do późnej wegetacji: te fazy potrzebują mniej punktów wzrostu, a zbiór daje %s kwiat więcej. Działa raz na roślinę.");
         translations.add(JeiTexts.INFO_BLOOM_FERTILIZER, "Użyj na konopi od przedkwitnienia do późnego kwitnienia: te fazy potrzebują mniej punktów wzrostu, a zbiór daje %s kwiat więcej. Działa raz na roślinę.");

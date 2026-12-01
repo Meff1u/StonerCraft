@@ -319,6 +319,11 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         translations.add(JeiTexts.BRUSH_YIELD, "Pollen: %s from a grown plant, 1 from wild hemp (grows back)");
         translations.add(JeiTexts.CROSS, "Use the pollen on a flowering plant grown from these seeds");
         translations.add(JeiTexts.CROSS_YIELD, "When ripe: %s-%s hybrid seeds, one flower less");
+        translations.add(JeiTexts.COOKING, "Cooking");
+        translations.add(JeiTexts.COOKING_BATCH, "Up to %s flowers per bucket of milk");
+        translations.add(JeiTexts.NEEDS_HEAT, "Needs a lit campfire or magma block below");
+        translations.add(JeiTexts.CARRIES_TO_BUTTER, "Strain, quality and curing carry over to the butter");
+        translations.add(JeiTexts.INFO_EDIBLES, "Kicks in %s after eating. Portions add up: a brownie counts as %s cookies, and quality limits the level. Milk drunk before it kicks in washes it out.");
         translations.add(JeiTexts.INFO_WILD_HEMP, "Grows wild in grassy biomes, and each biome group has its own strain: Plains in plains (rarer in forests and by rivers), Highland in meadows, cherry groves and windswept hills, Savanna in savannas, Jungle in jungles. Break it for seeds and sometimes a flower, or use shears to keep the plant.");
         translations.add(JeiTexts.INFO_GROW_FERTILIZER, "Use on a hemp plant from germination to late vegetation: those stages need fewer growth points and the harvest gives %s more flower. Works once per plant.");
         translations.add(JeiTexts.INFO_BLOOM_FERTILIZER, "Use on a hemp plant from pre-flowering to late flowering: those stages need fewer growth points and the harvest gives %s more flower. Works once per plant.");

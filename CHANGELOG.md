@@ -8,6 +8,7 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 - Cooking pot: put it on a lit campfire or magma block, pour in milk, add up to four dried flowers and after two minutes you get hemp butter that keeps their strain and quality.
 - Hemp cookies and brownies, baked from hemp butter. They can be eaten on a full hunger bar, take a minute and a half to kick in, last much longer than smoking and bring Munchies without any coughing. Portions add up: one cookie gives level I, three give II and six give III, and a brownie counts as three cookies. Quality still limits the level. Food alone never brings Nirvana. Eating too much can bring on a bad trip, and milk drunk before they kick in washes them out.
 - A kitchen branch of advancements, with one hidden.
+- JEI shows the cooking pot in its own Cooking category and explains how hemp food works.
 
 ## [1.0.0-beta.6+26.3] - 2026-12-01
 

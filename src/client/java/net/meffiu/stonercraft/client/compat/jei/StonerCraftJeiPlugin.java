@@ -16,10 +16,12 @@ import net.meffiu.stonercraft.StonerCraft;
 import net.meffiu.stonercraft.block.LedGrowPanelBlock;
 import net.meffiu.stonercraft.block.ModBlocks;
 import net.meffiu.stonercraft.block.entity.ClimateCabinetBlockEntity;
+import net.meffiu.stonercraft.block.entity.CookingPotBlockEntity;
 import net.meffiu.stonercraft.block.entity.CuringJarBlockEntity;
 import net.meffiu.stonercraft.block.entity.DryingRackBlockEntity;
 import net.meffiu.stonercraft.block.entity.ElectricDryerBlockEntity;
 import net.meffiu.stonercraft.block.entity.GrowboxBlockEntity;
+import net.meffiu.stonercraft.effect.Edibles;
 import net.meffiu.stonercraft.item.Fertilizer;
 import net.meffiu.stonercraft.item.HempCured;
 import net.meffiu.stonercraft.item.HempPollen;
@@ -81,6 +83,9 @@ public class StonerCraftJeiPlugin implements IModPlugin {
                 Component.translatable(JeiTexts.INFO_GROW_LAMP));
         registration.addIngredientInfo(ModBlocks.LED_GROW_PANEL, Component.translatable(JeiTexts.INFO_LED_GROW_PANEL,
                 LedGrowPanelBlock.WIDTH, LedGrowPanelBlock.WIDTH, LedGrowPanelBlock.HEIGHT, LedGrowPanelBlock.ENERGY_PER_TICK));
+        registration.addItemStackInfo(List.of(new ItemStack(ModItems.HEMP_COOKIE), new ItemStack(ModItems.HEMP_BROWNIE)),
+                Component.translatable(JeiTexts.INFO_EDIBLES, JeiTexts.duration(Edibles.ONSET_TICKS),
+                        Edibles.Kind.BROWNIE.points()));
     }
 
     @Override
@@ -95,6 +100,8 @@ public class StonerCraftJeiPlugin implements IModPlugin {
                 ModBlocks.DRYING_RACK, ModBlocks.ELECTRIC_DRYER),
         CURING("curing", JeiTexts.CURING, ModBlocks.CURING_JAR, Category::curing,
                 ModBlocks.CURING_JAR, ModBlocks.CLIMATE_CABINET),
+        COOKING("cooking", JeiTexts.COOKING, ModBlocks.COOKING_POT, Category::cooking,
+                ModBlocks.COOKING_POT),
         GROWING("growing", JeiTexts.GROWING, ModBlocks.GROWBOX, Category::growing,
                 Items.FARMLAND, ModBlocks.GROW_POT, ModBlocks.GROWBOX),
         ROLLING("rolling", JeiTexts.ROLLING, ModItems.ROLLING_PAPER, Category::rolling,
@@ -148,6 +155,16 @@ public class StonerCraftJeiPlugin implements IModPlugin {
                             JeiTexts.time(ClimateCabinetBlockEntity.DRYING_TIME),
                             JeiTexts.power(ClimateCabinetBlockEntity.ENERGY_PER_TICK),
                             effect)));
+        }
+
+        private static List<ProcessRecipe> cooking() {
+            return List.of(new ProcessRecipe(stack(ModBlocks.COOKING_POT),
+                    List.of(stack(Items.MILK_BUCKET), strains(ModItems.DRIED_HEMP_FLOWER, UnaryOperator.identity())),
+                    List.of(strains(ModItems.HEMP_BUTTER, UnaryOperator.identity())),
+                    List.of(JeiTexts.time(CookingPotBlockEntity.COOKING_TIME),
+                            Component.translatable(JeiTexts.COOKING_BATCH, CookingPotBlockEntity.CAPACITY),
+                            Component.translatable(JeiTexts.NEEDS_HEAT),
+                            Component.translatable(JeiTexts.CARRIES_TO_BUTTER))));
         }
 
         private static List<ProcessRecipe> growing() {
