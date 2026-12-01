@@ -32,6 +32,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -48,6 +49,7 @@ import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.storage.TagValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
@@ -60,6 +62,7 @@ import team.reborn.energy.api.EnergyStorage;
  * Grows one hemp plant inside the growbox. Instead of random ticks it counts powered, watered game
  * ticks and grows on a fixed interval, faster than any field. Its own lamp and tank make every growth
  * tick a good one, so the plant always reaches Premium. Without power or water it only waits.
+ * A water source next to or under the lower half slowly refills the tank.
  *
  * A ripe plant is harvested through the hemp plant loot table into the output slots, plus one flower.
  * The seed slot plants the next seed as soon as the box is empty, and stocked fertilizers feed each plant. Pipes and hoppers reach it from
@@ -71,6 +74,8 @@ public class GrowboxBlockEntity extends BlockEntity implements HempPlantHolder, 
     public static final int GROWTH_POINTS = 3;
     public static final int MAX_WATER = 8;
     public static final int BUCKET_LEVELS = 4;
+    // Game ticks per level from an adjacent source: slow, but far faster than the plant drinks
+    public static final int SOURCE_REFILL_INTERVAL = 200;
     // Drinks like a grow pot: one level every three growth ticks, so a full tank lasts a whole cycle
     public static final int TICKS_PER_LEVEL = 3;
     public static final int ENERGY_PER_TICK = 16;
@@ -120,6 +125,9 @@ public class GrowboxBlockEntity extends BlockEntity implements HempPlantHolder, 
         if (plant != null) {
             feedFromSlots(level, pos);
         }
+        if (water < MAX_WATER && level.getGameTime() % SOURCE_REFILL_INTERVAL == 0 && touchesWaterSource(level, pos)) {
+            addWater(1);
+        }
 
         boolean growing = plant != null && !stage.isRipe() && water > 0;
         long stored = power.amount();
@@ -141,6 +149,20 @@ public class GrowboxBlockEntity extends BlockEntity implements HempPlantHolder, 
         if (plant != null && stage.isRipe()) {
             harvest(level, pos);
         }
+    }
+
+    // Like farmland by a channel: the source stays
+    private static boolean touchesWaterSource(ServerLevel level, BlockPos pos) {
+        for (Direction side : Direction.values()) {
+            if (side == Direction.UP) {
+                continue;
+            }
+            FluidState fluid = level.getFluidState(pos.relative(side));
+            if (fluid.isSource() && fluid.is(FluidTags.WATER)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private void grow() {

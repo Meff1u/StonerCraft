@@ -589,6 +589,7 @@ public class ModWikiDataProvider implements DataProvider {
         growbox.addProperty("waterLevels", GrowboxBlockEntity.MAX_WATER);
         growbox.addProperty("bucketLevels", GrowboxBlockEntity.BUCKET_LEVELS);
         growbox.addProperty("ticksPerLevel", GrowboxBlockEntity.TICKS_PER_LEVEL);
+        growbox.addProperty("sourceRefillTicks", GrowboxBlockEntity.SOURCE_REFILL_INTERVAL);
         growbox.addProperty("energyPerTick", GrowboxBlockEntity.ENERGY_PER_TICK);
         growbox.addProperty("bonusFlowers", GrowboxBlockEntity.BONUS_FLOWERS);
         growbox.addProperty("outputSlots", GrowboxBlockEntity.OUTPUT_SLOTS);

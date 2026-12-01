@@ -4,6 +4,9 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 
 ## [Unreleased]
 
+### Added
+- A water source next to or under a growbox slowly refills its tank, so no pipes are needed.
+
 ## [1.0.0-beta.1+26.3] - 2026-12-01
 
 First public beta: wild hemp with four strains and 12 hybrids, growing and quality, drying and curing, grow equipment, joints, bong and vaporizer, and an effect for every strain. Back up your world before updating. The changes below are since 0.4.0.

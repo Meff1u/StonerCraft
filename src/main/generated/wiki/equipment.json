@@ -35,6 +35,7 @@
     "bucketLevels": 4,
     "energyPerTick": 16,
     "outputSlots": 6,
+    "sourceRefillTicks": 200,
     "speed": 1.6,
     "ticksPerLevel": 3,
     "times": [

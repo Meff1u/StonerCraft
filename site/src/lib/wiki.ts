@@ -255,6 +255,7 @@ export interface EquipmentData {
         waterLevels: number;
         bucketLevels: number;
         ticksPerLevel: number;
+        sourceRefillTicks: number;
         energyPerTick: number;
         bonusFlowers: number;
         outputSlots: number;
