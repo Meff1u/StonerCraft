@@ -34,6 +34,7 @@ import net.meffiu.stonercraft.effect.HighEffects;
 import net.meffiu.stonercraft.effect.ModEffects;
 import net.meffiu.stonercraft.effect.Smoking;
 import net.meffiu.stonercraft.item.Fertilizer;
+import net.meffiu.stonercraft.item.HempHybrid;
 import net.meffiu.stonercraft.item.HempPollen;
 import net.meffiu.stonercraft.item.HempQuality;
 import net.meffiu.stonercraft.item.HempStrain;
@@ -278,9 +279,30 @@ public class ModWikiDataProvider implements DataProvider {
             entry.addProperty("nameKey", strain.translationKey());
             entry.addProperty("floweringSpeed", strain.floweringSpeed());
             entry.addProperty("flowerYieldBonus", strain.flowerYieldBonus());
+            entry.addProperty("effect", BuiltInRegistries.MOB_EFFECT.getKey(HighEffects.effectOf(strain).value()).toString());
+            entry.add("stagePoints", stagePoints(strain.floweringSpeed()));
             strains.add(entry);
         }
         hemp.add("strains", strains);
+
+        // Every ordered pair of different strains; looks and yield follow the mother
+        JsonArray crosses = new JsonArray();
+        for (HempStrain mother : HempStrain.values()) {
+            for (HempStrain father : HempStrain.values()) {
+                if (mother == father) {
+                    continue;
+                }
+                float speed = HempStrain.floweringSpeed(mother, father);
+                JsonObject entry = new JsonObject();
+                entry.addProperty("mother", mother.getSerializedName());
+                entry.addProperty("father", father.getSerializedName());
+                entry.addProperty("nameKey", HempHybrid.of(mother, father).translationKey());
+                entry.addProperty("floweringSpeed", speed);
+                entry.add("stagePoints", stagePoints(speed));
+                crosses.add(entry);
+            }
+        }
+        hemp.add("crosses", crosses);
 
         List<JsonObject> qualities = new ArrayList<>();
         for (HempQuality quality : HempQuality.values()) {
@@ -311,6 +333,15 @@ public class ModWikiDataProvider implements DataProvider {
         return hemp;
     }
 
+    /** Growth points of every stage, in stage order, without fertilizers. */
+    private static JsonArray stagePoints(float floweringSpeed) {
+        JsonArray points = new JsonArray();
+        for (HempGrowthStage stage : HempGrowthStage.values()) {
+            points.add(stage.requiredPoints(floweringSpeed, Set.of()));
+        }
+        return points;
+    }
+
     // --- Smoking and effects ---
 
     private static JsonObject smoking() {
@@ -328,7 +359,10 @@ public class ModWikiDataProvider implements DataProvider {
             JsonObject entry = new JsonObject();
             entry.addProperty("name", quality.getSerializedName());
             entry.addProperty("nameKey", quality.translationKey());
-            entry.addProperty("maxLevel", HighEffects.maxAmplifier(quality) + 1);
+            int cap = HighEffects.maxAmplifier(quality);
+            entry.addProperty("maxLevel", cap + 1);
+            entry.addProperty("fatherMaxLevel", HighEffects.fatherAmplifier(cap) + 1);
+            entry.addProperty("fatherDurationMultiplier", HighEffects.fatherTicks(cap, 100) / 100.0);
             entry.addProperty("coughChance", switch (quality) {
                 case LOW -> Smoking.COUGH_CHANCE_LOW;
                 case MEDIUM -> Smoking.COUGH_CHANCE_MEDIUM;

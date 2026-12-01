@@ -1,0 +1,25 @@
+---
+// Everything that looks different in the strain of the page.
+import ItemLink from './ItemLink.astro';
+import { iconSrc, itemName, langOf } from '../../lib/modData';
+import { hasItemModel, strainName } from '../../lib/wiki';
+import { strainOf } from './strainOf';
+
+const strain = strainOf(Astro.locals);
+const lang = langOf(Astro.locals);
+const things = await Promise.all(
+    ['hemp_seeds', 'hemp_flower', 'dried_hemp_flower', 'hemp_pollen', 'wild_hemp', 'hemp_plant'].map(async (path) => {
+        const id = `stonercraft:${path}`;
+        return { id, tall: !hasItemModel(id), src: await iconSrc(id, strain) };
+    }),
+);
+---
+
+<div class="sc-looks not-content">
+    {things.map((thing) => (
+        <figure>
+            {thing.src && <img class="sc-pixel" src={thing.src} alt={`${itemName(thing.id, lang)}: ${strainName(strain, lang)}`} width={thing.tall ? 32 : 48} height={thing.tall ? 64 : 48} />}
+            <figcaption><ItemLink id={thing.id} /></figcaption>
+        </figure>
+    ))}
+</div>

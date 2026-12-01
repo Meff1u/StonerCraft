@@ -3,26 +3,24 @@
 import ItemIcon from '../ItemIcon.astro';
 import { renderBlockColumn } from '../../lib/icons';
 import { langOf } from '../../lib/modData';
-import { hemp, translate } from '../../lib/wiki';
+import { growthPoints, hemp, signed, translate } from '../../lib/wiki';
+import StrainLink from './StrainLink.astro';
 
 const lang = langOf(Astro.locals);
 const t = Astro.locals.t;
 const data = hemp();
 const BLOCK = 'stonercraft:hemp_plant';
 
-// Same rounding as HempGrowthStage#requiredPoints
-const flowering = (points: number, speed: number) => Math.max(1, Math.round(points / speed));
-const pointsIn = (stage: (typeof data.stages)[number], speed: number) => (stage.flowering ? flowering(stage.points, speed) : stage.points);
-
 const strains = data.strains.map((strain) => ({
     ...strain,
     title: translate(strain.nameKey, [], lang),
-    bonus: strain.flowerYieldBonus === 0 ? '±0' : `${strain.flowerYieldBonus > 0 ? '+' : '−'}${Math.abs(strain.flowerYieldBonus)}`,
-    total: data.stages.reduce((sum, stage) => sum + pointsIn(stage, strain.floweringSpeed), 0),
+    bonus: signed(strain.flowerYieldBonus),
+    total: growthPoints(strain.stagePoints).total,
 }));
 const rows = await Promise.all(
-    data.stages.map(async (stage) => ({
+    data.stages.map(async (stage, index) => ({
         ...stage,
+        index,
         title: translate(stage.nameKey, [], lang),
         images: await Promise.all(strains.map((strain) => renderBlockColumn(BLOCK, { age: String(stage.age), strain: strain.name }))),
     })),
@@ -36,7 +34,7 @@ const rows = await Promise.all(
                 <th>{t('sc.wiki.col.stage')}</th>
                 {strains.map((strain) => (
                     <th>
-                        {strain.title}
+                        <StrainLink strain={strain.name} />
                         <div class="sc-muted">{t('sc.wiki.growth.flowering', { speed: strain.floweringSpeed })}</div>
                         <div class="sc-muted">{t('sc.wiki.growth.yield', { bonus: strain.bonus })}</div>
                     </th>
@@ -58,7 +56,7 @@ const rows = await Promise.all(
                     {row.images.map((src, i) => (
                         <td class="sc-growth-image">
                             {src && <img class="sc-pixel" src={src} alt={`${strains[i].title}: ${row.title}`} width={32} height={64} />}
-                            <div class="sc-muted">{row.points ? pointsIn(row, strains[i].floweringSpeed) : '-'}</div>
+                            <div class="sc-muted">{row.points ? strains[i].stagePoints[row.index] : '-'}</div>
                         </td>
                     ))}
                     <td>{row.fertilizer && <ItemIcon id={row.fertilizer} size={32} />}</td>

@@ -15,7 +15,9 @@ export const collections = {
         schema: docsSchema({
             // Wiki pages about one block, item or effect name its id; links and the infobox find the page by it.
             // `variants` are further ids the same page covers (the lit joint on the joint page).
-            extend: z.object({ item: id.optional(), variants: z.array(id).optional(), effect: id.optional() }),
+            extend: z.object({ item: id.optional(), variants: z.array(id).optional(), effect: id.optional(),
+                // Strain pages and the hybrids page are not about one id
+                strain: z.enum(['plains', 'highland', 'savanna', 'jungle']).optional(), hybrids: z.boolean().optional() }),
         }),
     }),
     i18n: defineCollection({ loader: i18nLoader(), schema: i18nSchema({ extend }) }),

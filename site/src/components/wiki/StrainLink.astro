@@ -1,0 +1,16 @@
+---
+// A strain's name, linked to its wiki page.
+import { langOf } from '../../lib/modData';
+import { pageFor, strainName } from '../../lib/wiki';
+
+interface Props {
+    strain: string;
+}
+
+const { strain } = Astro.props;
+const lang = langOf(Astro.locals);
+const href = await pageFor(`strain:${strain}`, lang);
+const name = strainName(strain, lang);
+---
+
+{href ? <a href={href}>{name}</a> : <span>{name}</span>}

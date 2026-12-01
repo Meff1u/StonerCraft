@@ -1,0 +1,27 @@
+---
+// Where to find the strain of the page: its wild plants and the offers selling its seeds.
+import WildTable from './WildTable.astro';
+import TradeTable from './TradeTable.astro';
+import { obtaining } from '../../lib/wiki';
+import { strainOf } from './strainOf';
+
+const strain = strainOf(Astro.locals);
+const t = Astro.locals.t;
+const WILD = 'stonercraft:wild_hemp';
+const wild = obtaining(WILD).wild.filter((place) => place.strain === strain);
+const trades = obtaining('stonercraft:hemp_seeds').trades.filter((trade) => trade.gives.strain === strain);
+---
+
+{wild.length > 0 && (
+    <section class="sc-section">
+        <h3>{t('sc.wiki.obtain.wild')}</h3>
+        <WildTable block={WILD} placements={wild} />
+    </section>
+)}
+
+{trades.length > 0 && (
+    <section class="sc-section">
+        <h3>{t('sc.wiki.obtain.trades')}</h3>
+        <TradeTable trades={trades} />
+    </section>
+)}

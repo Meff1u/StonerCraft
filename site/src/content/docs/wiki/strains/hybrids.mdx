@@ -1,0 +1,47 @@
+---
+title: Hybrids
+description: All twelve hemp hybrids - how to cross strains, what the seeds inherit and which effects a hybrid gives.
+hybrids: true
+sidebar:
+  order: 5
+---
+
+import HybridMatrix from '../../../../components/wiki/HybridMatrix.astro';
+import HybridTable from '../../../../components/wiki/HybridTable.astro';
+import FatherEffectTable from '../../../../components/wiki/FatherEffectTable.astro';
+import ItemLink from '../../../../components/wiki/ItemLink.astro';
+import EffectLink from '../../../../components/wiki/EffectLink.astro';
+
+A hybrid has two parents: a mother, the plant that was pollinated, and a father, the strain of the <ItemLink id="stonercraft:hemp_pollen" /> used on it. Four strains make six named pairs, and twelve hybrids once you count which side is the mother.
+
+## Names
+
+The name belongs to the pair, so it is the same in both directions. The tooltip shows the order next to it, mother first.
+
+<HybridMatrix />
+
+## Traits
+
+<HybridTable />
+
+## Smoking a hybrid
+
+A puff gives the mother's effect up to the limit of the quality, the father's effect on top, and <EffectLink id="stonercraft:munchies" /> like any other puff.
+
+<FatherEffectTable />
+
+## How to cross
+
+1. Collect pollen with a brush from the father strain, either a grown plant between pre-flowering and late flowering or <ItemLink id="stonercraft:wild_hemp" />.
+2. Use the pollen on a flowering plant of another strain, in the ground or in a <ItemLink id="stonercraft:growbox" />.
+3. Harvest it ripe. It gives hybrid <ItemLink id="stonercraft:hemp_seeds" /> instead of normal ones, and one flower less. The flowers of this harvest are still the mother's own.
+4. Plant the hybrid seeds. Their flowers are the hybrid.
+
+## Inheritance
+
+- **From the mother**: the look of the plant and of every item, the flower bonus and the full effect.
+- **From the father**: the second effect.
+- **From both**: the flowering speed is the average of the two.
+- A hybrid plant that is not pollinated gives seeds of the same hybrid, so a line stays once you have it.
+- Pollen taken from a hybrid carries only its mother strain. A hybrid never has more than two parents.
+- Pollinating a hybrid again gives seeds with its mother strain and the new father. Pollen of the mother's own strain turns the line pure again.

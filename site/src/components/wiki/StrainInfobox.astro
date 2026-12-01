@@ -1,0 +1,40 @@
+---
+// The infobox of a strain page, found by the page's `strain` frontmatter.
+import BiomeList from './BiomeList.astro';
+import EffectLink from './EffectLink.astro';
+import { iconSrc, itemName, langOf } from '../../lib/modData';
+import { formatNumber, growthPoints, signed, strainInfo, strainName, worldgen } from '../../lib/wiki';
+import { strainOf } from './strainOf';
+
+const strain = strainInfo(strainOf(Astro.locals));
+const lang = langOf(Astro.locals);
+const t = Astro.locals.t;
+const name = strainName(strain.name, lang);
+const PLANT = 'stonercraft:hemp_plant';
+const FLOWER = 'stonercraft:dried_hemp_flower';
+const plant = await iconSrc(PLANT, strain.name);
+const flower = await iconSrc(FLOWER, strain.name);
+const biomes = worldgen().filter((place) => place.strain === strain.name).flatMap((place) => place.biomes);
+---
+
+<aside class="sc-infobox not-content" aria-label={name}>
+    <div class="sc-infobox-title">{name}</div>
+    <div class="sc-infobox-picture">
+        {plant && <img src={plant} alt={itemName(PLANT, lang)} title={itemName(PLANT, lang)} width={64} height={128} />}
+        {flower && <img src={flower} alt={itemName(FLOWER, lang)} title={itemName(FLOWER, lang)} width={64} height={64} />}
+    </div>
+    <dl>
+        <dt>{t('sc.wiki.infobox.type')}</dt>
+        <dd>{t('sc.wiki.infobox.strain')}</dd>
+        <dt>{t('sc.wiki.col.effect')}</dt>
+        <dd><EffectLink id={strain.effect} /></dd>
+        <dt>{t('sc.wiki.col.flowering')}</dt>
+        <dd>×{formatNumber(strain.floweringSpeed, lang)}</dd>
+        <dt>{t('sc.wiki.col.flowerBonus')}</dt>
+        <dd>{signed(strain.flowerYieldBonus)}</dd>
+        <dt>{t('sc.wiki.col.totalPoints')}</dt>
+        <dd>{growthPoints(strain.stagePoints).total}</dd>
+        <dt>{t('sc.wiki.col.biomes')}</dt>
+        <dd><BiomeList biomes={biomes} /></dd>
+    </dl>
+</aside>

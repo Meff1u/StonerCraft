@@ -113,11 +113,24 @@ export interface HempStrainInfo {
     nameKey: string;
     floweringSpeed: number;
     flowerYieldBonus: number;
+    effect: string;
+    /** Growth points per stage, in stage order. */
+    stagePoints: number[];
+}
+
+/** A hybrid by mother and father; looks and yield follow the mother. */
+export interface HempCross {
+    mother: string;
+    father: string;
+    nameKey: string;
+    floweringSpeed: number;
+    stagePoints: number[];
 }
 
 export interface HempData {
     stages: HempStage[];
     strains: HempStrainInfo[];
+    crosses: HempCross[];
     qualities: { name: string; nameKey: string }[];
     harvest: Record<string, number>;
     pollen: { perPlant: number; brushTicks: number };
@@ -137,6 +150,25 @@ function exported<T>(name: string): T {
 export const processes = () => exported<Process[]>('processes');
 export const hemp = () => exported<HempData>('hemp');
 
+export function strainInfo(name: string): HempStrainInfo {
+    const strain = hemp().strains.find((s) => s.name === name);
+    if (!strain) throw new Error(`[wiki] Unknown strain ${name}`);
+    return strain;
+}
+
+export const strainName = (name: string, lang: Lang) => translate(strainInfo(name).nameKey, [], lang);
+
+/** A yield bonus with its sign, e.g. "+1" or "±0". */
+export const signed = (value: number) => (value === 0 ? '±0' : `${value > 0 ? '+' : '−'}${Math.abs(value)}`);
+
+/** Points of one flowering stage and of the whole growth. */
+export function growthPoints(stagePoints: number[]): { flowering: number; total: number } {
+    return {
+        flowering: stagePoints[hemp().stages.findIndex((s) => s.flowering)],
+        total: stagePoints.reduce((sum, points) => sum + points, 0),
+    };
+}
+
 // --- Smoking and effects ---
 
 export interface EffectInfo {
@@ -152,7 +184,7 @@ export interface EffectInfo {
 
 export interface SmokingData {
     puff: { ticks: number; premiumTicks: number; maxTicks: number; curedDurationMultiplier: number };
-    qualities: { name: string; nameKey: string; maxLevel: number; coughChance: number }[];
+    qualities: { name: string; nameKey: string; maxLevel: number; fatherMaxLevel: number; fatherDurationMultiplier: number; coughChance: number }[];
     curedCoughMultiplier: number;
     rolling: Record<string, number>;
     joint: Record<string, number>;
@@ -581,14 +613,18 @@ export function traderName(trade: Pick<Trade, 'trader' | 'level'>, lang: Lang): 
 
 let pageCache: Promise<Map<string, string>> | undefined;
 
-/** URL of the wiki page about a block, item or effect in the given language, or null while it has no page. */
+/**
+ * URL of the wiki page about a block, item or effect (or "strain:<name>", "hybrids") in the given language,
+ * or null while it has no page.
+ */
 export async function pageFor(id: string, lang: Lang): Promise<string | null> {
     pageCache ??= getCollection('docs').then((entries) => {
         const pages = new Map<string, string>();
         for (const entry of entries) {
-            const data = entry.data as { item?: string; variants?: string[]; effect?: string };
+            const data = entry.data as { item?: string; variants?: string[]; effect?: string; strain?: string; hybrids?: boolean };
             const pl = entry.id.startsWith('pl/');
-            for (const id of [data.item, ...(data.variants ?? []), data.effect]) {
+            const strain = data.strain && `strain:${data.strain}`;
+            for (const id of [data.item, ...(data.variants ?? []), data.effect, strain, data.hybrids && 'hybrids']) {
                 if (id) pages.set(`${pl ? 'pl' : 'en'}|${id}`, entry.id.replace(/^pl\//, ''));
             }
         }

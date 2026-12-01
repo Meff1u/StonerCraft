@@ -421,3 +421,30 @@
     color: var(--sl-color-gray-3);
     font-size: var(--sl-text-xs);
 }
+
+/* Everything of one strain, side by side */
+.sc-looks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    align-items: flex-end;
+}
+
+.sc-looks figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    font-size: var(--sl-text-sm);
+}
+
+.sl-markdown-content .sc-hybrids th,
+.sl-markdown-content .sc-hybrids td {
+    padding-inline: 0.4rem;
+}
+
+.sl-markdown-content .sc-hybrids td div {
+    margin: 0;
+    white-space: nowrap;
+}

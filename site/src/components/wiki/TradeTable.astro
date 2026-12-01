@@ -1,0 +1,39 @@
+---
+// Villager and wandering trader offers.
+import BiomeList from './BiomeList.astro';
+import ItemLink from './ItemLink.astro';
+import StrainLink from './StrainLink.astro';
+import { langOf } from '../../lib/modData';
+import { traderName, type Trade } from '../../lib/wiki';
+
+interface Props {
+    trades: Trade[];
+}
+
+const { trades } = Astro.props;
+const lang = langOf(Astro.locals);
+const t = Astro.locals.t;
+---
+
+<table class="sc-table">
+    <thead><tr><th>{t('sc.wiki.col.trader')}</th><th>{t('sc.wiki.col.gives')}</th><th>{t('sc.wiki.col.price')}</th><th>{t('sc.wiki.col.uses')}</th></tr></thead>
+    <tbody>
+        {trades.map((trade) => (
+            <tr>
+                <td>
+                    {traderName(trade, lang)}
+                    {trade.notIn.length > 0 && (
+                        <div class="sc-muted">{t('sc.wiki.trade.notIn')} <BiomeList biomes={trade.notIn} /></div>
+                    )}
+                </td>
+                <td>
+                    <ItemLink id={trade.gives.id} strain={trade.gives.strain} count={trade.gives.count}>
+                        {trade.gives.strain && <span class="sc-muted">(<StrainLink strain={trade.gives.strain} />)</span>}
+                    </ItemLink>
+                </td>
+                <td><ItemLink id={trade.wants.id} count={trade.wants.count} /></td>
+                <td>{trade.maxUses}</td>
+            </tr>
+        ))}
+    </tbody>
+</table>

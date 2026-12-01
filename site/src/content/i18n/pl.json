@@ -99,5 +99,19 @@
     "sc.wiki.col.height": "Zasięg w dół",
     "sc.wiki.col.power": "Zużycie prądu bez redstone",
     "sc.wiki.col.noFertilizer": "Bez nawozów",
-    "sc.wiki.col.bothFertilizers": "Oba nawozy"
+    "sc.wiki.col.bothFertilizers": "Oba nawozy",
+    "sc.wiki.infobox.strain": "Odmiana konopi",
+    "sc.wiki.col.hybrid": "Hybryda",
+    "sc.wiki.col.mother": "Matka",
+    "sc.wiki.col.father": "Ojciec",
+    "sc.wiki.col.flowering": "Szybkość kwitnienia",
+    "sc.wiki.col.flowerBonus": "Premia do kwiatów",
+    "sc.wiki.col.stagePoints": "Punkty na fazę kwitnienia",
+    "sc.wiki.col.totalPoints": "Punkty wzrostu łącznie",
+    "sc.wiki.col.effects": "Efekty (matki, ojca)",
+    "sc.wiki.col.motherLevel": "Efekt matki do poziomu",
+    "sc.wiki.col.fatherLevel": "Efekt ojca do poziomu",
+    "sc.wiki.col.fatherTime": "Czas efektu ojca",
+    "sc.wiki.hybrid.matrixCorner": "Matka ↓ / Ojciec →",
+    "sc.wiki.hybrid.pure": "Czysta"
 }

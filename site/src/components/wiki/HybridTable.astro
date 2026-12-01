@@ -1,0 +1,56 @@
+---
+// The hybrids with their traits, all of them or those of one mother strain.
+import EffectLink from './EffectLink.astro';
+import StrainLink from './StrainLink.astro';
+import { langOf } from '../../lib/modData';
+import { formatNumber, growthPoints, hemp, signed, strainInfo, translate } from '../../lib/wiki';
+import { strainOf } from './strainOf';
+
+interface Props {
+    /** Only the hybrids whose mother is the strain of this page. */
+    ofPage?: boolean;
+}
+
+const mother = Astro.props.ofPage ? strainOf(Astro.locals) : undefined;
+const lang = langOf(Astro.locals);
+const t = Astro.locals.t;
+const crosses = hemp().crosses.filter((cross) => !mother || cross.mother === mother);
+---
+
+<div class="sc-table-scroll">
+    <table class="sc-table sc-hybrids">
+        <thead>
+            <tr>
+                <th>{t('sc.wiki.col.hybrid')}</th>
+                {!mother && <th>{t('sc.wiki.col.mother')}</th>}
+                <th>{t('sc.wiki.col.father')}</th>
+                <th>{t('sc.wiki.col.flowering')}</th>
+                <th>{t('sc.wiki.col.stagePoints')}</th>
+                <th>{t('sc.wiki.col.totalPoints')}</th>
+                <th>{t('sc.wiki.col.flowerBonus')}</th>
+                <th>{t('sc.wiki.col.effects')}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {crosses.map((cross) => {
+                const points = growthPoints(cross.stagePoints);
+                return (
+                    <tr>
+                        <td><strong>{translate(cross.nameKey, [], lang)}</strong></td>
+                        {!mother && <td><StrainLink strain={cross.mother} /></td>}
+                        <td><StrainLink strain={cross.father} /></td>
+                        <td>×{formatNumber(Math.round(cross.floweringSpeed * 1000) / 1000, lang)}</td>
+                        <td>{points.flowering}</td>
+                        <td>{points.total}</td>
+                        <td>{signed(strainInfo(cross.mother).flowerYieldBonus)}</td>
+                        {/* The mother's effect first, then the father's weaker one */}
+                        <td>
+                            <div><EffectLink id={strainInfo(cross.mother).effect} /></div>
+                            <div><EffectLink id={strainInfo(cross.father).effect} /></div>
+                        </td>
+                    </tr>
+                );
+            })}
+        </tbody>
+    </table>
+</div>

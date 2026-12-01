@@ -43,6 +43,11 @@ export default defineConfig({
                     items: [{ autogenerate: { directory: 'wiki/plants' } }],
                 },
                 {
+                    label: 'Strains',
+                    translations: { pl: 'Odmiany' },
+                    items: [{ autogenerate: { directory: 'wiki/strains' } }],
+                },
+                {
                     label: 'Smoking',
                     translations: { pl: 'Palenie' },
                     items: [{ autogenerate: { directory: 'wiki/smoking' } }],

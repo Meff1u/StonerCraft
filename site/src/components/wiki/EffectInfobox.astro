@@ -1,6 +1,7 @@
 ---
 // The infobox of an effect page, found by the page's `effect` frontmatter.
 import ItemLink from './ItemLink.astro';
+import StrainLink from './StrainLink.astro';
 import { langOf } from '../../lib/modData';
 import { effectIcon, effectInfo, hemp, translate } from '../../lib/wiki';
 
@@ -28,7 +29,7 @@ const roman = ['I', 'II', 'III'];
         <dd>
             {strain ? (
                 <ItemLink id="stonercraft:dried_hemp_flower" strain={strain.name}>
-                    <span class="sc-muted">({translate(strain.nameKey, [], lang)})</span>
+                    <span class="sc-muted">(<StrainLink strain={strain.name} />)</span>
                 </ItemLink>
             ) : t('sc.wiki.effect.everyStrain')}
         </dd>

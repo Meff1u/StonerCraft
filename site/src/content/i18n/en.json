@@ -99,5 +99,19 @@
     "sc.wiki.col.height": "Reach down",
     "sc.wiki.col.power": "Power without redstone",
     "sc.wiki.col.noFertilizer": "No fertilizer",
-    "sc.wiki.col.bothFertilizers": "Both fertilizers"
+    "sc.wiki.col.bothFertilizers": "Both fertilizers",
+    "sc.wiki.infobox.strain": "Hemp strain",
+    "sc.wiki.col.hybrid": "Hybrid",
+    "sc.wiki.col.mother": "Mother",
+    "sc.wiki.col.father": "Father",
+    "sc.wiki.col.flowering": "Flowering speed",
+    "sc.wiki.col.flowerBonus": "Flower bonus",
+    "sc.wiki.col.stagePoints": "Points per flowering stage",
+    "sc.wiki.col.totalPoints": "Total growth points",
+    "sc.wiki.col.effects": "Effects (mother, father)",
+    "sc.wiki.col.motherLevel": "Mother's effect up to",
+    "sc.wiki.col.fatherLevel": "Father's effect up to",
+    "sc.wiki.col.fatherTime": "Father's effect time",
+    "sc.wiki.hybrid.matrixCorner": "Mother ↓ / Father →",
+    "sc.wiki.hybrid.pure": "Pure"
 }

@@ -34,10 +34,19 @@ public final class HighEffects {
         build(user, effectOf(strain), cap, ticks);
         HempStrain father = HempStrain.fatherOf(strain, flower.get(ModDataComponents.HEMP_FATHER));
         if (father != null) {
-            // The father comes through one level weaker; below level I it can only be shorter
-            build(user, effectOf(father), Math.max(0, cap - 1), cap > 0 ? ticks : ticks / 2);
+            build(user, effectOf(father), fatherAmplifier(cap), fatherTicks(cap, ticks));
         }
         build(user, ModEffects.MUNCHIES, 0, ticks);
+    }
+
+    /** The father comes through one level weaker than the mother's cap. */
+    public static int fatherAmplifier(int cap) {
+        return Math.max(0, cap - 1);
+    }
+
+    /** Below level I the father's effect cannot be weaker, so it is shorter instead. */
+    public static int fatherTicks(int cap, int ticks) {
+        return cap > 0 ? ticks : ticks / 2;
     }
 
     /** Adds one level up to the cap and extends the time, never weakening a stronger effect. */

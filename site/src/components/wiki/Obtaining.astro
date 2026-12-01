@@ -1,13 +1,13 @@
 ---
 // Every way to get a block or item: crafting, block drops, world generation, trades, chests, processes.
 import Recipe from '../Recipe.astro';
-import ItemIcon from '../ItemIcon.astro';
-import ItemLink from './ItemLink.astro';
+import WildTable from './WildTable.astro';
+import TradeTable from './TradeTable.astro';
 import DropTable from './DropTable.astro';
 import BiomeList from './BiomeList.astro';
 import ProcessCard from './ProcessCard.astro';
 import { langOf } from '../../lib/modData';
-import { chestName, obtaining, traderName, translate, hemp } from '../../lib/wiki';
+import { chestName, obtaining } from '../../lib/wiki';
 import { itemIdOf } from './itemId';
 
 interface Props {
@@ -18,7 +18,6 @@ const id = itemIdOf(Astro.locals, Astro.props.id);
 const lang = langOf(Astro.locals);
 const t = Astro.locals.t;
 const data = obtaining(id);
-const strainName = (name: string) => translate(hemp().strains.find((s) => s.name === name)!.nameKey, [], lang);
 const percent = (value: number) => `${Math.round(value * 1000) / 10}%`;
 const empty = !data.recipes.length && !data.drops.length && !data.wild.length && !data.trades.length
     && !data.chests.length && !data.processes.length;
@@ -29,18 +28,7 @@ const empty = !data.recipes.length && !data.drops.length && !data.wild.length &&
 {data.wild.length > 0 && (
     <section class="sc-section">
         <h3>{t('sc.wiki.obtain.wild')}</h3>
-        <table class="sc-table">
-            <thead><tr><th>{t('sc.wiki.col.strain')}</th><th>{t('sc.wiki.col.biomes')}</th><th>{t('sc.wiki.col.frequency')}</th></tr></thead>
-            <tbody>
-                {data.wild.map((place) => (
-                    <tr>
-                        <td><span class="sc-link"><ItemIcon id={id} strain={place.strain} size={24} />{strainName(place.strain)}</span></td>
-                        <td><BiomeList biomes={place.biomes} /></td>
-                        <td>{t('sc.wiki.wild.frequency', { min: place.patch[0], max: place.patch[1], rarity: place.rarity })}</td>
-                    </tr>
-                ))}
-            </tbody>
-        </table>
+        <WildTable block={id} placements={data.wild} />
     </section>
 )}
 
@@ -68,28 +56,7 @@ const empty = !data.recipes.length && !data.drops.length && !data.wild.length &&
 {data.trades.length > 0 && (
     <section class="sc-section">
         <h3>{t('sc.wiki.obtain.trades')}</h3>
-        <table class="sc-table">
-            <thead><tr><th>{t('sc.wiki.col.trader')}</th><th>{t('sc.wiki.col.gives')}</th><th>{t('sc.wiki.col.price')}</th><th>{t('sc.wiki.col.uses')}</th></tr></thead>
-            <tbody>
-                {data.trades.map((trade) => (
-                    <tr>
-                        <td>
-                            {traderName(trade, lang)}
-                            {trade.notIn.length > 0 && (
-                                <div class="sc-muted">{t('sc.wiki.trade.notIn')} <BiomeList biomes={trade.notIn} /></div>
-                            )}
-                        </td>
-                        <td>
-                            <ItemLink id={trade.gives.id} strain={trade.gives.strain} count={trade.gives.count}>
-                                {trade.gives.strain && <span class="sc-muted">({strainName(trade.gives.strain)})</span>}
-                            </ItemLink>
-                        </td>
-                        <td><ItemLink id={trade.wants.id} count={trade.wants.count} /></td>
-                        <td>{trade.maxUses}</td>
-                    </tr>
-                ))}
-            </tbody>
-        </table>
+        <TradeTable trades={data.trades} />
     </section>
 )}
 

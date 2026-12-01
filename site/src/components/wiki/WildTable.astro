@@ -1,0 +1,28 @@
+---
+// Where a block generates in the world, one row per strain.
+import ItemIcon from '../ItemIcon.astro';
+import BiomeList from './BiomeList.astro';
+import StrainLink from './StrainLink.astro';
+import type { Obtaining } from '../../lib/wiki';
+
+interface Props {
+    block: string;
+    placements: Obtaining['wild'];
+}
+
+const { block, placements } = Astro.props;
+const t = Astro.locals.t;
+---
+
+<table class="sc-table">
+    <thead><tr><th>{t('sc.wiki.col.strain')}</th><th>{t('sc.wiki.col.biomes')}</th><th>{t('sc.wiki.col.frequency')}</th></tr></thead>
+    <tbody>
+        {placements.map((place) => (
+            <tr>
+                <td><span class="sc-link"><ItemIcon id={block} strain={place.strain} size={24} /><StrainLink strain={place.strain} /></span></td>
+                <td><BiomeList biomes={place.biomes} /></td>
+                <td>{t('sc.wiki.wild.frequency', { min: place.patch[0], max: place.patch[1], rarity: place.rarity })}</td>
+            </tr>
+        ))}
+    </tbody>
+</table>

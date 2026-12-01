@@ -1,0 +1,31 @@
+---
+// How strong the father's effect gets in each quality, next to the mother's.
+import { langOf } from '../../lib/modData';
+import { formatNumber, smoking, translate } from '../../lib/wiki';
+
+const lang = langOf(Astro.locals);
+const t = Astro.locals.t;
+const roman = ['I', 'II', 'III'];
+const { qualities } = smoking();
+---
+
+<table class="sc-table">
+    <thead>
+        <tr>
+            <th>{t('sc.wiki.col.quality')}</th>
+            <th>{t('sc.wiki.col.motherLevel')}</th>
+            <th>{t('sc.wiki.col.fatherLevel')}</th>
+            <th>{t('sc.wiki.col.fatherTime')}</th>
+        </tr>
+    </thead>
+    <tbody>
+        {qualities.map((quality) => (
+            <tr>
+                <td>{translate(quality.nameKey, [], lang)}</td>
+                <td>{roman[quality.maxLevel - 1]}</td>
+                <td>{roman[quality.fatherMaxLevel - 1]}</td>
+                <td>×{formatNumber(quality.fatherDurationMultiplier, lang)}</td>
+            </tr>
+        ))}
+    </tbody>
+</table>

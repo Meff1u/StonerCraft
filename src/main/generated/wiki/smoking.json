@@ -169,18 +169,24 @@
   "qualities": [
     {
       "coughChance": 0.4,
+      "fatherDurationMultiplier": 0.5,
+      "fatherMaxLevel": 1,
       "maxLevel": 1,
       "name": "low",
       "nameKey": "quality.stonercraft.low"
     },
     {
       "coughChance": 0.2,
+      "fatherDurationMultiplier": 1.0,
+      "fatherMaxLevel": 1,
       "maxLevel": 2,
       "name": "medium",
       "nameKey": "quality.stonercraft.medium"
     },
     {
       "coughChance": 0.05,
+      "fatherDurationMultiplier": 1.0,
+      "fatherMaxLevel": 2,
       "maxLevel": 3,
       "name": "high",
       "nameKey": "quality.stonercraft.high"

@@ -1,0 +1,47 @@
+---
+title: Hybrydy
+description: Wszystkie dwanaście hybryd konopi - jak krzyżować odmiany, co dziedziczą nasiona i jakie efekty daje hybryda.
+hybrids: true
+sidebar:
+  order: 5
+---
+
+import HybridMatrix from '../../../../../components/wiki/HybridMatrix.astro';
+import HybridTable from '../../../../../components/wiki/HybridTable.astro';
+import FatherEffectTable from '../../../../../components/wiki/FatherEffectTable.astro';
+import ItemLink from '../../../../../components/wiki/ItemLink.astro';
+import EffectLink from '../../../../../components/wiki/EffectLink.astro';
+
+Hybryda ma dwoje rodziców: matkę, czyli zapyloną roślinę, i ojca, czyli odmianę użytego pyłku (<ItemLink id="stonercraft:hemp_pollen" />). Cztery odmiany dają sześć nazwanych par, a licząc, która strona jest matką, dwanaście hybryd.
+
+## Nazwy
+
+Nazwa należy do pary, więc jest taka sama w obu kierunkach. Opis przedmiotu pokazuje obok kolejność, najpierw matkę.
+
+<HybridMatrix />
+
+## Cechy
+
+<HybridTable />
+
+## Palenie hybrydy
+
+Buch daje efekt matki do limitu jakości, do tego efekt ojca i, jak każdy buch, <EffectLink id="stonercraft:munchies" />.
+
+<FatherEffectTable />
+
+## Jak krzyżować
+
+1. Zbierz pędzlem pyłek odmiany ojca: z wyhodowanej rośliny od przedkwitnienia do późnego kwitnienia albo z bloku <ItemLink id="stonercraft:wild_hemp" />.
+2. Użyj pyłku na kwitnącej roślinie innej odmiany, w ziemi albo w bloku <ItemLink id="stonercraft:growbox" />.
+3. Zbierz ją dojrzałą. Zamiast zwykłych nasion da nasiona hybrydy (<ItemLink id="stonercraft:hemp_seeds" />) i jeden kwiat mniej. Kwiaty z tego zbioru nadal są odmianą matki.
+4. Posadź nasiona hybrydy. Dopiero ich kwiaty są hybrydą.
+
+## Dziedziczenie
+
+- **Po matce**: wygląd rośliny i przedmiotów, premia do kwiatów i efekt w pełnej sile.
+- **Po ojcu**: drugi efekt.
+- **Po obojgu**: szybkość kwitnienia to średnia z obu.
+- Niezapylona roślina hybrydowa daje nasiona tej samej hybrydy, więc raz zdobyta linia zostaje.
+- Pyłek zebrany z hybrydy niesie tylko odmianę jej matki. Hybryda nigdy nie ma więcej niż dwojga rodziców.
+- Ponowne zapylenie hybrydy daje nasiona z jej odmianą matki i nowym ojcem. Pyłek odmiany matki przywraca czystą linię.
