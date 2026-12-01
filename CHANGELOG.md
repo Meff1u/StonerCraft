@@ -4,6 +4,10 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 
 ## [Unreleased]
 
+## [1.0.0-beta.1+26.3] - 2026-12-01
+
+First public beta: wild hemp with four strains and 12 hybrids, growing and quality, drying and curing, grow equipment, joints, bong and vaporizer, and an effect for every strain. Back up your world before updating. The changes below are since 0.4.0.
+
 ### Changed
 - Strains differ more: each has its own growth and flowering speed, harvest size, effect time and smoke harshness, and a hybrid takes the average of its parents in all of them. Seed tooltips and Jade (details key) show the numbers.
 - Coughing is now an effect with a new sound and fits that interrupt your puff. Every puff can cause it, more likely the more you smoked lately, the worse the flower and the harsher the way you smoke it.
@@ -60,7 +64,8 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 - First version for Minecraft 26.3: wild hemp, hemp flower, joint and a StonerCraft creative tab.
 - English and Polish translations.
 
-[Unreleased]: https://github.com/Meff1u/StonerCraft/compare/v0.4.0+26.3...HEAD
+[Unreleased]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.1+26.3...HEAD
+[1.0.0-beta.1+26.3]: https://github.com/Meff1u/StonerCraft/compare/v0.4.0+26.3...v1.0.0-beta.1+26.3
 [0.4.0+26.3]: https://github.com/Meff1u/StonerCraft/compare/v0.3.0+26.3...v0.4.0+26.3
 [0.3.0+26.3]: https://github.com/Meff1u/StonerCraft/compare/v0.2.0+26.3...v0.3.0+26.3
 [0.2.0+26.3]: https://github.com/Meff1u/StonerCraft/releases/tag/v0.2.0+26.3
