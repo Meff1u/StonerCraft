@@ -1,5 +1,7 @@
 package net.meffiu.stonercraft.effect;
 
+import net.meffiu.stonercraft.advancement.DeedTrigger;
+import net.meffiu.stonercraft.advancement.ModCriteria;
 import net.meffiu.stonercraft.item.HempQuality;
 import net.meffiu.stonercraft.item.ModDataComponents;
 import net.minecraft.core.component.DataComponentGetter;
@@ -79,8 +81,8 @@ public final class DryMouth {
     /** Called before a consumable is used up: a bottle of plain water ends it. */
     public static void onDrank(ServerPlayer player, ItemStack stack) {
         PotionContents potion = stack.get(DataComponents.POTION_CONTENTS);
-        if (potion != null && potion.is(Potions.WATER)) {
-            player.removeEffect(ModEffects.DRY_MOUTH);
+        if (potion != null && potion.is(Potions.WATER) && player.removeEffect(ModEffects.DRY_MOUTH)) {
+            ModCriteria.DEED.trigger(player, DeedTrigger.Deed.WET_WHISTLE);
         }
     }
 }

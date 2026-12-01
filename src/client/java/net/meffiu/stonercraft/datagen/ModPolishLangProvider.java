@@ -290,6 +290,8 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
         translations.add("advancements.stonercraft.peace_pipe.description", "Weź bucha w pobliżu Smoka Endu");
         translations.add("advancements.stonercraft.ride_it_out.title", "Przeczekać to");
         translations.add("advancements.stonercraft.ride_it_out.description", "Przeczekaj bad trip bez mleka i spania");
+        translations.add("advancements.stonercraft.wet_whistle.title", "Zwilżyć gardło");
+        translations.add("advancements.stonercraft.wet_whistle.description", "Wylecz suchość w gardle butelką wody");
         translations.add("advancements.stonercraft.butter_up.title", "Jak po maśle");
         translations.add("advancements.stonercraft.butter_up.description", "Zdobądź masło konopne");
         translations.add("advancements.stonercraft.bake_sale.title", "Domowe wypieki");

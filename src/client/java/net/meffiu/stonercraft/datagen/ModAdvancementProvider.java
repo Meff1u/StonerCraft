@@ -208,6 +208,8 @@ public class ModAdvancementProvider extends FabricAdvancementProvider {
 
         save(consumer, "ride_it_out", hidden(handRolled, "ride_it_out", Items.CLOCK)
                 .addCriterion("endured", DeedTrigger.TriggerInstance.did(DeedTrigger.Deed.BAD_TRIP_ENDURED)));
+        save(consumer, "wet_whistle", hidden(handRolled, "wet_whistle", Items.GLASS_BOTTLE)
+                .addCriterion("drank", DeedTrigger.TriggerInstance.did(DeedTrigger.Deed.WET_WHISTLE)));
 
         AdvancementHolder nirvana = save(consumer, "nirvana", Advancement.Builder.advancement()
                 .parent(handRolled)

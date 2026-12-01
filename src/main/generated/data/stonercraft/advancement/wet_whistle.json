@@ -1,0 +1,29 @@
+{
+  "parent": "stonercraft:hand_rolled",
+  "criteria": {
+    "drank": {
+      "conditions": {
+        "deed": "wet_whistle"
+      },
+      "trigger": "stonercraft:deed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stonercraft.wet_whistle.description"
+    },
+    "hidden": true,
+    "icon": {
+      "id": "minecraft:glass_bottle"
+    },
+    "title": {
+      "translate": "advancements.stonercraft.wet_whistle.title"
+    }
+  },
+  "requirements": [
+    [
+      "drank"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

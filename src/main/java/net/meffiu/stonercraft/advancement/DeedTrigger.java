@@ -24,7 +24,9 @@ public class DeedTrigger extends SimpleCriterionTrigger<DeedTrigger.TriggerInsta
         LONG_GLIDE("long_glide"),
         BAD_TRIP_ENDURED("bad_trip_endured"),
         // Another edible while one is still on its way
-        IMPATIENT_BITE("impatient_bite");
+        IMPATIENT_BITE("impatient_bite"),
+        // A bottle of water drunk against a dry mouth
+        WET_WHISTLE("wet_whistle");
 
         public static final Codec<Deed> CODEC = StringRepresentable.fromEnum(Deed::values);
 
