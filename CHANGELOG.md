@@ -4,6 +4,8 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 
 ## [Unreleased]
 
+## [1.0.0-beta.8+26.3] - 2026-12-01
+
 ### Added
 - Cottonmouth: now and then, overdoing it leaves your mouth dry. It never runs out by itself, and every further puff or bite while it lasts makes it worse, up to level V: slower walking and mining, hunger that comes faster, and from level III no sprinting. A bottle of water or milk cures it. It is as rare as Unease, and the `stonercraft:dry_mouth` game rule turns it off. A new hidden advancement goes with it.
 
@@ -115,7 +117,8 @@ First public beta: wild hemp with four strains and 12 hybrids, growing and quali
 - First version for Minecraft 26.3: wild hemp, hemp flower, joint and a StonerCraft creative tab.
 - English and Polish translations.
 
-[Unreleased]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.7+26.3...HEAD
+[Unreleased]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.8+26.3...HEAD
+[1.0.0-beta.8+26.3]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.7+26.3...v1.0.0-beta.8+26.3
 [1.0.0-beta.7+26.3]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.6+26.3...v1.0.0-beta.7+26.3
 [1.0.0-beta.6+26.3]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.5+26.3...v1.0.0-beta.6+26.3
 [1.0.0-beta.5+26.3]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.4+26.3...v1.0.0-beta.5+26.3
