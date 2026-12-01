@@ -1,4 +1,4 @@
-# Crowdin sources: mod strings only, the website is English. English is the source language; Polish is maintained in the repo, so it is excluded.
+# Crowdin sources: mod strings only, the website is English. English is the source language; Polish is maintained in the repo: do not add it to the Crowdin project.
 # The project id and token are not stored here (the GitHub integration provides them).
 preserve_hierarchy: true
 
@@ -7,7 +7,6 @@ files:
   # so every language enabled in the Crowdin project must be listed in the mapping below.
   - source: /src/main/generated/assets/stonercraft/lang/en_us.json
     translation: /src/main/resources/assets/stonercraft/lang/%locale_with_underscore%.json
-    excluded_target_languages: [pl]
     # Missing keys fall back to English in game.
     skip_untranslated_strings: true
     languages_mapping:
