@@ -7,6 +7,8 @@ import net.meffiu.stonercraft.client.network.ModClientNetworking;
 import net.meffiu.stonercraft.client.renderer.ChargerRenderer;
 import net.meffiu.stonercraft.client.renderer.DryingRackRenderer;
 import net.meffiu.stonercraft.client.renderer.GrowboxRenderer;
+import net.meffiu.stonercraft.effect.NirvanaAbilities;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 
 public class StonerCraftClient implements ClientModInitializer {
@@ -17,5 +19,7 @@ public class StonerCraftClient implements ClientModInitializer {
         BlockEntityRenderers.register(ModBlockEntities.GROWBOX, GrowboxRenderer::new);
         ModClientNetworking.initialize();
         HighVisuals.initialize();
+        NirvanaAbilities.setClientJumpInput(
+                player -> player instanceof LocalPlayer local && local.input.keyPresses.jump());
     }
 }

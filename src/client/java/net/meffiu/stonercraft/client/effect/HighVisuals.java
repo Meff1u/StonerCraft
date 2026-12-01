@@ -43,6 +43,10 @@ public final class HighVisuals {
     private static final double TRIP_PARTICLE_MIN_DISTANCE = 1.5;
     private static final double TRIP_PARTICLE_MAX_DISTANCE = 3.5;
 
+    // Third eye: outline hue goes once around the wheel in 20 s, slow enough not to flash
+    private static final float THIRD_EYE_HUE_CYCLES_PER_SECOND = 0.05f;
+    private static final float THIRD_EYE_SATURATION = 0.5f;
+
     private static final float[] level = new float[EFFECTS.size()];
     private static final float[] levelO = new float[EFFECTS.size()];
     private static final boolean[] handingOver = new boolean[EFFECTS.size()];
@@ -141,6 +145,12 @@ public final class HighVisuals {
     public static float nirvanaStrength(float partialTicks) {
         LocalPlayer player = Minecraft.getInstance().player;
         return player == null ? 0.0f : player.getEffectBlendFactor(ModEffects.NIRVANA, partialTicks);
+    }
+
+    /** Slowly drifting colour of the third eye's outlines. */
+    public static int thirdEyeColor(float partialTicks) {
+        float hue = time(partialTicks) * THIRD_EYE_HUE_CYCLES_PER_SECOND % 1.0f;
+        return Mth.hsvToArgb(hue, THIRD_EYE_SATURATION, 1.0f, 255);
     }
 
     public static boolean anyScreenEffect(float partialTicks) {
