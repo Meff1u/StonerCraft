@@ -10,6 +10,18 @@ export default defineConfig({
             title: 'StonerCraft',
             description: 'Grow hemp from wild seeds to premium harvest: a Fabric mod for Minecraft.',
             favicon: '/favicon.png',
+            // Link previews (Discord, X). The image needs an absolute URL; docs/art/social.py draws it.
+            head: [
+                ...Object.entries({
+                    'og:image': 'https://meff1u.github.io/StonerCraft/og.png',
+                    'og:image:width': '1200',
+                    'og:image:height': '630',
+                    'og:image:alt': 'StonerCraft: ripe hemp plants of the four strains under a pixel art moai',
+                }).map(([property, content]) => ({ tag: /** @type {const} */ ('meta'), attrs: { property, content } })),
+                { tag: 'meta', attrs: { name: 'twitter:image', content: 'https://meff1u.github.io/StonerCraft/og.png' } },
+                // Discord uses it for the stripe beside the embed
+                { tag: 'meta', attrs: { name: 'theme-color', content: '#70a850' } },
+            ],
             // English is the source language; Polish is maintained with it. Community languages
             // (Crowdin) are added here and in src/content/docs/<code>/.
             defaultLocale: 'root',
