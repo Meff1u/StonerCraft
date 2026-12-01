@@ -13,6 +13,7 @@ import net.meffiu.stonercraft.block.AbstractElectricDryingBlock;
 import net.meffiu.stonercraft.StonerCraft;
 import net.meffiu.stonercraft.block.BongBlock;
 import net.meffiu.stonercraft.block.ChargerBlock;
+import net.meffiu.stonercraft.block.CookingPotBlock;
 import net.meffiu.stonercraft.block.CuringJarBlock;
 import net.meffiu.stonercraft.block.ElectricLight;
 import net.meffiu.stonercraft.block.GrowLampBlock;
@@ -114,6 +115,16 @@ public class ModModelProvider extends FabricModelProvider {
     private static final TextureSlot FRONT = TextureSlot.create("front");
     private static final TextureSlot INSIDE = TextureSlot.create("inside");
     private static final TextureSlot TRAY = TextureSlot.create("tray");
+    private static final TextureSlot RIM = TextureSlot.create("rim");
+    private static final TextureSlot HANDLE = TextureSlot.create("handle");
+    private static final TextureSlot LEG = TextureSlot.create("leg");
+    private static final TextureSlot CONTENTS = TextureSlot.create("contents");
+    private static final ModelTemplate COOKING_POT_TEMPLATE = new ModelTemplate(
+            Optional.of(StonerCraft.id("block/template_cooking_pot")), Optional.empty(), SIDE, INSIDE, RIM, HANDLE);
+    private static final ModelTemplate COOKING_POT_CONTENTS_TEMPLATE = new ModelTemplate(
+            Optional.of(StonerCraft.id("block/template_cooking_pot_contents")), Optional.empty(), CONTENTS);
+    private static final ModelTemplate COOKING_POT_TRIPOD_TEMPLATE = new ModelTemplate(
+            Optional.of(StonerCraft.id("block/template_cooking_pot_tripod")), Optional.empty(), LEG);
     private static final TextureSlot SOIL = TextureSlot.create("soil");
     private static final TextureSlot HOOD = TextureSlot.create("hood");
     private static final TextureSlot LAMP = TextureSlot.create("lamp");
@@ -140,6 +151,7 @@ public class ModModelProvider extends FabricModelProvider {
         createBongs(blockModels);
         createCuringJar(blockModels);
         createGrowPot(blockModels);
+        createCookingPot(blockModels);
         createCharger(blockModels);
         createDryingCabinet(blockModels, ModBlocks.ELECTRIC_DRYER, "electric_dryer", "_tray");
         createDryingCabinet(blockModels, ModBlocks.CLIMATE_CABINET, "climate_cabinet", "_shelf");
@@ -166,6 +178,7 @@ public class ModModelProvider extends FabricModelProvider {
         itemModels.generateFlatItem(ModItems.GROW_FERTILIZER, ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.BLOOM_FERTILIZER, ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.WATERING_CAN, ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.HEMP_BUTTER, ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.ROLLING_PAPER, ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.JOINT, ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.LIT_JOINT, ModelTemplates.FLAT_ITEM);
@@ -332,6 +345,37 @@ public class ModModelProvider extends FabricModelProvider {
 
         blockModels.blockStateOutput.accept(generator);
         blockModels.registerSimpleItemModel(block, jar);
+    }
+
+    // Multipart: the pot, the surface of what is in it, and the tripod legs over a campfire
+    private static void createCookingPot(BlockModelGenerators blockModels) {
+        Block block = ModBlocks.COOKING_POT;
+        TextureMapping bodyTextures = new TextureMapping()
+                .put(SIDE, TextureMapping.getBlockTexture(block, "_side"))
+                .put(INSIDE, TextureMapping.getBlockTexture(block, "_inside"))
+                .put(RIM, TextureMapping.getBlockTexture(block, "_rim"))
+                .put(HANDLE, TextureMapping.getBlockTexture(block, "_handle"));
+        Identifier body = COOKING_POT_TEMPLATE.create(block, bodyTextures, blockModels.modelOutput);
+        Identifier tripod = COOKING_POT_TRIPOD_TEMPLATE.createWithSuffix(block, "_tripod",
+                TextureMapping.singleSlot(LEG, TextureMapping.getBlockTexture(block, "_leg")), blockModels.modelOutput);
+        MultiPartGenerator generator = MultiPartGenerator.multiPart(block)
+                .with(BlockModelGenerators.plainVariant(body))
+                .with(BlockModelGenerators.condition().term(CookingPotBlock.TRIPOD, true), BlockModelGenerators.plainVariant(tripod));
+
+        // The surface of a finished batch is the butter
+        Map<CookingPotBlock.Contents, String> surfaces = new EnumMap<>(Map.of(
+                CookingPotBlock.Contents.MILK, "_milk",
+                CookingPotBlock.Contents.COOKING, "_cooking",
+                CookingPotBlock.Contents.DONE, "_butter"));
+        surfaces.forEach((contents, suffix) -> {
+            Identifier model = COOKING_POT_CONTENTS_TEMPLATE.createWithSuffix(block, suffix,
+                    TextureMapping.singleSlot(CONTENTS, TextureMapping.getBlockTexture(block, suffix)), blockModels.modelOutput);
+            generator.with(BlockModelGenerators.condition().term(CookingPotBlock.CONTENTS, contents),
+                    BlockModelGenerators.plainVariant(model));
+        });
+
+        blockModels.blockStateOutput.accept(generator);
+        blockModels.registerSimpleItemModel(block, body);
     }
 
     // One pot shape; the soil on top darkens with the water level (dry, damp, wet)

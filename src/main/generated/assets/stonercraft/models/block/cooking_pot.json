@@ -1,0 +1,9 @@
+{
+  "parent": "stonercraft:block/template_cooking_pot",
+  "textures": {
+    "handle": "stonercraft:block/cooking_pot_handle",
+    "inside": "stonercraft:block/cooking_pot_inside",
+    "rim": "stonercraft:block/cooking_pot_rim",
+    "side": "stonercraft:block/cooking_pot_side"
+  }
+}

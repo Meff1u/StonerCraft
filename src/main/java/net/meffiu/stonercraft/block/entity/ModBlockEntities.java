@@ -30,6 +30,9 @@ public class ModBlockEntities {
     public static final BlockEntityType<CuringJarBlockEntity> CURING_JAR =
             register("curing_jar", CuringJarBlockEntity::new, ModBlocks.CURING_JAR);
 
+    public static final BlockEntityType<CookingPotBlockEntity> COOKING_POT =
+            register("cooking_pot", CookingPotBlockEntity::new, ModBlocks.COOKING_POT);
+
     public static final BlockEntityType<GrowPotBlockEntity> GROW_POT =
             register("grow_pot", GrowPotBlockEntity::new, ModBlocks.GROW_POT);
     public static final BlockEntityType<GrowLampBlockEntity> GROW_LAMP =

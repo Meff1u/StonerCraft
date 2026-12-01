@@ -89,6 +89,19 @@ public class ModBlocks {
                     .pushReaction(PushReaction.POPPED)
     );
 
+    public static final String COOKING_POT_TOOLTIP_KEY = "tooltip.stonercraft.cooking_pot";
+
+    public static final Block COOKING_POT = registerWithItem(
+            "cooking_pot",
+            CookingPotBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .strength(1.5f)
+                    .sound(SoundType.METAL)
+                    .noOcclusion(),
+            item -> item.component(DataComponents.LORE, new ItemLore(List.of(
+                    tooltipLine(Component.translatable(COOKING_POT_TOOLTIP_KEY))))));
+
     public static final Block GROW_POT = registerWithItem(
             "grow_pot",
             GrowPotBlock::new,

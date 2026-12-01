@@ -41,6 +41,7 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
         ModBlocks.BONGS.forEach(this::dropSelf);
         dropSelf(ModBlocks.CURING_JAR);
         dropSelf(ModBlocks.GROW_POT);
+        dropSelf(ModBlocks.COOKING_POT);
         ModBlocks.GROW_LAMPS.forEach(this::dropSelf);
         dropSelf(ModBlocks.LED_GROW_PANEL);
         dropSelf(ModBlocks.CHARGER);

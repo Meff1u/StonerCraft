@@ -25,6 +25,7 @@ public class StonerCraftJadePlugin implements IWailaPlugin {
     public static final Identifier BONG = StonerCraft.id("bong");
     public static final Identifier CURING_JAR = StonerCraft.id("curing_jar");
     public static final Identifier GROW_POT = StonerCraft.id("grow_pot");
+    public static final Identifier COOKING_POT = StonerCraft.id("cooking_pot");
     public static final Identifier CHARGER = StonerCraft.id("charger");
 
     @Override

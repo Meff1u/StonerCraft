@@ -4,6 +4,9 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 
 ## [Unreleased]
 
+### Added
+- Cooking pot: put it on a lit campfire or magma block, pour in milk, add up to four dried flowers and after two minutes you get hemp butter that keeps their strain and quality.
+
 ## [1.0.0-beta.6+26.3] - 2026-12-01
 
 ### Added

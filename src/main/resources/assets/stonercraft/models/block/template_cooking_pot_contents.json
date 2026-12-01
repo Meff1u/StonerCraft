@@ -1,0 +1,13 @@
+{
+    "parent": "minecraft:block/block",
+    "textures": {"particle": "#contents"},
+    "elements": [
+        {
+            "from": [3, 6, 3],
+            "to": [13, 7, 13],
+            "faces": {
+                "up": {"uv": [3, 3, 13, 13], "texture": "#contents"}
+            }
+        }
+    ]
+}

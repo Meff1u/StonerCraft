@@ -30,6 +30,14 @@ public class ModItems {
                     .component(ModDataComponents.HEMP_QUALITY, HempQuality.LOW)
                     .compostable(ContextIntProviders.COMPOSTABLE_LOW)
     );
+    // Cooked in the cooking pot; the components come from the flowers
+    public static final Item HEMP_BUTTER = register(
+            "hemp_butter",
+            Item::new,
+            new Item.Properties()
+                    .component(ModDataComponents.HEMP_STRAIN, HempStrain.DEFAULT)
+                    .component(ModDataComponents.HEMP_QUALITY, HempQuality.LOW)
+    );
     public static final Item ROLLING_PAPER = register("rolling_paper", RollingPaperItem::new, new Item.Properties());
     // One joint item: what it was rolled from lives in the components
     public static final Item JOINT = register(

@@ -2,6 +2,7 @@ package net.meffiu.stonercraft.client.compat.jade;
 
 import net.meffiu.stonercraft.block.BongBlock;
 import net.meffiu.stonercraft.block.ChargerBlock;
+import net.meffiu.stonercraft.block.CookingPotBlock;
 import net.meffiu.stonercraft.block.CuringJarBlock;
 import net.meffiu.stonercraft.block.AbstractDryingBlock;
 import net.meffiu.stonercraft.block.AbstractElectricDryingBlock;
@@ -27,6 +28,7 @@ public class StonerCraftJadeClientPlugin implements IWailaPlugin {
         registration.registerBlockComponent(BongComponentProvider.INSTANCE, BongBlock.class);
         registration.registerBlockComponent(CuringJarComponentProvider.INSTANCE, CuringJarBlock.class);
         registration.registerBlockComponent(GrowPotComponentProvider.INSTANCE, GrowPotBlock.class);
+        registration.registerBlockComponent(CookingPotComponentProvider.INSTANCE, CookingPotBlock.class);
         registration.registerBlockComponent(PowerComponentProvider.INSTANCE, GrowLampBlock.class);
         registration.registerBlockComponent(PowerComponentProvider.INSTANCE, LedGrowPanelBlock.class);
         registration.registerBlockComponent(PowerComponentProvider.INSTANCE, ChargerBlock.class);

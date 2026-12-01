@@ -1,0 +1,6 @@
+{
+  "parent": "stonercraft:block/template_cooking_pot_contents",
+  "textures": {
+    "contents": "stonercraft:block/cooking_pot_milk"
+  }
+}

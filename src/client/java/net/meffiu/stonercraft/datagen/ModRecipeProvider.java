@@ -109,6 +109,16 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(ModItems.HEMP_SEEDS), has(ModItems.HEMP_SEEDS))
                         .save(output);
 
+                // An iron pot with two stick handles
+                shaped(RecipeCategory.DECORATIONS, ModBlocks.COOKING_POT)
+                        .pattern("S S")
+                        .pattern("I I")
+                        .pattern("III")
+                        .define('S', Items.STICK)
+                        .define('I', Items.IRON_INGOT)
+                        .unlockedBy(getHasName(ModItems.DRIED_HEMP_FLOWER), has(ModItems.DRIED_HEMP_FLOWER))
+                        .save(output);
+
                 // Grow lamps: a metal hood over a glowstone bulb behind glass
                 shaped(RecipeCategory.DECORATIONS, ModBlocks.COPPER_GROW_LAMP)
                         .pattern("CCC")

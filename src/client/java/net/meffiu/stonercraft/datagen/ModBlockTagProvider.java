@@ -4,12 +4,14 @@ import java.util.concurrent.CompletableFuture;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
+import net.meffiu.stonercraft.block.CookingPotBlock;
 import net.meffiu.stonercraft.block.ModBlocks;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 
 public class ModBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
     public ModBlockTagProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
@@ -23,6 +25,11 @@ public class ModBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
         // Without this, farmland under the plant dries out and turns back into dirt
         builder(BlockTags.MAINTAINS_FARMLAND).add(hempPlant);
         builder(BlockTags.CROPS).add(hempPlant);
+
+        builder(CookingPotBlock.HEAT_SOURCES)
+                .forceAddTag(BlockTags.CAMPFIRES)
+                .add(BuiltInRegistries.BLOCK.getResourceKey(Blocks.MAGMA_BLOCK).orElseThrow());
+        builder(BlockTags.MINEABLE_WITH_PICKAXE).add(BuiltInRegistries.BLOCK.getResourceKey(ModBlocks.COOKING_POT).orElseThrow());
 
         for (Block lamp : ModBlocks.GROW_LAMPS) {
             builder(BlockTags.MINEABLE_WITH_PICKAXE).add(BuiltInRegistries.BLOCK.getResourceKey(lamp).orElseThrow());

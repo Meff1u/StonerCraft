@@ -1,0 +1,41 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "stonercraft:block/cooking_pot"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/cooking_pot_tripod"
+      },
+      "when": {
+        "tripod": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/cooking_pot_milk"
+      },
+      "when": {
+        "contents": "milk"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/cooking_pot_cooking"
+      },
+      "when": {
+        "contents": "cooking"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/cooking_pot_butter"
+      },
+      "when": {
+        "contents": "done"
+      }
+    }
+  ]
+}

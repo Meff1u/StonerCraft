@@ -2,4 +2,5 @@
 6e66f277fbee87ebd02e318b957f47148b9c284e data/minecraft/tags/block/crops.json
 6e66f277fbee87ebd02e318b957f47148b9c284e data/minecraft/tags/block/maintains_farmland.json
 b1c91e0dde3592fc1ec7858f21461345a0fec9eb data/minecraft/tags/block/mineable/axe.json
-92c2f2ec0c19d3c54104594e870f1f9dcc9d3f77 data/minecraft/tags/block/mineable/pickaxe.json
+d7ba08c08ba31b7f358bbaaf91bf8624afddf89d data/minecraft/tags/block/mineable/pickaxe.json
+debee055103ba79c81177932cfe5c66da05caced data/stonercraft/tags/block/pot_heat_sources.json
