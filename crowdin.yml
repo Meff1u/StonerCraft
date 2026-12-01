@@ -1,0 +1,64 @@
+# Crowdin sources. English is the source language; Polish is maintained in the repo, so it is excluded.
+# The project id and token are not stored here (the GitHub integration provides them).
+preserve_hierarchy: true
+
+files:
+  # Mod strings. Minecraft needs lowercase file names (de_de.json) and Crowdin has no such placeholder,
+  # so every language enabled in the Crowdin project must be listed in the mapping below.
+  - source: /src/main/generated/assets/stonercraft/lang/en_us.json
+    translation: /src/main/resources/assets/stonercraft/lang/%locale_with_underscore%.json
+    excluded_target_languages: [pl]
+    # Missing keys fall back to English in game.
+    skip_untranslated_strings: true
+    languages_mapping:
+      locale_with_underscore:
+        ar: ar_sa
+        bg: bg_bg
+        cs: cs_cz
+        da: da_dk
+        de: de_de
+        el: el_gr
+        es-ES: es_es
+        es-MX: es_mx
+        et: et_ee
+        fi: fi_fi
+        fr: fr_fr
+        he: he_il
+        hr: hr_hr
+        hu: hu_hu
+        id: id_id
+        it: it_it
+        ja: ja_jp
+        ko: ko_kr
+        lt: lt_lt
+        lv: lv_lv
+        nl: nl_nl
+        "no": no_no
+        pt-BR: pt_br
+        pt-PT: pt_pt
+        ro: ro_ro
+        ru: ru_ru
+        sk: sk_sk
+        sv-SE: sv_se
+        th: th_th
+        tr: tr_tr
+        uk: uk_ua
+        vi: vi_vn
+        zh-CN: zh_cn
+        zh-TW: zh_tw
+
+  # Website interface strings
+  - source: /site/src/content/i18n/en.json
+    translation: /site/src/content/i18n/%two_letters_code%.json
+    excluded_target_languages: [pl]
+    skip_untranslated_strings: true
+
+  # Website pages. A new language also needs an entry in `locales` in site/astro.config.mjs.
+  - source: /site/src/content/docs/**/*.mdx
+    ignore:
+      - /site/src/content/docs/pl/**/*
+      - /site/src/content/docs/%two_letters_code%/**/*
+    translation: /site/src/content/docs/%two_letters_code%/**/%original_file_name%
+    excluded_target_languages: [pl]
+    # Pages that are not translated yet are shown in English by the site.
+    skip_untranslated_files: true
