@@ -40,8 +40,8 @@ public class BongBlockEntity extends BlockEntity {
     // A hit is as strong as this many joint puffs
     public static final int PUFFS_PER_HIT = 2;
     public static final int INHALE_TICKS = 40;
-    // The client repeats use every 4 ticks; a longer gap means the player let go
-    private static final int MAX_INHALE_GAP = 6;
+    // The client repeats use every 4 ticks; a longer gap means the player let go. Room for a jittery ping
+    private static final int MAX_INHALE_GAP = 10;
     private static final int HIT_COOLDOWN = 20;
     // Dirty water makes grey smoke and more coughing, but never a weaker effect
     public static final int HITS_UNTIL_DIRTY = 6;
@@ -111,12 +111,20 @@ public class BongBlockEntity extends BlockEntity {
     /** One use of a held inhale; finishes a hit once the player has held long enough. */
     public void inhale(ServerLevel level, Player player) {
         long now = level.getGameTime();
-        // A coughing fit loses the inhale
-        if (Smoking.isInCoughingFit(player)) {
-            inhaler = null;
+        boolean held = inhaler != null && now - lastInhale <= MAX_INHALE_GAP;
+        boolean own = player.getUUID().equals(inhaler);
+        // One mouth at a time, or two players would keep restarting each other's inhale
+        if (held && !own) {
             return;
         }
-        if (!player.getUUID().equals(inhaler) || now - lastInhale > MAX_INHALE_GAP) {
+        // A coughing fit loses the inhale
+        if (Smoking.isInCoughingFit(player)) {
+            if (own) {
+                inhaler = null;
+            }
+            return;
+        }
+        if (!held) {
             inhaler = player.getUUID();
             inhaleStart = now;
         }

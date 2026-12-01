@@ -4,6 +4,9 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 
 ## [Unreleased]
 
+### Fixed
+- Multiplayer: two players using the same bong no longer block each other (one inhales at a time), and a laggy connection is less likely to interrupt an inhale.
+
 ## [1.0.0-beta.4+26.3] - 2026-12-01
 
 ### Added
