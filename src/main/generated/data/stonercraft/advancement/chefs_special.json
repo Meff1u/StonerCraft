@@ -1,0 +1,39 @@
+{
+  "parent": "stonercraft:bake_sale",
+  "criteria": {
+    "brownie": {
+      "conditions": {
+        "items": [
+          {
+            "components": {
+              "stonercraft:hemp_quality": "high"
+            },
+            "items": "stonercraft:hemp_brownie",
+            "predicates": {
+              "stonercraft:hemp_cured": {}
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stonercraft.chefs_special.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "minecraft:cake"
+    },
+    "title": {
+      "translate": "advancements.stonercraft.chefs_special.title"
+    }
+  },
+  "requirements": [
+    [
+      "brownie"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

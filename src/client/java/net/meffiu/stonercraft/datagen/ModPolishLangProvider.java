@@ -284,6 +284,14 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
         translations.add("advancements.stonercraft.peace_pipe.description", "Weź bucha w pobliżu Smoka Endu");
         translations.add("advancements.stonercraft.ride_it_out.title", "Przeczekać to");
         translations.add("advancements.stonercraft.ride_it_out.description", "Przeczekaj bad trip bez mleka i spania");
+        translations.add("advancements.stonercraft.butter_up.title", "Jak po maśle");
+        translations.add("advancements.stonercraft.butter_up.description", "Zdobądź masło konopne");
+        translations.add("advancements.stonercraft.bake_sale.title", "Domowe wypieki");
+        translations.add("advancements.stonercraft.bake_sale.description", "Zjedz konopne brownie");
+        translations.add("advancements.stonercraft.still_nothing.title", "Chyba nie działa");
+        translations.add("advancements.stonercraft.still_nothing.description", "Zjedz kolejną porcję, zanim pierwsza zadziała");
+        translations.add("advancements.stonercraft.chefs_special.title", "Specjalność szefa kuchni");
+        translations.add("advancements.stonercraft.chefs_special.description", "Zdobądź leżakowane konopne brownie Premium");
         // JEI plugin (client/compat/jei)
         translations.add(JeiTexts.DRYING, "Suszenie");
         translations.add(JeiTexts.CURING, "Leżakowanie");

@@ -283,6 +283,14 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         translations.add("advancements.stonercraft.peace_pipe.description", "Take a puff near the Ender Dragon");
         translations.add("advancements.stonercraft.ride_it_out.title", "Ride It Out");
         translations.add("advancements.stonercraft.ride_it_out.description", "Sit out a bad trip without milk or sleep");
+        translations.add("advancements.stonercraft.butter_up.title", "Butter Up");
+        translations.add("advancements.stonercraft.butter_up.description", "Get hemp butter");
+        translations.add("advancements.stonercraft.bake_sale.title", "Bake Sale");
+        translations.add("advancements.stonercraft.bake_sale.description", "Eat a hemp brownie");
+        translations.add("advancements.stonercraft.still_nothing.title", "Still Nothing?");
+        translations.add("advancements.stonercraft.still_nothing.description", "Eat another portion before the first one kicks in");
+        translations.add("advancements.stonercraft.chefs_special.title", "Chef's Special");
+        translations.add("advancements.stonercraft.chefs_special.description", "Get a cured Premium hemp brownie");
         // JEI plugin (client/compat/jei)
         translations.add(JeiTexts.DRYING, "Drying");
         translations.add(JeiTexts.CURING, "Curing");

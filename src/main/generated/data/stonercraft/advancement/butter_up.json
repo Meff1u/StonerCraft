@@ -1,0 +1,32 @@
+{
+  "parent": "stonercraft:patience",
+  "criteria": {
+    "butter": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stonercraft:hemp_butter"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stonercraft.butter_up.description"
+    },
+    "icon": {
+      "id": "stonercraft:hemp_butter"
+    },
+    "title": {
+      "translate": "advancements.stonercraft.butter_up.title"
+    }
+  },
+  "requirements": [
+    [
+      "butter"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

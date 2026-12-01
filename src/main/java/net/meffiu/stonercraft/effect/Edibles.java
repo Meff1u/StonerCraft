@@ -6,6 +6,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import net.meffiu.stonercraft.advancement.DeedTrigger;
+import net.meffiu.stonercraft.advancement.ModCriteria;
 import net.meffiu.stonercraft.item.HempEdibleItem;
 import net.meffiu.stonercraft.item.HempStrain;
 import net.minecraft.network.chat.Component;
@@ -70,6 +72,9 @@ public final class Edibles {
 
     public static void eat(ServerPlayer player, ItemStack food) {
         List<PendingDose> doses = new ArrayList<>(player.getAttachedOrElse(ModAttachments.PENDING_DOSES, List.of()));
+        if (!doses.isEmpty()) {
+            ModCriteria.DEED.trigger(player, DeedTrigger.Deed.IMPATIENT_BITE);
+        }
         doses.add(new PendingDose(ItemStackTemplate.fromNonEmptyStack(food), player.level().getGameTime() + ONSET_TICKS));
         player.setAttached(ModAttachments.PENDING_DOSES, List.copyOf(doses));
     }

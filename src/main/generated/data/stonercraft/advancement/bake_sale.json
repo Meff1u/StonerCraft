@@ -1,0 +1,30 @@
+{
+  "parent": "stonercraft:butter_up",
+  "criteria": {
+    "ate": {
+      "conditions": {
+        "item": {
+          "items": "stonercraft:hemp_brownie"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stonercraft.bake_sale.description"
+    },
+    "icon": {
+      "id": "stonercraft:hemp_brownie"
+    },
+    "title": {
+      "translate": "advancements.stonercraft.bake_sale.title"
+    }
+  },
+  "requirements": [
+    [
+      "ate"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

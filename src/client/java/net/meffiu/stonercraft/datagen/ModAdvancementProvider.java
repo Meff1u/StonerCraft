@@ -26,6 +26,7 @@ import net.minecraft.advancements.predicates.LocationPredicate;
 import net.minecraft.advancements.predicates.MinMaxBounds;
 import net.minecraft.advancements.predicates.MobEffectsPredicate;
 import net.minecraft.advancements.predicates.entity.EntityPredicate;
+import net.minecraft.advancements.triggers.ConsumeItemTrigger;
 import net.minecraft.advancements.triggers.Criterion;
 import net.minecraft.advancements.triggers.EffectsChangedTrigger;
 import net.minecraft.advancements.triggers.InventoryChangeTrigger;
@@ -53,7 +54,7 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemEntityPropertyCondition;
 import net.minecraft.world.level.storage.loot.predicates.TimeCheck;
 
-/** The StonerCraft advancements tab: farming, genetics and smoking branches, plus a few hidden jokes. */
+/** The StonerCraft advancements tab: farming, kitchen, genetics and smoking branches, plus a few hidden jokes. */
 public class ModAdvancementProvider extends FabricAdvancementProvider {
     private static final int DAY_TICKS = 24000;
     // Day time around sunrise, while the sky still glows
@@ -88,6 +89,7 @@ public class ModAdvancementProvider extends FabricAdvancementProvider {
                 task(root, "first_harvest", ModItems.HEMP_FLOWER).addCriterion("flower", has(ModItems.HEMP_FLOWER)));
         AdvancementHolder patience = save(consumer, "patience",
                 task(harvest, "patience", ModBlocks.DRYING_RACK).addCriterion("dried", has(ModItems.DRIED_HEMP_FLOWER)));
+        kitchen(consumer, items, patience);
         DataComponentMatchers cured = DataComponentMatchers.Builder.components().any(ModDataComponents.HEMP_CURED).build();
         AdvancementHolder aged = save(consumer, "aged", task(patience, "aged", ModBlocks.CURING_JAR)
                 .addCriterion("cured", has(items, ModItems.DRIED_HEMP_FLOWER, cured)));
@@ -113,6 +115,21 @@ public class ModAdvancementProvider extends FabricAdvancementProvider {
         save(consumer, "hands_off", task(topShelf, "hands_off", ModBlocks.GROWBOX)
                 .addCriterion("growbox", ItemUsedOnLocationTrigger.TriggerInstance.placedBlock(
                         registries.lookupOrThrow(Registries.BLOCK), ModBlocks.GROWBOX)));
+    }
+
+    private static void kitchen(Consumer<AdvancementHolder> consumer, HolderGetter<Item> items, AdvancementHolder patience) {
+        AdvancementHolder butter = save(consumer, "butter_up",
+                task(patience, "butter_up", ModItems.HEMP_BUTTER).addCriterion("butter", has(ModItems.HEMP_BUTTER)));
+        AdvancementHolder bakeSale = save(consumer, "bake_sale", task(butter, "bake_sale", ModItems.HEMP_BROWNIE)
+                .addCriterion("ate", ConsumeItemTrigger.TriggerInstance.usedItem(items, ModItems.HEMP_BROWNIE)));
+        save(consumer, "still_nothing", hidden(butter, "still_nothing", ModItems.HEMP_COOKIE)
+                .addCriterion("ate", DeedTrigger.TriggerInstance.did(DeedTrigger.Deed.IMPATIENT_BITE)));
+        DataComponentMatchers finest = DataComponentMatchers.Builder.components()
+                .exact(DataComponentExactPredicate.expect(ModDataComponents.HEMP_QUALITY, HempQuality.HIGH))
+                .any(ModDataComponents.HEMP_CURED)
+                .build();
+        save(consumer, "chefs_special", challenge(bakeSale, "chefs_special", Items.CAKE)
+                .addCriterion("brownie", has(items, ModItems.HEMP_BROWNIE, finest)));
     }
 
     private static void genetics(Consumer<AdvancementHolder> consumer, HolderGetter<Item> items, AdvancementHolder root) {

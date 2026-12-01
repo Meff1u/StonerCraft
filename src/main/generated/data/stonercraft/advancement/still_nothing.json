@@ -1,0 +1,29 @@
+{
+  "parent": "stonercraft:butter_up",
+  "criteria": {
+    "ate": {
+      "conditions": {
+        "deed": "impatient_bite"
+      },
+      "trigger": "stonercraft:deed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stonercraft.still_nothing.description"
+    },
+    "hidden": true,
+    "icon": {
+      "id": "stonercraft:hemp_cookie"
+    },
+    "title": {
+      "translate": "advancements.stonercraft.still_nothing.title"
+    }
+  },
+  "requirements": [
+    [
+      "ate"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

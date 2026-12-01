@@ -22,7 +22,9 @@ public class DeedTrigger extends SimpleCriterionTrigger<DeedTrigger.TriggerInsta
         SECOND_HELPING("second_helping"),
         STARED_AT_ENDERMAN("stared_at_enderman"),
         LONG_GLIDE("long_glide"),
-        BAD_TRIP_ENDURED("bad_trip_endured");
+        BAD_TRIP_ENDURED("bad_trip_endured"),
+        // Another edible while one is still on its way
+        IMPATIENT_BITE("impatient_bite");
 
         public static final Codec<Deed> CODEC = StringRepresentable.fromEnum(Deed::values);
 
