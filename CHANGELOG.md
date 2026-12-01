@@ -4,6 +4,9 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 
 ## [Unreleased]
 
+### Changed
+- Nirvana's third eye no longer shows other players, only mobs.
+
 ### Fixed
 - Multiplayer: two players using the same bong no longer block each other (one inhales at a time), and a laggy connection is less likely to interrupt an inhale.
 

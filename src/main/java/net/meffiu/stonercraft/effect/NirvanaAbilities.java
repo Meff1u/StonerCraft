@@ -156,11 +156,11 @@ public final class NirvanaAbilities {
         }
     }
 
-    /** Living things nearby show through walls; invisible ones stay hidden. */
+    /** Mobs nearby show through walls; invisible ones stay hidden, and so do players, who could not counter it. */
     public static boolean reveals(Player viewer, Entity target) {
         return viewer.hasEffect(ModEffects.NIRVANA)
-                && target != viewer
                 && target instanceof LivingEntity
+                && !(target instanceof Player)
                 && !(target instanceof ArmorStand)
                 && !target.isInvisible()
                 && viewer.distanceToSqr(target) <= THIRD_EYE_RANGE * THIRD_EYE_RANGE;
