@@ -3,6 +3,7 @@ package net.meffiu.stonercraft.effect;
 import net.meffiu.stonercraft.item.HempQuality;
 import net.meffiu.stonercraft.item.HempStrain;
 import net.meffiu.stonercraft.item.ModDataComponents;
+import net.meffiu.stonercraft.item.StrainTraits;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.world.effect.MobEffect;
@@ -30,9 +31,10 @@ public final class HighEffects {
         if (flower.get(ModDataComponents.HEMP_CURED) != null) {
             ticks = Math.round(ticks * CURED_DURATION_MULTIPLIER);
         }
+        HempStrain father = HempStrain.fatherOf(strain, flower.get(ModDataComponents.HEMP_FATHER));
+        ticks = Math.round(ticks * StrainTraits.of(strain, father).effectDuration());
         int cap = maxAmplifier(quality);
         build(user, effectOf(strain), cap, ticks);
-        HempStrain father = HempStrain.fatherOf(strain, flower.get(ModDataComponents.HEMP_FATHER));
         if (father != null) {
             build(user, effectOf(father), fatherAmplifier(cap), fatherTicks(cap, ticks));
         }

@@ -179,7 +179,9 @@ public class StonerCraftJeiPlugin implements IModPlugin {
             if (stack.is(ModItems.HEMP_SEEDS)) {
                 return Component.translatable(JeiTexts.SEEDS, HempHarvestFunction.RIPE_SEEDS_MIN, HempHarvestFunction.RIPE_SEEDS_MAX);
             }
-            int bonus = stack.getOrDefault(ModDataComponents.HEMP_STRAIN, HempStrain.DEFAULT).flowerYieldBonus() + bonusFlowers;
+            // Only pure strains are listed here, so their flower bonus is a whole number
+            int bonus = Math.round(stack.getOrDefault(ModDataComponents.HEMP_STRAIN, HempStrain.DEFAULT).traits().flowerBonus())
+                    + bonusFlowers;
             return Component.translatable(JeiTexts.FLOWERS,
                     Math.max(HempHarvestFunction.MIN_RIPE_FLOWERS, HempHarvestFunction.FLOWERS_MIN + bonus),
                     HempHarvestFunction.FLOWERS_MAX + bonus);

@@ -3,7 +3,7 @@
 import EffectLink from './EffectLink.astro';
 import StrainLink from './StrainLink.astro';
 import { langOf } from '../../lib/modData';
-import { formatNumber, growthPoints, hemp, signed, strainInfo, translate } from '../../lib/wiki';
+import { flowerRange, formatNumber, growthPoints, hemp, strainInfo, translate } from '../../lib/wiki';
 import { strainOf } from './strainOf';
 
 interface Props {
@@ -24,10 +24,12 @@ const crosses = hemp().crosses.filter((cross) => !mother || cross.mother === mot
                 <th>{t('sc.wiki.col.hybrid')}</th>
                 {!mother && <th>{t('sc.wiki.col.mother')}</th>}
                 <th>{t('sc.wiki.col.father')}</th>
+                <th>{t('sc.wiki.col.growth')}</th>
                 <th>{t('sc.wiki.col.flowering')}</th>
-                <th>{t('sc.wiki.col.stagePoints')}</th>
                 <th>{t('sc.wiki.col.totalPoints')}</th>
-                <th>{t('sc.wiki.col.flowerBonus')}</th>
+                <th>{t('sc.wiki.col.flowers')}</th>
+                <th>{t('sc.wiki.col.effectTime')}</th>
+                <th>{t('sc.wiki.col.harshness')}</th>
                 <th>{t('sc.wiki.col.effects')}</th>
             </tr>
         </thead>
@@ -39,10 +41,12 @@ const crosses = hemp().crosses.filter((cross) => !mother || cross.mother === mot
                         <td><strong>{translate(cross.nameKey, [], lang)}</strong></td>
                         {!mother && <td><StrainLink strain={cross.mother} /></td>}
                         <td><StrainLink strain={cross.father} /></td>
-                        <td>×{formatNumber(Math.round(cross.floweringSpeed * 1000) / 1000, lang)}</td>
-                        <td>{points.flowering}</td>
+                        <td>×{formatNumber(cross.growthSpeed, lang)}</td>
+                        <td>×{formatNumber(cross.floweringSpeed, lang)}</td>
                         <td>{points.total}</td>
-                        <td>{signed(strainInfo(cross.mother).flowerYieldBonus)}</td>
+                        <td>{flowerRange(cross.flowerBonus, lang)}</td>
+                        <td>×{formatNumber(cross.effectDuration, lang)}</td>
+                        <td>×{formatNumber(cross.harshness, lang)}</td>
                         {/* The mother's effect first, then the father's weaker one */}
                         <td>
                             <div><EffectLink id={strainInfo(cross.mother).effect} /></div>

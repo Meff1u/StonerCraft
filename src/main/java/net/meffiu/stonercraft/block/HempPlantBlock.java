@@ -8,6 +8,7 @@ import net.meffiu.stonercraft.item.HempPollen;
 import net.meffiu.stonercraft.item.HempStrain;
 import net.meffiu.stonercraft.item.ModDataComponents;
 import net.meffiu.stonercraft.item.ModItems;
+import net.meffiu.stonercraft.item.StrainTraits;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -231,8 +232,8 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
     }
 
     private static int requiredPoints(BlockState state, HempPlantBlockEntity plant) {
-        float floweringSpeed = HempStrain.floweringSpeed(state.getValue(STRAIN), plant.plantData().getFather());
-        return stageOf(state).requiredPoints(floweringSpeed, plant.plantData().fedFertilizers());
+        StrainTraits traits = StrainTraits.of(state.getValue(STRAIN), plant.plantData().getFather());
+        return stageOf(state).requiredPoints(traits, plant.plantData().fedFertilizers());
     }
 
     public static HempGrowthStage stageOf(BlockState state) {

@@ -13,9 +13,11 @@ import net.meffiu.stonercraft.item.Fertilizer;
 import net.meffiu.stonercraft.item.HempPollen;
 import net.meffiu.stonercraft.item.HempQuality;
 import net.meffiu.stonercraft.item.HempStrain;
+import net.meffiu.stonercraft.item.StrainTraits;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jspecify.annotations.Nullable;
 import snownee.jade.api.BlockAccessor;
 import snownee.jade.api.IBlockComponentProvider;
 import snownee.jade.api.ITooltip;
@@ -68,8 +70,12 @@ public enum HempPlantComponentProvider implements IBlockComponentProvider {
             int progress = data.map(HempPlantDataProvider.Data::progress).orElse(0);
             Set<Fertilizer> fed = data.map(HempPlantDataProvider.Data::fed).orElse(Set.of());
             // Rounded down, so only a ripe plant shows 100%
-            int percent = (int) (stage.overallProgress(HempStrain.floweringSpeed(strain, father), fed, progress) * 100);
+            int percent = (int) (stage.overallProgress(StrainTraits.of(strain, father), fed, progress) * 100);
             tooltip.add(Component.translatable(GROWTH_KEY, theme.info(percent + "%"), stageName));
+        }
+
+        if (accessor.showDetails()) {
+            appendTraits(tooltip, strain, father);
         }
 
         BlockState soil = accessor.getLevel().getBlockState(HempPlantBlock.lowerPos(accessor.getPosition(), state).below());
@@ -118,6 +124,10 @@ public enum HempPlantComponentProvider implements IBlockComponentProvider {
             Component count = Component.literal(left + "/" + HempPollen.POLLEN_PER_PLANT);
             tooltip.add(Component.translatable(POLLEN_LEFT_KEY, left > 0 ? theme.info(count) : theme.warning(count)));
         }
+    }
+
+    static void appendTraits(ITooltip tooltip, HempStrain mother, @Nullable HempStrain father) {
+        StrainTraits.of(mother, father).describe().forEach(tooltip::add);
     }
 
     static Component fertilizerMark(Fertilizer fertilizer, boolean fed) {

@@ -1,40 +1,52 @@
 {
   "crosses": [
     {
+      "effectDuration": 1.125,
       "father": "highland",
-      "floweringSpeed": 1.125,
+      "flowerBonus": -0.5,
+      "floweringSpeed": 1.175,
+      "growthSpeed": 1.075,
+      "harshness": 1.05,
       "mother": "plains",
       "nameKey": "hybrid.stonercraft.meadow_kush",
       "stagePoints": [
         3,
         6,
-        9,
-        9,
-        9,
-        11,
-        11,
+        8,
+        8,
+        8,
+        10,
+        10,
         0
       ]
     },
     {
+      "effectDuration": 0.9,
       "father": "savanna",
-      "floweringSpeed": 0.9,
+      "flowerBonus": 1.0,
+      "floweringSpeed": 0.875,
+      "growthSpeed": 1.075,
+      "harshness": 0.875,
       "mother": "plains",
       "nameKey": "hybrid.stonercraft.golden_haze",
       "stagePoints": [
         3,
         6,
-        9,
-        9,
-        9,
-        13,
-        13,
+        8,
+        8,
+        8,
+        14,
+        14,
         0
       ]
     },
     {
+      "effectDuration": 1.25,
       "father": "jungle",
+      "flowerBonus": 0.0,
       "floweringSpeed": 0.85,
+      "growthSpeed": 0.95,
+      "harshness": 0.875,
       "mother": "plains",
       "nameKey": "hybrid.stonercraft.lagoon_dream",
       "stagePoints": [
@@ -49,40 +61,52 @@
       ]
     },
     {
+      "effectDuration": 1.125,
       "father": "plains",
-      "floweringSpeed": 1.125,
+      "flowerBonus": -0.5,
+      "floweringSpeed": 1.175,
+      "growthSpeed": 1.075,
+      "harshness": 1.05,
       "mother": "highland",
       "nameKey": "hybrid.stonercraft.meadow_kush",
       "stagePoints": [
         3,
         6,
-        9,
-        9,
-        9,
-        11,
-        11,
+        8,
+        8,
+        8,
+        10,
+        10,
         0
       ]
     },
     {
+      "effectDuration": 1.025,
       "father": "savanna",
-      "floweringSpeed": 1.025,
+      "flowerBonus": 0.5,
+      "floweringSpeed": 1.05,
+      "growthSpeed": 1.15,
+      "harshness": 1.175,
       "mother": "highland",
       "nameKey": "hybrid.stonercraft.ember_kush",
       "stagePoints": [
         3,
-        6,
-        9,
-        9,
-        9,
-        12,
-        12,
+        5,
+        8,
+        8,
+        8,
+        11,
+        11,
         0
       ]
     },
     {
+      "effectDuration": 1.375,
       "father": "jungle",
-      "floweringSpeed": 0.975,
+      "flowerBonus": -0.5,
+      "floweringSpeed": 1.025,
+      "growthSpeed": 1.025,
+      "harshness": 1.175,
       "mother": "highland",
       "nameKey": "hybrid.stonercraft.violet_mist",
       "stagePoints": [
@@ -97,40 +121,52 @@
       ]
     },
     {
+      "effectDuration": 0.9,
       "father": "plains",
-      "floweringSpeed": 0.9,
+      "flowerBonus": 1.0,
+      "floweringSpeed": 0.875,
+      "growthSpeed": 1.075,
+      "harshness": 0.875,
       "mother": "savanna",
       "nameKey": "hybrid.stonercraft.golden_haze",
       "stagePoints": [
         3,
         6,
-        9,
-        9,
-        9,
-        13,
-        13,
+        8,
+        8,
+        8,
+        14,
+        14,
         0
       ]
     },
     {
+      "effectDuration": 1.025,
       "father": "highland",
-      "floweringSpeed": 1.025,
+      "flowerBonus": 0.5,
+      "floweringSpeed": 1.05,
+      "growthSpeed": 1.15,
+      "harshness": 1.175,
       "mother": "savanna",
       "nameKey": "hybrid.stonercraft.ember_kush",
       "stagePoints": [
         3,
-        6,
-        9,
-        9,
-        9,
-        12,
-        12,
+        5,
+        8,
+        8,
+        8,
+        11,
+        11,
         0
       ]
     },
     {
+      "effectDuration": 1.15,
       "father": "jungle",
-      "floweringSpeed": 0.75,
+      "flowerBonus": 1.0,
+      "floweringSpeed": 0.725,
+      "growthSpeed": 1.025,
+      "harshness": 1.0,
       "mother": "savanna",
       "nameKey": "hybrid.stonercraft.monsoon_haze",
       "stagePoints": [
@@ -139,14 +175,18 @@
         9,
         9,
         9,
-        16,
-        16,
+        17,
+        17,
         0
       ]
     },
     {
+      "effectDuration": 1.25,
       "father": "plains",
+      "flowerBonus": 0.0,
       "floweringSpeed": 0.85,
+      "growthSpeed": 0.95,
+      "harshness": 0.875,
       "mother": "jungle",
       "nameKey": "hybrid.stonercraft.lagoon_dream",
       "stagePoints": [
@@ -161,8 +201,12 @@
       ]
     },
     {
+      "effectDuration": 1.375,
       "father": "highland",
-      "floweringSpeed": 0.975,
+      "flowerBonus": -0.5,
+      "floweringSpeed": 1.025,
+      "growthSpeed": 1.025,
+      "harshness": 1.175,
       "mother": "jungle",
       "nameKey": "hybrid.stonercraft.violet_mist",
       "stagePoints": [
@@ -177,8 +221,12 @@
       ]
     },
     {
+      "effectDuration": 1.15,
       "father": "savanna",
-      "floweringSpeed": 0.75,
+      "flowerBonus": 1.0,
+      "floweringSpeed": 0.725,
+      "growthSpeed": 1.025,
+      "harshness": 1.0,
       "mother": "jungle",
       "nameKey": "hybrid.stonercraft.monsoon_haze",
       "stagePoints": [
@@ -187,8 +235,8 @@
         9,
         9,
         9,
-        16,
-        16,
+        17,
+        17,
         0
       ]
     }
@@ -315,8 +363,11 @@
   "strains": [
     {
       "effect": "stonercraft:mellow",
-      "flowerYieldBonus": 0,
+      "effectDuration": 1.0,
+      "flowerBonus": 0.0,
       "floweringSpeed": 1.0,
+      "growthSpeed": 1.0,
+      "harshness": 0.75,
       "name": "plains",
       "nameKey": "strain.stonercraft.plains",
       "stagePoints": [
@@ -332,50 +383,59 @@
     },
     {
       "effect": "stonercraft:couch_lock",
-      "flowerYieldBonus": -1,
-      "floweringSpeed": 1.25,
+      "effectDuration": 1.25,
+      "flowerBonus": -1.0,
+      "floweringSpeed": 1.35,
+      "growthSpeed": 1.15,
+      "harshness": 1.35,
       "name": "highland",
       "nameKey": "strain.stonercraft.highland",
       "stagePoints": [
         3,
-        6,
+        5,
+        8,
+        8,
+        8,
         9,
         9,
-        9,
-        10,
-        10,
         0
       ]
     },
     {
       "effect": "stonercraft:rush",
-      "flowerYieldBonus": 1,
-      "floweringSpeed": 0.8,
+      "effectDuration": 0.8,
+      "flowerBonus": 2.0,
+      "floweringSpeed": 0.75,
+      "growthSpeed": 1.15,
+      "harshness": 1.0,
       "name": "savanna",
       "nameKey": "strain.stonercraft.savanna",
       "stagePoints": [
         3,
-        6,
-        9,
-        9,
-        9,
-        15,
-        15,
+        5,
+        8,
+        8,
+        8,
+        16,
+        16,
         0
       ]
     },
     {
       "effect": "stonercraft:trip",
-      "flowerYieldBonus": 0,
+      "effectDuration": 1.5,
+      "flowerBonus": 0.0,
       "floweringSpeed": 0.7,
+      "growthSpeed": 0.9,
+      "harshness": 1.0,
       "name": "jungle",
       "nameKey": "strain.stonercraft.jungle",
       "stagePoints": [
         3,
-        6,
-        9,
-        9,
-        9,
+        7,
+        10,
+        10,
+        10,
         17,
         17,
         0

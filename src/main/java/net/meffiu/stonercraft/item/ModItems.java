@@ -8,6 +8,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.Unit;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
@@ -72,6 +73,7 @@ public class ModItems {
             new Item.Properties()
                     .useItemDescriptionPrefix()
                     .component(ModDataComponents.HEMP_STRAIN, HempStrain.DEFAULT)
+                    .component(ModDataComponents.SHOWS_STRAIN_TRAITS, Unit.INSTANCE)
                     .compostable(ContextIntProviders.COMPOSTABLE_LOW)
     );
 

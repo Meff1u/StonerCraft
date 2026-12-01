@@ -108,22 +108,29 @@ export interface HempStage {
     fertilizer?: string;
 }
 
-export interface HempStrainInfo {
+/** The numbers that set strains apart; a hybrid has the average of its parents. */
+export interface StrainTraits {
+    growthSpeed: number;
+    floweringSpeed: number;
+    /** Flowers added to a ripe harvest; a fraction is the chance of one more. */
+    flowerBonus: number;
+    effectDuration: number;
+    harshness: number;
+}
+
+export interface HempStrainInfo extends StrainTraits {
     name: string;
     nameKey: string;
-    floweringSpeed: number;
-    flowerYieldBonus: number;
     effect: string;
     /** Growth points per stage, in stage order. */
     stagePoints: number[];
 }
 
-/** A hybrid by mother and father; looks and yield follow the mother. */
-export interface HempCross {
+/** A hybrid by mother and father; looks follow the mother. */
+export interface HempCross extends StrainTraits {
     mother: string;
     father: string;
     nameKey: string;
-    floweringSpeed: number;
     stagePoints: number[];
 }
 
@@ -158,8 +165,11 @@ export function strainInfo(name: string): HempStrainInfo {
 
 export const strainName = (name: string, lang: Lang) => translate(strainInfo(name).nameKey, [], lang);
 
-/** A yield bonus with its sign, e.g. "+1" or "±0". */
-export const signed = (value: number) => (value === 0 ? '±0' : `${value > 0 ? '+' : '−'}${Math.abs(value)}`);
+/** Flowers of a ripe harvest with the given strain bonus, before fertilizers and equipment, e.g. "1.5-3.5". */
+export function flowerRange(bonus: number, lang: Lang): string {
+    const { flowersMin, flowersMax, minRipeFlowers } = hemp().harvest;
+    return `${formatNumber(Math.max(minRipeFlowers, flowersMin + bonus), lang)}-${formatNumber(flowersMax + bonus, lang)}`;
+}
 
 /** Points of one flowering stage and of the whole growth. */
 export function growthPoints(stagePoints: number[]): { flowering: number; total: number } {

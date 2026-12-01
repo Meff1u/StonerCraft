@@ -3,7 +3,7 @@
 import ItemIcon from '../ItemIcon.astro';
 import { renderBlockColumn } from '../../lib/icons';
 import { langOf } from '../../lib/modData';
-import { growthPoints, hemp, signed, translate } from '../../lib/wiki';
+import { flowerRange, growthPoints, hemp, translate } from '../../lib/wiki';
 import StrainLink from './StrainLink.astro';
 
 const lang = langOf(Astro.locals);
@@ -14,7 +14,7 @@ const BLOCK = 'stonercraft:hemp_plant';
 const strains = data.strains.map((strain) => ({
     ...strain,
     title: translate(strain.nameKey, [], lang),
-    bonus: signed(strain.flowerYieldBonus),
+    flowers: flowerRange(strain.flowerBonus, lang),
     total: growthPoints(strain.stagePoints).total,
 }));
 const rows = await Promise.all(
@@ -35,8 +35,9 @@ const rows = await Promise.all(
                 {strains.map((strain) => (
                     <th>
                         <StrainLink strain={strain.name} />
+                        <div class="sc-muted">{t('sc.wiki.growth.speed', { speed: strain.growthSpeed })}</div>
                         <div class="sc-muted">{t('sc.wiki.growth.flowering', { speed: strain.floweringSpeed })}</div>
-                        <div class="sc-muted">{t('sc.wiki.growth.yield', { bonus: strain.bonus })}</div>
+                        <div class="sc-muted">{t('sc.wiki.growth.yield', { flowers: strain.flowers })}</div>
                     </th>
                 ))}
                 <th>{t('sc.wiki.growth.fertilizer')}</th>

@@ -12,7 +12,9 @@ import net.meffiu.stonercraft.block.entity.HempPlantHolder;
 import net.meffiu.stonercraft.item.Fertilizer;
 import net.meffiu.stonercraft.item.HempStrain;
 import net.meffiu.stonercraft.item.ModDataComponents;
+import net.meffiu.stonercraft.item.StrainTraits;
 import net.minecraft.core.Holder;
+import net.minecraft.util.RandomSource;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.item.ItemStack;
@@ -27,7 +29,7 @@ import org.jspecify.annotations.Nullable;
  * Turns the base drop of a harvested hemp plant into its real harvest, reading the plant's block entity
  * (a {@link HempPlantHolder}: the plant itself, or a growbox harvesting through this loot table).
  *
- * Flowers: the strain's yield bonus, one flower per fertilizer, the holder's own bonus, the quality
+ * Flowers: the genetics' flower bonus (the father is the plant's own, not the pollen), one flower per fertilizer, the holder's own bonus, the quality
  * from the care and the plant's father. Seeds: the plant's father; a ripe pollinated plant gives more
  * seeds instead, fathered by the pollen (and gives one flower less, those buds went to seed).
  */
@@ -92,7 +94,7 @@ public class HempHarvestFunction extends LootItemConditionalFunction {
                 yield withFather(stack, father);
             }
             case FLOWERS -> {
-                int bonus = mother.flowerYieldBonus();
+                int bonus = roundedBonus(StrainTraits.of(mother, father).flowerBonus(), context.getRandom());
                 if (plant != null) {
                     bonus += plant.fedFertilizers().size() * Fertilizer.BONUS_FLOWERS;
                     stack.set(ModDataComponents.HEMP_QUALITY, holder.expectedQuality());
@@ -107,6 +109,12 @@ public class HempHarvestFunction extends LootItemConditionalFunction {
                 yield withFather(stack, father);
             }
         };
+    }
+
+    // A hybrid's average can be a fraction: that is the chance of one more flower
+    private static int roundedBonus(float bonus, RandomSource random) {
+        int whole = (int) Math.floor(bonus);
+        return random.nextFloat() < bonus - whole ? whole + 1 : whole;
     }
 
     private static ItemStack withFather(ItemStack stack, @Nullable HempStrain father) {

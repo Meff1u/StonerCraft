@@ -32,6 +32,7 @@ import net.meffiu.stonercraft.item.HempHybrid;
 import net.meffiu.stonercraft.item.HempPollen;
 import net.meffiu.stonercraft.item.HempQuality;
 import net.meffiu.stonercraft.item.HempStrain;
+import net.meffiu.stonercraft.item.StrainTraits;
 import net.meffiu.stonercraft.item.JointItem;
 import net.meffiu.stonercraft.item.ModCreativeTabs;
 import net.meffiu.stonercraft.item.ModItems;
@@ -144,6 +145,9 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
         translations.add(HempStrain.SAVANNA.translationKey(), "Savanna Sun");
         translations.add(HempStrain.JUNGLE.translationKey(), "Jungle Haze");
         translations.add(HempStrain.HYBRID_TOOLTIP_KEY, "%s (%s × %s)");
+        translations.add(StrainTraits.GROWTH_KEY, "Wzrost ×%s, kwitnienie ×%s");
+        translations.add(StrainTraits.YIELD_KEY, "Kwiaty %s, czas efektu ×%s");
+        translations.add(StrainTraits.HARSHNESS_KEY, "Ostrość dymu ×%s");
         translations.add(HempHybrid.MEADOW_KUSH.translationKey(), "Meadow Kush");
         translations.add(HempHybrid.GOLDEN_HAZE.translationKey(), "Golden Haze");
         translations.add(HempHybrid.LAGOON_DREAM.translationKey(), "Lagoon Dream");

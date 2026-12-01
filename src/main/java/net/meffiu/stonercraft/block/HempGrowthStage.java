@@ -3,6 +3,7 @@ package net.meffiu.stonercraft.block;
 import java.util.Set;
 
 import net.meffiu.stonercraft.item.Fertilizer;
+import net.meffiu.stonercraft.item.StrainTraits;
 import net.minecraft.util.StringRepresentable;
 
 /**
@@ -44,11 +45,11 @@ public enum HempGrowthStage implements StringRepresentable {
     }
 
     /**
-     * Points needed to leave this stage. The genetics speed up or slow down flowering,
+     * Points needed to leave this stage. The genetics speed up or slow down growth and flowering,
      * and the fertilizer of this stage's group (if the plant got it) lowers the threshold.
      */
-    public int requiredPoints(float floweringSpeed, Set<Fertilizer> fed) {
-        float points = isFlowering() ? growthPoints / floweringSpeed : growthPoints;
+    public int requiredPoints(StrainTraits traits, Set<Fertilizer> fed) {
+        float points = growthPoints / (isFlowering() ? traits.floweringSpeed() : traits.growthSpeed());
         Fertilizer fertilizer = Fertilizer.forStage(this);
         if (fertilizer != null && fed.contains(fertilizer)) {
             points *= Fertilizer.THRESHOLD_MULTIPLIER;
@@ -57,14 +58,14 @@ public enum HempGrowthStage implements StringRepresentable {
     }
 
     /** Share of the plant's whole life cycle already grown, from 0 to 1, given the progress within this stage. */
-    public float overallProgress(float floweringSpeed, Set<Fertilizer> fed, int stageProgress) {
+    public float overallProgress(StrainTraits traits, Set<Fertilizer> fed, int stageProgress) {
         if (isRipe()) {
             return 1.0f;
         }
-        int done = Math.min(stageProgress, requiredPoints(floweringSpeed, fed));
+        int done = Math.min(stageProgress, requiredPoints(traits, fed));
         int total = 0;
         for (HempGrowthStage stage : VALUES) {
-            int points = stage.requiredPoints(floweringSpeed, fed);
+            int points = stage.requiredPoints(traits, fed);
             if (stage.ordinal() < ordinal()) {
                 done += points;
             }
@@ -87,7 +88,7 @@ public enum HempGrowthStage implements StringRepresentable {
         return ordinal() >= VEGETATIVE_LATE.ordinal();
     }
 
-    /** Flowering stages, the ones a strain's flowering speed applies to. */
+    /** Flowering stages, the ones a strain's flowering speed applies to instead of its growth speed. */
     public boolean isFlowering() {
         return this == FLOWERING_EARLY || this == FLOWERING_LATE;
     }

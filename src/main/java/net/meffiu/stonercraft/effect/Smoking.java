@@ -2,8 +2,10 @@ package net.meffiu.stonercraft.effect;
 
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.meffiu.stonercraft.item.HempQuality;
+import net.meffiu.stonercraft.item.HempStrain;
 import net.meffiu.stonercraft.item.LitJointItem;
 import net.meffiu.stonercraft.item.ModDataComponents;
+import net.meffiu.stonercraft.item.StrainTraits;
 import net.meffiu.stonercraft.item.VaporizerItem;
 import net.meffiu.stonercraft.network.CoughPayload;
 import net.minecraft.core.component.DataComponentGetter;
@@ -124,6 +126,8 @@ public final class Smoking {
         if (flower.get(ModDataComponents.HEMP_CURED) != null) {
             chance *= COUGH_MULTIPLIER_CURED;
         }
+        HempStrain strain = flower.getOrDefault(ModDataComponents.HEMP_STRAIN, HempStrain.DEFAULT);
+        chance *= StrainTraits.of(strain, flower.get(ModDataComponents.HEMP_FATHER)).harshness();
         return Math.min(MAX_COUGH_CHANCE, chance * tool.coughMultiplier() * (1.0f + CHANCE_PER_INTENSITY * intensity));
     }
 

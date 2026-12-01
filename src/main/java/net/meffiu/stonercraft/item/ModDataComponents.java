@@ -8,6 +8,7 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.util.ExtraCodecs;
+import net.minecraft.util.Unit;
 
 public class ModDataComponents {
     public static final DataComponentType<HempStrain> HEMP_STRAIN = Registry.register(
@@ -42,6 +43,16 @@ public class ModDataComponents {
             DataComponentType.<HempCured>builder()
                     .persistent(HempCured.CODEC)
                     .networkSynchronized(HempCured.STREAM_CODEC)
+                    .build()
+    );
+
+    // Marks the items whose strain tooltip lists the traits (the seeds); a default, so it is never saved
+    public static final DataComponentType<Unit> SHOWS_STRAIN_TRAITS = Registry.register(
+            BuiltInRegistries.DATA_COMPONENT_TYPE,
+            StonerCraft.id("shows_strain_traits"),
+            DataComponentType.<Unit>builder()
+                    .persistent(Unit.CODEC)
+                    .networkSynchronized(Unit.STREAM_CODEC)
                     .build()
     );
 

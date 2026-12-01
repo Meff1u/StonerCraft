@@ -5,6 +5,7 @@ import net.meffiu.stonercraft.block.HempGrowthStage;
 import net.meffiu.stonercraft.block.HempPlantBlock;
 import net.meffiu.stonercraft.item.HempQuality;
 import net.meffiu.stonercraft.item.HempStrain;
+import net.meffiu.stonercraft.item.StrainTraits;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.state.BlockState;
@@ -33,7 +34,7 @@ public interface HempPlantHolder {
     /** Points the plant needs to leave its current stage. */
     default int requiredPoints() {
         HempPlantData plant = plantData();
-        return stage().requiredPoints(HempStrain.floweringSpeed(mother(), plant.getFather()), plant.fedFertilizers());
+        return stage().requiredPoints(StrainTraits.of(mother(), plant.getFather()), plant.fedFertilizers());
     }
 
     /** The plant at the clicked position (either half of a plant or a growbox), or null. */

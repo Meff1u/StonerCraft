@@ -5,6 +5,7 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 ## [Unreleased]
 
 ### Changed
+- Strains differ more: each has its own growth and flowering speed, harvest size, effect time and smoke harshness, and a hybrid takes the average of its parents in all of them. Seed tooltips and Jade (details key) show the numbers.
 - Coughing is now an effect with a new sound and fits that interrupt your puff. Every puff can cause it, more likely the more you smoked lately, the worse the flower and the harsher the way you smoke it.
 - The vaporizer gets dirty after 18 puffs and can then make you cough; clean it with a brush.
 - Jade tooltips show only the essentials; hold the details key (Shift) for the rest.

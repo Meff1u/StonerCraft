@@ -54,6 +54,8 @@ public enum GrowboxComponentProvider implements IBlockComponentProvider {
 
             data.plant().ifPresent(plant -> tooltip.add(
                     Component.translatable(HempPlantComponentProvider.EXPECTED_QUALITY_KEY, plant.expectedQuality().displayName())));
+            data.plant().ifPresent(plant ->
+                    HempPlantComponentProvider.appendTraits(tooltip, plant.mother(), plant.father().orElse(null)));
             Component water = Component.literal(data.water() + "/" + GrowboxBlockEntity.MAX_WATER);
             tooltip.add(Component.translatable(GrowPotComponentProvider.WATER_KEY, data.water() > 0 ? theme.info(water) : theme.warning(water)));
             data.plant().ifPresent(plant -> {

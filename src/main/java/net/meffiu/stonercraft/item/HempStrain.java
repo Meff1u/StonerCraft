@@ -18,14 +18,15 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * Hemp strain, born in wild hemp of a biome group and carried from seeds through the plant
- * to flowers and dried flowers. Highland plants flower fast but yield less, equatorial
- * ones flower slowly; savanna pays for it with a bigger harvest.
+ * to flowers and dried flowers. {@link StrainTraits} says how it differs from the others.
  */
 public enum HempStrain implements StringRepresentable, TooltipProvider {
-    PLAINS("plains", ChatFormatting.YELLOW, 1.0f, 0),
-    HIGHLAND("highland", ChatFormatting.LIGHT_PURPLE, 1.25f, -1),
-    SAVANNA("savanna", ChatFormatting.RED, 0.8f, 1),
-    JUNGLE("jungle", ChatFormatting.AQUA, 0.7f, 0);
+    // Traits: growth, flowering, flower bonus, effect time, smoke harshness
+    // Plains is mild and all-round, highland fast and heavy, savanna a big harvest, jungle slow and long-lasting
+    PLAINS("plains", ChatFormatting.YELLOW, new StrainTraits(1.0f, 1.0f, 0, 1.0f, 0.75f)),
+    HIGHLAND("highland", ChatFormatting.LIGHT_PURPLE, new StrainTraits(1.15f, 1.35f, -1, 1.25f, 1.35f)),
+    SAVANNA("savanna", ChatFormatting.RED, new StrainTraits(1.15f, 0.75f, 2, 0.8f, 1.0f)),
+    JUNGLE("jungle", ChatFormatting.AQUA, new StrainTraits(0.9f, 0.7f, 0, 1.5f, 1.0f));
 
     /** Strain of items and blocks from before strains existed. */
     public static final HempStrain DEFAULT = PLAINS;
@@ -39,29 +40,17 @@ public enum HempStrain implements StringRepresentable, TooltipProvider {
 
     private final String serializedName;
     private final ChatFormatting color;
-    private final float floweringSpeed;
-    private final int flowerYieldBonus;
+    private final StrainTraits traits;
 
-    HempStrain(String serializedName, ChatFormatting color, float floweringSpeed, int flowerYieldBonus) {
+    HempStrain(String serializedName, ChatFormatting color, StrainTraits traits) {
         this.serializedName = serializedName;
         this.color = color;
-        this.floweringSpeed = floweringSpeed;
-        this.flowerYieldBonus = flowerYieldBonus;
+        this.traits = traits;
     }
 
-    /** Growth speed multiplier in the flowering stages (above 1 = faster). */
-    public float floweringSpeed() {
-        return floweringSpeed;
-    }
-
-    /** Flowering speed of a plant: a hybrid flowers halfway between its parents. */
-    public static float floweringSpeed(HempStrain mother, @Nullable HempStrain father) {
-        return father == null ? mother.floweringSpeed : (mother.floweringSpeed + father.floweringSpeed) / 2;
-    }
-
-    /** Flowers added to (or taken from) a ripe harvest; a hybrid yields like its mother. */
-    public int flowerYieldBonus() {
-        return flowerYieldBonus;
+    /** Traits of the pure strain; see {@link StrainTraits#of} for hybrids. */
+    public StrainTraits traits() {
+        return traits;
     }
 
     public String translationKey() {
@@ -92,8 +81,12 @@ public enum HempStrain implements StringRepresentable, TooltipProvider {
     // This component is the mother; the father component (if any) makes it a hybrid
     @Override
     public void addToTooltip(Item.TooltipContext context, Consumer<Component> consumer, TooltipFlag flag, DataComponentGetter components) {
-        Component name = geneticsName(this, components.get(ModDataComponents.HEMP_FATHER));
-        consumer.accept(Component.translatable(TOOLTIP_KEY, name).withStyle(ChatFormatting.GRAY));
+        HempStrain father = components.get(ModDataComponents.HEMP_FATHER);
+        consumer.accept(Component.translatable(TOOLTIP_KEY, geneticsName(this, father)).withStyle(ChatFormatting.GRAY));
+        if (components.get(ModDataComponents.SHOWS_STRAIN_TRAITS) != null) {
+            StrainTraits.of(this, father).describe()
+                    .forEach(line -> consumer.accept(line.copy().withStyle(ChatFormatting.DARK_GRAY)));
+        }
     }
 
     @Override

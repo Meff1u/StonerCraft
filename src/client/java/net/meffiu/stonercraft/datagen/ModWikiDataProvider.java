@@ -42,6 +42,7 @@ import net.meffiu.stonercraft.item.JointItem;
 import net.meffiu.stonercraft.item.LitJointItem;
 import net.meffiu.stonercraft.item.ModItems;
 import net.meffiu.stonercraft.item.RollingPaperItem;
+import net.meffiu.stonercraft.item.StrainTraits;
 import net.meffiu.stonercraft.item.VaporizerItem;
 import net.meffiu.stonercraft.item.WateringCanItem;
 import net.meffiu.stonercraft.loot.HempHarvestFunction;
@@ -260,7 +261,7 @@ public class ModWikiDataProvider implements DataProvider {
             entry.addProperty("name", stage.getSerializedName());
             entry.addProperty("age", stage.age());
             entry.addProperty("nameKey", stage.translationKey());
-            entry.addProperty("points", stage.requiredPoints(1.0f, Set.of()));
+            entry.addProperty("points", stage.requiredPoints(HempStrain.PLAINS.traits(), Set.of()));
             entry.addProperty("height", stage.height());
             entry.addProperty("double", stage.isDouble());
             entry.addProperty("flowering", stage.isFlowering());
@@ -278,28 +279,27 @@ public class ModWikiDataProvider implements DataProvider {
             JsonObject entry = new JsonObject();
             entry.addProperty("name", strain.getSerializedName());
             entry.addProperty("nameKey", strain.translationKey());
-            entry.addProperty("floweringSpeed", strain.floweringSpeed());
-            entry.addProperty("flowerYieldBonus", strain.flowerYieldBonus());
+            addTraits(entry, strain.traits());
             entry.addProperty("effect", BuiltInRegistries.MOB_EFFECT.getKey(HighEffects.effectOf(strain).value()).toString());
-            entry.add("stagePoints", stagePoints(strain.floweringSpeed()));
+            entry.add("stagePoints", stagePoints(strain.traits()));
             strains.add(entry);
         }
         hemp.add("strains", strains);
 
-        // Every ordered pair of different strains; looks and yield follow the mother
+        // Every ordered pair of different strains; looks follow the mother, traits are the average
         JsonArray crosses = new JsonArray();
         for (HempStrain mother : HempStrain.values()) {
             for (HempStrain father : HempStrain.values()) {
                 if (mother == father) {
                     continue;
                 }
-                float speed = HempStrain.floweringSpeed(mother, father);
+                StrainTraits traits = StrainTraits.of(mother, father);
                 JsonObject entry = new JsonObject();
                 entry.addProperty("mother", mother.getSerializedName());
                 entry.addProperty("father", father.getSerializedName());
                 entry.addProperty("nameKey", HempHybrid.of(mother, father).translationKey());
-                entry.addProperty("floweringSpeed", speed);
-                entry.add("stagePoints", stagePoints(speed));
+                addTraits(entry, traits);
+                entry.add("stagePoints", stagePoints(traits));
                 crosses.add(entry);
             }
         }
@@ -334,11 +334,19 @@ public class ModWikiDataProvider implements DataProvider {
         return hemp;
     }
 
+    private static void addTraits(JsonObject entry, StrainTraits traits) {
+        entry.addProperty("growthSpeed", traits.growthSpeed());
+        entry.addProperty("floweringSpeed", traits.floweringSpeed());
+        entry.addProperty("flowerBonus", traits.flowerBonus());
+        entry.addProperty("effectDuration", traits.effectDuration());
+        entry.addProperty("harshness", traits.harshness());
+    }
+
     /** Growth points of every stage, in stage order, without fertilizers. */
-    private static JsonArray stagePoints(float floweringSpeed) {
+    private static JsonArray stagePoints(StrainTraits traits) {
         JsonArray points = new JsonArray();
         for (HempGrowthStage stage : HempGrowthStage.values()) {
-            points.add(stage.requiredPoints(floweringSpeed, Set.of()));
+            points.add(stage.requiredPoints(traits, Set.of()));
         }
         return points;
     }
@@ -603,7 +611,7 @@ public class ModWikiDataProvider implements DataProvider {
     private static int growboxTime(HempStrain strain, Set<Fertilizer> fed) {
         int points = 0;
         for (HempGrowthStage stage : HempGrowthStage.values()) {
-            points += stage.requiredPoints(strain.floweringSpeed(), fed);
+            points += stage.requiredPoints(strain.traits(), fed);
         }
         return Math.ceilDiv(points, GrowboxBlockEntity.GROWTH_POINTS) * GrowboxBlockEntity.GROWTH_INTERVAL;
     }

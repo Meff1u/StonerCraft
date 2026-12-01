@@ -22,6 +22,7 @@ import net.meffiu.stonercraft.item.HempQuality;
 import net.meffiu.stonercraft.item.HempStrain;
 import net.meffiu.stonercraft.item.ModDataComponents;
 import net.meffiu.stonercraft.item.ModItems;
+import net.meffiu.stonercraft.item.StrainTraits;
 import net.meffiu.stonercraft.power.PowerInput;
 import net.meffiu.stonercraft.power.PowerSource;
 import net.meffiu.stonercraft.power.Powered;
@@ -339,8 +340,8 @@ public class GrowboxBlockEntity extends BlockEntity implements HempPlantHolder, 
     /** Share of the plant's whole life cycle already grown, in percent, rounded down. */
     public int growthPercent() {
         HempPlantData plant = plantData();
-        float speed = HempStrain.floweringSpeed(mother, plant.getFather());
-        return (int) (stage.overallProgress(speed, plant.fedFertilizers(), plant.getProgress()) * 100);
+        StrainTraits traits = StrainTraits.of(mother, plant.getFather());
+        return (int) (stage.overallProgress(traits, plant.fedFertilizers(), plant.getProgress()) * 100);
     }
 
     /** What the box is doing right now, for Jade. */

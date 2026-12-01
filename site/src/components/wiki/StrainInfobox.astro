@@ -3,7 +3,7 @@
 import BiomeList from './BiomeList.astro';
 import EffectLink from './EffectLink.astro';
 import { iconSrc, itemName, langOf } from '../../lib/modData';
-import { formatNumber, growthPoints, signed, strainInfo, strainName, worldgen } from '../../lib/wiki';
+import { flowerRange, formatNumber, growthPoints, strainInfo, strainName, worldgen } from '../../lib/wiki';
 import { strainOf } from './strainOf';
 
 const strain = strainInfo(strainOf(Astro.locals));
@@ -28,10 +28,16 @@ const biomes = worldgen().filter((place) => place.strain === strain.name).flatMa
         <dd>{t('sc.wiki.infobox.strain')}</dd>
         <dt>{t('sc.wiki.col.effect')}</dt>
         <dd><EffectLink id={strain.effect} /></dd>
+        <dt>{t('sc.wiki.col.growth')}</dt>
+        <dd>×{formatNumber(strain.growthSpeed, lang)}</dd>
         <dt>{t('sc.wiki.col.flowering')}</dt>
         <dd>×{formatNumber(strain.floweringSpeed, lang)}</dd>
-        <dt>{t('sc.wiki.col.flowerBonus')}</dt>
-        <dd>{signed(strain.flowerYieldBonus)}</dd>
+        <dt>{t('sc.wiki.col.flowers')}</dt>
+        <dd>{flowerRange(strain.flowerBonus, lang)}</dd>
+        <dt>{t('sc.wiki.col.effectTime')}</dt>
+        <dd>×{formatNumber(strain.effectDuration, lang)}</dd>
+        <dt>{t('sc.wiki.col.harshness')}</dt>
+        <dd>×{formatNumber(strain.harshness, lang)}</dd>
         <dt>{t('sc.wiki.col.totalPoints')}</dt>
         <dd>{growthPoints(strain.stagePoints).total}</dd>
         <dt>{t('sc.wiki.col.biomes')}</dt>

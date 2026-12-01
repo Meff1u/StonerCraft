@@ -21,6 +21,9 @@ public enum WildHempComponentProvider implements IBlockComponentProvider {
     public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {
         HempStrain strain = accessor.getBlockState().getValue(WildHempBlock.STRAIN);
         tooltip.add(Component.translatable(HempStrain.TOOLTIP_KEY, strain.displayName()));
+        if (accessor.showDetails()) {
+            HempPlantComponentProvider.appendTraits(tooltip, strain, null);
+        }
         if (accessor.getBlockState().getValue(WildHempBlock.BRUSHED)) {
             tooltip.add(IThemeHelper.get().warning(Component.translatable(POLLEN_REGROWING_KEY)));
         }
