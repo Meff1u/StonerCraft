@@ -1,7 +1,7 @@
 {
   "badTrip": {
-    "baseChance": 0.01,
-    "chancePerExcess": 0.08,
+    "baseChance": 0.002,
+    "chancePerExcess": 0.025,
     "comeDownTicks": 600,
     "commonMultiplier": 1.2,
     "curedMultiplier": 0.7,
@@ -12,7 +12,7 @@
     "fogBlocks": 16.0,
     "foodReliefTicks": 300,
     "highlandSlownessLevel": 2,
-    "maxChance": 0.6,
+    "maxChance": 0.3,
     "maxTicks": 1800,
     "minTicks": 900,
     "monsterMultiplier": 1.25,
@@ -22,7 +22,7 @@
     "plainsMinTicks": 800,
     "premiumMultiplier": 0.7,
     "puffExtendsTicks": 200,
-    "safeExcess": 5.0,
+    "safeExcess": 10.0,
     "uneaseTicks": 400
   },
   "bong": {

@@ -22,10 +22,10 @@ import net.minecraft.world.entity.monster.Monster;
 public final class BadTrips {
     // Excess rises by the tool's intensity on every puff and loses a point a minute
     public static final int EXCESS_DECAY_TICKS = 60 * 20;
-    public static final float SAFE_EXCESS = 5.0f;
-    public static final float BASE_CHANCE = 0.01f;
-    public static final float CHANCE_PER_EXCESS = 0.08f;
-    public static final float MAX_CHANCE = 0.6f;
+    public static final float SAFE_EXCESS = 10.0f;
+    public static final float BASE_CHANCE = 0.002f;
+    public static final float CHANCE_PER_EXCESS = 0.025f;
+    public static final float MAX_CHANCE = 0.3f;
     public static final float CHANCE_MULTIPLIER_LOW = 1.2f;
     public static final float CHANCE_MULTIPLIER_MEDIUM = 1.0f;
     public static final float CHANCE_MULTIPLIER_HIGH = 0.7f;

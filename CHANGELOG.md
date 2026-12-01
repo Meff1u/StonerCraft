@@ -10,6 +10,9 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 - A kitchen branch of advancements, with one hidden.
 - JEI shows the cooking pot in its own Cooking category and explains how hemp food works.
 
+### Changed
+- Unease, the warning before a bad trip, is much rarer: a couple of joints in a row are now almost always safe, and it takes a clearly long session to run a real risk.
+
 ## [1.0.0-beta.6+26.3] - 2026-12-01
 
 ### Added
