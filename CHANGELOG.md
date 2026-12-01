@@ -8,6 +8,7 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 - Nirvana's third eye no longer shows other players, only mobs.
 
 ### Fixed
+- The bong's neck is no longer see-through from above and inside, and has a glass rim.
 - Multiplayer: two players using the same bong no longer block each other (one inhales at a time), and a laggy connection is less likely to interrupt an inhale.
 
 ## [1.0.0-beta.4+26.3] - 2026-12-01
