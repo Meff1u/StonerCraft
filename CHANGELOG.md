@@ -4,6 +4,8 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 
 ## [Unreleased]
 
+## [1.0.0-beta.4+26.3] - 2026-12-01
+
 ### Added
 - Nirvana: reach Mellow, Couch-Lock, Rush and Trip at level III at the same time and they merge into one 3-minute effect that keeps their best parts (luck, slower hunger, armor, healing, faster mining, higher jumps, night vision). More puffs do not extend it, and it ends with a minute of Mellow I. While it lasts, hold jump in the air to glide down without fall damage, and nearby living things glow through walls, visible only to you. Endermen, wolves, bees and piglins stay calm around you unless you attack them, and animals walk up to you. It also has its own dreamy look: slowly flowing colours, a soft kaleidoscope at the edges of the screen, light trails and drifting colourful specks (all follow the Distortion Effects slider). A calm ambient sound fades in and out with it (Ambient/Environment volume).
 - A StonerCraft advancements tab with farming, genetics and smoking branches. It opens with your first hemp seeds and also hides a few surprises, including a challenge for reaching Nirvana.
@@ -78,7 +80,8 @@ First public beta: wild hemp with four strains and 12 hybrids, growing and quali
 - First version for Minecraft 26.3: wild hemp, hemp flower, joint and a StonerCraft creative tab.
 - English and Polish translations.
 
-[Unreleased]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.3+26.3...HEAD
+[Unreleased]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.4+26.3...HEAD
+[1.0.0-beta.4+26.3]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.3+26.3...v1.0.0-beta.4+26.3
 [1.0.0-beta.3+26.3]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.2+26.3...v1.0.0-beta.3+26.3
 [1.0.0-beta.2+26.3]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.1+26.3...v1.0.0-beta.2+26.3
 [1.0.0-beta.1+26.3]: https://github.com/Meff1u/StonerCraft/compare/v0.4.0+26.3...v1.0.0-beta.1+26.3
