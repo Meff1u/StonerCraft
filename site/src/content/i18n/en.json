@@ -5,7 +5,7 @@
     "sc.download.beta": "Beta",
     "sc.download.button": "Download {{file}}",
     "sc.download.release": "Release notes",
-    "sc.download.none": "No release yet. The first beta is on the way; until then you can build the mod from the source code.",
+    "sc.download.none": "No download to show here. Check the releases page on GitHub, or build the mod from the source code.",
     "sc.download.build": "Build from source",
     "sc.download.needs": "Also install Fabric API. Team Reborn Energy is bundled with the mod.",
     "sc.versions.mod": "StonerCraft",

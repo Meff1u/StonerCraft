@@ -5,7 +5,7 @@
     "sc.download.beta": "Beta",
     "sc.download.button": "Pobierz {{file}}",
     "sc.download.release": "Opis wydania",
-    "sc.download.none": "Nie ma jeszcze wydania. Pierwsza beta jest w drodze, a do tego czasu moda można zbudować z kodu źródłowego.",
+    "sc.download.none": "Nie ma tu czego pobrać. Zajrzyj na stronę wydań na GitHubie albo zbuduj moda z kodu źródłowego.",
     "sc.download.build": "Budowanie ze źródeł",
     "sc.download.needs": "Zainstaluj też Fabric API. Team Reborn Energy jest wbudowane w moda.",
     "sc.versions.mod": "StonerCraft",

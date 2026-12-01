@@ -8,7 +8,7 @@ StonerCraft is a Fabric mod that leans towards realism where it adds depth, whil
 
 **[Website and wiki](https://meff1u.github.io/StonerCraft/)**: guides, recipes, versions and the changelog, in English and Polish.
 
-> No public release yet. The first beta is on the way.
+**[Download](https://github.com/Meff1u/StonerCraft/releases)** from GitHub Releases. StonerCraft is in beta: back up your world before adding or updating it.
 
 ## Features
 
