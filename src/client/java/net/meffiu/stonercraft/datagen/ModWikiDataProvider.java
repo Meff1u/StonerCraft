@@ -32,6 +32,7 @@ import net.meffiu.stonercraft.client.effect.HighVisuals;
 import net.meffiu.stonercraft.effect.CouchLockEffect;
 import net.meffiu.stonercraft.effect.HighEffects;
 import net.meffiu.stonercraft.effect.ModEffects;
+import net.meffiu.stonercraft.effect.NirvanaAbilities;
 import net.meffiu.stonercraft.effect.Smoking;
 import net.meffiu.stonercraft.item.Fertilizer;
 import net.meffiu.stonercraft.item.HempHybrid;
@@ -437,8 +438,23 @@ public class ModWikiDataProvider implements DataProvider {
         }
         effects.add(effect(ModEffects.MUNCHIES, null));
         effects.add(effect(ModEffects.COUGH, null));
+        effects.add(effect(ModEffects.NIRVANA, null));
         smoking.add("effects", array(effects));
+        smoking.add("nirvana", nirvana());
         return smoking;
+    }
+
+    private static JsonObject nirvana() {
+        JsonObject nirvana = new JsonObject();
+        nirvana.addProperty("ticks", HighEffects.NIRVANA_TICKS);
+        nirvana.addProperty("softLandingTicks", HighEffects.SOFT_LANDING_TICKS);
+        nirvana.addProperty("exhaustionReduction",
+                ModEffects.MELLOW_EXHAUSTION_REDUCTION * ModEffects.NIRVANA_CARRIED_LEVEL);
+        nirvana.addProperty("healTicks", CouchLockEffect.HEAL_INTERVALS[CouchLockEffect.HEAL_INTERVALS.length - 1]);
+        nirvana.addProperty("thirdEyeRange", NirvanaAbilities.THIRD_EYE_RANGE);
+        // Being attacked lifts the calm for as long as a whole Nirvana lasts
+        nirvana.addProperty("provokedTicks", HighEffects.NIRVANA_TICKS);
+        return nirvana;
     }
 
     private static JsonObject cough() {

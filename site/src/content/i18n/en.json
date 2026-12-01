@@ -86,6 +86,7 @@
     "sc.wiki.col.perPuffCured": "Cured",
     "sc.wiki.col.effect": "Effect",
     "sc.wiki.effect.everyStrain": "Every strain",
+    "sc.wiki.effect.allFour": "All four strain effects at once",
     "sc.wiki.effect.lessHunger": "{{amount}} less hunger exhaustion",
     "sc.wiki.effect.heals": "Heals {{hearts}} heart every {{time}}",
     "sc.wiki.effect.saturation": "Food gives {{amount}} extra saturation",

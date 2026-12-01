@@ -173,6 +173,50 @@
       "levels": 2,
       "modifiers": [],
       "nameKey": "effect.stonercraft.cough"
+    },
+    {
+      "color": "#E8A6F0",
+      "harmful": false,
+      "id": "stonercraft:nirvana",
+      "levels": 1,
+      "modifiers": [
+        {
+          "amounts": [
+            6.0
+          ],
+          "attribute": "attribute.name.armor",
+          "operation": 0
+        },
+        {
+          "amounts": [
+            0.30000000000000004
+          ],
+          "attribute": "attribute.name.block_break_speed",
+          "operation": 1
+        },
+        {
+          "amounts": [
+            0.15000000000000002
+          ],
+          "attribute": "attribute.name.jump_strength",
+          "operation": 0
+        },
+        {
+          "amounts": [
+            0.6000000000000001
+          ],
+          "attribute": "attribute.name.knockback_resistance",
+          "operation": 0
+        },
+        {
+          "amounts": [
+            3.0
+          ],
+          "attribute": "attribute.name.luck",
+          "operation": 0
+        }
+      ],
+      "nameKey": "effect.stonercraft.nirvana"
     }
   ],
   "extras": {
@@ -190,6 +234,14 @@
     "cooldownTicks": 20,
     "puffTicks": 24,
     "puffs": 4
+  },
+  "nirvana": {
+    "exhaustionReduction": 0.45000002,
+    "healTicks": 40,
+    "provokedTicks": 3600,
+    "softLandingTicks": 1200,
+    "thirdEyeRange": 48.0,
+    "ticks": 3600
   },
   "puff": {
     "curedDurationMultiplier": 1.25,

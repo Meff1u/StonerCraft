@@ -197,6 +197,7 @@ export interface SmokingData {
     qualities: { name: string; nameKey: string; maxLevel: number; fatherMaxLevel: number; fatherDurationMultiplier: number; coughChance: number }[];
     curedCoughMultiplier: number;
     cough: Record<string, number>;
+    nirvana: Record<string, number>;
     rolling: Record<string, number>;
     joint: Record<string, number>;
     bong: Record<string, number>;

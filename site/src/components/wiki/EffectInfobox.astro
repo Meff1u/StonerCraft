@@ -29,7 +29,7 @@ const roman = ['I', 'II', 'III'];
                 <ItemLink id="stonercraft:dried_hemp_flower" strain={strain.name}>
                     <span class="sc-muted">(<StrainLink strain={strain.name} />)</span>
                 </ItemLink>
-            ) : t(effect.harmful ? 'sc.wiki.effect.smoking' : 'sc.wiki.effect.everyStrain')}
+            ) : id === 'stonercraft:nirvana' ? t('sc.wiki.effect.allFour') : t(effect.harmful ? 'sc.wiki.effect.smoking' : 'sc.wiki.effect.everyStrain')}
         </dd>
         <dt>{t('sc.wiki.infobox.levels')}</dt>
         <dd>{effect.levels > 1 ? `I-${roman[effect.levels - 1]}` : 'I'}</dd>

@@ -5,7 +5,7 @@ import { duration, effectInfo, formatNumber, modifierLine, smoking } from '../..
 const id = (Astro.locals.starlightRoute.entry.data as { effect?: string }).effect!;
 const t = Astro.locals.t;
 const effect = effectInfo(id);
-const { extras, cough } = smoking();
+const { extras, cough, nirvana } = smoking();
 const levels = Array.from({ length: effect.levels }, (_, i) => i);
 const percent = (value: number) => `${formatNumber(value * 100)}%`;
 
@@ -18,6 +18,13 @@ const rows = levels.map((level) => {
         lines.push(t('sc.wiki.effect.heals', {
             hearts: formatNumber(extras.couchLockHeal / 2),
             time: duration(extras.couchLockHealTicks[level]),
+        }));
+    }
+    if (id === 'stonercraft:nirvana') {
+        lines.push(t('sc.wiki.effect.lessHunger', { amount: percent(nirvana.exhaustionReduction) }));
+        lines.push(t('sc.wiki.effect.heals', {
+            hearts: formatNumber(extras.couchLockHeal / 2),
+            time: duration(nirvana.healTicks),
         }));
     }
     if (id === 'stonercraft:munchies') {
