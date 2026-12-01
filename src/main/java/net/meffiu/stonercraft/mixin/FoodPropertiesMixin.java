@@ -2,6 +2,7 @@ package net.meffiu.stonercraft.mixin;
 
 import net.meffiu.stonercraft.advancement.DeedTrigger;
 import net.meffiu.stonercraft.advancement.ModCriteria;
+import net.meffiu.stonercraft.effect.BadTrips;
 import net.meffiu.stonercraft.effect.ModEffects;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
@@ -16,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** Munchies make food more filling; eating on a full bar with them is a deed. */
+/** Munchies make food more filling (eating on a full bar with them is a deed), and food calms a bad trip. */
 @Mixin(FoodProperties.class)
 public abstract class FoodPropertiesMixin {
     @Inject(method = "onConsume", at = @At("HEAD"))
@@ -25,6 +26,13 @@ public abstract class FoodPropertiesMixin {
         if (user instanceof ServerPlayer player && player.hasEffect(ModEffects.MUNCHIES)
                 && !player.getFoodData().needsFood() && !((FoodProperties) (Object) this).canAlwaysEat()) {
             ModCriteria.DEED.trigger(player, DeedTrigger.Deed.SECOND_HELPING);
+        }
+    }
+
+    @Inject(method = "onConsume", at = @At("TAIL"))
+    private void stonercraft$calmDown(Level level, LivingEntity user, ItemStack stack, Consumable consumable, CallbackInfo ci) {
+        if (user instanceof ServerPlayer player) {
+            BadTrips.onAte(player);
         }
     }
 

@@ -26,6 +26,7 @@ import net.meffiu.stonercraft.client.compat.jade.PowerComponentProvider;
 import net.meffiu.stonercraft.client.compat.jade.WildHempComponentProvider;
 import net.meffiu.stonercraft.client.compat.jei.JeiTexts;
 import net.meffiu.stonercraft.effect.ModEffects;
+import net.meffiu.stonercraft.effect.ModGameRules;
 import net.meffiu.stonercraft.item.Fertilizer;
 import net.meffiu.stonercraft.item.HempCured;
 import net.meffiu.stonercraft.item.HempHybrid;
@@ -153,6 +154,7 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         translations.add(StrainTraits.GROWTH_KEY, "Growth ×%s, flowering ×%s");
         translations.add(StrainTraits.YIELD_KEY, "Flowers %s, effect time ×%s");
         translations.add(StrainTraits.HARSHNESS_KEY, "Smoke harshness ×%s");
+        translations.add(StrainTraits.PARANOIA_KEY, "Paranoia ×%s");
         translations.add(HempHybrid.MEADOW_KUSH.translationKey(), "Meadow Kush");
         translations.add(HempHybrid.GOLDEN_HAZE.translationKey(), "Golden Haze");
         translations.add(HempHybrid.LAGOON_DREAM.translationKey(), "Lagoon Dream");
@@ -206,6 +208,11 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         translations.add(ModEffects.NIRVANA.value(), "Nirvana");
         translations.add(ModEffects.MUNCHIES.value(), "Munchies");
         translations.add(ModEffects.COUGH.value(), "Coughing");
+        translations.add(ModEffects.UNEASE.value(), "Unease");
+        translations.add(ModEffects.BAD_TRIP.value(), "Bad Trip");
+        translations.add(ModGameRules.BAD_TRIPS.getDescriptionId(), "Bad trips");
+        translations.add(ModGameRules.BAD_TRIPS.getDescriptionId() + ".description",
+                "Smoking too much can cause a bad trip");
         translations.add("subtitles.stonercraft.cough", "Someone coughs");
         translations.add("subtitles.stonercraft.nirvana_ambient", "Nirvana hums");
         translations.add("advancements.stonercraft.root.title", "StonerCraft");

@@ -61,6 +61,9 @@ public final class HighEffects {
         for (HempStrain strain : HempStrain.values()) {
             user.removeEffect(effectOf(strain));
         }
+        // Nirvana leaves no room for a bad trip
+        user.removeEffect(ModEffects.UNEASE);
+        user.removeEffect(ModEffects.BAD_TRIP);
         user.addEffect(new MobEffectInstance(ModEffects.NIRVANA, NIRVANA_TICKS));
     }
 

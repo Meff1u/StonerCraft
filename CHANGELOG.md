@@ -7,6 +7,7 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 ### Added
 - Bongs in all 16 stained glass colours, crafted with stained glass instead of clear glass.
 - Six new advancements, four of them hidden.
+- Bad trips: smoking a lot in a short time (rarely, any puff) can bring on Unease. Stop smoking and eat something and it passes; another puff, or waiting it out, turns it into a Bad Trip that ends with Munchies. Food shortens it, milk or sleeping through the night ends it, and a Highland trip also slows you down. Strains differ in how likely it is (new Paranoia line on seeds), and the `stonercraft:bad_trips` game rule turns it off.
 
 ### Changed
 - The grow pot is now half a block tall, and the plant in it sits lower. Plants potted earlier move down by themselves within a few minutes.

@@ -21,7 +21,8 @@ public class DeedTrigger extends SimpleCriterionTrigger<DeedTrigger.TriggerInsta
         VAPE_PUFF("vape_puff"),
         SECOND_HELPING("second_helping"),
         STARED_AT_ENDERMAN("stared_at_enderman"),
-        LONG_GLIDE("long_glide");
+        LONG_GLIDE("long_glide"),
+        BAD_TRIP_ENDURED("bad_trip_endured");
 
         public static final Codec<Deed> CODEC = StringRepresentable.fromEnum(Deed::values);
 

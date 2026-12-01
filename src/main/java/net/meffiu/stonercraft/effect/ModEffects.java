@@ -9,8 +9,8 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 
 /**
- * One effect per strain, Nirvana (all four at once), the shared munchies and the cough. Amounts are
- * per level: vanilla multiplies them by (amplifier + 1), so level III of ours lands around vanilla
+ * One effect per strain, Nirvana (all four at once), the shared munchies, the cough and the two stages
+ * of a bad trip. Amounts are per level: vanilla multiplies them by (amplifier + 1), so level III of ours lands around vanilla
  * Speed or Haste I-II.
  */
 public class ModEffects {
@@ -78,6 +78,13 @@ public class ModEffects {
     public static final Holder<MobEffect> MUNCHIES = register("munchies", new HighEffect(0xB5774A));
 
     public static final Holder<MobEffect> COUGH = register("cough", new CoughEffect(0xA8AC9C));
+
+    // A short warning first; the trip's picture fades out over its whole come-down
+    public static final Holder<MobEffect> UNEASE = register("unease", new BadTripEffect(0x6B7F8E)
+            .setBlendDuration(BadTrips.BLEND_IN_TICKS));
+
+    public static final Holder<MobEffect> BAD_TRIP = register("bad_trip", new BadTripEffect(0x4B4363)
+            .setBlendDuration(BadTrips.BLEND_IN_TICKS, BadTrips.COME_DOWN_TICKS, BadTrips.COME_DOWN_TICKS));
 
     private static Holder<MobEffect> register(String name, MobEffect effect) {
         return Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, StonerCraft.id(name), effect);

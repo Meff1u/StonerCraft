@@ -8,6 +8,7 @@
         "LivingEntityMixin",
         "MobMixin",
         "PlayerMixin",
+        "ServerLevelMixin",
         "TemptGoalMixin",
         "TemptingSensorMixin",
         "WanderingTraderMixin"

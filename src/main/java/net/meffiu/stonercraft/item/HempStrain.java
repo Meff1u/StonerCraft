@@ -21,12 +21,12 @@ import org.jspecify.annotations.Nullable;
  * to flowers and dried flowers. {@link StrainTraits} says how it differs from the others.
  */
 public enum HempStrain implements StringRepresentable, TooltipProvider {
-    // Traits: growth, flowering, flower bonus, effect time, smoke harshness
+    // Traits: growth, flowering, flower bonus, effect time, smoke harshness, paranoia
     // Plains is mild and all-round, highland fast and heavy, savanna a big harvest, jungle slow and long-lasting
-    PLAINS("plains", ChatFormatting.YELLOW, new StrainTraits(1.0f, 1.0f, 0, 1.0f, 0.75f)),
-    HIGHLAND("highland", ChatFormatting.LIGHT_PURPLE, new StrainTraits(1.15f, 1.35f, -1, 1.25f, 1.35f)),
-    SAVANNA("savanna", ChatFormatting.RED, new StrainTraits(1.15f, 0.75f, 2, 0.8f, 1.0f)),
-    JUNGLE("jungle", ChatFormatting.AQUA, new StrainTraits(0.9f, 0.7f, 0, 1.5f, 1.0f));
+    PLAINS("plains", ChatFormatting.YELLOW, new StrainTraits(1.0f, 1.0f, 0, 1.0f, 0.75f, 0.6f)),
+    HIGHLAND("highland", ChatFormatting.LIGHT_PURPLE, new StrainTraits(1.15f, 1.35f, -1, 1.25f, 1.35f, 1.2f)),
+    SAVANNA("savanna", ChatFormatting.RED, new StrainTraits(1.15f, 0.75f, 2, 0.8f, 1.0f, 1.0f)),
+    JUNGLE("jungle", ChatFormatting.AQUA, new StrainTraits(0.9f, 0.7f, 0, 1.5f, 1.0f, 1.3f));
 
     /** Strain of items and blocks from before strains existed. */
     public static final HempStrain DEFAULT = PLAINS;

@@ -26,6 +26,7 @@ import net.meffiu.stonercraft.client.compat.jade.PowerComponentProvider;
 import net.meffiu.stonercraft.client.compat.jade.WildHempComponentProvider;
 import net.meffiu.stonercraft.client.compat.jei.JeiTexts;
 import net.meffiu.stonercraft.effect.ModEffects;
+import net.meffiu.stonercraft.effect.ModGameRules;
 import net.meffiu.stonercraft.item.Fertilizer;
 import net.meffiu.stonercraft.item.HempCured;
 import net.meffiu.stonercraft.item.HempHybrid;
@@ -154,6 +155,7 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
         translations.add(StrainTraits.GROWTH_KEY, "Wzrost ×%s, kwitnienie ×%s");
         translations.add(StrainTraits.YIELD_KEY, "Kwiaty %s, czas efektu ×%s");
         translations.add(StrainTraits.HARSHNESS_KEY, "Ostrość dymu ×%s");
+        translations.add(StrainTraits.PARANOIA_KEY, "Paranoja ×%s");
         translations.add(HempHybrid.MEADOW_KUSH.translationKey(), "Meadow Kush");
         translations.add(HempHybrid.GOLDEN_HAZE.translationKey(), "Golden Haze");
         translations.add(HempHybrid.LAGOON_DREAM.translationKey(), "Lagoon Dream");
@@ -207,6 +209,11 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
         translations.add(ModEffects.NIRVANA.value(), "Nirwana");
         translations.add(ModEffects.MUNCHIES.value(), "Gastrofaza");
         translations.add(ModEffects.COUGH.value(), "Kaszel");
+        translations.add(ModEffects.UNEASE.value(), "Niepokój");
+        translations.add(ModEffects.BAD_TRIP.value(), "Bad trip");
+        translations.add(ModGameRules.BAD_TRIPS.getDescriptionId(), "Bad tripy");
+        translations.add(ModGameRules.BAD_TRIPS.getDescriptionId() + ".description",
+                "Przesada z paleniem może wywołać bad trip");
         translations.add("subtitles.stonercraft.cough", "Ktoś kaszle");
         translations.add("subtitles.stonercraft.nirvana_ambient", "Szumi Nirwana");
         translations.add("advancements.stonercraft.root.title", "StonerCraft");
