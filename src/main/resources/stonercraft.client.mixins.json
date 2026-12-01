@@ -5,6 +5,8 @@
     "client": [
         "AbstractClientPlayerMixin",
         "EntityRendererMixin",
+        "FirstPersonHandsAndItemsRendererMixin",
+        "FogRendererMixin",
         "FrontendRenderPassMixin",
         "GameRendererMixin",
         "LightmapRenderStateExtractorMixin",

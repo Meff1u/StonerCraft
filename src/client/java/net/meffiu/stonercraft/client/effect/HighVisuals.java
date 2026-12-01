@@ -84,6 +84,7 @@ public final class HighVisuals {
                 level[i] += Mth.clamp(target - level[i], -LEVEL_EASE_PER_TICK, LEVEL_EASE_PER_TICK);
             }
         }
+        BadTripVisuals.tick(minecraft, player);
         playNirvanaSound(minecraft, player);
         if (player != null && !minecraft.isPaused()) {
             spawnSpecks(minecraft, player, screenStrength(TRIP, 1.0f), TRIP_SPECKS);
@@ -115,7 +116,7 @@ public final class HighVisuals {
         return strength(effect, partialTicks) * distortionScale();
     }
 
-    private static float distortionScale() {
+    static float distortionScale() {
         return Minecraft.getInstance().options.screenEffectScale().get().floatValue();
     }
 
@@ -139,7 +140,7 @@ public final class HighVisuals {
      * frame rate and keeps gliding for a moment after the mouse stops.
      */
     public static double[] smoothTurn(double dx, double dy, double seconds) {
-        float couchLock = screenStrength(COUCH_LOCK, 1.0f);
+        float couchLock = Math.max(screenStrength(COUCH_LOCK, 1.0f), BadTripVisuals.cameraDrag(1.0f));
         if (couchLock == 0.0f || seconds <= 0.0) {
             turnSpeedX = 0.0;
             turnSpeedY = 0.0;
@@ -175,7 +176,7 @@ public final class HighVisuals {
     }
 
     public static boolean anyScreenEffect(float partialTicks) {
-        if (nirvanaScreenStrength(partialTicks) > 0.0f) {
+        if (nirvanaScreenStrength(partialTicks) > 0.0f || BadTripVisuals.anyScreenEffect(partialTicks)) {
             return true;
         }
         for (int i = 0; i < EFFECTS.size(); i++) {

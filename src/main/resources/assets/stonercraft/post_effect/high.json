@@ -30,6 +30,11 @@
                         "value": [ 0.0, 0.0, 0.0, 0.0 ]
                     },
                     {
+                        "name": "BadTrip",
+                        "type": "vec4",
+                        "value": [ 0.0, 0.0, 0.0, 0.0 ]
+                    },
+                    {
                         "name": "Nirvana",
                         "type": "float",
                         "value": 0.0

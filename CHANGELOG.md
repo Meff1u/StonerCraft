@@ -7,7 +7,7 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 ### Added
 - Bongs in all 16 stained glass colours, crafted with stained glass instead of clear glass.
 - Six new advancements, four of them hidden.
-- Bad trips: smoking a lot in a short time (rarely, any puff) can bring on Unease. Stop smoking and eat something and it passes; another puff, or waiting it out, turns it into a Bad Trip that ends with Munchies. Food shortens it, milk or sleeping through the night ends it, and a Highland trip also slows you down. Strains differ in how likely it is (new Paranoia line on seeds), and the `stonercraft:bad_trips` game rule turns it off.
+- Bad trips: smoking a lot in a short time (rarely, any puff) can bring on Unease. Stop smoking and eat something and it passes; another puff, or waiting it out, turns it into a Bad Trip that ends with Munchies. Unease throbs red at the screen edges and stops you sprinting. The trip is heavy: a pale, wavy picture with double vision and a dark tunnel pulsing with your heartbeat (it follows the Distortion Effects slider), thick fog, shaky hands, a sluggish camera, no sprinting, slower movement and mining, and weaker hits. Food shortens it, milk or sleeping through the night ends it, a Highland trip slows you down even more, a Savanna trip shakes the picture, and a Plains trip is shorter and milder. Strains differ in how likely it is (new Paranoia line on seeds), and the `stonercraft:bad_trips` game rule turns it off.
 
 ### Changed
 - The grow pot is now half a block tall, and the plant in it sits lower. Plants potted earlier move down by themselves within a few minutes.

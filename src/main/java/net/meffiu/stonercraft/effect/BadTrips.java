@@ -36,7 +36,7 @@ public final class BadTrips {
     public static final double MONSTER_RANGE = 16.0;
 
     public static final int UNEASE_TICKS = 20 * 20;
-    // The trip grows with the excess; plains keeps it shorter
+    // The trip grows with the excess (come-down included); plains keeps the part before the come-down shorter
     public static final int MIN_TICKS = 45 * 20;
     public static final int MAX_TICKS = 90 * 20;
     public static final int TICKS_PER_EXCESS = 5 * 20;
@@ -47,8 +47,13 @@ public final class BadTrips {
     public static final int MUNCHIES_AFTER_TICKS = 60 * 20;
     public static final int BLEND_IN_TICKS = 2 * 20;
 
-    // Highland pins the smoker to the chair: hidden Slowness III, renewed so that it ends with the trip
-    public static final int HIGHLAND_SLOWNESS_AMPLIFIER = 2;
+    // Every trip: slower (like Slowness I), slower mining and weaker hits (milder than vanilla Mining Fatigue
+    // and Weakness I); no sprinting comes from PlayerMixin, the short fog from the client
+    public static final double SPEED = -0.15;
+    public static final double BREAK_SPEED = -0.4;
+    public static final double ATTACK_DAMAGE = -3.0;
+    // Highland pins the smoker to the chair: hidden Slowness II on top, renewed so that it ends with the trip
+    public static final int HIGHLAND_SLOWNESS_AMPLIFIER = 1;
     private static final int SLOWNESS_REFRESH_TICKS = 20;
     private static final int SLOWNESS_TICKS = 2 * 20;
 
@@ -118,8 +123,12 @@ public final class BadTrips {
         player.addEffect(new MobEffectInstance(ModEffects.BAD_TRIP, scaled(ticks, strainOf(player))));
     }
 
+    // Plains shortens only the trip itself: the come-down is where the picture fades, so it stays whole
     private static int scaled(int ticks, HempStrain strain) {
-        return strain == HempStrain.PLAINS ? Math.round(ticks * PLAINS_DURATION_MULTIPLIER) : ticks;
+        if (strain != HempStrain.PLAINS) {
+            return ticks;
+        }
+        return COME_DOWN_TICKS + Math.round((ticks - COME_DOWN_TICKS) * PLAINS_DURATION_MULTIPLIER);
     }
 
     /** The mother strain of the flower behind the current warning or trip. */

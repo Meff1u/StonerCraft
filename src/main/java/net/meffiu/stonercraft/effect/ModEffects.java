@@ -84,6 +84,12 @@ public class ModEffects {
             .setBlendDuration(BadTrips.BLEND_IN_TICKS));
 
     public static final Holder<MobEffect> BAD_TRIP = register("bad_trip", new BadTripEffect(0x4B4363)
+            .addAttributeModifier(Attributes.MOVEMENT_SPEED, StonerCraft.id("effect.bad_trip"),
+                    BadTrips.SPEED, Operation.ADD_MULTIPLIED_TOTAL)
+            .addAttributeModifier(Attributes.BLOCK_BREAK_SPEED, StonerCraft.id("effect.bad_trip"),
+                    BadTrips.BREAK_SPEED, Operation.ADD_MULTIPLIED_TOTAL)
+            .addAttributeModifier(Attributes.ATTACK_DAMAGE, StonerCraft.id("effect.bad_trip"),
+                    BadTrips.ATTACK_DAMAGE, Operation.ADD_VALUE)
             .setBlendDuration(BadTrips.BLEND_IN_TICKS, BadTrips.COME_DOWN_TICKS, BadTrips.COME_DOWN_TICKS));
 
     private static Holder<MobEffect> register(String name, MobEffect effect) {

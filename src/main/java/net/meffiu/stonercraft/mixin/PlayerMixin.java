@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** Mellow (and Nirvana) slow down hunger; the munchies let you eat even when full. */
+/** Mellow (and Nirvana) slow down hunger; the munchies let you eat even when full; a bad trip stops sprinting. */
 @Mixin(Player.class)
 public abstract class PlayerMixin {
     @ModifyVariable(method = "causeFoodExhaustion", at = @At("HEAD"), argsOnly = true)
@@ -27,6 +27,15 @@ public abstract class PlayerMixin {
         }
         float reduction = ModEffects.MELLOW_EXHAUSTION_REDUCTION * levels;
         return amount * Math.max(0.0f, 1.0f - reduction);
+    }
+
+    // The flag Blindness uses: no sprinting (and, as with Blindness, no critical hits)
+    @Inject(method = "isMobilityRestricted", at = @At("HEAD"), cancellable = true)
+    private void stonercraft$badTripNoSprint(CallbackInfoReturnable<Boolean> callback) {
+        Player player = (Player) (Object) this;
+        if (player.hasEffect(ModEffects.UNEASE) || player.hasEffect(ModEffects.BAD_TRIP)) {
+            callback.setReturnValue(true);
+        }
     }
 
     @Inject(method = "canEat", at = @At("HEAD"), cancellable = true)

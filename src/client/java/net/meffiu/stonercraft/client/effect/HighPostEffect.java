@@ -16,7 +16,7 @@ import org.jspecify.annotations.Nullable;
 public final class HighPostEffect {
     public static final Identifier ID = StonerCraft.id("high");
     public static final String UNIFORM_BLOCK = "HighConfig";
-    private static final int SIZE = new Std140SizeCalculator().putVec4().putFloat().putFloat().putFloat().get();
+    private static final int SIZE = new Std140SizeCalculator().putVec4().putVec4().putFloat().putFloat().putFloat().get();
 
     // Nirvana trails: time for the previous frame's ghost to fade to 1/e at full strength
     private static final float TRAIL_SECONDS = 0.06f;
@@ -52,6 +52,11 @@ public final class HighPostEffect {
                             HighVisuals.screenStrength(HighVisuals.COUCH_LOCK, partialTicks),
                             HighVisuals.screenStrength(HighVisuals.RUSH, partialTicks),
                             HighVisuals.screenStrength(HighVisuals.TRIP, partialTicks))
+                    .putVec4(
+                            BadTripVisuals.tripStrength(partialTicks),
+                            BadTripVisuals.warningStrength(partialTicks),
+                            BadTripVisuals.shake(partialTicks),
+                            BadTripVisuals.pulse(partialTicks))
                     .putFloat(nirvana)
                     .putFloat(trail)
                     .putFloat(HighVisuals.time(partialTicks));
