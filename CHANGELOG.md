@@ -4,6 +4,9 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 
 ## [Unreleased]
 
+### Changed
+- Munchies let you eat even with a full hunger bar.
+
 ## [1.0.0-beta.2+26.3] - 2026-12-01
 
 ### Added
