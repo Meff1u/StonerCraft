@@ -31,6 +31,10 @@ A glass box two blocks tall that grows one hemp plant by itself: it has its own 
 
 - Seeds: the first one is planted at once, one more waits in the seed slot.
 - Water: a water bucket adds <Value of="growbox.bucketLevels" /> of <Value of="growbox.waterLevels" /> levels, a <ItemLink id="stonercraft:watering_can" /> adds one.
+
+### Water source
+
+A water source block beside or under the lower half refills the tank by one level every <Value of="growbox.sourceRefillTicks" as="time" />. The source is not used up, and no power is needed.
 - Fertilizer: if the plant can take it now, it is used at once; otherwise it waits in its slot, one of each kind.
 - Pollen and the brush work through the glass, see <ItemLink id="stonercraft:hemp_pollen" />.
 - An empty hand takes out the harvest, one stack at a time. With no harvest inside it shows the growth percentage.

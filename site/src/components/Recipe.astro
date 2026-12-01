@@ -1,6 +1,6 @@
 ---
 import ItemIcon from './ItemIcon.astro';
-import { itemName, langOf, recipe } from '../lib/modData';
+import { itemName, recipe } from '../lib/modData';
 
 interface Props {
     /** Recipe file name in src/main/generated/data/stonercraft/recipe, e.g. "drying_rack". */
@@ -8,7 +8,7 @@ interface Props {
 }
 
 const data = recipe(Astro.props.id);
-const name = itemName(data.result.id, langOf(Astro.locals));
+const name = itemName(data.result.id);
 ---
 
 <figure class="sc-recipe not-content" aria-label={Astro.locals.t('sc.recipe.label', { name })}>

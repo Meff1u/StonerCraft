@@ -2,15 +2,13 @@
 // The infobox of an effect page, found by the page's `effect` frontmatter.
 import ItemLink from './ItemLink.astro';
 import StrainLink from './StrainLink.astro';
-import { langOf } from '../../lib/modData';
 import { effectIcon, effectInfo, hemp, translate } from '../../lib/wiki';
 
 const id = (Astro.locals.starlightRoute.entry.data as { effect?: string }).effect;
 if (!id) throw new Error('[wiki] EffectInfobox on a page without `effect` in its frontmatter');
-const lang = langOf(Astro.locals);
 const t = Astro.locals.t;
 const effect = effectInfo(id);
-const name = translate(effect.nameKey, [], lang);
+const name = translate(effect.nameKey);
 const strain = hemp().strains.find((s) => s.name === effect.strain);
 const roman = ['I', 'II', 'III'];
 ---

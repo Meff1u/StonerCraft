@@ -1,6 +1,6 @@
 ---
 // The box at the top right of a wiki page: picture, name, id, kind and strain looks.
-import { iconSrc, itemName, langOf } from '../../lib/modData';
+import { iconSrc, itemName } from '../../lib/modData';
 import { hasItemModel, hemp, isBlock, strainVariants, translate } from '../../lib/wiki';
 import { itemIdOf } from './itemId';
 
@@ -9,7 +9,6 @@ interface Props {
 }
 
 const id = itemIdOf(Astro.locals, Astro.props.id);
-const lang = langOf(Astro.locals);
 const t = Astro.locals.t;
 
 const item = hasItemModel(id);
@@ -21,23 +20,23 @@ const picture = await iconSrc(id);
 const strains = await Promise.all(
     strainVariants(id).map(async (strain) => ({
         strain,
-        name: translate(hemp().strains.find((s) => s.name === strain)?.nameKey ?? `strain.stonercraft.${strain}`, [], lang),
+        name: translate(hemp().strains.find((s) => s.name === strain)?.nameKey ?? `strain.stonercraft.${strain}`),
         src: await iconSrc(id, strain),
     })),
 );
 // Other forms of the same thing described on this page
 const own = Astro.props.id ? [] : ((Astro.locals.starlightRoute.entry.data as { variants?: string[] }).variants ?? []);
 // A page about several forms is named by its title, e.g. "Grow Lamps"
-const name = own.length ? Astro.locals.starlightRoute.entry.data.title : itemName(id, lang);
+const name = own.length ? Astro.locals.starlightRoute.entry.data.title : itemName(id);
 const size = own.length > 1 ? 64 : 96;
-const variants = await Promise.all(own.map(async (v) => ({ id: v, name: itemName(v, lang), src: await iconSrc(v) })));
+const variants = await Promise.all(own.map(async (v) => ({ id: v, name: itemName(v), src: await iconSrc(v) })));
 ---
 
 <aside class="sc-infobox not-content" aria-label={name}>
     <div class="sc-infobox-title">{name}</div>
     {picture && (
         <div class="sc-infobox-picture">
-            <img src={picture} alt={itemName(id, lang)} title={itemName(id, lang)} width={tall ? 64 : size} height={tall ? 128 : size} />
+            <img src={picture} alt={itemName(id)} title={itemName(id)} width={tall ? 64 : size} height={tall ? 128 : size} />
             {variants.map((v) => v.src && <img src={v.src} alt={v.name} title={v.name} width={size} height={size} />)}
         </div>
     )}

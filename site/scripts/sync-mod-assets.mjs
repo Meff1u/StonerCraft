@@ -26,19 +26,6 @@ copy('.github/logo.png', 'public/logo.png');
 const changelog = readFileSync(resolve(repo, 'CHANGELOG.md'), 'utf8').replace(/\r\n/g, '\n');
 const body = changelog.slice(changelog.indexOf('\n## '));
 
-const pages = {
-    'src/content/docs/changelog.md': {
-        title: 'Changelog',
-        description: 'Every StonerCraft version and what changed in it.',
-        intro: 'Versions are written as `<mod version>+<Minecraft version>`. **Unreleased** lists what is already done but not in a downloadable version yet.',
-    },
-    'src/content/docs/pl/changelog.md': {
-        title: 'Lista zmian',
-        description: 'Wszystkie wersje StonerCraft i ich zmiany.',
-        intro: 'Lista zmian jest prowadzona po angielsku. Wersje mają postać `<wersja moda>+<wersja Minecrafta>`. **Unreleased** to zmiany gotowe, ale jeszcze niewydane.',
-    },
-};
+const intro = 'Versions are written as `<mod version>+<Minecraft version>`. **Unreleased** lists what is already done but not in a downloadable version yet.';
 
-for (const [path, page] of Object.entries(pages)) {
-    write(path, `---\ntitle: ${page.title}\ndescription: ${page.description}\neditUrl: false\n---\n\n<!-- Generated from CHANGELOG.md by scripts/sync-mod-assets.mjs. Do not edit. -->\n\n${page.intro}\n${body}`);
-}
+write('src/content/docs/changelog.md', `---\ntitle: Changelog\ndescription: Every StonerCraft version and what changed in it.\neditUrl: false\n---\n\n<!-- Generated from CHANGELOG.md by scripts/sync-mod-assets.mjs. Do not edit. -->\n\n${intro}\n${body}`);

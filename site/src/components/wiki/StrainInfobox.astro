@@ -2,14 +2,13 @@
 // The infobox of a strain page, found by the page's `strain` frontmatter.
 import BiomeList from './BiomeList.astro';
 import EffectLink from './EffectLink.astro';
-import { iconSrc, itemName, langOf } from '../../lib/modData';
+import { iconSrc, itemName } from '../../lib/modData';
 import { flowerRange, formatNumber, growthPoints, strainInfo, strainName, worldgen } from '../../lib/wiki';
 import { strainOf } from './strainOf';
 
 const strain = strainInfo(strainOf(Astro.locals));
-const lang = langOf(Astro.locals);
 const t = Astro.locals.t;
-const name = strainName(strain.name, lang);
+const name = strainName(strain.name);
 const PLANT = 'stonercraft:hemp_plant';
 const FLOWER = 'stonercraft:dried_hemp_flower';
 const plant = await iconSrc(PLANT, strain.name);
@@ -20,8 +19,8 @@ const biomes = worldgen().filter((place) => place.strain === strain.name).flatMa
 <aside class="sc-infobox not-content" aria-label={name}>
     <div class="sc-infobox-title">{name}</div>
     <div class="sc-infobox-picture">
-        {plant && <img src={plant} alt={itemName(PLANT, lang)} title={itemName(PLANT, lang)} width={64} height={128} />}
-        {flower && <img src={flower} alt={itemName(FLOWER, lang)} title={itemName(FLOWER, lang)} width={64} height={64} />}
+        {plant && <img src={plant} alt={itemName(PLANT)} title={itemName(PLANT)} width={64} height={128} />}
+        {flower && <img src={flower} alt={itemName(FLOWER)} title={itemName(FLOWER)} width={64} height={64} />}
     </div>
     <dl>
         <dt>{t('sc.wiki.infobox.type')}</dt>
@@ -29,15 +28,15 @@ const biomes = worldgen().filter((place) => place.strain === strain.name).flatMa
         <dt>{t('sc.wiki.col.effect')}</dt>
         <dd><EffectLink id={strain.effect} /></dd>
         <dt>{t('sc.wiki.col.growth')}</dt>
-        <dd>×{formatNumber(strain.growthSpeed, lang)}</dd>
+        <dd>×{formatNumber(strain.growthSpeed)}</dd>
         <dt>{t('sc.wiki.col.flowering')}</dt>
-        <dd>×{formatNumber(strain.floweringSpeed, lang)}</dd>
+        <dd>×{formatNumber(strain.floweringSpeed)}</dd>
         <dt>{t('sc.wiki.col.flowers')}</dt>
-        <dd>{flowerRange(strain.flowerBonus, lang)}</dd>
+        <dd>{flowerRange(strain.flowerBonus)}</dd>
         <dt>{t('sc.wiki.col.effectTime')}</dt>
-        <dd>×{formatNumber(strain.effectDuration, lang)}</dd>
+        <dd>×{formatNumber(strain.effectDuration)}</dd>
         <dt>{t('sc.wiki.col.harshness')}</dt>
-        <dd>×{formatNumber(strain.harshness, lang)}</dd>
+        <dd>×{formatNumber(strain.harshness)}</dd>
         <dt>{t('sc.wiki.col.totalPoints')}</dt>
         <dd>{growthPoints(strain.stagePoints).total}</dd>
         <dt>{t('sc.wiki.col.biomes')}</dt>

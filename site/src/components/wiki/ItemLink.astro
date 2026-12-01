@@ -1,7 +1,7 @@
 ---
 // An item or block with its icon, linked to its wiki page once the page exists.
 import ItemIcon from '../ItemIcon.astro';
-import { itemName, langOf } from '../../lib/modData';
+import { itemName } from '../../lib/modData';
 import { pageFor } from '../../lib/wiki';
 
 interface Props {
@@ -12,9 +12,8 @@ interface Props {
 }
 
 const { id, strain, count, size = 16 } = Astro.props;
-const lang = langOf(Astro.locals);
-const href = await pageFor(id, lang);
-const name = itemName(id, lang);
+const href = await pageFor(id);
+const name = itemName(id);
 ---
 
 <span class="sc-link">

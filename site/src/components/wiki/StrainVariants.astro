@@ -1,6 +1,6 @@
 ---
 // How an item or block looks in each strain.
-import { iconSrc, itemName, langOf } from '../../lib/modData';
+import { iconSrc, itemName } from '../../lib/modData';
 import { hasItemModel, strainName, strainVariants } from '../../lib/wiki';
 import StrainLink from './StrainLink.astro';
 import { itemIdOf } from './itemId';
@@ -10,13 +10,12 @@ interface Props {
 }
 
 const id = itemIdOf(Astro.locals, Astro.props.id);
-const lang = langOf(Astro.locals);
 const t = Astro.locals.t;
 const tall = !hasItemModel(id);
 const rows = await Promise.all(
     strainVariants(id).map(async (strain) => ({
         strain,
-        name: strainName(strain, lang),
+        name: strainName(strain),
         src: await iconSrc(id, strain),
     })),
 );
@@ -28,7 +27,7 @@ const rows = await Promise.all(
         {rows.map((row) => (
             <tr>
                 <td><StrainLink strain={row.strain} /></td>
-                <td>{row.src && <img class="sc-pixel" src={row.src} alt={`${itemName(id, lang)}: ${row.name}`} width={tall ? 32 : 48} height={tall ? 64 : 48} />}</td>
+                <td>{row.src && <img class="sc-pixel" src={row.src} alt={`${itemName(id)}: ${row.name}`} width={tall ? 32 : 48} height={tall ? 64 : 48} />}</td>
             </tr>
         ))}
     </tbody>

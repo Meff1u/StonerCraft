@@ -1,16 +1,14 @@
 ---
 // Biome names, each linked to its Minecraft Wiki page.
-import { langOf } from '../../lib/modData';
 import { biomeName, biomeUrl } from '../../lib/wiki';
 
 interface Props {
     biomes: string[];
 }
 
-const lang = langOf(Astro.locals);
 const { biomes } = Astro.props;
 ---
 
 {biomes.map((biome, i) => (
-    <>{i > 0 && ', '}<a href={biomeUrl(biome)} rel="noopener" target="_blank">{biomeName(biome, lang)}</a></>
+    <>{i > 0 && ', '}<a href={biomeUrl(biome)} rel="noopener" target="_blank">{biomeName(biome)}</a></>
 ))}

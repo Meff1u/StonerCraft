@@ -1,7 +1,6 @@
 ---
 // Chance to cough on the first puff by quality and curing; the bong also depends on its water,
 // and only a dirty vaporizer can make anyone cough.
-import { langOf } from '../../lib/modData';
 import { formatNumber, smoking, translate } from '../../lib/wiki';
 
 interface Props {
@@ -9,7 +8,6 @@ interface Props {
 }
 
 const { source } = Astro.props;
-const lang = langOf(Astro.locals);
 const t = Astro.locals.t;
 const { qualities, curedCoughMultiplier, cough, bong, vaporizer } = smoking();
 const waters = source === 'bong'
@@ -29,8 +27,8 @@ const columns = waters.flatMap((water) => [
         <tbody>
             {qualities.map((quality) => (
                 <tr>
-                    <td>{translate(quality.nameKey, [], lang)}</td>
-                    {columns.map((column) => <td>{formatNumber(Math.min(cough.maxChance, quality.coughChance * column.factor) * 100, lang)}%</td>)}
+                    <td>{translate(quality.nameKey)}</td>
+                    {columns.map((column) => <td>{formatNumber(Math.min(cough.maxChance, quality.coughChance * column.factor) * 100)}%</td>)}
                 </tr>
             ))}
         </tbody>

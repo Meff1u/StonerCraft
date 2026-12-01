@@ -1,25 +1,23 @@
 ---
 // What the effect does at each level: its attribute modifiers plus the parts that live in code.
-import { langOf } from '../../lib/modData';
 import { duration, effectInfo, formatNumber, modifierLine, smoking } from '../../lib/wiki';
 
 const id = (Astro.locals.starlightRoute.entry.data as { effect?: string }).effect!;
-const lang = langOf(Astro.locals);
 const t = Astro.locals.t;
 const effect = effectInfo(id);
 const { extras, cough } = smoking();
 const levels = Array.from({ length: effect.levels }, (_, i) => i);
-const percent = (value: number) => `${formatNumber(value * 100, lang)}%`;
+const percent = (value: number) => `${formatNumber(value * 100)}%`;
 
 const rows = levels.map((level) => {
-    const lines = effect.modifiers.map((m) => modifierLine(m.attribute, m.operation, m.amounts[level], lang));
+    const lines = effect.modifiers.map((m) => modifierLine(m.attribute, m.operation, m.amounts[level]));
     if (id === 'stonercraft:mellow') {
         lines.push(t('sc.wiki.effect.lessHunger', { amount: percent(extras.mellowExhaustionReduction * (level + 1)) }));
     }
     if (id === 'stonercraft:couch_lock') {
         lines.push(t('sc.wiki.effect.heals', {
-            hearts: formatNumber(extras.couchLockHeal / 2, lang),
-            time: duration(extras.couchLockHealTicks[level], lang),
+            hearts: formatNumber(extras.couchLockHeal / 2),
+            time: duration(extras.couchLockHealTicks[level]),
         }));
     }
     if (id === 'stonercraft:munchies') {
@@ -29,7 +27,7 @@ const rows = levels.map((level) => {
         const [min, max] = level === 0
             ? [cough.fitMinTicks, cough.fitMaxTicks]
             : [cough.strongFitMinTicks, cough.strongFitMaxTicks];
-        lines.push(t('sc.wiki.effect.fits', { min: formatNumber(min / 20, lang), max: duration(max, lang) }));
+        lines.push(t('sc.wiki.effect.fits', { min: formatNumber(min / 20), max: duration(max) }));
     }
     return { level: ['I', 'II', 'III'][level], lines };
 });

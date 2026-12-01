@@ -1,9 +1,7 @@
 ---
 // How strong the father's effect gets in each quality, next to the mother's.
-import { langOf } from '../../lib/modData';
 import { formatNumber, smoking, translate } from '../../lib/wiki';
 
-const lang = langOf(Astro.locals);
 const t = Astro.locals.t;
 const roman = ['I', 'II', 'III'];
 const { qualities } = smoking();
@@ -21,10 +19,10 @@ const { qualities } = smoking();
     <tbody>
         {qualities.map((quality) => (
             <tr>
-                <td>{translate(quality.nameKey, [], lang)}</td>
+                <td>{translate(quality.nameKey)}</td>
                 <td>{roman[quality.maxLevel - 1]}</td>
                 <td>{roman[quality.fatherMaxLevel - 1]}</td>
-                <td>×{formatNumber(quality.fatherDurationMultiplier, lang)}</td>
+                <td>×{formatNumber(quality.fatherDurationMultiplier)}</td>
             </tr>
         ))}
     </tbody>

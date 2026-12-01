@@ -1,18 +1,16 @@
 ---
 // How far each quality can build an effect and how much time one puff adds.
-import { langOf } from '../../lib/modData';
 import { duration, smoking, translate } from '../../lib/wiki';
 
-const lang = langOf(Astro.locals);
 const t = Astro.locals.t;
 const { puff, qualities } = smoking();
 const rows = qualities.map((quality) => {
     const ticks = quality.name === 'high' ? puff.premiumTicks : puff.ticks;
     return {
-        name: translate(quality.nameKey, [], lang),
+        name: translate(quality.nameKey),
         level: ['I', 'II', 'III'][quality.maxLevel - 1],
-        time: duration(ticks, lang),
-        cured: duration(Math.round(ticks * puff.curedDurationMultiplier), lang),
+        time: duration(ticks),
+        cured: duration(Math.round(ticks * puff.curedDurationMultiplier)),
     };
 });
 ---

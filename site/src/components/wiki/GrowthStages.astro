@@ -2,26 +2,24 @@
 // Every growth stage of the hemp plant in every strain, with the points it needs, from the blockstate and the datagen export.
 import ItemIcon from '../ItemIcon.astro';
 import { renderBlockColumn } from '../../lib/icons';
-import { langOf } from '../../lib/modData';
 import { flowerRange, growthPoints, hemp, translate } from '../../lib/wiki';
 import StrainLink from './StrainLink.astro';
 
-const lang = langOf(Astro.locals);
 const t = Astro.locals.t;
 const data = hemp();
 const BLOCK = 'stonercraft:hemp_plant';
 
 const strains = data.strains.map((strain) => ({
     ...strain,
-    title: translate(strain.nameKey, [], lang),
-    flowers: flowerRange(strain.flowerBonus, lang),
+    title: translate(strain.nameKey),
+    flowers: flowerRange(strain.flowerBonus),
     total: growthPoints(strain.stagePoints).total,
 }));
 const rows = await Promise.all(
     data.stages.map(async (stage, index) => ({
         ...stage,
         index,
-        title: translate(stage.nameKey, [], lang),
+        title: translate(stage.nameKey),
         images: await Promise.all(strains.map((strain) => renderBlockColumn(BLOCK, { age: String(stage.age), strain: strain.name }))),
     })),
 );

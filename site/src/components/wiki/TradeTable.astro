@@ -3,7 +3,6 @@
 import BiomeList from './BiomeList.astro';
 import ItemLink from './ItemLink.astro';
 import StrainLink from './StrainLink.astro';
-import { langOf } from '../../lib/modData';
 import { traderName, type Trade } from '../../lib/wiki';
 
 interface Props {
@@ -11,7 +10,6 @@ interface Props {
 }
 
 const { trades } = Astro.props;
-const lang = langOf(Astro.locals);
 const t = Astro.locals.t;
 ---
 
@@ -21,7 +19,7 @@ const t = Astro.locals.t;
         {trades.map((trade) => (
             <tr>
                 <td>
-                    {traderName(trade, lang)}
+                    {traderName(trade)}
                     {trade.notIn.length > 0 && (
                         <div class="sc-muted">{t('sc.wiki.trade.notIn')} <BiomeList biomes={trade.notIn} /></div>
                     )}

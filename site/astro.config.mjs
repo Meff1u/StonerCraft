@@ -22,13 +22,8 @@ export default defineConfig({
                 // Discord uses it for the stripe beside the embed
                 { tag: 'meta', attrs: { name: 'theme-color', content: '#70a850' } },
             ],
-            // English is the source language; Polish is maintained with it. Community languages
-            // (Crowdin) are added here and in src/content/docs/<code>/.
-            defaultLocale: 'root',
-            locales: {
-                root: { label: 'English', lang: 'en' },
-                pl: { label: 'Polski', lang: 'pl' },
-            },
+            // The website is English only; translations exist only in the mod
+            locales: { root: { label: 'English', lang: 'en' } },
             social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/Meff1u/StonerCraft' }],
             editLink: { baseUrl: 'https://github.com/Meff1u/StonerCraft/edit/main/site/' },
             customCss: ['./src/styles/custom.css'],
@@ -36,7 +31,6 @@ export default defineConfig({
             sidebar: [
                 {
                     label: 'The mod',
-                    translations: { pl: 'Mod' },
                     items: [
                         { slug: 'download' },
                         { slug: 'changelog' },
@@ -45,43 +39,35 @@ export default defineConfig({
                 },
                 {
                     label: 'Guides',
-                    translations: { pl: 'Poradniki' },
                     items: [{ slug: 'wiki/getting-started' }, { autogenerate: { directory: 'wiki/guides' } }],
                 },
                 // Item pages: one folder per group, ordered by sidebar.order in each page.
                 {
                     label: 'Plants & harvest',
-                    translations: { pl: 'Rośliny i zbiór' },
                     items: [{ autogenerate: { directory: 'wiki/plants' } }],
                 },
                 {
                     label: 'Strains',
-                    translations: { pl: 'Odmiany' },
                     items: [{ autogenerate: { directory: 'wiki/strains' } }],
                 },
                 {
                     label: 'Smoking',
-                    translations: { pl: 'Palenie' },
                     items: [{ autogenerate: { directory: 'wiki/smoking' } }],
                 },
                 {
                     label: 'Growing',
-                    translations: { pl: 'Uprawa' },
                     items: [{ autogenerate: { directory: 'wiki/growing' } }],
                 },
                 {
                     label: 'Drying & curing',
-                    translations: { pl: 'Suszenie i leżakowanie' },
                     items: [{ autogenerate: { directory: 'wiki/drying' } }],
                 },
                 {
                     label: 'Power',
-                    translations: { pl: 'Prąd' },
                     items: [{ autogenerate: { directory: 'wiki/power' } }],
                 },
                 {
                     label: 'Effects',
-                    translations: { pl: 'Efekty' },
                     items: [{ autogenerate: { directory: 'wiki/effects' } }],
                 },
             ],

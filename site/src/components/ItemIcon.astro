@@ -1,5 +1,5 @@
 ---
-import { iconSrc, itemName, langOf } from '../lib/modData';
+import { iconSrc, itemName } from '../lib/modData';
 
 interface Props {
     id: string;
@@ -11,7 +11,7 @@ interface Props {
 }
 
 const { id, size = 32, count = 1, strain } = Astro.props;
-const name = itemName(id, langOf(Astro.locals));
+const name = itemName(id);
 const src = await iconSrc(id, strain);
 ---
 

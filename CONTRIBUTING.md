@@ -52,13 +52,13 @@ npm ci
 npm run dev
 ```
 
-- English pages are in `site/src/content/docs`, Polish ones in `site/src/content/docs/pl` with the same file names. An English page is enough for a pull request; Polish is added by the maintainer.
-- Import components in pages through the `@components/` alias, not a relative path, so a translated copy of the page still builds.
+- The website is in English only; its pages are in `site/src/content/docs`.
+- Import components in pages through the `@components/` alias, not a relative path.
 - Recipes, item names, icons, versions and the changelog are read from the mod at build time. Use the `Recipe` and `ItemIcon` components instead of copying numbers or pictures into a page.
 - Do not edit `site/src/content/docs/changelog.md`: it is generated from `CHANGELOG.md`.
 
 ## Translations
-English is the source language, and English and Polish are maintained with the code. Other languages will be collected through Crowdin, which is not set up yet, so please do not open pull requests that add language files.
+Only the mod is translated, not the website. English is the source language, and English and Polish are maintained with the code. Other languages will be collected through Crowdin, which is not set up yet, so please do not open pull requests that add language files.
 
 ## License
 By contributing you agree that your work is released under the [MIT License](LICENSE).

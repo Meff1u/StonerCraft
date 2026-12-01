@@ -2,7 +2,6 @@
 // One process from the datagen export: stations, inputs → outputs, time, power and notes.
 import ItemLink from './ItemLink.astro';
 import StackLink from './StackLink.astro';
-import { langOf } from '../../lib/modData';
 import { duration, hemp, translate, type Process } from '../../lib/wiki';
 
 interface Props {
@@ -10,25 +9,24 @@ interface Props {
 }
 
 const { process } = Astro.props;
-const lang = langOf(Astro.locals);
 const t = Astro.locals.t;
-const title = process.titleKey ? translate(process.titleKey, [], lang) : t(`sc.wiki.process.${process.type}` as any);
+const title = process.titleKey ? translate(process.titleKey) : t(`sc.wiki.process.${process.type}` as any);
 
 const lines: string[] = [];
-if (process.time) lines.push(translate('jei.stonercraft.time', [duration(process.time, lang)], lang));
+if (process.time) lines.push(translate('jei.stonercraft.time', [duration(process.time)]));
 if (process.type !== 'smoking' && process.type !== 'crossing' && process.type !== 'brushing' && process.type !== 'rolling') {
     lines.push(process.energyPerTick > 0
-        ? translate('jei.stonercraft.power', [process.energyPerTick], lang)
-        : translate('jei.stonercraft.no_power', [], lang));
+        ? translate('jei.stonercraft.power', [process.energyPerTick])
+        : translate('jei.stonercraft.no_power'));
 }
 if (process.bestQuality) {
     const quality = hemp().qualities.find((q) => q.name === process.bestQuality)!;
-    lines.push(translate('jei.stonercraft.best_quality', [translate(quality.nameKey, [], lang)], lang));
+    lines.push(translate('jei.stonercraft.best_quality', [translate(quality.nameKey)]));
 }
 if (process.strainYieldBonus) {
     const list = hemp().strains
         .filter((strain) => strain.flowerBonus !== 0)
-        .map((strain) => `${translate(strain.nameKey, [], lang)} ${strain.flowerBonus > 0 ? '+' : '−'}${Math.abs(strain.flowerBonus)}`)
+        .map((strain) => `${translate(strain.nameKey)} ${strain.flowerBonus > 0 ? '+' : '−'}${Math.abs(strain.flowerBonus)}`)
         .join(', ');
     if (list) lines.push(t('sc.wiki.process.strainBonus', { list }));
 }
@@ -36,7 +34,7 @@ if (process.puffs) lines.push(t('sc.wiki.process.puffs', { amount: process.puffs
 if (process.hits) lines.push(t('sc.wiki.process.hits', { amount: process.hits }));
 if (process.puffsPerHit) lines.push(t('sc.wiki.process.puffsPerHit', { amount: process.puffsPerHit }));
 if (process.energyPerPuff) lines.push(t('sc.wiki.process.energyPerPuff', { amount: process.energyPerPuff }));
-for (const note of process.notes) lines.push(translate(note.key, note.args, lang));
+for (const note of process.notes) lines.push(translate(note.key, note.args));
 ---
 
 <div class="sc-process not-content">

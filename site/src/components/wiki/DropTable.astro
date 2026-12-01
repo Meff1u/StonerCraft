@@ -1,7 +1,6 @@
 ---
 // Block loot rows: either "what this block drops" or "which blocks drop this item".
 import ItemLink from './ItemLink.astro';
-import { langOf } from '../../lib/modData';
 import { hemp, translate, type Condition, type Drop } from '../../lib/wiki';
 
 interface Props {
@@ -11,10 +10,9 @@ interface Props {
 }
 
 const { drops, show } = Astro.props;
-const lang = langOf(Astro.locals);
 const t = Astro.locals.t;
 
-const stageName = (age: number) => translate(hemp().stages.find((stage) => stage.age === age)!.nameKey, [], lang);
+const stageName = (age: number) => translate(hemp().stages.find((stage) => stage.age === age)!.nameKey);
 
 function describe(condition: Condition): string {
     switch (condition.kind) {

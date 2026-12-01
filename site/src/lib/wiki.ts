@@ -5,7 +5,6 @@
 import { getCollection } from 'astro:content';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { relative, resolve, sep } from 'node:path';
-import type { Lang } from './modData';
 
 const REPO = resolve(process.cwd(), '..');
 const GENERATED = resolve(REPO, 'src/main/generated');
@@ -32,16 +31,16 @@ function idOf(file: string, kind: string): string {
 
 // --- Translations ---
 
-const langFiles: Partial<Record<Lang, Record<string, string>>> = {};
+let langFile: Record<string, string> | undefined;
 
-export function modLang(lang: Lang): Record<string, string> {
-    return (langFiles[lang] ??= readJson(resolve(ASSETS, `lang/${lang === 'pl' ? 'pl_pl' : 'en_us'}.json`)));
+export function modLang(): Record<string, string> {
+    return (langFile ??= readJson(resolve(ASSETS, 'lang/en_us.json')));
 }
 
 /** A mod translation with Minecraft's %s / %1$s / %% formatting. */
-export function translate(key: string, args: (string | number)[], lang: Lang): string {
-    const pattern = modLang(lang)[key];
-    if (pattern === undefined) throw new Error(`[wiki] Missing translation ${key} (${lang})`);
+export function translate(key: string, args: (string | number)[] = []): string {
+    const pattern = modLang()[key];
+    if (pattern === undefined) throw new Error(`[wiki] Missing translation ${key}`);
     let next = 0;
     return pattern.replace(/%(?:(\d+)\$)?([s%d])/g, (_, index, type) => {
         if (type === '%') return '%';
@@ -50,15 +49,15 @@ export function translate(key: string, args: (string | number)[], lang: Lang): s
     });
 }
 
-/** A number with the language's decimal separator, without floating point noise. */
-export const formatNumber = (value: number, lang: Lang) =>
-    value.toLocaleString(lang === 'pl' ? 'pl-PL' : 'en-US', { maximumFractionDigits: 2 });
+/** A number without floating point noise. */
+export const formatNumber = (value: number) =>
+    value.toLocaleString('en-US', { maximumFractionDigits: 2 });
 
 /** Real time of a number of game ticks, as the JEI plugin writes it ("6 min 40 s"). */
-export function duration(ticks: number, lang: Lang): string {
-    if (ticks < 1200) return translate('jei.stonercraft.time.seconds', [formatNumber(Math.round(ticks / 2) / 10, lang)], lang);
-    if (ticks % 1200 === 0) return translate('jei.stonercraft.time.minutes', [ticks / 1200], lang);
-    return translate('jei.stonercraft.time.minutes_seconds', [Math.floor(ticks / 1200), Math.floor((ticks % 1200) / 20)], lang);
+export function duration(ticks: number): string {
+    if (ticks < 1200) return translate('jei.stonercraft.time.seconds', [formatNumber(Math.round(ticks / 2) / 10)]);
+    if (ticks % 1200 === 0) return translate('jei.stonercraft.time.minutes', [ticks / 1200]);
+    return translate('jei.stonercraft.time.minutes_seconds', [Math.floor(ticks / 1200), Math.floor((ticks % 1200) / 20)]);
 }
 
 // --- Export from datagen (ModWikiDataProvider) ---
@@ -163,12 +162,12 @@ export function strainInfo(name: string): HempStrainInfo {
     return strain;
 }
 
-export const strainName = (name: string, lang: Lang) => translate(strainInfo(name).nameKey, [], lang);
+export const strainName = (name: string) => translate(strainInfo(name).nameKey);
 
 /** Flowers of a ripe harvest with the given strain bonus, before fertilizers and equipment, e.g. "1.5-3.5". */
-export function flowerRange(bonus: number, lang: Lang): string {
+export function flowerRange(bonus: number): string {
     const { flowersMin, flowersMax, minRipeFlowers } = hemp().harvest;
-    return `${formatNumber(Math.max(minRipeFlowers, flowersMin + bonus), lang)}-${formatNumber(flowersMax + bonus, lang)}`;
+    return `${formatNumber(Math.max(minRipeFlowers, flowersMin + bonus))}-${formatNumber(flowersMax + bonus)}`;
 }
 
 /** Points of one flowering stage and of the whole growth. */
@@ -222,25 +221,23 @@ export function effectIcon(id: string): string {
     return `data:image/png;base64,${readFileSync(file).toString('base64')}`;
 }
 
-// Attribute names and modifier lines as the game's own en_us / pl_pl write them (attribute.*)
-const ATTRIBUTE_NAMES: Record<string, [en: string, pl: string]> = {
-    'attribute.name.armor': ['Armor', 'zbroi'],
-    'attribute.name.block_break_speed': ['Block Break Speed', 'szybkości niszczenia bloków'],
-    'attribute.name.gravity': ['Gravity', 'grawitacji'],
-    'attribute.name.jump_strength': ['Jump Strength', 'siły skoku'],
-    'attribute.name.knockback_resistance': ['Knockback Resistance', 'odporności na odrzut'],
-    'attribute.name.luck': ['Luck', 'szczęścia'],
-    'attribute.name.movement_speed': ['Speed', 'szybkości'],
-    'attribute.name.safe_fall_distance': ['Safe Fall Distance', 'wysokości bezpiecznego upadku'],
+// Attribute names and modifier lines as the game's own en_us writes them (attribute.*)
+const ATTRIBUTE_NAMES: Record<string, string> = {
+    'attribute.name.armor': 'Armor',
+    'attribute.name.block_break_speed': 'Block Break Speed',
+    'attribute.name.gravity': 'Gravity',
+    'attribute.name.jump_strength': 'Jump Strength',
+    'attribute.name.knockback_resistance': 'Knockback Resistance',
+    'attribute.name.luck': 'Luck',
+    'attribute.name.movement_speed': 'Speed',
+    'attribute.name.safe_fall_distance': 'Safe Fall Distance',
 };
 
 /** A modifier line as the inventory tooltip shows it, e.g. "+20% Speed" (attribute.modifier.* in the game). */
-export function modifierLine(attribute: string, operation: number, amount: number, lang: Lang): string {
+export function modifierLine(attribute: string, operation: number, amount: number): string {
     const percent = operation !== 0;
-    const value = formatNumber(Math.abs(percent ? amount * 100 : amount), lang);
-    // Polish puts "do"/"od" before the name, except for shares of the total
-    const word = lang === 'pl' && operation !== 2 ? (amount < 0 ? 'od ' : 'do ') : '';
-    return `${amount < 0 ? '-' : '+'}${value}${percent ? '%' : ''} ${word}${named(ATTRIBUTE_NAMES, attribute, lang, 'attribute')}`;
+    const value = formatNumber(Math.abs(percent ? amount * 100 : amount));
+    return `${amount < 0 ? '-' : '+'}${value}${percent ? '%' : ''} ${named(ATTRIBUTE_NAMES, attribute, 'attribute')}`;
 }
 
 // --- Equipment ---
@@ -561,64 +558,64 @@ export function strainVariants(id: string): string[] {
 
 // --- Names of vanilla things the wiki mentions ---
 
-// Names as the game's own en_us / pl_pl translations write them (biome.minecraft.*, merchant.level.*)
-const BIOME_NAMES: Record<string, [en: string, pl: string]> = {
-    'minecraft:plains': ['Plains', 'Równiny'],
-    'minecraft:sunflower_plains': ['Sunflower Plains', 'Słonecznikowe równiny'],
-    'minecraft:forest': ['Forest', 'Lasy'],
-    'minecraft:birch_forest': ['Birch Forest', 'Las brzozowy'],
-    'minecraft:flower_forest': ['Flower Forest', 'Kwiecisty las'],
-    'minecraft:river': ['River', 'Rzeka'],
-    'minecraft:meadow': ['Meadow', 'Górska łąka'],
-    'minecraft:cherry_grove': ['Cherry Grove', 'Wiśniowy gaj'],
-    'minecraft:windswept_hills': ['Windswept Hills', 'Wyżyny'],
-    'minecraft:savanna': ['Savanna', 'Sawanna'],
-    'minecraft:savanna_plateau': ['Savanna Plateau', 'Płaskowyż sawanny'],
-    'minecraft:windswept_savanna': ['Windswept Savanna', 'Wyżynna sawanna'],
-    'minecraft:jungle': ['Jungle', 'Dżungla'],
-    'minecraft:sparse_jungle': ['Sparse Jungle', 'Przerzedzona dżungla'],
-    'minecraft:bamboo_jungle': ['Bamboo Jungle', 'Las bambusowy'],
+// Names as the game's own en_us translation writes them (biome.minecraft.*, merchant.level.*)
+const BIOME_NAMES: Record<string, string> = {
+    'minecraft:plains': 'Plains',
+    'minecraft:sunflower_plains': 'Sunflower Plains',
+    'minecraft:forest': 'Forest',
+    'minecraft:birch_forest': 'Birch Forest',
+    'minecraft:flower_forest': 'Flower Forest',
+    'minecraft:river': 'River',
+    'minecraft:meadow': 'Meadow',
+    'minecraft:cherry_grove': 'Cherry Grove',
+    'minecraft:windswept_hills': 'Windswept Hills',
+    'minecraft:savanna': 'Savanna',
+    'minecraft:savanna_plateau': 'Savanna Plateau',
+    'minecraft:windswept_savanna': 'Windswept Savanna',
+    'minecraft:jungle': 'Jungle',
+    'minecraft:sparse_jungle': 'Sparse Jungle',
+    'minecraft:bamboo_jungle': 'Bamboo Jungle',
 };
 
-const CHEST_NAMES: Record<string, [en: string, pl: string]> = {
-    'minecraft:chests/village/village_plains_house': ['Plains village house', 'Dom w wiosce na równinie'],
-    'minecraft:chests/village/village_savanna_house': ['Savanna village house', 'Dom w wiosce na sawannie'],
-    'minecraft:chests/village/village_taiga_house': ['Taiga village house', 'Dom w wiosce w tajdze'],
-    'minecraft:chests/village/village_snowy_house': ['Snowy village house', 'Dom w śnieżnej wiosce'],
-    'minecraft:chests/village/village_desert_house': ['Desert village house', 'Dom w pustynnej wiosce'],
-    'minecraft:chests/shipwreck_supply': ['Shipwreck supply chest', 'Skrzynia z zapasami we wraku statku'],
-    'minecraft:chests/jungle_temple': ['Jungle temple', 'Świątynia w dżungli'],
+const CHEST_NAMES: Record<string, string> = {
+    'minecraft:chests/village/village_plains_house': 'Plains village house',
+    'minecraft:chests/village/village_savanna_house': 'Savanna village house',
+    'minecraft:chests/village/village_taiga_house': 'Taiga village house',
+    'minecraft:chests/village/village_snowy_house': 'Snowy village house',
+    'minecraft:chests/village/village_desert_house': 'Desert village house',
+    'minecraft:chests/shipwreck_supply': 'Shipwreck supply chest',
+    'minecraft:chests/jungle_temple': 'Jungle temple',
 };
 
-const TRADER_NAMES: Record<string, [en: string, pl: string]> = {
-    wandering_trader: ['Wandering Trader', 'Wędrowny handlarz'],
-    farmer: ['Farmer', 'Rolnik'],
+const TRADER_NAMES: Record<string, string> = {
+    wandering_trader: 'Wandering Trader',
+    farmer: 'Farmer',
 };
 
-const LEVEL_NAMES: [en: string, pl: string][] = [
-    ['Novice', 'Nowicjusz'],
-    ['Apprentice', 'Praktykant'],
-    ['Journeyman', 'Czeladnik'],
-    ['Expert', 'Fachowiec'],
-    ['Master', 'Mistrz'],
+const LEVEL_NAMES: string[] = [
+    'Novice',
+    'Apprentice',
+    'Journeyman',
+    'Expert',
+    'Master',
 ];
 
-function named(table: Record<string, [string, string]>, id: string, lang: Lang, what: string): string {
-    const names = table[id];
-    if (!names) throw new Error(`[wiki] No ${what} name for ${id}: add it in site/src/lib/wiki.ts`);
-    return names[lang === 'pl' ? 1 : 0];
+function named(table: Record<string, string>, id: string, what: string): string {
+    const name = table[id];
+    if (!name) throw new Error(`[wiki] No ${what} name for ${id}: add it in site/src/lib/wiki.ts`);
+    return name;
 }
 
-export const biomeName = (id: string, lang: Lang) => named(BIOME_NAMES, id, lang, 'biome');
+export const biomeName = (id: string) => named(BIOME_NAMES, id, 'biome');
 
 /** The biome's page on the Minecraft Wiki, named after its English name (variants redirect to their main biome). */
-export const biomeUrl = (id: string) => `https://minecraft.wiki/w/${named(BIOME_NAMES, id, 'en', 'biome').replace(/ /g, '_')}`;
-export const chestName = (id: string, lang: Lang) => named(CHEST_NAMES, id, lang, 'chest');
+export const biomeUrl = (id: string) => `https://minecraft.wiki/w/${named(BIOME_NAMES, id, 'biome').replace(/ /g, '_')}`;
+export const chestName = (id: string) => named(CHEST_NAMES, id, 'chest');
 
-export function traderName(trade: Pick<Trade, 'trader' | 'level'>, lang: Lang): string {
-    const name = named(TRADER_NAMES, trade.trader, lang, 'trader');
+export function traderName(trade: Pick<Trade, 'trader' | 'level'>): string {
+    const name = named(TRADER_NAMES, trade.trader, 'trader');
     if (!trade.level) return name;
-    return `${name} (${LEVEL_NAMES[trade.level - 1][lang === 'pl' ? 1 : 0]})`;
+    return `${name} (${LEVEL_NAMES[trade.level - 1]})`;
 }
 
 // --- Pages ---
@@ -626,24 +623,23 @@ export function traderName(trade: Pick<Trade, 'trader' | 'level'>, lang: Lang): 
 let pageCache: Promise<Map<string, string>> | undefined;
 
 /**
- * URL of the wiki page about a block, item or effect (or "strain:<name>", "hybrids") in the given language,
+ * URL of the wiki page about a block, item or effect (or "strain:<name>", "hybrids"),
  * or null while it has no page.
  */
-export async function pageFor(id: string, lang: Lang): Promise<string | null> {
+export async function pageFor(id: string): Promise<string | null> {
     pageCache ??= getCollection('docs').then((entries) => {
         const pages = new Map<string, string>();
         for (const entry of entries) {
             const data = entry.data as { item?: string; variants?: string[]; effect?: string; strain?: string; hybrids?: boolean };
-            const pl = entry.id.startsWith('pl/');
             const strain = data.strain && `strain:${data.strain}`;
             for (const id of [data.item, ...(data.variants ?? []), data.effect, strain, data.hybrids && 'hybrids']) {
-                if (id) pages.set(`${pl ? 'pl' : 'en'}|${id}`, entry.id.replace(/^pl\//, ''));
+                if (id) pages.set(id, entry.id);
             }
         }
         return pages;
     });
-    const slug = (await pageCache).get(`${lang}|${id}`);
+    const slug = (await pageCache).get(id);
     if (!slug) return null;
     const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-    return `${base}/${lang === 'pl' ? 'pl/' : ''}${slug}/`;
+    return `${base}/${slug}/`;
 }

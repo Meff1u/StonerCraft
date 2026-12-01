@@ -1,10 +1,8 @@
 ---
 // The grow lamps side by side: what each one covers and uses.
 import ItemLink from './ItemLink.astro';
-import { langOf } from '../../lib/modData';
 import { equipment, formatNumber } from '../../lib/wiki';
 
-const lang = langOf(Astro.locals);
 const t = Astro.locals.t;
 ---
 
@@ -17,7 +15,7 @@ const t = Astro.locals.t;
                     <td><ItemLink id={lamp.id} /></td>
                     <td>{lamp.width}×{lamp.width}</td>
                     <td>{lamp.height}</td>
-                    <td>{formatNumber(lamp.energyPerTick, lang)} E/t</td>
+                    <td>{formatNumber(lamp.energyPerTick)} E/t</td>
                 </tr>
             ))}
         </tbody>

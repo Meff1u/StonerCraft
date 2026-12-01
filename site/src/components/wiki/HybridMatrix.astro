@@ -2,10 +2,8 @@
 // The name of every mother and father pair; a strain crossed with itself stays pure.
 import ItemIcon from '../ItemIcon.astro';
 import StrainLink from './StrainLink.astro';
-import { langOf } from '../../lib/modData';
 import { hemp, translate } from '../../lib/wiki';
 
-const lang = langOf(Astro.locals);
 const t = Astro.locals.t;
 const { strains, crosses } = hemp();
 const cross = (mother: string, father: string) => crosses.find((c) => c.mother === mother && c.father === father);
@@ -25,7 +23,7 @@ const cross = (mother: string, father: string) => crosses.find((c) => c.mother =
                     <th><span class="sc-link"><ItemIcon id="stonercraft:hemp_seeds" strain={mother.name} size={24} /><StrainLink strain={mother.name} /></span></th>
                     {strains.map((father) => {
                         const pair = cross(mother.name, father.name);
-                        return <td>{pair ? translate(pair.nameKey, [], lang) : <span class="sc-muted">{t('sc.wiki.hybrid.pure')}</span>}</td>;
+                        return <td>{pair ? translate(pair.nameKey) : <span class="sc-muted">{t('sc.wiki.hybrid.pure')}</span>}</td>;
                     })}
                 </tr>
             ))}

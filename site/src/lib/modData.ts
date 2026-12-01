@@ -12,56 +12,48 @@ const RELEASES_API = 'https://api.github.com/repos/Meff1u/StonerCraft/releases?p
 const REPO = resolve(process.cwd(), '..');
 const GENERATED = resolve(REPO, 'src/main/generated');
 
-export type Lang = 'en' | 'pl';
-
-export function langOf(locals: App.Locals): Lang {
-    return locals.starlightRoute.lang === 'pl' ? 'pl' : 'en';
-}
-
 // --- Names ---
 
-const langFiles: Partial<Record<Lang, Record<string, string>>> = {};
+let langFile: Record<string, string> | undefined;
 
-function langFile(lang: Lang): Record<string, string> {
-    return (langFiles[lang] ??= JSON.parse(
-        readFileSync(resolve(GENERATED, `assets/stonercraft/lang/${lang === 'pl' ? 'pl_pl' : 'en_us'}.json`), 'utf8'),
-    ));
+function modNames(): Record<string, string> {
+    return (langFile ??= JSON.parse(readFileSync(resolve(GENERATED, 'assets/stonercraft/lang/en_us.json'), 'utf8')));
 }
 
 // Only the vanilla items and tags our recipes use; extend when a recipe needs a new one.
-const VANILLA_NAMES: Record<string, [en: string, pl: string]> = {
-    'minecraft:amethyst_shard': ['Amethyst Shard', 'Odłamek ametystu'],
-    'minecraft:bone_meal': ['Bone Meal', 'Mączka kostna'],
-    'minecraft:brush': ['Brush', 'Pędzel'],
-    'minecraft:bucket': ['Bucket', 'Wiadro'],
-    'minecraft:charcoal': ['Charcoal', 'Węgiel drzewny'],
-    'minecraft:comparator': ['Redstone Comparator', 'Komparator redstone'],
-    'minecraft:copper_ingot': ['Copper Ingot', 'Sztabka miedzi'],
-    'minecraft:diamond': ['Diamond', 'Diament'],
-    'minecraft:dirt': ['Dirt', 'Ziemia'],
-    'minecraft:dried_kelp': ['Dried Kelp', 'Suszony wodorost'],
-    'minecraft:emerald': ['Emerald', 'Szmaragd'],
-    'minecraft:farmland': ['Farmland', 'Pole uprawne'],
-    'minecraft:glass': ['Glass', 'Szkło'],
-    'minecraft:glass_pane': ['Glass Pane', 'Szyba'],
-    'minecraft:glowstone': ['Glowstone', 'Jasnogłaz'],
-    'minecraft:glowstone_dust': ['Glowstone Dust', 'Jasnopył'],
-    'minecraft:gold_ingot': ['Gold Ingot', 'Sztabka złota'],
-    'minecraft:iron_ingot': ['Iron Ingot', 'Sztabka żelaza'],
-    'minecraft:iron_nugget': ['Iron Nugget', 'Bryłka żelaza'],
-    'minecraft:paper': ['Paper', 'Papier'],
-    'minecraft:redstone': ['Redstone Dust', 'Sproszkowany redstone'],
-    'minecraft:stick': ['Stick', 'Patyk'],
-    'minecraft:string': ['String', 'Nić'],
-    'minecraft:terracotta': ['Terracotta', 'Terakota'],
-    '#minecraft:wooden_slabs': ['Any Wooden Slab', 'Dowolna drewniana płyta'],
+const VANILLA_NAMES: Record<string, string> = {
+    'minecraft:amethyst_shard': 'Amethyst Shard',
+    'minecraft:bone_meal': 'Bone Meal',
+    'minecraft:brush': 'Brush',
+    'minecraft:bucket': 'Bucket',
+    'minecraft:charcoal': 'Charcoal',
+    'minecraft:comparator': 'Redstone Comparator',
+    'minecraft:copper_ingot': 'Copper Ingot',
+    'minecraft:diamond': 'Diamond',
+    'minecraft:dirt': 'Dirt',
+    'minecraft:dried_kelp': 'Dried Kelp',
+    'minecraft:emerald': 'Emerald',
+    'minecraft:farmland': 'Farmland',
+    'minecraft:glass': 'Glass',
+    'minecraft:glass_pane': 'Glass Pane',
+    'minecraft:glowstone': 'Glowstone',
+    'minecraft:glowstone_dust': 'Glowstone Dust',
+    'minecraft:gold_ingot': 'Gold Ingot',
+    'minecraft:iron_ingot': 'Iron Ingot',
+    'minecraft:iron_nugget': 'Iron Nugget',
+    'minecraft:paper': 'Paper',
+    'minecraft:redstone': 'Redstone Dust',
+    'minecraft:stick': 'Stick',
+    'minecraft:string': 'String',
+    'minecraft:terracotta': 'Terracotta',
+    '#minecraft:wooden_slabs': 'Any Wooden Slab',
 };
 
-export function itemName(id: string, lang: Lang): string {
+export function itemName(id: string): string {
     const vanilla = VANILLA_NAMES[id];
-    if (vanilla) return vanilla[lang === 'pl' ? 1 : 0];
+    if (vanilla) return vanilla;
     const [ns, path] = id.split(':');
-    const names = langFile(lang);
+    const names = modNames();
     return names[`item.${ns}.${path}`] ?? names[`block.${ns}.${path}`] ?? id;
 }
 
