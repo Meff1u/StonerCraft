@@ -1,0 +1,71 @@
+---
+// Screenshots of the same size that fade into each other. Files live in site/public/screenshots/.
+interface Props {
+    names: string[];
+    alt: string;
+    caption?: string;
+    /** Seconds each picture stays on screen. */
+    seconds?: number;
+}
+
+const { names, alt, caption, seconds = 5 } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const total = names.length * seconds;
+// Keyframe selectors cannot use calc(), so the visible window is worked out here
+const hold = 100 / names.length;
+const fade = 4;
+const keyframes = `@keyframes sc-cycle-${names.length} { 0% { opacity: 0 } ${fade}% { opacity: 1 } ${(hold).toFixed(2)}% { opacity: 1 } ${(hold + fade).toFixed(2)}% { opacity: 0 } 100% { opacity: 0 } }`;
+---
+
+<figure class="sc-cycle not-content" style={`--sc-total: ${total}s`}>
+    <style is:inline set:html={keyframes} />
+    <div class="sc-cycle-stack">
+        {
+            names.map((name, index) => (
+                <img
+                    src={`${base}/screenshots/${name}.webp`}
+                    alt={alt}
+                    loading="lazy"
+                    style={`animation-name: sc-cycle-${names.length}; animation-delay: ${index * seconds}s`}
+                />
+            ))
+        }
+    </div>
+    {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+    .sc-cycle {
+        margin: 1.25rem 0;
+    }
+    .sc-cycle-stack {
+        display: grid;
+        border-radius: 4px;
+        border: 1px solid var(--sl-color-gray-5);
+        overflow: hidden;
+    }
+    .sc-cycle-stack img {
+        grid-area: 1 / 1;
+        display: block;
+        width: 100%;
+        height: auto;
+        opacity: 0;
+        animation-duration: var(--sc-total);
+        animation-iteration-count: infinite;
+        animation-timing-function: linear;
+    }
+    .sc-cycle figcaption {
+        margin-top: 0.4rem;
+        text-align: center;
+        font-size: var(--sl-text-sm);
+        color: var(--sl-color-gray-3);
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .sc-cycle-stack img {
+            animation: none;
+        }
+        .sc-cycle-stack img:first-child {
+            opacity: 1;
+        }
+    }
+</style>

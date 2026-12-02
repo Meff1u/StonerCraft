@@ -33,6 +33,10 @@ hero:
 
 import { Card, CardGrid } from '@astrojs/starlight/components';
 import Requirements from '@components/Requirements.astro';
+import Shot from '@components/Shot.astro';
+import Gallery from '@components/Gallery.astro';
+
+<Shot name="indoor" alt="An indoor grow room with growboxes, grow pots, a climate cabinet and a curing jar" />
 
 ## Features
 
@@ -62,6 +66,24 @@ import Requirements from '@components/Requirements.astro';
         See [Compatibility](/StonerCraft/compatibility/).
     </Card>
 </CardGrid>
+
+## Gallery
+
+<Gallery
+    shots={[
+        { name: 'field', alt: 'Four strains growing side by side' },
+        { name: 'stages', alt: 'Every growth stage of a strain' },
+        { name: 'wild', alt: 'Wild hemp in the highlands' },
+        { name: 'growbox', alt: 'A row of automated growboxes' },
+        { name: 'smoking', alt: 'Sharing a joint by the campfire', also: 'smoking_2' },
+        { name: 'kitchen', alt: 'The hemp kitchen' },
+        { name: 'bongs', alt: 'Bongs in every glass colour' },
+        { name: 'mellow', alt: 'Mellow' },
+        { name: 'rush', alt: 'Rush' },
+        { name: 'trip', alt: 'Trip' },
+        { name: 'couch_lock', alt: 'Couch Lock' },
+    ]}
+/>
 
 ## Requirements
 

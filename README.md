@@ -10,6 +10,10 @@ StonerCraft is a Fabric mod that leans towards realism where it adds depth, whil
 
 **Download** from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/meffius-stonercraft) or [GitHub Releases](https://github.com/Meff1u/StonerCraft/releases). StonerCraft is in beta: back up your world before adding or updating it.
 
+<p align="center">
+  <img src=".github/images/indoor.jpg" alt="An indoor grow room with growboxes, grow pots, a climate cabinet and a curing jar">
+</p>
+
 ## Features
 
 **Wild hemp and strains**
@@ -35,6 +39,16 @@ StonerCraft is a Fabric mod that leans towards realism where it adds depth, whil
 - Roll joints by hand, pack a Bong, or load the battery-powered Vaporizer and charge it on a Charger.
 - Every strain has its own effect, with screen visuals that follow the vanilla accessibility sliders.
 - Munchies, of course.
+
+## Screenshots
+<p align="center">
+  <img src=".github/images/field.jpg" width="49%" alt="Four hemp strains growing side by side">
+  <img src=".github/images/kitchen.jpg" width="49%" alt="The hemp kitchen">
+  <img src=".github/images/smoking.jpg" width="49%" alt="Sharing a joint by the campfire">
+  <img src=".github/images/growbox.jpg" width="49%" alt="A row of automated growboxes">
+</p>
+
+More on the [website](https://meff1u.github.io/StonerCraft/#gallery).
 
 ## Requirements
 - Minecraft 26.3 (Java 25)

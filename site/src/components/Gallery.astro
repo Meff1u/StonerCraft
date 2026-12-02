@@ -1,0 +1,77 @@
+---
+// Screenshot grid for the home page; each picture opens full size. Files live in site/public/screenshots/.
+interface Shot {
+    name: string;
+    alt: string;
+    /** A second picture the tile fades to every few seconds. */
+    also?: string;
+}
+
+interface Props {
+    shots: Shot[];
+}
+
+const { shots } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<div class="sc-gallery not-content">
+    {
+        shots.map((shot) => (
+            <a href={`${base}/screenshots/${shot.name}.webp`} target="_blank" rel="noopener">
+                <img src={`${base}/screenshots/${shot.name}.webp`} alt={shot.alt} loading="lazy" />
+                {shot.also && (
+                    <img class="sc-also" src={`${base}/screenshots/${shot.also}.webp`} alt="" loading="lazy" />
+                )}
+            </a>
+        ))
+    }
+</div>
+
+<style>
+    .sc-gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+        gap: 0.75rem;
+        margin: 1rem 0;
+    }
+    .sc-gallery a {
+        position: relative;
+        display: block;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        border-radius: 4px;
+        border: 1px solid var(--sl-color-gray-5);
+    }
+    .sc-gallery img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.2s;
+    }
+    .sc-gallery .sc-also {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        animation: sc-also 10s infinite;
+    }
+    @keyframes sc-also {
+        0%, 45% {
+            opacity: 0;
+        }
+        50%, 95% {
+            opacity: 1;
+        }
+        100% {
+            opacity: 0;
+        }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .sc-gallery .sc-also {
+            animation: none;
+        }
+    }
+    .sc-gallery a:hover img {
+        transform: scale(1.04);
+    }
+</style>
