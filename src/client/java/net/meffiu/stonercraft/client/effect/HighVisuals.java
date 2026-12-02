@@ -2,6 +2,7 @@ package net.meffiu.stonercraft.client.effect;
 
 import java.util.List;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.meffiu.stonercraft.client.entity.BadTripGuySpawner;
 import net.meffiu.stonercraft.effect.ModEffects;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -86,6 +87,7 @@ public final class HighVisuals {
         }
         BadTripVisuals.tick(minecraft, player);
         BadTripSounds.tick(minecraft, player);
+        BadTripGuySpawner.tick(minecraft, player);
         playNirvanaSound(minecraft, player);
         if (player != null && !minecraft.isPaused()) {
             spawnSpecks(minecraft, player, screenStrength(TRIP, 1.0f), TRIP_SPECKS);

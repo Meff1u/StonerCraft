@@ -1,13 +1,18 @@
 package net.meffiu.stonercraft.client;
 
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.meffiu.stonercraft.block.entity.ModBlockEntities;
 import net.meffiu.stonercraft.client.effect.HighVisuals;
+import net.meffiu.stonercraft.client.entity.BadTripGuyModel;
+import net.meffiu.stonercraft.client.entity.BadTripGuyRenderer;
 import net.meffiu.stonercraft.client.network.ModClientNetworking;
 import net.meffiu.stonercraft.client.renderer.ChargerRenderer;
 import net.meffiu.stonercraft.client.renderer.DryingRackRenderer;
 import net.meffiu.stonercraft.client.renderer.GrowboxRenderer;
 import net.meffiu.stonercraft.effect.NirvanaAbilities;
+import net.meffiu.stonercraft.entity.ModEntities;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 
@@ -17,6 +22,8 @@ public class StonerCraftClient implements ClientModInitializer {
         BlockEntityRenderers.register(ModBlockEntities.DRYING_RACK, DryingRackRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.CHARGER, ChargerRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.GROWBOX, GrowboxRenderer::new);
+        ModelLayerRegistry.registerModelLayer(BadTripGuyModel.LAYER, BadTripGuyModel::createBodyLayer);
+        EntityRendererRegistry.register(ModEntities.BAD_TRIP_GUY, BadTripGuyRenderer::new);
         ModClientNetworking.initialize();
         HighVisuals.initialize();
         NirvanaAbilities.setClientJumpInput(

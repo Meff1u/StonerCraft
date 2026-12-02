@@ -4,6 +4,9 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 
 ## [Unreleased]
 
+### Added
+- During a bad trip, a faceless figure may appear in the fog. Only you can see it.
+
 ## [1.0.0-beta.9+26.3] - 2026-12-02
 
 ### Changed

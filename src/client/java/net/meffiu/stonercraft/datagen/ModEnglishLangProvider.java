@@ -31,6 +31,7 @@ import net.meffiu.stonercraft.client.compat.jade.PowerComponentProvider;
 import net.meffiu.stonercraft.client.compat.jade.WildHempComponentProvider;
 import net.meffiu.stonercraft.client.compat.jei.JeiTexts;
 import net.meffiu.stonercraft.effect.ModEffects;
+import net.meffiu.stonercraft.entity.ModEntities;
 import net.meffiu.stonercraft.effect.ModGameRules;
 import net.meffiu.stonercraft.item.Fertilizer;
 import net.meffiu.stonercraft.item.HempCured;
@@ -230,6 +231,7 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         translations.add(ModEffects.COUGH.value(), "Coughing");
         translations.add(ModEffects.UNEASE.value(), "Unease");
         translations.add(ModEffects.BAD_TRIP.value(), "Bad Trip");
+        translations.add(ModEntities.BAD_TRIP_GUY, "Bad Trip Guy");
         translations.add(ModEffects.DRY_MOUTH.value(), "Cottonmouth");
         translations.add(DryMouth.DRY_KEY, "Your mouth is dry. Drink some water");
         translations.add(ModGameRules.DRY_MOUTH.getDescriptionId(), "Cottonmouth");
