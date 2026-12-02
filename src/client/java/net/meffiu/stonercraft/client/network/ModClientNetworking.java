@@ -9,21 +9,35 @@ import net.minecraft.util.Mth;
 
 public class ModClientNetworking {
     // Pitch change per tick of a cough: a quick jerk up, then a slower settle back
-    private static final float[] COUGH_KICK = {-3.0f, -2.5f, -1.5f, 1.0f, 1.0f, 1.0f};
+    private static final float[] COUGH_JERK = {-3.0f, -2.5f, -1.5f};
+    // Shares of the jerk given back each tick; they add up to 1, so the head ends where it started
+    private static final float[] COUGH_SETTLE = {0.2f, 0.2f, 0.2f, 0.15f, 0.125f, 0.125f};
 
-    private static int coughTick = COUGH_KICK.length;
+    private static int coughTick = COUGH_JERK.length + COUGH_SETTLE.length;
+    private static float coughJerked;
 
     public static void initialize() {
-        ClientPlayNetworking.registerGlobalReceiver(CoughPayload.TYPE, (payload, context) -> coughTick = 0);
+        ClientPlayNetworking.registerGlobalReceiver(CoughPayload.TYPE, (payload, context) -> {
+            coughTick = 0;
+            coughJerked = 0.0f;
+        });
         ClientTickEvents.END_CLIENT_TICK.register(ModClientNetworking::tickCough);
     }
 
     private static void tickCough(Minecraft minecraft) {
         LocalPlayer player = minecraft.player;
-        if (coughTick >= COUGH_KICK.length || player == null) {
+        if (coughTick >= COUGH_JERK.length + COUGH_SETTLE.length || player == null) {
             return;
         }
-        player.setXRot(Mth.clamp(player.getXRot() + COUGH_KICK[coughTick], -90.0f, 90.0f));
+        float before = player.getXRot();
+        float change = coughTick < COUGH_JERK.length
+                ? COUGH_JERK[coughTick]
+                : -coughJerked * COUGH_SETTLE[coughTick - COUGH_JERK.length];
+        player.setXRot(Mth.clamp(before + change, -90.0f, 90.0f));
+        // Counts what was really applied, so looking straight up (the clamp) cannot leave the head tilted
+        if (coughTick < COUGH_JERK.length) {
+            coughJerked += player.getXRot() - before;
+        }
         coughTick++;
     }
 }

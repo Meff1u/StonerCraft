@@ -4,6 +4,12 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 
 ## [Unreleased]
 
+### Changed
+- The water in a bong is a clearer blue.
+
+### Fixed
+- A cough no longer leaves your head tilted up: the camera now returns exactly to where you were looking.
+
 ## [1.0.0-beta.8+26.3] - 2026-12-01
 
 ### Added
