@@ -1,6 +1,6 @@
 ---
 import { LinkButton } from '@astrojs/starlight/components';
-import { REPO_URL, releases } from '../lib/modData';
+import { CURSEFORGE_URL, REPO_URL, releases } from '../lib/modData';
 
 const t = Astro.locals.t;
 const latest = (await releases()).find((release) => release.jar);
@@ -18,6 +18,9 @@ const buildUrl = `${REPO_URL}#building`;
             <LinkButton href={latest.jar.url} icon="download" iconPlacement="start">
                 {t('sc.download.button', { file: latest.jar.name })}
             </LinkButton>
+            <LinkButton href={CURSEFORGE_URL} variant="secondary" icon="external" iconPlacement="start">
+                {t('sc.download.curseforge')}
+            </LinkButton>
             <LinkButton href={latest.url} variant="minimal" icon="external">
                 {t('sc.download.release')}
             </LinkButton>
@@ -26,6 +29,9 @@ const buildUrl = `${REPO_URL}#building`;
     ) : (
         <div class="sc-download not-content">
             <p>{t('sc.download.none')}</p>
+            <LinkButton href={CURSEFORGE_URL} icon="external" iconPlacement="start">
+                {t('sc.download.curseforge')}
+            </LinkButton>
             <LinkButton href={buildUrl} variant="secondary" icon="github" iconPlacement="start">
                 {t('sc.download.build')}
             </LinkButton>

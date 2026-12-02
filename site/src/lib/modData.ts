@@ -6,6 +6,7 @@ import { resolve } from 'node:path';
 import { renderBlockColumn, renderItemIcon } from './icons';
 
 export const REPO_URL = 'https://github.com/Meff1u/StonerCraft';
+export const CURSEFORGE_URL = 'https://www.curseforge.com/minecraft/mc-mods/meffius-stonercraft';
 const RELEASES_API = 'https://api.github.com/repos/Meff1u/StonerCraft/releases?per_page=100';
 
 // npm scripts run from site/, so the mod repository is one level up.
