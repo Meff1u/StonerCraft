@@ -5,43 +5,55 @@ sidebar:
   order: 20
 ---
 
+import Advancements from '@components/wiki/Advancements.astro';
+
 StonerCraft has its own tab in the advancements screen (**L** by default). It opens with your first [hemp seeds](/StonerCraft/wiki/plants/hemp-seeds/). Advancements give no rewards: they are signposts through the mod.
+
+Yellow titles are ordinary advancements and purple ones are challenges, just as they pop up in the game.
 
 ## Farming
 
-| Advancement | How to get it |
-| --- | --- |
-| First Harvest | Get a hemp flower |
-| Patience | Dry your first flower |
-| Aged to Perfection | Get cured dried flower |
-| Top Shelf | Get a Premium flower |
-| Hands Off | Place a growbox |
-| Connoisseur's Cellar | Get cured Premium dried flower of all four strains |
+<Advancements
+    items={[
+    { id: 'first_harvest', icon: 'stonercraft:hemp_flower' },
+    { id: 'patience', icon: 'stonercraft:drying_rack' },
+    { id: 'aged', icon: 'stonercraft:curing_jar' },
+    { id: 'top_shelf', icon: 'stonercraft:dried_hemp_flower' },
+    { id: 'hands_off', icon: 'stonercraft:growbox' },
+    { id: 'connoisseur', icon: 'minecraft:barrel', type: 'challenge' },
+    ]}
+/>
 
 ## Kitchen
 
-| Advancement | How to get it |
-| --- | --- |
-| Butter Up | Get hemp butter |
-| Bake Sale | Eat a hemp brownie |
-| Chef's Special | Get a cured Premium hemp brownie |
+<Advancements
+    items={[
+    { id: 'butter_up', icon: 'stonercraft:hemp_butter' },
+    { id: 'bake_sale', icon: 'stonercraft:hemp_brownie' },
+    { id: 'chefs_special', icon: 'minecraft:cake', type: 'challenge' },
+    ]}
+/>
 
 ## Genetics
 
-| Advancement | How to get it |
-| --- | --- |
-| World Tour | Get seeds of all four strains |
-| Matchmaker | Get your first hybrid seeds |
-| Master Breeder | Get seeds of all six hybrids |
+<Advancements
+    items={[
+    { id: 'world_tour', icon: 'stonercraft:wild_hemp' },
+    { id: 'matchmaker', icon: 'stonercraft:hemp_pollen' },
+    { id: 'master_breeder', icon: 'minecraft:brush', type: 'challenge' },
+    ]}
+/>
 
 ## Smoking
 
-| Advancement | How to get it |
-| --- | --- |
-| Hand Rolled | Roll a joint |
-| Bubbles | Take a hit from a bong |
-| Vape Nation | Take a puff from a vaporizer |
-| Interdimensional Trip | Take a puff in the Overworld, the Nether and the End |
+<Advancements
+    items={[
+    { id: 'hand_rolled', icon: 'stonercraft:joint' },
+    { id: 'bubbles', icon: 'stonercraft:bong' },
+    { id: 'vape_nation', icon: 'stonercraft:vaporizer' },
+    { id: 'interdimensional', icon: 'minecraft:ender_eye', type: 'challenge' },
+    ]}
+/>
 
 Master Breeder counts each pair once: it does not matter which strain was the mother.
 
@@ -49,4 +61,4 @@ Connoisseur's Cellar remembers each strain once you have held it, so you never n
 
 ## Hidden
 
-A few more show up only once you complete them.
+A few more show up only once you complete them. If you would rather be told than find them yourself, there is a [spoiler page](/StonerCraft/wiki/guides/hidden-advancements/) with all of them.

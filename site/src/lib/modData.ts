@@ -70,6 +70,15 @@ const VANILLA_NAMES: Record<string, string> = {
     '#minecraft:eggs': 'Any Egg',
 };
 
+/** Title and description of a StonerCraft advancement, straight from the mod's English strings. */
+export function advancementText(id: string): { title: string; description: string } {
+    const names = modNames();
+    const title = names[`advancements.stonercraft.${id}.title`];
+    const description = names[`advancements.stonercraft.${id}.description`];
+    if (!title || !description) throw new Error(`No strings for advancement stonercraft:${id}`);
+    return { title, description };
+}
+
 export function itemName(id: string): string {
     const vanilla = VANILLA_NAMES[id];
     if (vanilla) return vanilla;
