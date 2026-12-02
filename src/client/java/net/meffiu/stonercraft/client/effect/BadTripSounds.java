@@ -20,7 +20,7 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * What Unease and Bad Trip sound like, to the affected player only: a heartbeat on the beat of the
- * screen edges, and during the trip footsteps or a creeper hiss from behind.
+ * screen edges, and during the trip footsteps, a creeper hiss or a mob noise from behind.
  */
 final class BadTripSounds {
     private static final float WARNING_VOLUME = 0.8f;
@@ -48,6 +48,20 @@ final class BadTripSounds {
     // Volume and pitch of a real creeper about to blow
     private static final float HISS_VOLUME = 1.0f;
     private static final float HISS_PITCH = 0.5f;
+
+    // A mob that is not there, from the side the player isn't looking at
+    private record MobNoise(SoundEvent sound, float volume, float pitch, double minDistance, double maxDistance) {
+    }
+
+    private static final float MOB_SPREAD_DEGREES = 100.0f;
+    private static final MobNoise[] MOB_NOISES = {
+            new MobNoise(SoundEvents.ENDERMAN_AMBIENT, 0.8f, 0.7f, 4.0, 9.0),
+            new MobNoise(SoundEvents.ZOMBIE_AMBIENT, 0.8f, 0.8f, 4.0, 9.0),
+            new MobNoise(SoundEvents.SKELETON_AMBIENT, 0.8f, 0.8f, 4.0, 9.0),
+            new MobNoise(SoundEvents.SPIDER_AMBIENT, 0.8f, 0.8f, 3.0, 7.0),
+            // Far away, so it is only a moan in the distance
+            new MobNoise(SoundEvents.GHAST_AMBIENT, 0.6f, 0.8f, 20.0, 28.0)
+    };
 
     private static final RandomSource random = RandomSource.create();
     private static final int NOT_TRIPPING = -1;
@@ -121,11 +135,16 @@ final class BadTripSounds {
     }
 
     private static void fakeSound(Minecraft minecraft, LocalPlayer player) {
+        int roll = random.nextInt(4 + MOB_NOISES.length);
+        if (roll >= 4) {
+            mobNoise(minecraft, player, MOB_NOISES[roll - 4]);
+            return;
+        }
         float angle = player.getYRot() + 180.0f + Mth.randomBetween(random, -BEHIND_SPREAD_DEGREES, BEHIND_SPREAD_DEGREES);
         Vec3 away = Vec3.directionFromRotation(0.0f, angle);
         double distance = Mth.lerp(random.nextDouble(), MIN_DISTANCE, MAX_DISTANCE);
         Vec3 pos = player.position().add(away.scale(distance));
-        if (random.nextBoolean()) {
+        if (roll < 2) {
             play(minecraft, SoundEvents.CREEPER_PRIMED, SoundSource.HOSTILE, HISS_VOLUME, HISS_PITCH, pos);
         } else {
             stepsLeft = Mth.randomBetweenInclusive(random, MIN_STEPS, MAX_STEPS);
@@ -133,6 +152,13 @@ final class BadTripSounds {
             stepMove = away.scale(-STEP_LENGTH);
             step(minecraft, player);
         }
+    }
+
+    private static void mobNoise(Minecraft minecraft, LocalPlayer player, MobNoise noise) {
+        float angle = player.getYRot() + 180.0f + Mth.randomBetween(random, -MOB_SPREAD_DEGREES, MOB_SPREAD_DEGREES);
+        double distance = Mth.lerp(random.nextDouble(), noise.minDistance(), noise.maxDistance());
+        Vec3 pos = player.position().add(Vec3.directionFromRotation(0.0f, angle).scale(distance));
+        play(minecraft, noise.sound(), SoundSource.HOSTILE, noise.volume(), noise.pitch(), pos);
     }
 
     // Sounds like whatever the player is standing on, as if something were following them over it

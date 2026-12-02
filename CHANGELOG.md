@@ -5,7 +5,9 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 ## [Unreleased]
 
 ### Added
-- During a bad trip, a faceless figure may appear in the fog. Only you can see it.
+- During a bad trip, a faceless figure may appear in the fog. Only you can see it. Stare at it and it vanishes, then returns a little closer; the more paranoid the strain, the more often and the closer it comes.
+- More fake sounds during a bad trip: an enderman, a zombie, a skeleton, a spider and a ghast in the distance.
+- A hidden advancement for staring down your bad trip.
 
 ## [1.0.0-beta.9+26.3] - 2026-12-02
 

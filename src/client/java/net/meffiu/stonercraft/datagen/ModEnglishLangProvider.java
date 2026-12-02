@@ -291,6 +291,8 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         translations.add("advancements.stonercraft.peace_pipe.description", "Take a puff near the Ender Dragon");
         translations.add("advancements.stonercraft.ride_it_out.title", "Ride It Out");
         translations.add("advancements.stonercraft.ride_it_out.description", "Sit out a bad trip without milk or sleep");
+        translations.add("advancements.stonercraft.staring_contest.title", "Staring Contest");
+        translations.add("advancements.stonercraft.staring_contest.description", "Stare down your bad trip");
         translations.add("advancements.stonercraft.wet_whistle.title", "Wet Your Whistle");
         translations.add("advancements.stonercraft.wet_whistle.description", "Cure a dry mouth with a bottle of water");
         translations.add("advancements.stonercraft.butter_up.title", "Butter Up");

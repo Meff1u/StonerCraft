@@ -66,6 +66,14 @@ public final class BadTripVisuals {
         return BadTrips.strainOf(player) == HempStrain.SAVANNA ? RACING_BEAT_SECONDS : TRIP_BEAT_SECONDS;
     }
 
+    /** A startled heart: the next beat comes right away, its bump easing in like any other. */
+    public static void skipBeat() {
+        float next = Mth.floor(beats) + 1.0f - LUB_WIDTH;
+        if (beats < next) {
+            beats = next;
+        }
+    }
+
     /** True on the tick a new heartbeat begins, including the very first one. */
     static boolean beatStarted() {
         return beats > beatsO && (beatsO == 0.0f || Mth.floor(beats) > Mth.floor(beatsO));

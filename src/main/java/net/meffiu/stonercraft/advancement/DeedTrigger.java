@@ -26,7 +26,9 @@ public class DeedTrigger extends SimpleCriterionTrigger<DeedTrigger.TriggerInsta
         // Another edible while one is still on its way
         IMPATIENT_BITE("impatient_bite"),
         // A bottle of water drunk against a dry mouth
-        WET_WHISTLE("wet_whistle");
+        WET_WHISTLE("wet_whistle"),
+        // The Bad Trip Guy vanished because the player stared it down
+        STARED_DOWN_GUY("stared_down_guy");
 
         public static final Codec<Deed> CODEC = StringRepresentable.fromEnum(Deed::values);
 
