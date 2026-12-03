@@ -203,7 +203,27 @@ function project([x, y, z]: Vec3): [sx: number, sy: number, depth: number] {
     return [(x + z) * scale, ((x - z) * 0.5 - y + 24) * scale, x - z + y];
 }
 
-async function renderElements(model: Model): Promise<Buffer | null> {
+type Projection = (point: Vec3) => [sx: number, sy: number, depth: number];
+
+/** The isometric projection shrunk and centred so that models bigger than a block (a bed) still fit the icon. */
+function fittedProjection(elements: Element[]): Projection {
+    const points = elements.flatMap(({ from, to, rotation }) =>
+        [0, 1, 2, 3, 4, 5, 6, 7].map((corner) =>
+            project(rotatePoint([corner & 1 ? to[0] : from[0], corner & 2 ? to[1] : from[1], corner & 4 ? to[2] : from[2]], rotation)),
+        ),
+    );
+    const [minX, maxX] = [Math.min(...points.map((p) => p[0])), Math.max(...points.map((p) => p[0]))];
+    const [minY, maxY] = [Math.min(...points.map((p) => p[1])), Math.max(...points.map((p) => p[1]))];
+    const scale = Math.min(1, SIZE / (maxX - minX), SIZE / (maxY - minY));
+    if (scale === 1) return project;
+    const [offsetX, offsetY] = [(SIZE - (maxX - minX) * scale) / 2, (SIZE - (maxY - minY) * scale) / 2];
+    return (point) => {
+        const [sx, sy, d] = project(point);
+        return [(sx - minX) * scale + offsetX, (sy - minY) * scale + offsetY, d];
+    };
+}
+
+async function renderElements(model: Model, projection: Projection = project): Promise<Buffer | null> {
     const pixels = Buffer.alloc(SIZE * SIZE * 4);
     const depth = new Float32Array(SIZE * SIZE).fill(-Infinity);
     const translucent: { index: number; depth: number; surface: string; rgba: number[] }[] = [];
@@ -232,7 +252,7 @@ async function renderElements(model: Model): Promise<Buffer | null> {
                     const alpha = texture.data[offset + 3];
                     if (alpha === 0) continue;
 
-                    const [sx, sy, d] = project(rotatePoint(facePoint(face, element.from, element.to, s, t), element.rotation));
+                    const [sx, sy, d] = projection(rotatePoint(facePoint(face, element.from, element.to, s, t), element.rotation));
                     const [ix, iy] = [Math.floor(sx), Math.floor(sy)];
                     if (ix < 0 || iy < 0 || ix >= SIZE || iy >= SIZE) continue;
                     const index = iy * SIZE + ix;
@@ -274,6 +294,36 @@ async function renderElements(model: Model): Promise<Buffer | null> {
     return sharp(pixels, { raw: { width: SIZE, height: SIZE, channels: 4 } }).png().toBuffer();
 }
 
+/**
+ * An item drawn as several block models side by side (vanilla beds: head and foot), as one model
+ * whose elements are moved by each part's translation, or null for any other item.
+ */
+function compositeModel(id: string): Model | null {
+    const file = readAsset(id, 'items', '.json');
+    const root = file && JSON.parse(file.toString('utf8')).model;
+    if (root?.type !== 'minecraft:composite') return null;
+    const elements: Element[] = [];
+    for (const part of root.models) {
+        if (part.type !== 'minecraft:model') return null;
+        const model = loadModel(part.model);
+        const [dx, dy, dz] = (part.transformation?.translation ?? [0, 0, 0]).map((blocks: number) => blocks * 16);
+        const move = ([x, y, z]: Vec3): Vec3 => [x + dx, y + dy, z + dz];
+        // Texture references are resolved per part, so each element keeps its own model's textures
+        for (const element of model.elements ?? []) {
+            elements.push({
+                ...element,
+                from: move(element.from),
+                to: move(element.to),
+                rotation: element.rotation && { ...element.rotation, origin: move(element.rotation.origin) },
+                faces: Object.fromEntries(
+                    Object.entries(element.faces).map(([face, data]) => [face, { ...data, texture: resolveTexture(model, data.texture) ?? data.texture }]),
+                ),
+            });
+        }
+    }
+    return { textures: {}, elements };
+}
+
 const iconCache = new Map<string, Promise<string | null>>();
 
 /** PNG data URI of an item icon, or null when the item has no model we can draw. */
@@ -282,6 +332,11 @@ export function renderItemIcon(id: string, strain?: string): Promise<string | nu
     let cached = iconCache.get(key);
     if (!cached) {
         cached = (async () => {
+            const composite = compositeModel(id);
+            if (composite) {
+                const png = await renderElements(composite, fittedProjection(composite.elements ?? []));
+                return png ? `data:image/png;base64,${png.toString('base64')}` : null;
+            }
             const ref = itemModelRef(id, strain);
             if (!ref) return null;
             const model = loadModel(ref.model);

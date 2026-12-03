@@ -11,6 +11,7 @@
         "MobMixin",
         "PlayerMixin",
         "ServerLevelMixin",
+        "ServerPlayerMixin",
         "TemptGoalMixin",
         "TemptingSensorMixin",
         "WanderingTraderMixin"

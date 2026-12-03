@@ -40,6 +40,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.clock.WorldClock;
 import net.minecraft.world.clock.WorldClocks;
@@ -176,6 +177,8 @@ public class ModAdvancementProvider extends FabricAdvancementProvider {
                 .addCriterion("hit", DeedTrigger.TriggerInstance.did(DeedTrigger.Deed.BONG_HIT)));
         save(consumer, "vape_nation", task(bubbles, "vape_nation", ModItems.VAPORIZER)
                 .addCriterion("puff", DeedTrigger.TriggerInstance.did(DeedTrigger.Deed.VAPE_PUFF)));
+        save(consumer, "couch_potato", task(handRolled, "couch_potato", Items.BED.pick(DyeColor.PURPLE))
+                .addCriterion("slept", DeedTrigger.TriggerInstance.did(DeedTrigger.Deed.SLEPT_THROUGH_DAY)));
         save(consumer, "interdimensional", challenge(handRolled, "interdimensional", Items.ENDER_EYE)
                 .addCriterion("overworld", puffWhere(in(Level.OVERWORLD)))
                 .addCriterion("nether", puffWhere(in(Level.NETHER)))

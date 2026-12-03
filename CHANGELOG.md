@@ -4,6 +4,9 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 
 ## [Unreleased]
 
+### Added
+- On Couch-Lock II or higher you can sleep in the daytime and wake up at nightfall. A new advancement goes with it.
+
 ## [1.0.0-beta.11+26.3] - 2026-12-03
 
 ### Added

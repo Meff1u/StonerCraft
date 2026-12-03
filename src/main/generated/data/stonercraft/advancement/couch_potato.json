@@ -1,0 +1,28 @@
+{
+  "parent": "stonercraft:hand_rolled",
+  "criteria": {
+    "slept": {
+      "conditions": {
+        "deed": "slept_through_day"
+      },
+      "trigger": "stonercraft:deed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stonercraft.couch_potato.description"
+    },
+    "icon": {
+      "id": "minecraft:purple_bed"
+    },
+    "title": {
+      "translate": "advancements.stonercraft.couch_potato.title"
+    }
+  },
+  "requirements": [
+    [
+      "slept"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
