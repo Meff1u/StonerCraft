@@ -104,9 +104,10 @@ function itemModelRef(id: string, strain?: string): ItemModelRef | null {
     const file = readAsset(id, 'items', '.json');
     if (!file) return null;
     let model = JSON.parse(file.toString('utf8')).model;
+    // Switches (select, range_dispatch, condition) take their first case: a clock shows its first frame
     while (model && model.type !== 'minecraft:model') {
         const match = strain && model.cases?.find((c: { when: string }) => c.when === strain);
-        model = match?.model ?? model.cases?.[0]?.model ?? model.fallback;
+        model = match?.model ?? model.cases?.[0]?.model ?? model.entries?.[0]?.model ?? model.on_false ?? model.fallback;
     }
     if (!model?.model) return null;
     const tints = (model.tints ?? []).map((tint: { type: string; value?: number }) =>
