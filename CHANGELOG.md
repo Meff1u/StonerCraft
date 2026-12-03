@@ -4,6 +4,8 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 
 ## [Unreleased]
 
+## [1.0.0-beta.11+26.3] - 2026-12-03
+
 ### Added
 - Wild hemp can be planted in a flower pot. It keeps its strain.
 
@@ -135,7 +137,8 @@ First public beta: wild hemp with four strains and 12 hybrids, growing and quali
 - First version for Minecraft 26.3: wild hemp, hemp flower, joint and a StonerCraft creative tab.
 - English and Polish translations.
 
-[Unreleased]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.10+26.3...HEAD
+[Unreleased]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.11+26.3...HEAD
+[1.0.0-beta.11+26.3]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.10+26.3...v1.0.0-beta.11+26.3
 [1.0.0-beta.10+26.3]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.9+26.3...v1.0.0-beta.10+26.3
 [1.0.0-beta.9+26.3]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.8+26.3...v1.0.0-beta.9+26.3
 [1.0.0-beta.8+26.3]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.7+26.3...v1.0.0-beta.8+26.3
