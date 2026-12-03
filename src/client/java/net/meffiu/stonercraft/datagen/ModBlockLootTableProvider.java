@@ -17,11 +17,13 @@ import net.minecraft.advancements.predicates.StatePropertiesPredicate;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.EntryGroup;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.functions.FunctionUserBuilder;
 import net.minecraft.world.level.storage.loot.functions.SetComponentsFunction;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
@@ -36,6 +38,7 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
     @Override
     public void generate() {
         generateWildHemp();
+        generatePottedWildHemp();
         generateHempPlant();
         dropSelf(ModBlocks.DRYING_RACK);
         ModBlocks.BONGS.forEach(this::dropSelf);
@@ -59,6 +62,18 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
         ));
         applyStrain(table, ModBlocks.WILD_HEMP);
         add(ModBlocks.WILD_HEMP, applyExplosionDecay(ModBlocks.WILD_HEMP, table));
+    }
+
+    // Like vanilla potted plants: the pot and the plant, which keeps its strain
+    private void generatePottedWildHemp() {
+        Block block = ModBlocks.POTTED_WILD_HEMP;
+        LootPool.Builder plant = applyExplosionCondition(ModBlocks.WILD_HEMP, LootPool.lootPool()
+                .add(LootItem.lootTableItem(ModBlocks.WILD_HEMP)));
+        applyStrain(plant, block);
+        add(block, LootTable.lootTable()
+                .withPool(applyExplosionCondition(Blocks.FLOWER_POT, LootPool.lootPool()
+                        .add(LootItem.lootTableItem(Blocks.FLOWER_POT))))
+                .withPool(plant));
     }
 
     // A ripe plant gives flowers and new seeds, an unripe one only returns its seed.
@@ -94,10 +109,10 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
     }
 
     // Items already default to the default strain, so only the other strains need the component set
-    private void applyStrain(LootTable.Builder table, Block block) {
+    private <T extends FunctionUserBuilder<T>> void applyStrain(T builder, Block block) {
         for (HempStrain strain : HempStrain.values()) {
             if (strain != HempStrain.DEFAULT) {
-                table.apply(SetComponentsFunction.setComponent(ModDataComponents.HEMP_STRAIN, strain).when(hasStrain(block, strain)));
+                builder.apply(SetComponentsFunction.setComponent(ModDataComponents.HEMP_STRAIN, strain).when(hasStrain(block, strain)));
             }
         }
     }

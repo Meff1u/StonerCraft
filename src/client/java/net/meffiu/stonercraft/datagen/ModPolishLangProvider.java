@@ -59,6 +59,7 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
     public void generateTranslations(HolderLookup.Provider registries, TranslationBuilder translations) {
         translations.add(ModCreativeTabs.STONERCRAFT_TAB_TITLE, "StonerCraft");
         translations.add(ModBlocks.WILD_HEMP, "Dzika konopia");
+        translations.add(ModBlocks.POTTED_WILD_HEMP, "Dzika konopia w doniczce");
         translations.add(ModBlocks.HEMP_PLANT, "Konopia");
         translations.add(ModItems.HEMP_SEEDS, "Nasiona konopi");
         translations.add(ModItems.HEMP_POLLEN, "Pyłek konopi");

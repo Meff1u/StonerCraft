@@ -25,6 +25,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ColorCollection;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -46,6 +47,13 @@ public class ModBlocks {
                     .ignitedByLava()
                     .pushReaction(PushReaction.POPPED),
             item -> item.component(ModDataComponents.HEMP_STRAIN, HempStrain.DEFAULT)
+    );
+
+    // No item: planted by using wild hemp on a vanilla flower pot
+    public static final Block POTTED_WILD_HEMP = register(
+            "potted_wild_hemp",
+            PottedWildHempBlock::new,
+            Blocks.flowerPotProperties()
     );
 
     // Item is hemp_seeds, registered in ModItems
@@ -251,5 +259,6 @@ public class ModBlocks {
     }
 
     public static void initialize() {
+        PottedWildHempBlock.registerPlanting();
     }
 }

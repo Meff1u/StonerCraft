@@ -59,6 +59,7 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
     public void generateTranslations(HolderLookup.Provider registries, TranslationBuilder translations) {
         translations.add(ModCreativeTabs.STONERCRAFT_TAB_TITLE, "StonerCraft");
         translations.add(ModBlocks.WILD_HEMP, "Wild Hemp");
+        translations.add(ModBlocks.POTTED_WILD_HEMP, "Potted Wild Hemp");
         translations.add(ModBlocks.HEMP_PLANT, "Hemp Plant");
         translations.add(ModItems.HEMP_SEEDS, "Hemp Seeds");
         translations.add(ModItems.HEMP_POLLEN, "Hemp Pollen");

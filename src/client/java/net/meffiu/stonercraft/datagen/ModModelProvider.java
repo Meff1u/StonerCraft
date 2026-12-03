@@ -215,6 +215,15 @@ public class ModModelProvider extends FabricModelProvider {
                         strain -> createCross(blockModels, BlockModelGenerators.PlantType.NOT_TINTED.getCross(),
                                 block, "_" + strain.getSerializedName()))));
 
+        // Vanilla flower pot cross with the same per-strain texture
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.POTTED_WILD_HEMP).with(
+                PropertyDispatch.initial(WildHempBlock.STRAIN).generate(strain -> {
+                    String suffix = "_" + strain.getSerializedName();
+                    return BlockModelGenerators.plainVariant(BlockModelGenerators.PlantType.NOT_TINTED.getCrossPot()
+                            .createWithSuffix(ModBlocks.POTTED_WILD_HEMP, suffix,
+                                    TextureMapping.plant(TextureMapping.getBlockTexture(block, suffix)), blockModels.modelOutput));
+                })));
+
         Item item = block.asItem();
         strainSelect(blockModels.itemModelOutput, item, strain -> {
             String suffix = "_" + strain.getSerializedName();

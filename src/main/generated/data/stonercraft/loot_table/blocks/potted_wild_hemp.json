@@ -1,0 +1,70 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:flower_pot"
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "stonercraft:wild_hemp"
+        }
+      ],
+      "modifier": [
+        {
+          "type": "minecraft:set_components",
+          "components": {
+            "stonercraft:hemp_strain": "highland"
+          },
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "stonercraft:potted_wild_hemp",
+            "state": {
+              "strain": "highland"
+            }
+          }
+        },
+        {
+          "type": "minecraft:set_components",
+          "components": {
+            "stonercraft:hemp_strain": "savanna"
+          },
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "stonercraft:potted_wild_hemp",
+            "state": {
+              "strain": "savanna"
+            }
+          }
+        },
+        {
+          "type": "minecraft:set_components",
+          "components": {
+            "stonercraft:hemp_strain": "jungle"
+          },
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "stonercraft:potted_wild_hemp",
+            "state": {
+              "strain": "jungle"
+            }
+          }
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}
