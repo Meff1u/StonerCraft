@@ -8,8 +8,11 @@ import net.meffiu.stonercraft.block.CookingPotBlock;
 import net.meffiu.stonercraft.block.ModBlocks;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 
@@ -28,7 +31,9 @@ public class ModBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 
         builder(CookingPotBlock.HEAT_SOURCES)
                 .forceAddTag(BlockTags.CAMPFIRES)
-                .add(BuiltInRegistries.BLOCK.getResourceKey(Blocks.MAGMA_BLOCK).orElseThrow());
+                .add(BuiltInRegistries.BLOCK.getResourceKey(Blocks.MAGMA_BLOCK).orElseThrow())
+                // Cooking for Blockheads ovens have a hob on top; optional, so the tag loads without the mod
+                .addOptionalTag(TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("cookingforblockheads", "ovens")));
         builder(BlockTags.MINEABLE_WITH_PICKAXE).add(BuiltInRegistries.BLOCK.getResourceKey(ModBlocks.COOKING_POT).orElseThrow());
 
         for (Block lamp : ModBlocks.GROW_LAMPS) {

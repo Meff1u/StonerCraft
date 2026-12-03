@@ -7,6 +7,8 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 ### Added
 - On Couch-Lock II or higher you can sleep in the daytime and wake up at nightfall. A new advancement goes with it.
 
+- With Cooking for Blockheads, the cooking pot also heats up on the hob of its oven.
+
 ### Changed
 - Electric equipment uses less energy: the LED grow panel and the electric dryer take 4 E/t, the growbox 8 E/t.
 
