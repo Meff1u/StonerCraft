@@ -7,7 +7,7 @@ import net.minecraft.world.level.block.state.BlockState;
 public class ElectricDryerBlockEntity extends AbstractElectricDryingBlockEntity {
     public static final int SLOTS = 8;
     public static final int DRYING_TIME = 8000;
-    public static final int ENERGY_PER_TICK = 8;
+    public static final int ENERGY_PER_TICK = 4;
 
     public ElectricDryerBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.ELECTRIC_DRYER, pos, state, SLOTS, ENERGY_PER_TICK);

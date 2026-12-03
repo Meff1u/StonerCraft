@@ -24,7 +24,7 @@ public class LedGrowPanelBlock extends Block implements ElectricLight {
     public static final int WIDTH = RADIUS * 2 + 1;
     // Measured down to the lower half of a plant, like the lamps
     public static final int HEIGHT = 4;
-    public static final long ENERGY_PER_TICK = 8;
+    public static final long ENERGY_PER_TICK = 4;
 
     // Matches models/block/template_led_grow_panel.json
     private static final VoxelShape SHAPE = Block.column(16.0, 14.0, 16.0);

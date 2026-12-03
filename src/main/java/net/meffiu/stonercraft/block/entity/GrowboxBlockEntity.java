@@ -78,7 +78,7 @@ public class GrowboxBlockEntity extends BlockEntity implements HempPlantHolder, 
     public static final int SOURCE_REFILL_INTERVAL = 200;
     // Drinks like a grow pot: one level every three growth ticks, so a full tank lasts a whole cycle
     public static final int TICKS_PER_LEVEL = 3;
-    public static final int ENERGY_PER_TICK = 16;
+    public static final int ENERGY_PER_TICK = 8;
     public static final int BONUS_FLOWERS = 1;
 
     public static final int SEED_SLOT = 0;

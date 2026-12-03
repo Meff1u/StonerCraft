@@ -26,7 +26,7 @@
   },
   {
     "type": "drying",
-    "energyPerTick": 8,
+    "energyPerTick": 4,
     "inputs": [
       {
         "id": "stonercraft:hemp_flower"
@@ -233,7 +233,7 @@
   {
     "type": "growing",
     "bestQuality": "high",
-    "energyPerTick": 16,
+    "energyPerTick": 8,
     "inputs": [
       {
         "id": "stonercraft:hemp_seeds"

@@ -22,7 +22,7 @@
     "time": 24000
   },
   "electricDryer": {
-    "energyPerTick": 8,
+    "energyPerTick": 4,
     "slots": 8,
     "time": 8000
   },
@@ -37,7 +37,7 @@
   "growbox": {
     "bonusFlowers": 1,
     "bucketLevels": 4,
-    "energyPerTick": 16,
+    "energyPerTick": 8,
     "outputSlots": 6,
     "sourceRefillTicks": 200,
     "speed": 1.6,
@@ -92,7 +92,7 @@
   ],
   "ledPanel": {
     "bonusPoints": 1,
-    "energyPerTick": 8,
+    "energyPerTick": 4,
     "height": 4,
     "speedBonus": 0.33,
     "width": 5
