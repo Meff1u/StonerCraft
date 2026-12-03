@@ -216,8 +216,11 @@ async function fetchReleases(): Promise<Release[]> {
         const response = await fetch(RELEASES_API, { headers });
         if (!response.ok) throw new Error(`GitHub API ${response.status}`);
         const data = (await response.json()) as any[];
+        // GitHub orders by tagged commit date, not by publication, so sort explicitly to get the newest first.
+        const published = (release: any): string => release.published_at ?? release.created_at;
         return data
             .filter((release) => !release.draft)
+            .sort((a, b) => published(b).localeCompare(published(a)))
             .map((release) => {
                 const jar = (release.assets as any[]).find(
                     (asset) => asset.name.endsWith('.jar') && !asset.name.includes('-sources'),
