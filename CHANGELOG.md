@@ -4,6 +4,8 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 
 ## [Unreleased]
 
+## [1.0.0-beta.14+26.3] - 2026-12-04
+
 ### Added
 - Fresh hemp flowers can be composted, with a better chance than dried ones.
 
@@ -166,7 +168,8 @@ First public beta: wild hemp with four strains and 12 hybrids, growing and quali
 - First version for Minecraft 26.3: wild hemp, hemp flower, joint and a StonerCraft creative tab.
 - English and Polish translations.
 
-[Unreleased]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.13+26.3...HEAD
+[Unreleased]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.14+26.3...HEAD
+[1.0.0-beta.14+26.3]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.13+26.3...v1.0.0-beta.14+26.3
 [1.0.0-beta.13+26.3]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.12+26.3...v1.0.0-beta.13+26.3
 [1.0.0-beta.12+26.3]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.11+26.3...v1.0.0-beta.12+26.3
 [1.0.0-beta.11+26.3]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.10+26.3...v1.0.0-beta.11+26.3
