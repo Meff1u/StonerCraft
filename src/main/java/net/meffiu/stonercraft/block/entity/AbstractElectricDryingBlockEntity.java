@@ -2,6 +2,7 @@ package net.meffiu.stonercraft.block.entity;
 
 import java.util.stream.IntStream;
 import net.meffiu.stonercraft.block.AbstractElectricDryingBlock;
+import net.meffiu.stonercraft.config.ServerConfig;
 import net.meffiu.stonercraft.power.PowerInput;
 import net.meffiu.stonercraft.power.PowerSource;
 import net.meffiu.stonercraft.power.Powered;
@@ -51,7 +52,7 @@ public abstract class AbstractElectricDryingBlockEntity extends AbstractDryingBl
         long stored = power.amount();
         boolean running = false;
         if (hasDryingFlowers()) {
-            running = power.draw(redstone, energyPerTick);
+            running = power.draw(redstone, ServerConfig.get(level).energyPerTick(energyPerTick));
         } else {
             power.standby(redstone);
         }

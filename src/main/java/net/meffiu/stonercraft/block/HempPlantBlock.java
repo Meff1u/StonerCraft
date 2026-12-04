@@ -4,6 +4,7 @@ import java.util.function.Function;
 
 import net.meffiu.stonercraft.block.entity.HempPlantBlockEntity;
 import net.meffiu.stonercraft.block.entity.ModBlockEntities;
+import net.meffiu.stonercraft.config.ServerConfig;
 import net.meffiu.stonercraft.item.HempPollen;
 import net.meffiu.stonercraft.item.HempStrain;
 import net.meffiu.stonercraft.item.ModDataComponents;
@@ -157,11 +158,19 @@ public class HempPlantBlock extends VegetationBlock implements BonemealableBlock
             // The upper half copies it through its shape update
             level.setBlockAndUpdate(pos, state);
         }
-        HempPlantBlockEntity plant = getBlockEntity(level, pos);
-        if (plant == null || stageOf(state).isRipe()) {
-            return;
+        // The growth speed multiplier changes how many steps a random tick runs, never what one step does
+        int steps = ServerConfig.get(level).growthSteps(random);
+        for (int step = 0; step < steps; step++) {
+            BlockState current = level.getBlockState(pos);
+            HempPlantBlockEntity plant = getBlockEntity(level, pos);
+            if (!current.is(this) || plant == null || stageOf(current).isRipe()) {
+                return;
+            }
+            growStep(level, pos, current, plant);
         }
+    }
 
+    private void growStep(ServerLevel level, BlockPos pos, BlockState state, HempPlantBlockEntity plant) {
         GrowthLight light = GrowthLight.of(level, pos);
         BlockPos soilPos = pos.below();
         BlockState soil = collectRain(level, soilPos, level.getBlockState(soilPos));

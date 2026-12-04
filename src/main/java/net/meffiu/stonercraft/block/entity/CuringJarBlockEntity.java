@@ -1,6 +1,7 @@
 package net.meffiu.stonercraft.block.entity;
 
 import com.mojang.logging.LogUtils;
+import net.meffiu.stonercraft.config.ServerConfig;
 import net.meffiu.stonercraft.item.HempCured;
 import net.meffiu.stonercraft.item.ModDataComponents;
 import net.minecraft.core.BlockPos;
@@ -47,15 +48,22 @@ public class CuringJarBlockEntity extends BlockEntity implements Clearable {
         return !load.isEmpty() && (load.has(ModDataComponents.HEMP_CURED) || getTicksLeft() == 0);
     }
 
+    /** Ticks a batch needs, with the server's processing time multiplier. */
+    public int curingTime() {
+        return ServerConfig.get(level).processingTicks(CURING_TIME);
+    }
+
     public int getTicksLeft() {
+        int time = curingTime();
         if (level == null) {
-            return CURING_TIME;
+            return time;
         }
-        return (int) Math.clamp(startTime + CURING_TIME - level.getGameTime(), 0L, (long) CURING_TIME);
+        return (int) Math.clamp(startTime + time - level.getGameTime(), 0L, (long) time);
     }
 
     public int getPercent() {
-        return isCured() ? 100 : (CURING_TIME - getTicksLeft()) * 100 / CURING_TIME;
+        int time = curingTime();
+        return isCured() ? 100 : (time - getTicksLeft()) * 100 / time;
     }
 
     /** 0 for an empty jar, then thirds of the capacity. */

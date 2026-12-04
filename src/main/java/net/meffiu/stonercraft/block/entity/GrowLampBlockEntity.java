@@ -1,6 +1,7 @@
 package net.meffiu.stonercraft.block.entity;
 
 import net.meffiu.stonercraft.block.ElectricLight;
+import net.meffiu.stonercraft.config.ServerConfig;
 import net.meffiu.stonercraft.power.PowerInput;
 import net.meffiu.stonercraft.power.Powered;
 import net.minecraft.core.BlockPos;
@@ -40,7 +41,7 @@ public class GrowLampBlockEntity extends BlockEntity implements Powered {
             redstone = level.hasNeighborSignal(pos);
         }
         long stored = power.amount();
-        boolean lit = power.draw(redstone, ((ElectricLight) state.getBlock()).energyPerTick());
+        boolean lit = power.draw(redstone, ServerConfig.get(level).energyPerTick(((ElectricLight) state.getBlock()).energyPerTick()));
         if (power.amount() != stored) {
             setChanged();
         }

@@ -16,6 +16,7 @@ import net.meffiu.stonercraft.block.GrowboxBlock;
 import net.meffiu.stonercraft.block.HempGrowthStage;
 import net.meffiu.stonercraft.block.HempPlantBlock;
 import net.meffiu.stonercraft.block.ModBlocks;
+import net.meffiu.stonercraft.config.ServerConfig;
 import net.meffiu.stonercraft.item.Fertilizer;
 import net.meffiu.stonercraft.item.FertilizerItem;
 import net.meffiu.stonercraft.item.HempQuality;
@@ -129,11 +130,12 @@ public class GrowboxBlockEntity extends BlockEntity implements HempPlantHolder, 
             addWater(1);
         }
 
+        ServerConfig config = ServerConfig.get(level);
         boolean growing = plant != null && !stage.isRipe() && water > 0;
         long stored = power.amount();
         boolean powered = false;
         if (growing) {
-            powered = power.draw(redstone, ENERGY_PER_TICK);
+            powered = power.draw(redstone, config.energyPerTick(ENERGY_PER_TICK));
         } else {
             power.standby(redstone);
         }
@@ -142,7 +144,7 @@ public class GrowboxBlockEntity extends BlockEntity implements HempPlantHolder, 
         }
         refreshLamp(level, pos);
 
-        if (powered && ++growthTimer >= GROWTH_INTERVAL) {
+        if (powered && ++growthTimer >= config.growthInterval(GROWTH_INTERVAL)) {
             growthTimer = 0;
             grow();
         }

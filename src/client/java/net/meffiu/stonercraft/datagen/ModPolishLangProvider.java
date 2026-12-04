@@ -48,6 +48,7 @@ import net.meffiu.stonercraft.item.PollenItem;
 import net.meffiu.stonercraft.item.RollingPaperItem;
 import net.meffiu.stonercraft.item.VaporizerItem;
 import net.meffiu.stonercraft.item.WateringCanItem;
+import net.meffiu.stonercraft.power.PowerUse;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.world.level.block.ColorCollection;
 
@@ -103,7 +104,7 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
         translations.add(ModBlocks.LED_GROW_PANEL, "Panel LED do uprawy");
         translations.add(ModBlocks.LED_GROWTH_KEY, "Rośliny pod nim rosną o %s%% szybciej");
         translations.add(ModBlocks.GROW_LAMP_REACH_KEY, "Zasięg %s×%s, do %s bloków nad dołem rośliny");
-        translations.add(ModBlocks.POWER_TOOLTIP_KEY, "Zasilanie: redstone albo %s E/t");
+        translations.add(PowerUse.TOOLTIP_KEY, "Zasilanie: redstone albo %s E/t");
         translations.add(ModBlocks.ELECTRIC_DRYER, "Suszarka elektryczna");
         translations.add(ModBlocks.CLIMATE_CABINET, "Szafa klimatyczna");
         translations.add(ModBlocks.GROWBOX, "Growbox");
@@ -386,6 +387,14 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
                 "Rolnik może sprzedawać nawozy. Dotyczy ofert losowanych od teraz.");
         serverOption(translations, "wildHempWorldgen", "Dzika konopia",
                 "Dzika konopia rośnie w świecie. Działa od następnego wczytania świata, tylko w nowych chunkach.");
+        serverOption(translations, "growthSpeed", "Szybkość wzrostu",
+                "Jak szybko rosną konopie: w polu, w donicy i w growboxie. Jakość zdobywa się tak samo przy każdej szybkości.");
+        serverOption(translations, "processingTime", "Czas przetwarzania",
+                "Jak długo trwa suszenie, leżakowanie i gotowanie. Poniżej 1 jest szybciej.");
+        serverOption(translations, "energyUse", "Zużycie prądu",
+                "Ile E na tick pobierają lampy, panel LED, suszarka, szafa klimatyczna i growbox. Każde urządzenie pobiera co najmniej 1 E/t.");
+        serverOption(translations, "effectDuration", "Czas efektów",
+                "Jak długo działa haj z bucha i z jedzenia, razem z limitami. Nirwana i skutki uboczne mają stały czas.");
     }
 
     private static void clientOption(TranslationBuilder translations, String option, String name, String tooltip) {

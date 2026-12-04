@@ -7,6 +7,7 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 ### Added
 - A settings screen, opened from Mod Menu: turn off the Bad Trip Guy, bad trip sounds, the cough camera shake or the Nirvana sound, or reduce flashing screen effects. Saved in `config/stonercraft-client.json`.
 - Server settings, in the same screen and in `config/stonercraft-server.json`: turn off bad trips, Cottonmouth, Nirvana, coughing, fertilizers in chests, fertilizer trades, seeds from the Wandering Trader or wild hemp in new chunks. Players on a server see its values. `/stonercraft reload` reads the file again.
+- Server multipliers for growth speed, processing time (drying, curing, cooking), energy use and effect duration. Jade, JEI and item tooltips show the values of the server you play on.
 
 ### Removed
 - The `stonercraft:bad_trips` and `stonercraft:dry_mouth` game rules: they are server settings now. Worlds that had them turned off have them on again until the setting is changed.

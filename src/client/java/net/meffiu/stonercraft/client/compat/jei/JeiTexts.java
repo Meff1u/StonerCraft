@@ -3,6 +3,8 @@ package net.meffiu.stonercraft.client.compat.jei;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.Locale;
+import java.util.function.Supplier;
+import net.meffiu.stonercraft.config.ServerConfig;
 import net.minecraft.network.chat.Component;
 
 /** Translation keys of the JEI plugin. Kept free of JEI classes, so datagen can read them without JEI. */
@@ -72,7 +74,17 @@ public final class JeiTexts {
         return Component.translatable(MINUTES_SECONDS, ticks / TICKS_PER_MINUTE, ticks % TICKS_PER_MINUTE / TICKS_PER_SECOND);
     }
 
-    public static Component power(int energyPerTick) {
+    public static Component power(long energyPerTick) {
         return energyPerTick > 0 ? Component.translatable(POWER, energyPerTick) : Component.translatable(NO_POWER);
+    }
+
+    /** "Time: …" for a processing time, with the multiplier of the server the player is on. */
+    public static Supplier<Component> processingTime(int baseTicks) {
+        return () -> time(ServerConfig.displayed().processingTicks(baseTicks));
+    }
+
+    /** The E per tick of a device with the server's multiplier, or "No power" for 0. */
+    public static Supplier<Component> energy(long baseEnergyPerTick) {
+        return () -> power(baseEnergyPerTick > 0 ? ServerConfig.displayed().energyPerTick(baseEnergyPerTick) : 0);
     }
 }

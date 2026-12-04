@@ -31,7 +31,7 @@ public class ClimateCabinetBlockEntity extends AbstractElectricDryingBlockEntity
     }
 
     @Override
-    public int processingTime(ItemStack stack) {
+    protected int baseProcessingTime(ItemStack stack) {
         return canDry(stack) ? DRYING_TIME : CURING_TIME;
     }
 

@@ -77,7 +77,7 @@ public class CuringJarBlock extends BaseEntityBlock {
             update(serverLevel, pos, state, jar);
             if (!jar.isCured()) {
                 // A tick still waiting from an earlier batch stays; it reschedules itself
-                serverLevel.scheduleTick(pos, this, CuringJarBlockEntity.CURING_TIME);
+                serverLevel.scheduleTick(pos, this, jar.curingTime());
             }
             level.playSound(null, pos, SoundEvents.BUNDLE_INSERT, SoundSource.BLOCKS, 1.0f, 1.0f);
             level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);

@@ -11,6 +11,7 @@ import net.meffiu.stonercraft.block.entity.ElectricDryerBlockEntity;
 import net.meffiu.stonercraft.block.entity.GrowboxBlockEntity;
 import net.meffiu.stonercraft.item.HempStrain;
 import net.meffiu.stonercraft.item.ModDataComponents;
+import net.meffiu.stonercraft.power.PowerUse;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
@@ -130,9 +131,6 @@ public class ModBlocks {
                     .noOcclusion()
     );
 
-    // For the item tooltips of electric devices, with the E they use per tick
-    public static final String POWER_TOOLTIP_KEY = "tooltip.stonercraft.power";
-
     // Not a redstone conductor: a lever on it would otherwise power it strongly and lock the hopper below
     public static final Block ELECTRIC_DRYER = registerWithItem(
             "electric_dryer",
@@ -143,8 +141,7 @@ public class ModBlocks {
                     .sound(SoundType.METAL)
                     .noOcclusion()
                     .isRedstoneConductor((state, level, pos) -> false),
-            item -> item.component(DataComponents.LORE, new ItemLore(List.of(
-                    tooltipLine(Component.translatable(POWER_TOOLTIP_KEY, ElectricDryerBlockEntity.ENERGY_PER_TICK))))));
+            item -> item.component(ModDataComponents.POWER_USE, new PowerUse(ElectricDryerBlockEntity.ENERGY_PER_TICK)));
 
     public static final Block CLIMATE_CABINET = registerWithItem(
             "climate_cabinet",
@@ -155,8 +152,7 @@ public class ModBlocks {
                     .sound(SoundType.WOOD)
                     .noOcclusion()
                     .isRedstoneConductor((state, level, pos) -> false),
-            item -> item.component(DataComponents.LORE, new ItemLore(List.of(
-                    tooltipLine(Component.translatable(POWER_TOOLTIP_KEY, ClimateCabinetBlockEntity.ENERGY_PER_TICK))))));
+            item -> item.component(ModDataComponents.POWER_USE, new PowerUse(ClimateCabinetBlockEntity.ENERGY_PER_TICK)));
 
     public static final String GROW_LAMP_REACH_KEY = "tooltip.stonercraft.grow_lamp.reach";
 
@@ -178,10 +174,10 @@ public class ModBlocks {
                     .lightLevel(state -> state.getValue(ElectricLight.LIT) ? ElectricLight.LIGHT : 0)
                     .pushReaction(PushReaction.POPPED),
             item -> item.component(DataComponents.LORE, new ItemLore(List.of(
-                    tooltipLine(Component.translatable(
-                            GROW_LAMP_REACH_KEY, LedGrowPanelBlock.WIDTH, LedGrowPanelBlock.WIDTH, LedGrowPanelBlock.HEIGHT)),
-                    tooltipLine(Component.translatable(LED_GROWTH_KEY, HempPlantBlock.LED_SPEED_PERCENT)),
-                    tooltipLine(Component.translatable(POWER_TOOLTIP_KEY, LedGrowPanelBlock.ENERGY_PER_TICK))))));
+                            tooltipLine(Component.translatable(
+                                    GROW_LAMP_REACH_KEY, LedGrowPanelBlock.WIDTH, LedGrowPanelBlock.WIDTH, LedGrowPanelBlock.HEIGHT)),
+                            tooltipLine(Component.translatable(LED_GROWTH_KEY, HempPlantBlock.LED_SPEED_PERCENT)))))
+                    .component(ModDataComponents.POWER_USE, new PowerUse((int) LedGrowPanelBlock.ENERGY_PER_TICK)));
 
     public static final String GROWBOX_TOOLTIP_KEY = "tooltip.stonercraft.growbox";
 
@@ -198,8 +194,8 @@ public class ModBlocks {
                     .lightLevel(state -> state.getValue(GrowboxBlock.LIT)
                             && state.getValue(GrowboxBlock.HALF) == DoubleBlockHalf.UPPER ? GrowboxBlock.LIGHT : 0),
             item -> item.component(DataComponents.LORE, new ItemLore(List.of(
-                    tooltipLine(Component.translatable(GROWBOX_TOOLTIP_KEY, GrowboxBlockEntity.BONUS_FLOWERS)),
-                    tooltipLine(Component.translatable(POWER_TOOLTIP_KEY, GrowboxBlockEntity.ENERGY_PER_TICK))))));
+                            tooltipLine(Component.translatable(GROWBOX_TOOLTIP_KEY, GrowboxBlockEntity.BONUS_FLOWERS)))))
+                    .component(ModDataComponents.POWER_USE, new PowerUse(GrowboxBlockEntity.ENERGY_PER_TICK)));
 
     private static Block registerBong(String name, MapColor color) {
         return registerWithItem(
@@ -217,8 +213,7 @@ public class ModBlocks {
     private static Block registerGrowLamp(String name, GrowLampBlock.Tier tier, MapColor color) {
         // The reach differs between tiers and cannot be seen on the block, so the item says it
         ItemLore lore = new ItemLore(List.of(
-                tooltipLine(Component.translatable(GROW_LAMP_REACH_KEY, tier.width(), tier.width(), tier.height())),
-                tooltipLine(Component.translatable(POWER_TOOLTIP_KEY, tier.energyPerTick()))));
+                tooltipLine(Component.translatable(GROW_LAMP_REACH_KEY, tier.width(), tier.width(), tier.height()))));
         return registerWithItem(
                 name,
                 properties -> new GrowLampBlock(tier, properties),
@@ -229,7 +224,8 @@ public class ModBlocks {
                         .noOcclusion()
                         .lightLevel(state -> state.getValue(ElectricLight.LIT) ? ElectricLight.LIGHT : 0)
                         .pushReaction(PushReaction.POPPED),
-                item -> item.component(DataComponents.LORE, lore));
+                item -> item.component(DataComponents.LORE, lore)
+                        .component(ModDataComponents.POWER_USE, new PowerUse((int) tier.energyPerTick())));
     }
 
     // Lore is purple italic by default; this makes it look like a normal tooltip line

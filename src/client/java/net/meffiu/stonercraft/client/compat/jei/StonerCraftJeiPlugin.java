@@ -21,6 +21,7 @@ import net.meffiu.stonercraft.block.entity.CuringJarBlockEntity;
 import net.meffiu.stonercraft.block.entity.DryingRackBlockEntity;
 import net.meffiu.stonercraft.block.entity.ElectricDryerBlockEntity;
 import net.meffiu.stonercraft.block.entity.GrowboxBlockEntity;
+import net.meffiu.stonercraft.config.ServerConfig;
 import net.meffiu.stonercraft.effect.Edibles;
 import net.meffiu.stonercraft.item.Fertilizer;
 import net.meffiu.stonercraft.item.HempCured;
@@ -82,7 +83,8 @@ public class StonerCraftJeiPlugin implements IModPlugin {
         registration.addItemStackInfo(ModBlocks.GROW_LAMPS.stream().map(ItemStack::new).toList(),
                 Component.translatable(JeiTexts.INFO_GROW_LAMP));
         registration.addIngredientInfo(ModBlocks.LED_GROW_PANEL, Component.translatable(JeiTexts.INFO_LED_GROW_PANEL,
-                LedGrowPanelBlock.WIDTH, LedGrowPanelBlock.WIDTH, LedGrowPanelBlock.HEIGHT, LedGrowPanelBlock.ENERGY_PER_TICK));
+                LedGrowPanelBlock.WIDTH, LedGrowPanelBlock.WIDTH, LedGrowPanelBlock.HEIGHT,
+                ServerConfig.displayed().energyPerTick(LedGrowPanelBlock.ENERGY_PER_TICK)));
         registration.addItemStackInfo(List.of(new ItemStack(ModItems.HEMP_COOKIE), new ItemStack(ModItems.HEMP_BROWNIE)),
                 Component.translatable(JeiTexts.INFO_EDIBLES, JeiTexts.duration(Edibles.ONSET_TICKS),
                         Edibles.Kind.BROWNIE.points()));
@@ -128,32 +130,32 @@ public class StonerCraftJeiPlugin implements IModPlugin {
             List<ItemStack> dried = strains(ModItems.DRIED_HEMP_FLOWER, UnaryOperator.identity());
             return List.of(
                     new ProcessRecipe(stack(ModBlocks.DRYING_RACK), List.of(fresh), List.of(dried), List.of(
-                            JeiTexts.time(DryingRackBlockEntity.DRYING_TIME),
-                            JeiTexts.power(0),
-                            Component.translatable(JeiTexts.PAUSES_IN_RAIN))),
+                            JeiTexts.processingTime(DryingRackBlockEntity.DRYING_TIME),
+                            JeiTexts.energy(0),
+                            fixed(Component.translatable(JeiTexts.PAUSES_IN_RAIN)))),
                     new ProcessRecipe(stack(ModBlocks.ELECTRIC_DRYER), List.of(fresh), List.of(dried), List.of(
-                            JeiTexts.time(ElectricDryerBlockEntity.DRYING_TIME),
-                            JeiTexts.power(ElectricDryerBlockEntity.ENERGY_PER_TICK))));
+                            JeiTexts.processingTime(ElectricDryerBlockEntity.DRYING_TIME),
+                            JeiTexts.energy(ElectricDryerBlockEntity.ENERGY_PER_TICK))));
         }
 
         private static List<ProcessRecipe> curing() {
             List<ItemStack> fresh = strains(ModItems.HEMP_FLOWER, UnaryOperator.identity());
             List<ItemStack> dried = strains(ModItems.DRIED_HEMP_FLOWER, UnaryOperator.identity());
             List<ItemStack> cured = strains(ModItems.DRIED_HEMP_FLOWER, Category::cured);
-            Component effect = Component.translatable(JeiTexts.CURED_EFFECT);
+            Supplier<Component> effect = fixed(Component.translatable(JeiTexts.CURED_EFFECT));
             return List.of(
                     new ProcessRecipe(stack(ModBlocks.CURING_JAR), List.of(dried), List.of(cured), List.of(
-                            JeiTexts.time(CuringJarBlockEntity.CURING_TIME),
-                            JeiTexts.power(0),
+                            JeiTexts.processingTime(CuringJarBlockEntity.CURING_TIME),
+                            JeiTexts.energy(0),
                             effect)),
                     new ProcessRecipe(stack(ModBlocks.CLIMATE_CABINET), List.of(dried), List.of(cured), List.of(
-                            JeiTexts.time(ClimateCabinetBlockEntity.CURING_TIME),
-                            JeiTexts.power(ClimateCabinetBlockEntity.ENERGY_PER_TICK),
+                            JeiTexts.processingTime(ClimateCabinetBlockEntity.CURING_TIME),
+                            JeiTexts.energy(ClimateCabinetBlockEntity.ENERGY_PER_TICK),
                             effect)),
                     new ProcessRecipe(stack(ModBlocks.CLIMATE_CABINET), List.of(fresh), List.of(cured), List.of(
-                            Component.translatable(JeiTexts.DRIES_AND_CURES),
-                            JeiTexts.time(ClimateCabinetBlockEntity.DRYING_TIME),
-                            JeiTexts.power(ClimateCabinetBlockEntity.ENERGY_PER_TICK),
+                            fixed(Component.translatable(JeiTexts.DRIES_AND_CURES)),
+                            JeiTexts.processingTime(ClimateCabinetBlockEntity.DRYING_TIME),
+                            JeiTexts.energy(ClimateCabinetBlockEntity.ENERGY_PER_TICK),
                             effect)));
         }
 
@@ -161,27 +163,28 @@ public class StonerCraftJeiPlugin implements IModPlugin {
             return List.of(new ProcessRecipe(stack(ModBlocks.COOKING_POT),
                     List.of(stack(Items.MILK_BUCKET), strains(ModItems.DRIED_HEMP_FLOWER, UnaryOperator.identity())),
                     List.of(strains(ModItems.HEMP_BUTTER, UnaryOperator.identity())),
-                    List.of(JeiTexts.time(CookingPotBlockEntity.COOKING_TIME),
-                            Component.translatable(JeiTexts.COOKING_BATCH, CookingPotBlockEntity.CAPACITY),
-                            Component.translatable(JeiTexts.NEEDS_HEAT),
-                            Component.translatable(JeiTexts.CARRIES_TO_BUTTER))));
+                    List.of(JeiTexts.processingTime(CookingPotBlockEntity.COOKING_TIME),
+                            fixed(Component.translatable(JeiTexts.COOKING_BATCH, CookingPotBlockEntity.CAPACITY)),
+                            fixed(Component.translatable(JeiTexts.NEEDS_HEAT)),
+                            fixed(Component.translatable(JeiTexts.CARRIES_TO_BUTTER)))));
         }
 
         private static List<ProcessRecipe> growing() {
             return List.of(
                     growing(stack(Items.FARMLAND), HempQuality.MEDIUM, 0,
-                            Component.translatable(JeiTexts.FARMLAND)),
+                            fixed(Component.translatable(JeiTexts.FARMLAND))),
                     growing(stack(ModBlocks.GROW_POT), HempQuality.HIGH, 0,
-                            Component.translatable(JeiTexts.GROW_POT)),
+                            fixed(Component.translatable(JeiTexts.GROW_POT))),
                     growing(stack(ModBlocks.GROWBOX), HempQuality.HIGH, GrowboxBlockEntity.BONUS_FLOWERS,
-                            Component.translatable(JeiTexts.GROWBOX, GrowboxBlockEntity.BONUS_FLOWERS),
-                            JeiTexts.power(GrowboxBlockEntity.ENERGY_PER_TICK),
-                            Component.translatable(JeiTexts.GROWBOX_SELF_CARE)));
+                            fixed(Component.translatable(JeiTexts.GROWBOX, GrowboxBlockEntity.BONUS_FLOWERS)),
+                            JeiTexts.energy(GrowboxBlockEntity.ENERGY_PER_TICK),
+                            fixed(Component.translatable(JeiTexts.GROWBOX_SELF_CARE))));
         }
 
-        private static ProcessRecipe growing(List<ItemStack> station, HempQuality best, int bonusFlowers, Component... notes) {
-            List<Component> lines = new ArrayList<>();
-            lines.add(Component.translatable(JeiTexts.BEST_QUALITY, best.displayName()));
+        @SafeVarargs
+        private static ProcessRecipe growing(List<ItemStack> station, HempQuality best, int bonusFlowers, Supplier<Component>... notes) {
+            List<Supplier<Component>> lines = new ArrayList<>();
+            lines.add(fixed(Component.translatable(JeiTexts.BEST_QUALITY, best.displayName())));
             lines.addAll(Arrays.asList(notes));
             return new ProcessRecipe(station,
                     List.of(strains(ModItems.HEMP_SEEDS, UnaryOperator.identity())),
@@ -208,8 +211,8 @@ public class StonerCraftJeiPlugin implements IModPlugin {
             return List.of(new ProcessRecipe(List.of(),
                     List.of(stack(ModItems.ROLLING_PAPER), strains(ModItems.DRIED_HEMP_FLOWER, UnaryOperator.identity())),
                     List.of(strains(ModItems.JOINT, UnaryOperator.identity())),
-                    List.of(Component.translatable(JeiTexts.HOLD_USE, JeiTexts.duration(RollingPaperItem.ROLL_TICKS)),
-                            Component.translatable(JeiTexts.CARRIES_OVER))));
+                    List.of(fixed(Component.translatable(JeiTexts.HOLD_USE, JeiTexts.duration(RollingPaperItem.ROLL_TICKS))),
+                            fixed(Component.translatable(JeiTexts.CARRIES_OVER)))));
         }
 
         // Brushing a flowering plant of each strain, then every pollen on every other mother
@@ -219,8 +222,8 @@ public class StonerCraftJeiPlugin implements IModPlugin {
                 recipes.add(new ProcessRecipe(stack(Items.BRUSH),
                         List.of(List.of(strain(ModBlocks.WILD_HEMP.asItem(), strain), strain(ModItems.HEMP_SEEDS, strain))),
                         List.of(List.of(strain(ModItems.HEMP_POLLEN, strain))),
-                        List.of(Component.translatable(JeiTexts.BRUSH),
-                                Component.translatable(JeiTexts.BRUSH_YIELD, HempPollen.POLLEN_PER_PLANT))));
+                        List.of(fixed(Component.translatable(JeiTexts.BRUSH)),
+                                fixed(Component.translatable(JeiTexts.BRUSH_YIELD, HempPollen.POLLEN_PER_PLANT)))));
             }
             for (HempStrain mother : HempStrain.values()) {
                 for (HempStrain father : HempStrain.values()) {
@@ -231,12 +234,16 @@ public class StonerCraftJeiPlugin implements IModPlugin {
                     recipes.add(new ProcessRecipe(List.of(),
                             List.of(List.of(strain(ModItems.HEMP_POLLEN, father)), List.of(strain(ModItems.HEMP_SEEDS, mother))),
                             List.of(List.of(hybrid)),
-                            List.of(Component.translatable(JeiTexts.CROSS),
-                                    Component.translatable(JeiTexts.CROSS_YIELD,
-                                            HempHarvestFunction.POLLINATED_SEEDS_MIN, HempHarvestFunction.POLLINATED_SEEDS_MAX))));
+                            List.of(fixed(Component.translatable(JeiTexts.CROSS)),
+                                    fixed(Component.translatable(JeiTexts.CROSS_YIELD,
+                                            HempHarvestFunction.POLLINATED_SEEDS_MIN, HempHarvestFunction.POLLINATED_SEEDS_MAX)))));
                 }
             }
             return recipes;
+        }
+
+        private static Supplier<Component> fixed(Component text) {
+            return () -> text;
         }
 
         private static ItemStack cured(ItemStack stack) {

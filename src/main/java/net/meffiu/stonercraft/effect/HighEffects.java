@@ -33,7 +33,7 @@ public final class HighEffects {
     public static void applyPuff(LivingEntity user, DataComponentGetter flower) {
         HempStrain strain = flower.getOrDefault(ModDataComponents.HEMP_STRAIN, HempStrain.DEFAULT);
         HempQuality quality = flower.getOrDefault(ModDataComponents.HEMP_QUALITY, HempQuality.LOW);
-        int ticks = quality == HempQuality.HIGH ? TICKS_PER_PUFF_HIGH : TICKS_PER_PUFF;
+        int ticks = ServerConfig.get(user.level()).effectTicks(quality == HempQuality.HIGH ? TICKS_PER_PUFF_HIGH : TICKS_PER_PUFF);
         if (flower.get(ModDataComponents.HEMP_CURED) != null) {
             ticks = Math.round(ticks * CURED_DURATION_MULTIPLIER);
         }
@@ -59,7 +59,9 @@ public final class HighEffects {
     static void applyEdible(LivingEntity user, DataComponentGetter food, Edibles.Kind kind) {
         HempStrain strain = food.getOrDefault(ModDataComponents.HEMP_STRAIN, HempStrain.DEFAULT);
         HempQuality quality = food.getOrDefault(ModDataComponents.HEMP_QUALITY, HempQuality.LOW);
-        float time = kind.ticks();
+        ServerConfig config = ServerConfig.get(user.level());
+        int maxTicks = config.effectTicks(Edibles.MAX_TICKS);
+        float time = config.effectTicks(kind.ticks());
         if (quality == HempQuality.HIGH) {
             time *= Edibles.DURATION_MULTIPLIER_HIGH;
         }
@@ -67,15 +69,15 @@ public final class HighEffects {
             time *= CURED_DURATION_MULTIPLIER;
         }
         HempStrain father = HempStrain.fatherOf(strain, food.get(ModDataComponents.HEMP_FATHER));
-        int ticks = Math.min(Edibles.MAX_TICKS, Math.round(time * StrainTraits.of(strain, father).effectDuration()));
-        extend(user, ModEffects.MUNCHIES, 0, ticks, Edibles.MAX_TICKS);
+        int ticks = Math.min(maxTicks, Math.round(time * StrainTraits.of(strain, father).effectDuration()));
+        extend(user, ModEffects.MUNCHIES, 0, ticks, maxTicks);
         if (user.hasEffect(ModEffects.NIRVANA)) {
             return;
         }
         int level = Edibles.addPoints(user, strain, kind.points(), maxAmplifier(quality));
-        extend(user, effectOf(strain), level, ticks, Edibles.MAX_TICKS);
+        extend(user, effectOf(strain), level, ticks, maxTicks);
         if (father != null) {
-            extend(user, effectOf(father), fatherAmplifier(level), fatherTicks(level, ticks), Edibles.MAX_TICKS);
+            extend(user, effectOf(father), fatherAmplifier(level), fatherTicks(level, ticks), maxTicks);
         }
     }
 
@@ -121,7 +123,7 @@ public final class HighEffects {
         int amplifier = current == null
                 ? 0
                 : Math.max(current.getAmplifier(), Math.min(current.getAmplifier() + 1, maxAmplifier));
-        addTime(user, effect, current, amplifier, ticks, MAX_TICKS);
+        addTime(user, effect, current, amplifier, ticks, ServerConfig.get(user.level()).effectTicks(MAX_TICKS));
     }
 
     /** Raises the effect to the given level and extends the time, never weakening a stronger effect. */

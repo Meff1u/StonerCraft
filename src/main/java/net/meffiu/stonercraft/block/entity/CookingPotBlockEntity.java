@@ -2,6 +2,7 @@ package net.meffiu.stonercraft.block.entity;
 
 import com.mojang.logging.LogUtils;
 import net.meffiu.stonercraft.block.CookingPotBlock;
+import net.meffiu.stonercraft.config.ServerConfig;
 import net.meffiu.stonercraft.item.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -68,8 +69,13 @@ public class CookingPotBlockEntity extends BlockEntity implements WorldlyContain
         return getLoad().is(ModItems.HEMP_BUTTER);
     }
 
+    /** Ticks a batch needs, with the server's processing time multiplier. */
+    public int cookingTime() {
+        return ServerConfig.get(level).processingTicks(COOKING_TIME);
+    }
+
     public int getPercent() {
-        return isDone() ? 100 : progress * 100 / COOKING_TIME;
+        return isDone() ? 100 : Math.min(100, progress * 100 / cookingTime());
     }
 
     public CookingPotBlock.Contents contents() {
@@ -102,11 +108,12 @@ public class CookingPotBlockEntity extends BlockEntity implements WorldlyContain
             changed = true;
         }
         if (contents() == CookingPotBlock.Contents.COOKING && CookingPotBlock.isHeated(level, pos)) {
+            int time = cookingTime();
             progress++;
-            if (progress >= COOKING_TIME) {
+            if (progress >= time) {
                 finish(level, pos);
                 changed = true;
-            } else if (progress % (COOKING_TIME / SYNC_STEPS) == 0) {
+            } else if (progress % Math.max(1, time / SYNC_STEPS) == 0) {
                 changed = true;
             } else {
                 setChanged();

@@ -2,6 +2,7 @@ package net.meffiu.stonercraft.block.entity;
 
 import com.mojang.logging.LogUtils;
 import java.util.Arrays;
+import net.meffiu.stonercraft.config.ServerConfig;
 import net.meffiu.stonercraft.item.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -45,7 +46,7 @@ public abstract class AbstractDryingBlockEntity extends BlockEntity implements C
         this.dryingProgress = new int[slots];
     }
 
-    /** Ticks a fresh flower needs to dry. */
+    /** Ticks a fresh flower needs to dry, before the server's processing time multiplier. */
     public abstract int dryingTime();
 
     /** Whether something outside currently stops the drying. */
@@ -61,9 +62,14 @@ public abstract class AbstractDryingBlockEntity extends BlockEntity implements C
         return canDry(stack);
     }
 
-    /** Ticks needed to finish a stack that {@link #canProcess} accepts. */
-    public int processingTime(ItemStack stack) {
+    /** Ticks needed to finish a stack that {@link #canProcess} accepts, before the server's processing time multiplier. */
+    protected int baseProcessingTime(ItemStack stack) {
         return dryingTime();
+    }
+
+    /** Ticks needed to finish a stack that {@link #canProcess} accepts. */
+    public final int processingTime(ItemStack stack) {
+        return ServerConfig.get(level).processingTicks(baseProcessingTime(stack));
     }
 
     protected ItemStack finish(ItemStack stack) {
@@ -86,7 +92,7 @@ public abstract class AbstractDryingBlockEntity extends BlockEntity implements C
                 items.set(slot, finish(stack));
                 dryingProgress[slot] = 0;
                 finished = true;
-            } else if (progress % (time / SYNC_STEPS) == 0) {
+            } else if (progress % Math.max(1, time / SYNC_STEPS) == 0) {
                 stepReached = true;
             }
         }
@@ -112,7 +118,7 @@ public abstract class AbstractDryingBlockEntity extends BlockEntity implements C
         for (int slot = 0; slot < items.size(); slot++) {
             ItemStack stack = items.get(slot);
             if (canProcess(stack)) {
-                best = Math.max(best, dryingProgress[slot] * 100 / processingTime(stack));
+                best = Math.max(best, Math.min(100, dryingProgress[slot] * 100 / processingTime(stack)));
             }
         }
         return best;

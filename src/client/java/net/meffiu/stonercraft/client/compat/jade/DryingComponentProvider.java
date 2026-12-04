@@ -68,7 +68,7 @@ public enum DryingComponentProvider implements IBlockComponentProvider {
                 anyDrying = true;
                 int index = slot;
                 int progress = data.map(d -> d.progress().get(index)).orElseGet(() -> dryer.getDryingProgress(index));
-                percent = progress * 100 / dryer.processingTime(stack);
+                percent = Math.min(100, progress * 100 / dryer.processingTime(stack));
             }
             add(entries, new Entry(stack, 1, percent), grouped);
         }

@@ -48,6 +48,7 @@ import net.meffiu.stonercraft.item.PollenItem;
 import net.meffiu.stonercraft.item.RollingPaperItem;
 import net.meffiu.stonercraft.item.VaporizerItem;
 import net.meffiu.stonercraft.item.WateringCanItem;
+import net.meffiu.stonercraft.power.PowerUse;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.world.level.block.ColorCollection;
 
@@ -103,7 +104,7 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         translations.add(ModBlocks.LED_GROW_PANEL, "LED Grow Panel");
         translations.add(ModBlocks.LED_GROWTH_KEY, "Plants below grow %s%% faster");
         translations.add(ModBlocks.GROW_LAMP_REACH_KEY, "Covers %s×%s, up to %s blocks above a plant's base");
-        translations.add(ModBlocks.POWER_TOOLTIP_KEY, "Powered by redstone or %s E/t");
+        translations.add(PowerUse.TOOLTIP_KEY, "Powered by redstone or %s E/t");
         translations.add(ModBlocks.ELECTRIC_DRYER, "Electric Dryer");
         translations.add(ModBlocks.CLIMATE_CABINET, "Climate Cabinet");
         translations.add(ModBlocks.GROWBOX, "Growbox");
@@ -385,6 +386,14 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
                 "Farmers can sell fertilizers. Applies to offers rolled from now on.");
         serverOption(translations, "wildHempWorldgen", "Wild Hemp",
                 "Wild hemp grows in the world. Applies the next time the world loads, only in new chunks.");
+        serverOption(translations, "growthSpeed", "Growth Speed",
+                "How fast hemp grows, in fields, pots and growboxes. Quality is earned the same way at any speed.");
+        serverOption(translations, "processingTime", "Processing Time",
+                "How long drying, curing and cooking take. Below 1 is faster.");
+        serverOption(translations, "energyUse", "Energy Use",
+                "How much E per tick lamps, the LED panel, dryer, climate cabinet and growbox draw. Each still needs at least 1 E/t.");
+        serverOption(translations, "effectDuration", "Effect Duration",
+                "How long the high from a puff or an edible lasts, and its limits. Nirvana and side effects keep their length.");
     }
 
     private static void clientOption(TranslationBuilder translations, String option, String name, String tooltip) {

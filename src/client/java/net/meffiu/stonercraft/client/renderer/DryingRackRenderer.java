@@ -60,7 +60,7 @@ public class DryingRackRenderer implements BlockEntityRenderer<DryingRackBlockEn
             ItemStack stack = items.get(slot);
             if (!stack.isEmpty()) {
                 if (DryingRackBlockEntity.canDry(stack)) {
-                    stack = withDryingTint(stack, (float) rack.getDryingProgress(slot) / DryingRackBlockEntity.DRYING_TIME);
+                    stack = withDryingTint(stack, (float) rack.getDryingProgress(slot) / rack.processingTime(stack));
                 }
                 ItemStackRenderState itemState = new ItemStackRenderState();
                 itemModelResolver.updateForTopItem(itemState, stack, ItemDisplayContext.FIXED, rack.getLevel(), null, seed + slot);

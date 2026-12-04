@@ -3,8 +3,10 @@ package net.meffiu.stonercraft.item;
 import com.mojang.serialization.Codec;
 import net.fabricmc.fabric.api.item.v1.ItemComponentTooltipProviderRegistry;
 import net.meffiu.stonercraft.StonerCraft;
+import net.meffiu.stonercraft.power.PowerUse;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.util.ExtraCodecs;
@@ -108,10 +110,21 @@ public class ModDataComponents {
                     .build()
     );
 
+    // Electric devices: the E per tick in the tooltip, with the server's energy multiplier
+    public static final DataComponentType<PowerUse> POWER_USE = Registry.register(
+            BuiltInRegistries.DATA_COMPONENT_TYPE,
+            StonerCraft.id("power_use"),
+            DataComponentType.<PowerUse>builder()
+                    .persistent(PowerUse.CODEC)
+                    .networkSynchronized(PowerUse.STREAM_CODEC)
+                    .build()
+    );
+
     public static void initialize() {
         // Strain above quality in the tooltip; the strain line also shows the father, so it has no line of its own
         ItemComponentTooltipProviderRegistry.addLast(HEMP_STRAIN);
         ItemComponentTooltipProviderRegistry.addLast(HEMP_QUALITY);
         ItemComponentTooltipProviderRegistry.addLast(HEMP_CURED);
+        ItemComponentTooltipProviderRegistry.addAfter(DataComponents.LORE, POWER_USE);
     }
 }
