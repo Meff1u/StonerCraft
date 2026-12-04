@@ -4,6 +4,8 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 
 ## [Unreleased]
 
+## [1.0.0-beta.13+26.3] - 2026-12-04
+
 ### Added
 - A settings screen, opened from Mod Menu: turn off the Bad Trip Guy, bad trip sounds, the cough camera shake or the Nirvana sound, or reduce flashing screen effects. Saved in `config/stonercraft-client.json`.
 - Server settings, in the same screen and in `config/stonercraft-server.json`: turn off bad trips, Cottonmouth, Nirvana, coughing, fertilizers in chests, fertilizer trades, seeds from the Wandering Trader or wild hemp in new chunks. Players on a server see its values. `/stonercraft reload` reads the file again.
@@ -154,7 +156,8 @@ First public beta: wild hemp with four strains and 12 hybrids, growing and quali
 - First version for Minecraft 26.3: wild hemp, hemp flower, joint and a StonerCraft creative tab.
 - English and Polish translations.
 
-[Unreleased]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.12+26.3...HEAD
+[Unreleased]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.13+26.3...HEAD
+[1.0.0-beta.13+26.3]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.12+26.3...v1.0.0-beta.13+26.3
 [1.0.0-beta.12+26.3]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.11+26.3...v1.0.0-beta.12+26.3
 [1.0.0-beta.11+26.3]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.10+26.3...v1.0.0-beta.11+26.3
 [1.0.0-beta.10+26.3]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.9+26.3...v1.0.0-beta.10+26.3
