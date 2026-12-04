@@ -4,6 +4,9 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 
 ## [Unreleased]
 
+### Fixed
+- Sleeping through the night, or through the day on Couch-Lock, now sleeps off the high: strain effects, Munchies, Nirvana, the cough and food that has not kicked in yet are gone when you wake up. Cottonmouth stays.
+
 ## [1.0.0-beta.13+26.3] - 2026-12-04
 
 ### Added

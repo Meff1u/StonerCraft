@@ -167,11 +167,6 @@ public final class BadTrips {
         }
     }
 
-    public static void onWokeUp(ServerPlayer player) {
-        player.removeEffect(ModEffects.UNEASE);
-        player.removeEffect(ModEffects.BAD_TRIP);
-    }
-
     /** Runs after a player's effects have ticked, where adding another effect is safe. */
     public static void tick(ServerPlayer player) {
         if (player.tickCount % SLOWNESS_REFRESH_TICKS == 0 && player.hasEffect(ModEffects.BAD_TRIP)

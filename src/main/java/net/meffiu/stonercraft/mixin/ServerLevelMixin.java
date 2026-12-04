@@ -1,7 +1,7 @@
 package net.meffiu.stonercraft.mixin;
 
-import net.meffiu.stonercraft.effect.BadTrips;
 import net.meffiu.stonercraft.effect.CouchLockSleep;
+import net.meffiu.stonercraft.effect.HighEffects;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
- * A night slept through also sleeps off a bad trip; vanilla only wakes everyone this way after one.
+ * A night slept through also sleeps off the high; vanilla only wakes everyone this way after one.
  * A day slept through on Couch Lock ends at nightfall instead of the next morning.
  */
 @Mixin(ServerLevel.class)
@@ -29,7 +29,7 @@ public abstract class ServerLevelMixin {
     private void stonercraft$sleptItOff(CallbackInfo ci) {
         for (ServerPlayer player : ((ServerLevel) (Object) this).players()) {
             if (player.isSleeping()) {
-                BadTrips.onWokeUp(player);
+                HighEffects.sleepOff(player);
             }
         }
     }

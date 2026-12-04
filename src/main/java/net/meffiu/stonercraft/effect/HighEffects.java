@@ -7,6 +7,7 @@ import net.meffiu.stonercraft.item.ModDataComponents;
 import net.meffiu.stonercraft.item.StrainTraits;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentGetter;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
@@ -50,6 +51,27 @@ public final class HighEffects {
             build(user, effectOf(father), fatherAmplifier(cap), fatherTicks(cap, ticks));
         }
         tryReachNirvana(user);
+    }
+
+    /**
+     * A night (or a couch-locked day) slept through outlasts any high, but vanilla neither ticks effects
+     * nor advances game time while skipping it, so the high is cleared here. Dry mouth stays: waking up
+     * thirsty is the point of it.
+     */
+    public static void sleepOff(ServerPlayer player) {
+        for (HempStrain strain : HempStrain.values()) {
+            player.removeEffect(effectOf(strain));
+        }
+        player.removeEffect(ModEffects.NIRVANA);
+        player.removeEffect(ModEffects.MUNCHIES);
+        player.removeEffect(ModEffects.COUGH);
+        player.removeEffect(ModEffects.UNEASE);
+        player.removeEffect(ModEffects.BAD_TRIP);
+        player.removeAttached(ModAttachments.SMOKE_INTENSITY);
+        player.removeAttached(ModAttachments.SMOKE_EXCESS);
+        player.removeAttached(ModAttachments.COUGH_FIT);
+        player.removeAttached(ModAttachments.PENDING_DOSES);
+        player.removeAttached(ModAttachments.EDIBLE_POINTS);
     }
 
     /**
