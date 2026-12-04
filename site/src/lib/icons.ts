@@ -86,7 +86,11 @@ function loadTexture(id: string): Promise<Texture | null> {
                   .ensureAlpha()
                   .raw()
                   .toBuffer({ resolveWithObject: true })
-                  .then(({ data, info }) => ({ width: info.width, height: info.height, data }))
+                  // Animated textures stack their frames top to bottom: keep the first (square) one
+                  .then(({ data, info }) => {
+                      const height = Math.min(info.height, info.width);
+                      return { width: info.width, height, data: data.subarray(0, info.width * height * 4) };
+                  })
             : Promise.resolve(null);
         textureCache.set(id, cached);
     }
@@ -104,10 +108,15 @@ function itemModelRef(id: string, strain?: string): ItemModelRef | null {
     const file = readAsset(id, 'items', '.json');
     if (!file) return null;
     let model = JSON.parse(file.toString('utf8')).model;
-    // Switches (select, range_dispatch, condition) take their first case: a clock shows its first frame
+    // Switches resolve to the look an item has in the inventory at rest: the GUI case of a display_context select,
+    // the strain's case (or the fallback) of other selects, the fullest state of a range_dispatch (a charged battery),
+    // the false branch of a condition (not in use)
     while (model && model.type !== 'minecraft:model') {
+        const gui = model.property === 'minecraft:display_context'
+            && model.cases?.find((c: { when: string | string[] }) => [c.when].flat().includes('gui'));
         const match = strain && model.cases?.find((c: { when: string }) => c.when === strain);
-        model = match?.model ?? model.cases?.[0]?.model ?? model.entries?.[0]?.model ?? model.on_false ?? model.fallback;
+        model = (gui || match)?.model ?? (model.cases ? model.fallback ?? model.cases[0]?.model : undefined)
+            ?? model.entries?.at(-1)?.model ?? model.on_false ?? model.fallback;
     }
     if (!model?.model) return null;
     const tints = (model.tints ?? []).map((tint: { type: string; value?: number }) =>
