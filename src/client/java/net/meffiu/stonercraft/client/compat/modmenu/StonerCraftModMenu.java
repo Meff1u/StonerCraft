@@ -8,6 +8,6 @@ import net.meffiu.stonercraft.client.screen.StonerCraftConfigScreen;
 public class StonerCraftModMenu implements ModMenuApi {
     @Override
     public ConfigScreenFactory<?> getModConfigScreenFactory() {
-        return StonerCraftConfigScreen::new;
+        return StonerCraftConfigScreen::create;
     }
 }
