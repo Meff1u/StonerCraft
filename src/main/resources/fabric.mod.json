@@ -48,7 +48,8 @@
         "minecraft": "~26.3",
         "java": ">=25",
         "fabric-api": "*",
-        "team_reborn_energy": ">=5.0.0"
+        "team_reborn_energy": ">=5.0.0",
+        "cloth-config": ">=26.3.161"
     },
     "suggests": {
         "jade": "*",
