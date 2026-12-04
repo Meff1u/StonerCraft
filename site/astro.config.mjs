@@ -35,6 +35,7 @@ export default defineConfig({
                         { slug: 'download' },
                         { slug: 'changelog' },
                         { slug: 'compatibility' },
+                        { slug: 'configuration' },
                     ],
                 },
                 {

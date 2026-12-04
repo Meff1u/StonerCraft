@@ -1,0 +1,74 @@
+---
+title: Configuration
+description: StonerCraft settings - client options for sounds and screen effects, server switches and multipliers, and the reload command.
+---
+
+StonerCraft has two settings files, both in the `config` folder of your game or server:
+
+- `stonercraft-client.json`: what you see and hear. Every player has their own.
+- `stonercraft-server.json`: how the game plays. The server decides, and players on it get its values. One file covers every world on that server or game.
+
+Both are created with the default values the first time the game starts. A missing or broken value falls back to its default, so a typo never resets the whole file.
+
+## The settings screen
+
+With [Mod Menu](https://modrinth.com/mod/modmenu) installed, open **Mods → StonerCraft → Configure**. The screen has two tabs, **Client** and **Server**, and every option has a tooltip.
+
+- **Client** settings can always be changed.
+- **Server** settings can be changed from the title screen and in single player (also when the world is open to LAN; guests get the new values at once).
+- On someone else's server the Server tab shows that server's values, read only.
+
+Without Mod Menu, edit the files by hand while the game is closed, or edit the server file and use [`/stonercraft reload`](#reloading-the-server-settings).
+
+## Client options
+
+| Option | Key | Default | What it does |
+|---|---|---|---|
+| Bad Trip Guy | `badTripGuy` | on | The figure that watches you during a [bad trip](/StonerCraft/wiki/effects/bad-trip/). Off: it never appears. |
+| Bad Trip Sounds | `badTripSounds` | on | Heartbeat, footsteps, creeper hiss and other noises during [Unease](/StonerCraft/wiki/effects/unease/) and a bad trip. |
+| Cough Camera Shake | `coughCameraShake` | on | The camera jerks up when you [cough](/StonerCraft/wiki/effects/cough/). |
+| Nirvana Sound | `nirvanaSound` | on | The ambient hum in [Nirvana](/StonerCraft/wiki/effects/nirvana/). |
+| Reduce Flashing | `reduceFlashing` | off | Gentler pulsing: a softer heartbeat on the screen edges, shorter Nirvana trails and a fainter kaleidoscope. |
+
+The vanilla **Distortion Effects** and **FOV Effects** sliders (Options → Accessibility) still scale every StonerCraft screen effect, so there is no separate strength slider.
+
+## Server options
+
+### Switches
+
+| Option | Key | Default | What it does | When it applies |
+|---|---|---|---|---|
+| Bad Trips | `badTrips` | on | Smoking too much can bring [Unease](/StonerCraft/wiki/effects/unease/) and a [bad trip](/StonerCraft/wiki/effects/bad-trip/). | At once; effects already running play out. |
+| Cottonmouth | `dryMouth` | on | Smoking too much can leave you with [Cottonmouth](/StonerCraft/wiki/effects/cottonmouth/). | At once; an existing case still needs water or milk. |
+| Nirvana | `nirvana` | on | All four strain effects at level III merge into [Nirvana](/StonerCraft/wiki/effects/nirvana/). | At once. |
+| Coughing | `coughing` | on | Puffs can make you [cough](/StonerCraft/wiki/effects/cough/). | At once. |
+| Wandering Trader Seeds | `wanderingTraderSeeds` | on | The Wandering Trader sells [seeds](/StonerCraft/wiki/plants/hemp-seeds/) of a strain from far away. | For traders that spawn from now on. |
+| Fertilizers in Chests | `chestLoot` | on | Village houses, shipwrecks and jungle temples can hold [fertilizers](/StonerCraft/wiki/growing/grow-fertilizer/). | For chests opened from now on. |
+| Farmer Trades | `farmerTrades` | on | Farmers can sell fertilizers. | For offers rolled from now on. |
+| Wild Hemp | `wildHempWorldgen` | on | [Wild hemp](/StonerCraft/wiki/plants/wild-hemp/) grows in the world. | The next time the world loads, only in new chunks. |
+
+Bad trips and Cottonmouth used to be the game rules `stonercraft:bad_trips` and `stonercraft:dry_mouth`. Those game rules are gone: a world where they were turned off has bad trips and Cottonmouth again until you turn them off here.
+
+### Multipliers
+
+| Option | Key | Default | Range | What it changes |
+|---|---|---|---|---|
+| Growth Speed | `growthSpeed` | ×1 | ×0.25 to ×10 | How fast hemp grows: plants in fields and grow pots take more (or fewer) growth steps per random tick, and the growbox grows on a shorter (or longer) timer. |
+| Processing Time | `processingTime` | ×1 | ×0.1 to ×10 | How long the drying rack, electric dryer, curing jar, climate cabinet and cooking pot take. Below 1 is faster. |
+| Energy Use | `energyUse` | ×1 | ×0.1 to ×10 | How much E per tick grow lamps, the LED grow panel, electric dryer, climate cabinet and growbox draw. Each still needs at least 1 E/t. |
+| Effect Duration | `effectDuration` | ×1 | ×0.25 to ×4 | How long the high from a puff or an edible lasts, and the time limits of each effect. |
+
+A value outside its range is set to the nearest limit, with a warning in the server log.
+
+What the multipliers leave alone:
+
+- **Quality.** A plant goes through the same growth steps at any growth speed and keeps the same care statistics, so [quality](/StonerCraft/wiki/guides/quality/) is earned the same way.
+- **Flower count and effect level.** Those come from strains, quality and equipment.
+- **The charger and the vaporizer.** The charger only moves energy and the vaporizer runs on its own battery.
+- **Nirvana, the onset of edibles and side effects** such as coughing, Unease and bad trips keep their length.
+
+Jade, JEI and item tooltips show the values of the server you play on. The wiki always shows the defaults.
+
+## Reloading the server settings
+
+`/stonercraft reload` reads `stonercraft-server.json` again and sends the new values to every player. It needs operator permission (level 2), the same as `/gamerule`. Each option applies as listed in the switches table.

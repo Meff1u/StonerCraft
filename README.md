@@ -55,10 +55,11 @@ More on the [website](https://meff1u.github.io/StonerCraft/#gallery).
 - [Fabric Loader](https://fabricmc.net/use/) 0.20.1+
 - [Fabric API](https://modrinth.com/mod/fabric-api)
 
-[Team Reborn Energy](https://github.com/TechReborn/Energy) is bundled with the mod, there is nothing extra to install.
+[Team Reborn Energy](https://github.com/TechReborn/Energy) and [Cloth Config API](https://modrinth.com/mod/cloth-config) are bundled with the mod, there is nothing extra to install.
 
 ## Compatibility
 All optional:
+- [Mod Menu](https://modrinth.com/mod/modmenu): opens the settings screen. Without it, edit `config/stonercraft-client.json` and `config/stonercraft-server.json` by hand.
 - [Jade](https://modrinth.com/mod/jade): growth, care, drying and power info on the blocks you look at. Hold the details key (Shift) for more.
 - [JEI](https://modrinth.com/mod/jei): drying, curing, growing, rolling, cooking and pollen recipes, plus info pages.
 - [Cooking for Blockheads](https://modrinth.com/mod/cooking-for-blockheads): hemp cookies and brownies can be made at the Cooking Table.
