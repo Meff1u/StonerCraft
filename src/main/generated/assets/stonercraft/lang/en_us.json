@@ -203,6 +203,7 @@
   "jade.stonercraft.cabinet_no_power": "Curing paused: no power",
   "jade.stonercraft.charger": "%s: %s",
   "jade.stonercraft.charger.empty": "Empty",
+  "jade.stonercraft.charger.needs_energy": "Redstone cannot charge this item, it needs E",
   "jade.stonercraft.cooking": "Cooking: %s",
   "jade.stonercraft.cooking_done": "Butter is ready",
   "jade.stonercraft.cooking_needs_flowers": "Needs dried flowers",

@@ -203,6 +203,7 @@
   "jade.stonercraft.cabinet_no_power": "Leżakowanie wstrzymane: brak zasilania",
   "jade.stonercraft.charger": "%s: %s",
   "jade.stonercraft.charger.empty": "Pusta",
+  "jade.stonercraft.charger.needs_energy": "Redstone nie naładuje tego przedmiotu, potrzebny prąd E",
   "jade.stonercraft.cooking": "Gotowanie: %s",
   "jade.stonercraft.cooking_done": "Masło gotowe",
   "jade.stonercraft.cooking_needs_flowers": "Potrzebny susz",

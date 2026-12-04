@@ -27,10 +27,11 @@ A low charging pad for the <ItemLink id="stonercraft:vaporizer" /> and other ite
 
 ## Mechanics
 
-- It charges at <Value of="charger.rate" /> E/t. An empty vaporizer is full after <Value of="charger.vaporizerTime" as="time" />.
+- It charges at up to <Value of="charger.rate" /> E/t. The vaporizer's battery takes only <Value of="charger.vaporizerRate" /> E/t on any charger, so an empty one is full after <Value of="charger.vaporizerTime" as="time" />.
 
 ### Power
 
-- A redstone signal charges for free, at the same speed as energy.
+- A redstone signal charges the vaporizer for free, at the same speed as energy. Items from other mods need E from cables: redstone does not charge them, so the charger cannot turn a redstone torch into free energy for other mods' machines.
+- Modpack makers can change which items redstone charges with the `stonercraft:redstone_chargeable` item tag.
 - Without a signal it passes on E from other mods' cables and stores up to <Value of="power.buffer" /> E.
 - It uses power only while an item is actually charging.

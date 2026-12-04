@@ -4,6 +4,7 @@ import java.util.concurrent.CompletableFuture;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
+import net.meffiu.stonercraft.block.entity.ChargerBlockEntity;
 import net.meffiu.stonercraft.item.HempEdibleItem;
 import net.meffiu.stonercraft.item.JointItem;
 import net.meffiu.stonercraft.item.ModItems;
@@ -28,6 +29,8 @@ public class ModItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
         builder(ItemTags.PARROT_FOOD).add(hempSeeds);
 
         builder(HempEdibleItem.TAG).add(itemKey(ModItems.HEMP_COOKIE), itemKey(ModItems.HEMP_BROWNIE));
+
+        builder(ChargerBlockEntity.REDSTONE_CHARGEABLE).add(itemKey(ModItems.VAPORIZER));
 
         builder(JointItem.IGNITERS).add(itemKey(Items.FLINT_AND_STEEL), itemKey(Items.FIRE_CHARGE));
     }

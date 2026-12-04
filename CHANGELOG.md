@@ -7,6 +7,10 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 ### Added
 - Fresh hemp flowers can be composted, with a better chance than dried ones.
 
+### Changed
+- The charger only charges the vaporizer from a redstone signal. Batteries and tools from other mods need E from cables, so a redstone torch is no longer a free power source for other mods (item tag `stonercraft:redstone_chargeable`). Jade says so when it happens.
+- The vaporizer's battery charges at 4 E/t on any charger, so a full charge takes 100 seconds instead of a few.
+
 ### Fixed
 - Sleeping through the night, or through the day on Couch-Lock, now sleeps off the high: strain effects, Munchies, Nirvana, the cough and food that has not kicked in yet are gone when you wake up. Cottonmouth stays.
 

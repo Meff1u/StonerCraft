@@ -1,7 +1,8 @@
 {
   "charger": {
     "rate": 32,
-    "vaporizerTime": 250
+    "vaporizerRate": 4,
+    "vaporizerTime": 2000
   },
   "climateCabinet": {
     "driedTime": 24000,

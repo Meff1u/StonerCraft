@@ -1,5 +1,6 @@
 package net.meffiu.stonercraft.client.compat.jade;
 
+import net.meffiu.stonercraft.block.ChargerBlock;
 import net.meffiu.stonercraft.block.entity.ChargerBlockEntity;
 import net.meffiu.stonercraft.compat.jade.StonerCraftJadePlugin;
 import net.minecraft.network.chat.Component;
@@ -17,6 +18,7 @@ public enum ChargerComponentProvider implements IBlockComponentProvider {
 
     public static final String CHARGING_KEY = "jade.stonercraft.charger";
     public static final String EMPTY_KEY = "jade.stonercraft.charger.empty";
+    public static final String NEEDS_ENERGY_KEY = "jade.stonercraft.charger.needs_energy";
 
     @Override
     public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {
@@ -32,6 +34,10 @@ public enum ChargerComponentProvider implements IBlockComponentProvider {
         }
         Component percent = Component.literal(Math.round(charge * 100) + "%");
         tooltip.add(Component.translatable(CHARGING_KEY, item.getHoverName(), charge >= 1 ? theme.success(percent) : theme.info(percent)));
+        // Redstone only charges our own items; an idle charger with anything else lacks piped-in energy
+        if (charge < 1 && !item.is(ChargerBlockEntity.REDSTONE_CHARGEABLE) && !accessor.getBlockState().getValue(ChargerBlock.CHARGING)) {
+            tooltip.add(theme.warning(Component.translatable(NEEDS_ENERGY_KEY)));
+        }
     }
 
     @Override

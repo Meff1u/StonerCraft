@@ -5,17 +5,21 @@ import net.fabricmc.fabric.api.transfer.v1.context.ContainerItemContext;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
 import net.fabricmc.fabric.api.transfer.v1.item.base.SingleStackStorage;
 import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
+import net.meffiu.stonercraft.StonerCraft;
 import net.meffiu.stonercraft.block.ChargerBlock;
 import net.meffiu.stonercraft.power.PowerInput;
 import net.meffiu.stonercraft.power.Powered;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.tags.TagKey;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.Clearable;
 import net.minecraft.world.Containers;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -30,12 +34,14 @@ import org.slf4j.Logger;
 import team.reborn.energy.api.EnergyStorage;
 
 /**
- * Charges one item that holds energy (our vaporizer, or batteries and tools from other mods) from
- * a redstone signal or from energy piped in. Redstone charges no faster than energy does.
+ * Charges one item that holds energy (our vaporizer, or batteries and tools from other mods). A redstone
+ * signal only charges items in {@link #REDSTONE_CHARGEABLE}: anything else could carry free energy into
+ * other mods' machines, so it needs energy piped in. Redstone charges no faster than energy does.
  */
 public class ChargerBlockEntity extends BlockEntity implements Powered, Clearable {
     // A low voltage cable of Tech Reborn moves 32 E/t, so energy and redstone charge equally fast
     public static final long CHARGE_RATE = 32;
+    public static final TagKey<Item> REDSTONE_CHARGEABLE = TagKey.create(Registries.ITEM, StonerCraft.id("redstone_chargeable"));
     // The client learns the charge in this many steps, enough for Jade
     private static final int SYNC_STEPS = 20;
 
@@ -96,12 +102,13 @@ public class ChargerBlockEntity extends BlockEntity implements Powered, Clearabl
         long stored = power.amount();
         boolean charging = false;
         EnergyStorage target = item.isEmpty() ? null : ContainerItemContext.ofSingleSlot(slot).find(EnergyStorage.ITEM);
-        long offer = target == null ? 0 : redstone ? CHARGE_RATE : Math.min(CHARGE_RATE, power.amount());
+        boolean free = redstone && item.is(REDSTONE_CHARGEABLE);
+        long offer = target == null ? 0 : free ? CHARGE_RATE : Math.min(CHARGE_RATE, power.amount());
         if (offer > 0) {
             try (Transaction transaction = Transaction.openOuter()) {
                 long accepted = target.insert(offer, transaction);
                 // Drawing right before the commit, so a refused charge costs nothing
-                if (accepted > 0 && power.draw(redstone, accepted)) {
+                if (accepted > 0 && power.draw(free, accepted)) {
                     transaction.commit();
                     charging = true;
                 }

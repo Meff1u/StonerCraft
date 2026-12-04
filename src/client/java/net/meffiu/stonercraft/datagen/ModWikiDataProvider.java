@@ -685,7 +685,8 @@ public class ModWikiDataProvider implements DataProvider {
 
         JsonObject charger = new JsonObject();
         charger.addProperty("rate", ChargerBlockEntity.CHARGE_RATE);
-        charger.addProperty("vaporizerTime", VaporizerItem.CAPACITY / ChargerBlockEntity.CHARGE_RATE);
+        charger.addProperty("vaporizerTime", VaporizerItem.CAPACITY / Math.min(ChargerBlockEntity.CHARGE_RATE, VaporizerItem.MAX_INPUT));
+        charger.addProperty("vaporizerRate", Math.min(ChargerBlockEntity.CHARGE_RATE, VaporizerItem.MAX_INPUT));
         equipment.add("charger", charger);
         return equipment;
     }

@@ -39,8 +39,8 @@ public class VaporizerItem extends Item implements SimpleEnergyItem {
     public static final long CAPACITY = 8000;
     // 40 puffs on a full battery
     public static final long ENERGY_PER_PUFF = 200;
-    // Chargers from other mods may fill it faster than our own
-    public static final long MAX_INPUT = 128;
+    // The battery sets the pace on any charger, ours or another mod's: a full charge takes 100 s
+    public static final long MAX_INPUT = 4;
     public static final int PUFFS_PER_FLOWER = 6;
     // Three flowers
     public static final int PUFFS_UNTIL_DIRTY = 18;

@@ -145,6 +145,7 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         translations.add(ModBlocks.CHARGER, "Charger");
         translations.add(ChargerComponentProvider.CHARGING_KEY, "%s: %s");
         translations.add(ChargerComponentProvider.EMPTY_KEY, "Empty");
+        translations.add(ChargerComponentProvider.NEEDS_ENERGY_KEY, "Redstone cannot charge this item, it needs E");
         translations.add(ModItems.JOINT, "Joint");
         translations.add(ModItems.LIT_JOINT, "Lit Joint");
         translations.add(JointItem.TOOLTIP_KEY, "Light with flint and steel in the other hand, or from fire");

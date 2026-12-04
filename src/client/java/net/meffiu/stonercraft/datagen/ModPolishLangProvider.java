@@ -145,6 +145,7 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
         translations.add(ModBlocks.CHARGER, "Ładowarka");
         translations.add(ChargerComponentProvider.CHARGING_KEY, "%s: %s");
         translations.add(ChargerComponentProvider.EMPTY_KEY, "Pusta");
+        translations.add(ChargerComponentProvider.NEEDS_ENERGY_KEY, "Redstone nie naładuje tego przedmiotu, potrzebny prąd E");
         translations.add(ModItems.JOINT, "Joint");
         translations.add(ModItems.LIT_JOINT, "Zapalony joint");
         translations.add(JointItem.TOOLTIP_KEY, "Odpal krzesiwem w drugiej ręce albo od ognia");
