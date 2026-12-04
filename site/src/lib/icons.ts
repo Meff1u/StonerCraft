@@ -339,7 +339,15 @@ export function renderItemIcon(id: string, strain?: string): Promise<string | nu
                 return png ? `data:image/png;base64,${png.toString('base64')}` : null;
             }
             const ref = itemModelRef(id, strain);
-            if (!ref) return null;
+            if (!ref) {
+                // A block without an item (potted wild hemp): its model as placed, fitted to the icon
+                // Plains by default, like item icons; blocks without a strain take their first variant
+                const modelId = variantModel(id, { strain: strain ?? 'plains' }) ?? variantModel(id, {});
+                const model = modelId && loadModel(modelId);
+                if (!model || !model.elements) return null;
+                const png = await renderElements(model, fittedProjection(model.elements));
+                return png ? `data:image/png;base64,${png.toString('base64')}` : null;
+            }
             const model = loadModel(ref.model);
             let png: Buffer | null = null;
             if (model.textures.layer0) {
