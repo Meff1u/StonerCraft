@@ -31,6 +31,9 @@
         ],
         "jei_mod_plugin": [
             "net.meffiu.stonercraft.client.compat.jei.StonerCraftJeiPlugin"
+        ],
+        "modmenu": [
+            "net.meffiu.stonercraft.client.compat.modmenu.StonerCraftModMenu"
         ]
     },
     "mixins": [
@@ -49,6 +52,7 @@
     },
     "suggests": {
         "jade": "*",
-        "jei": "*"
+        "jei": "*",
+        "modmenu": "*"
     }
 }

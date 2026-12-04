@@ -1,5 +1,6 @@
 package net.meffiu.stonercraft.client.effect;
 
+import net.meffiu.stonercraft.client.config.ClientConfig;
 import net.meffiu.stonercraft.effect.ModEffects;
 import net.meffiu.stonercraft.effect.ModSounds;
 import net.minecraft.client.Minecraft;
@@ -33,7 +34,8 @@ public class NirvanaSoundInstance extends AbstractTickableSoundInstance {
     @Override
     public void tick() {
         LocalPlayer player = Minecraft.getInstance().player;
-        if (player == null) {
+        // Also stops at once when turned off in the settings while it plays
+        if (player == null || !ClientConfig.get().nirvanaSound()) {
             stop();
             return;
         }

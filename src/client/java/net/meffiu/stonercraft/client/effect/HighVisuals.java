@@ -2,6 +2,7 @@ package net.meffiu.stonercraft.client.effect;
 
 import java.util.List;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.meffiu.stonercraft.client.config.ClientConfig;
 import net.meffiu.stonercraft.client.entity.BadTripGuySpawner;
 import net.meffiu.stonercraft.effect.ModEffects;
 import net.minecraft.client.Minecraft;
@@ -97,7 +98,7 @@ public final class HighVisuals {
 
     /** Also restarts the loop after anything that stops all sounds, like a resource reload. */
     private static void playNirvanaSound(Minecraft minecraft, LocalPlayer player) {
-        if (player != null && player.hasEffect(ModEffects.NIRVANA)
+        if (player != null && player.hasEffect(ModEffects.NIRVANA) && ClientConfig.get().nirvanaSound()
                 && (nirvanaSound == null || !minecraft.getSoundManager().isActive(nirvanaSound))) {
             nirvanaSound = new NirvanaSoundInstance();
             minecraft.getSoundManager().play(nirvanaSound);

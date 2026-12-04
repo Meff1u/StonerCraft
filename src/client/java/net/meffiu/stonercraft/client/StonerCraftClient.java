@@ -4,6 +4,7 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.meffiu.stonercraft.block.entity.ModBlockEntities;
+import net.meffiu.stonercraft.client.config.ClientConfig;
 import net.meffiu.stonercraft.client.effect.HighVisuals;
 import net.meffiu.stonercraft.client.entity.BadTripGuyModel;
 import net.meffiu.stonercraft.client.entity.BadTripGuyRenderer;
@@ -19,6 +20,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 public class StonerCraftClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
+        ClientConfig.load();
         BlockEntityRenderers.register(ModBlockEntities.DRYING_RACK, DryingRackRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.CHARGER, ChargerRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.GROWBOX, GrowboxRenderer::new);

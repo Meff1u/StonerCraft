@@ -48,6 +48,11 @@
                         "name": "Time",
                         "type": "float",
                         "value": 0.0
+                    },
+                    {
+                        "name": "Kaleidoscope",
+                        "type": "float",
+                        "value": 1.0
                     }
                 ]
             }

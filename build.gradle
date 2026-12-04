@@ -48,13 +48,15 @@ dependencies {
     implementation "teamreborn:energy:${project.tr_energy_version}"
     include "teamreborn:energy:${project.tr_energy_version}"
 
-    // Optional integrations: compiled against, loaded only when the player has Jade or JEI installed
+    // Optional integrations: compiled against, loaded only when the player has Jade, JEI or Mod Menu installed
     compileOnly "maven.modrinth:jade:${project.jade_version}"
     compileOnly "maven.modrinth:jei:${project.jei_version}"
+    compileOnly "maven.modrinth:modmenu:${project.modmenu_version}"
 
     // Testing aids only, not dependencies of the mod
     localRuntime "maven.modrinth:jade:${project.jade_version}"
     localRuntime "maven.modrinth:jei:${project.jei_version}"
+    localRuntime "maven.modrinth:modmenu:${project.modmenu_version}"
     localRuntime "maven.modrinth:mezzconfig:${project.mezzconfig_version}"
     localRuntime "maven.modrinth:techreborn:${project.techreborn_version}"
     localRuntime "maven.modrinth:pipster:${project.pipster_version}"

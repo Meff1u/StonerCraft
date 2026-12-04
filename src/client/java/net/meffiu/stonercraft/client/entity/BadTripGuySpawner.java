@@ -1,6 +1,7 @@
 package net.meffiu.stonercraft.client.entity;
 
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.meffiu.stonercraft.client.config.ClientConfig;
 import net.meffiu.stonercraft.client.effect.BadTripVisuals;
 import net.meffiu.stonercraft.effect.BadTrips;
 import net.meffiu.stonercraft.effect.ModEffects;
@@ -88,7 +89,7 @@ public final class BadTripGuySpawner {
             // Its level is gone (relog, other dimension): nothing to remove any more
             guy = null;
         }
-        if (player == null || level == null || !isTripping(player)) {
+        if (player == null || level == null || !isTripping(player) || !ClientConfig.get().badTripGuy()) {
             despawn(level);
             untilAttempt = -1;
             stares = 0;

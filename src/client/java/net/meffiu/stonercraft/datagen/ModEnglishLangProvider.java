@@ -30,6 +30,7 @@ import net.meffiu.stonercraft.client.compat.jade.HempPlantComponentProvider;
 import net.meffiu.stonercraft.client.compat.jade.PowerComponentProvider;
 import net.meffiu.stonercraft.client.compat.jade.WildHempComponentProvider;
 import net.meffiu.stonercraft.client.compat.jei.JeiTexts;
+import net.meffiu.stonercraft.client.screen.StonerCraftConfigScreen;
 import net.meffiu.stonercraft.effect.ModEffects;
 import net.meffiu.stonercraft.entity.ModEntities;
 import net.meffiu.stonercraft.effect.ModGameRules;
@@ -357,5 +358,23 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         translations.add("config.jade.plugin_stonercraft.cooking_pot", "Cooking Pot");
         translations.add("config.jade.plugin_stonercraft.power", "Power");
         translations.add("config.jade.plugin_stonercraft.charger", "Charger");
+
+        translations.add(StonerCraftConfigScreen.TITLE_KEY, "StonerCraft Settings");
+        translations.add(StonerCraftConfigScreen.CLIENT_TAB_KEY, "Client");
+        clientOption(translations, "badTripGuy", "Bad Trip Guy",
+                "The figure that watches you during a bad trip. Off: it never appears.");
+        clientOption(translations, "badTripSounds", "Bad Trip Sounds",
+                "Heartbeat, footsteps, creeper hiss and other noises during Unease and a bad trip.");
+        clientOption(translations, "coughCameraShake", "Cough Camera Shake",
+                "The camera jerks up when you cough.");
+        clientOption(translations, "nirvanaSound", "Nirvana Sound",
+                "The ambient hum you hear in Nirvana.");
+        clientOption(translations, "reduceFlashing", "Reduce Flashing",
+                "Gentler pulsing: a softer heartbeat on the screen edges, shorter Nirvana trails and a fainter kaleidoscope.");
+    }
+
+    private static void clientOption(TranslationBuilder translations, String option, String name, String tooltip) {
+        translations.add(StonerCraftConfigScreen.clientOptionKey(option), name);
+        translations.add(StonerCraftConfigScreen.clientOptionKey(option) + ".tooltip", tooltip);
     }
 }

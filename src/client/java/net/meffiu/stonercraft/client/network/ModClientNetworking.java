@@ -2,6 +2,7 @@ package net.meffiu.stonercraft.client.network;
 
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.meffiu.stonercraft.client.config.ClientConfig;
 import net.meffiu.stonercraft.network.CoughPayload;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -18,6 +19,9 @@ public class ModClientNetworking {
 
     public static void initialize() {
         ClientPlayNetworking.registerGlobalReceiver(CoughPayload.TYPE, (payload, context) -> {
+            if (!ClientConfig.get().coughCameraShake()) {
+                return;
+            }
             coughTick = 0;
             coughJerked = 0.0f;
         });

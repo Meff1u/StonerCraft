@@ -4,6 +4,9 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 
 ## [Unreleased]
 
+### Added
+- A settings screen, opened from Mod Menu: turn off the Bad Trip Guy, bad trip sounds, the cough camera shake or the Nirvana sound, or reduce flashing screen effects. Saved in `config/stonercraft-client.json`.
+
 ## [1.0.0-beta.12+26.3] - 2026-12-03
 
 ### Added

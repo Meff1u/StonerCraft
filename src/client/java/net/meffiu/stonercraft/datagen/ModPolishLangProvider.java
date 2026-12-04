@@ -30,6 +30,7 @@ import net.meffiu.stonercraft.client.compat.jade.HempPlantComponentProvider;
 import net.meffiu.stonercraft.client.compat.jade.PowerComponentProvider;
 import net.meffiu.stonercraft.client.compat.jade.WildHempComponentProvider;
 import net.meffiu.stonercraft.client.compat.jei.JeiTexts;
+import net.meffiu.stonercraft.client.screen.StonerCraftConfigScreen;
 import net.meffiu.stonercraft.effect.ModEffects;
 import net.meffiu.stonercraft.entity.ModEntities;
 import net.meffiu.stonercraft.effect.ModGameRules;
@@ -358,5 +359,23 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
         translations.add("config.jade.plugin_stonercraft.cooking_pot", "Garnek");
         translations.add("config.jade.plugin_stonercraft.power", "Zasilanie");
         translations.add("config.jade.plugin_stonercraft.charger", "Ładowarka");
+
+        translations.add(StonerCraftConfigScreen.TITLE_KEY, "Ustawienia StonerCraft");
+        translations.add(StonerCraftConfigScreen.CLIENT_TAB_KEY, "Klient");
+        clientOption(translations, "badTripGuy", "Bad Trip Guy",
+                "Postać, która obserwuje cię podczas bad tripa. Wyłączone: nigdy się nie pojawia.");
+        clientOption(translations, "badTripSounds", "Dźwięki bad tripa",
+                "Bicie serca, kroki, syk creepera i inne odgłosy podczas Niepokoju i bad tripa.");
+        clientOption(translations, "coughCameraShake", "Szarpnięcie przy kaszlu",
+                "Kamera podskakuje, gdy kaszlesz.");
+        clientOption(translations, "nirvanaSound", "Dźwięk Nirwany",
+                "Szum w tle, który słychać w Nirwanie.");
+        clientOption(translations, "reduceFlashing", "Mniej migania",
+                "Łagodniejsze pulsowanie: słabsze bicie serca na brzegach ekranu, krótsze smugi Nirwany i słabszy kalejdoskop.");
+    }
+
+    private static void clientOption(TranslationBuilder translations, String option, String name, String tooltip) {
+        translations.add(StonerCraftConfigScreen.clientOptionKey(option), name);
+        translations.add(StonerCraftConfigScreen.clientOptionKey(option) + ".tooltip", tooltip);
     }
 }

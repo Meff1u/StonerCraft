@@ -5,6 +5,7 @@ import com.mojang.blaze3d.buffers.Std140SizeCalculator;
 import com.mojang.renderpearl.api.buffers.GpuBuffer;
 import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import net.meffiu.stonercraft.StonerCraft;
+import net.meffiu.stonercraft.client.config.ClientConfig;
 import net.minecraft.client.renderer.MappableRingBuffer;
 import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.Nullable;
@@ -16,11 +17,15 @@ import org.jspecify.annotations.Nullable;
 public final class HighPostEffect {
     public static final Identifier ID = StonerCraft.id("high");
     public static final String UNIFORM_BLOCK = "HighConfig";
-    private static final int SIZE = new Std140SizeCalculator().putVec4().putVec4().putFloat().putFloat().putFloat().get();
+    private static final int SIZE = new Std140SizeCalculator().putVec4().putVec4().putFloat().putFloat().putFloat().putFloat().get();
 
     // Nirvana trails: time for the previous frame's ghost to fade to 1/e at full strength
     private static final float TRAIL_SECONDS = 0.06f;
     private static final float MIN_FRAME_SECONDS = 0.001f;
+    // Reduce Flashing: softer heartbeat throb, shorter trails, fainter kaleidoscope
+    private static final float CALM_HEARTBEAT = 0.3f;
+    private static final float CALM_TRAIL = 0.4f;
+    private static final float CALM_KALEIDOSCOPE = 0.4f;
 
     private static @Nullable MappableRingBuffer buffer;
     private static @Nullable GpuBuffer current;
@@ -42,8 +47,9 @@ public final class HighPostEffect {
             // The previous frame's commands are submitted by now; fence them and move on
             buffer.rotate();
         }
+        boolean calm = ClientConfig.get().reduceFlashing();
         float nirvana = HighVisuals.nirvanaScreenStrength(partialTicks);
-        float trail = ranLastFrame ? trail(nirvana, realtimeDeltaTicks / 20.0f) : 0.0f;
+        float trail = ranLastFrame ? trail(nirvana * (calm ? CALM_TRAIL : 1.0f), realtimeDeltaTicks / 20.0f) : 0.0f;
         current = buffer.currentBuffer();
         try (GpuBufferSlice.MappedView view = current.map(false, true)) {
             Std140Builder.intoBuffer(view.data())
@@ -56,10 +62,11 @@ public final class HighPostEffect {
                             BadTripVisuals.tripStrength(partialTicks),
                             BadTripVisuals.warningStrength(partialTicks),
                             BadTripVisuals.shake(partialTicks),
-                            BadTripVisuals.pulse(partialTicks))
+                            BadTripVisuals.pulse(partialTicks) * (calm ? CALM_HEARTBEAT : 1.0f))
                     .putFloat(nirvana)
                     .putFloat(trail)
-                    .putFloat(HighVisuals.time(partialTicks));
+                    .putFloat(HighVisuals.time(partialTicks))
+                    .putFloat(calm ? CALM_KALEIDOSCOPE : 1.0f);
         }
         return true;
     }

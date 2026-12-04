@@ -1,5 +1,6 @@
 package net.meffiu.stonercraft.client.effect;
 
+import net.meffiu.stonercraft.client.config.ClientConfig;
 import net.meffiu.stonercraft.effect.BadTrips;
 import net.meffiu.stonercraft.effect.ModEffects;
 import net.meffiu.stonercraft.effect.ModSounds;
@@ -75,7 +76,7 @@ final class BadTripSounds {
     }
 
     static void tick(Minecraft minecraft, LocalPlayer player) {
-        if (player == null) {
+        if (player == null || !ClientConfig.get().badTripSounds()) {
             stopFakes();
             return;
         }

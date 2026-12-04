@@ -5,6 +5,7 @@
 // already scaled by level, fade and the Distortion Effects slider). Nirvana is scaled the same way;
 // Trail is how much of the previous frame stays (frame-rate independent, computed in Java).
 // BadTrip: x trip, y warning (Unease), z Savanna shake (all scaled like Strength), w heartbeat 0..1.
+// Kaleidoscope: 1, or less with the Reduce Flashing option.
 // Everything moves slowly, nothing flashes.
 
 uniform sampler2D InSampler;
@@ -23,6 +24,7 @@ layout(std140) uniform HighConfig {
     float Nirvana;
     float Trail;
     float Time;
+    float Kaleidoscope;
 };
 
 layout(location = 0) out vec4 fragColor;
@@ -141,7 +143,7 @@ void main() {
     }
 
     // Nirvana: mirrored wedges only near the edges, the centre stays clear
-    float kaleido = nirvana * KALEIDO_MIX * smoothstep(0.45, 1.0, edge);
+    float kaleido = nirvana * KALEIDO_MIX * Kaleidoscope * smoothstep(0.45, 1.0, edge);
     if (kaleido > 0.001) {
         color = mix(color, texture(InSampler, kaleidoscope(uv - 0.5)).rgb, kaleido);
     }
