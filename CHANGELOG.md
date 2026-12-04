@@ -4,6 +4,9 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 
 ## [Unreleased]
 
+### Changed
+- Retouched hemp plants, wild hemp and flowers. Dried buds are now a matte olive-brown that is easy to tell apart from fresh ones, seeds are larger with a marbled shell, and pollen comes in a small corked vial.
+
 ## [1.0.0-beta.14+26.3] - 2026-12-04
 
 ### Added
