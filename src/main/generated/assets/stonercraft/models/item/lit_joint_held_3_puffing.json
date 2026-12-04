@@ -1,0 +1,7 @@
+{
+  "parent": "stonercraft:item/template_lit_joint_held_3",
+  "textures": {
+    "ember": "stonercraft:item/joint_ember_puffing",
+    "joint": "stonercraft:item/joint_held"
+  }
+}

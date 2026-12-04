@@ -5,7 +5,9 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.BiFunction;
 import java.util.function.Function;
+import java.util.stream.IntStream;
 
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
@@ -23,9 +25,12 @@ import net.meffiu.stonercraft.block.HempGrowthStage;
 import net.meffiu.stonercraft.block.HempPlantBlock;
 import net.meffiu.stonercraft.block.ModBlocks;
 import net.meffiu.stonercraft.block.WildHempBlock;
+import net.meffiu.stonercraft.client.item.BatteryProperty;
 import net.meffiu.stonercraft.item.HempStrain;
+import net.meffiu.stonercraft.item.JointItem;
 import net.meffiu.stonercraft.item.ModDataComponents;
 import net.meffiu.stonercraft.item.ModItems;
+import net.meffiu.stonercraft.item.VaporizerItem;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ItemModelOutput;
@@ -44,10 +49,12 @@ import net.minecraft.client.renderer.block.dispatch.VariantMutator;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.renderer.item.SelectItemModel;
 import net.minecraft.client.renderer.item.properties.select.ComponentContents;
+import net.minecraft.client.renderer.item.properties.select.DisplayContext;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 
@@ -88,6 +95,25 @@ public class ModModelProvider extends FabricModelProvider {
     private static final Map<BongBlock.Bowl, ModelTemplate> BONG_LOAD_TEMPLATES = new EnumMap<>(Map.of(
             BongBlock.Bowl.PACKED, new ModelTemplate(Optional.of(StonerCraft.id("block/template_bong_load_packed")), Optional.empty(), LOAD),
             BongBlock.Bowl.LIT, new ModelTemplate(Optional.of(StonerCraft.id("block/template_bong_load_lit")), Optional.empty(), LOAD)));
+    // 3D joint held in hand (templates written by docs/art/joint_models.py); a lit joint has one per puff count
+    private static final TextureSlot JOINT = TextureSlot.create("joint");
+    private static final TextureSlot EMBER = TextureSlot.create("ember");
+    private static final ModelTemplate JOINT_HELD_TEMPLATE = new ModelTemplate(
+            Optional.of(StonerCraft.id("item/template_joint_held")), Optional.empty(), JOINT);
+    private static final List<ModelTemplate> LIT_JOINT_HELD_TEMPLATES = IntStream.range(0, JointItem.MAX_PUFFS)
+            .mapToObj(puffs -> new ModelTemplate(Optional.of(StonerCraft.id("item/template_lit_joint_held_" + puffs)),
+                    Optional.empty(), JOINT, EMBER))
+            .toList();
+    // Contexts that show the flat icon; everything else (hands, head) shows the 3D joint
+    private static final List<ItemDisplayContext> FLAT_CONTEXTS = List.of(
+            ItemDisplayContext.GUI, ItemDisplayContext.GROUND, ItemDisplayContext.FIXED, ItemDisplayContext.ON_SHELF);
+    // 3D vaporizer held in hand (template written by docs/art/vaporizer_models.py)
+    private static final TextureSlot BODY = TextureSlot.create("body");
+    private static final TextureSlot WINDOW = TextureSlot.create("window");
+    private static final TextureSlot HERB = TextureSlot.create("herb");
+    // Battery LED of the vaporizer: red below the first threshold, then amber, then green
+    private static final float BATTERY_AMBER = 0.25f;
+    private static final float BATTERY_GREEN = 0.6f;
     private static final TextureSlot LID = TextureSlot.create("lid");
     private static final TextureSlot FLOWER = TextureSlot.create("flower");
     private static final TextureSlot LABEL = TextureSlot.create("label");
@@ -105,6 +131,11 @@ public class ModModelProvider extends FabricModelProvider {
     private static final ModelTemplate GROW_POT_TEMPLATE = new ModelTemplate(
             Optional.of(StonerCraft.id("block/template_grow_pot")), Optional.empty(), SIDE, TOP);
     private static final TextureSlot LED = TextureSlot.create("led");
+    private static final ModelTemplate VAPORIZER_HELD_TEMPLATE = new ModelTemplate(
+            Optional.of(StonerCraft.id("item/template_vaporizer_held")), Optional.empty(), BODY, WINDOW, LED);
+    // Loaded: a block of buds inside the glass
+    private static final ModelTemplate VAPORIZER_HELD_LOADED_TEMPLATE = new ModelTemplate(
+            Optional.of(StonerCraft.id("item/template_vaporizer_held_loaded")), Optional.empty(), BODY, WINDOW, LED, HERB);
     private static final ModelTemplate CHARGER_TEMPLATE = new ModelTemplate(
             Optional.of(StonerCraft.id("block/template_charger")), Optional.empty(), SIDE, TOP);
     // The lit LED glows on its own (light_emission in the template)
@@ -162,6 +193,7 @@ public class ModModelProvider extends FabricModelProvider {
 
     @Override
     public void generateItemModels(ItemModelGenerators itemModels) {
+        BatteryProperty.register();
         // Untinted by default; the drying rack renderer sets the colour to show drying progress
         strainSelect(itemModels.itemModelOutput, ModItems.HEMP_FLOWER, strain -> ItemModelUtils.tintedModel(
                 flatStrainModel(itemModels, ModItems.HEMP_FLOWER, strain), new CustomModelDataSource(0, 0xFFFFFF)));
@@ -182,9 +214,99 @@ public class ModModelProvider extends FabricModelProvider {
         itemModels.generateFlatItem(ModItems.HEMP_COOKIE, ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.HEMP_BROWNIE, ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.ROLLING_PAPER, ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(ModItems.JOINT, ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(ModItems.LIT_JOINT, ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(ModItems.VAPORIZER, ModelTemplates.FLAT_ITEM);
+        createJoints(itemModels);
+        createVaporizer(itemModels);
+    }
+
+    // Flat icon in the inventory, on the ground and in frames; a small 3D joint in hand. The lit joint burns down
+    // (one look per joint_puffs value) and its ember glows brighter while the player takes a puff.
+    private static void createJoints(ItemModelGenerators itemModels) {
+        TextureMapping held = new TextureMapping().put(JOINT, TextureMapping.getItemTexture(ModItems.JOINT, "_held"));
+        Identifier jointHeld = JOINT_HELD_TEMPLATE.create(
+                ModelLocationUtils.getModelLocation(ModItems.JOINT, "_held"), held, itemModels.modelOutput);
+        itemModels.itemModelOutput.accept(ModItems.JOINT, inHand(
+                ItemModelUtils.plainModel(itemModels.createFlatItemModel(ModItems.JOINT, ModelTemplates.FLAT_ITEM)),
+                ItemModelUtils.plainModel(jointHeld)));
+
+        Item lit = ModItems.LIT_JOINT;
+        List<SelectItemModel.SwitchCase<Integer>> flatCases = new ArrayList<>();
+        List<SelectItemModel.SwitchCase<Integer>> heldCases = new ArrayList<>();
+        for (int puffs = 0; puffs < JointItem.MAX_PUFFS; puffs++) {
+            String suffix = "_" + puffs;
+            ItemModel.Unbaked flat = ItemModelUtils.conditional(ItemModelUtils.isUsingItem(),
+                    ItemModelUtils.plainModel(itemModels.createFlatItemModel(lit, suffix + "_puffing", ModelTemplates.FLAT_ITEM)),
+                    ItemModelUtils.plainModel(itemModels.createFlatItemModel(lit, suffix, ModelTemplates.FLAT_ITEM)));
+            ModelTemplate template = LIT_JOINT_HELD_TEMPLATES.get(puffs);
+            ItemModel.Unbaked inHand = ItemModelUtils.conditional(ItemModelUtils.isUsingItem(),
+                    ItemModelUtils.plainModel(template.create(ModelLocationUtils.getModelLocation(lit, "_held" + suffix + "_puffing"),
+                            held.copyAndUpdate(EMBER, TextureMapping.getItemTexture(ModItems.JOINT, "_ember_puffing")), itemModels.modelOutput)),
+                    ItemModelUtils.plainModel(template.create(ModelLocationUtils.getModelLocation(lit, "_held" + suffix),
+                            held.copyAndUpdate(EMBER, TextureMapping.getItemTexture(ModItems.JOINT, "_ember")), itemModels.modelOutput)));
+            flatCases.add(ItemModelUtils.when(puffs, flat));
+            heldCases.add(ItemModelUtils.when(puffs, inHand));
+        }
+        ComponentContents<Integer> puffs = new ComponentContents<>(ModDataComponents.JOINT_PUFFS);
+        itemModels.itemModelOutput.accept(lit, inHand(
+                ItemModelUtils.select(puffs, flatCases.getFirst().model(), flatCases),
+                ItemModelUtils.select(puffs, heldCases.getFirst().model(), heldCases)));
+    }
+
+    private static ItemModel.Unbaked inHand(ItemModel.Unbaked flat, ItemModel.Unbaked held) {
+        return ItemModelUtils.select(new DisplayContext(), held, ItemModelUtils.when(FLAT_CONTEXTS, flat));
+    }
+
+    // Flat icon: the pen with its chamber window (empty, loaded, residue, glowing during a puff) under a battery LED layer.
+    // In hand: the 3D pen with the same window looks and LED.
+    private static void createVaporizer(ItemModelGenerators itemModels) {
+        itemModels.itemModelOutput.accept(ModItems.VAPORIZER, inHand(
+                vaporizerTree((look, led) -> vaporizerFlat(itemModels, look, led)),
+                vaporizerTree((look, led) -> vaporizerHeld(itemModels, look, led))));
+    }
+
+    private static ItemModel.Unbaked vaporizerTree(BiFunction<String, String, ItemModel.Unbaked> leaf) {
+        ItemModel.Unbaked loadedUsing = dirtySelect(withBattery(leaf, "_loaded_glow"), withBattery(leaf, "_loaded_dirty_glow"));
+        ItemModel.Unbaked loaded = dirtySelect(withBattery(leaf, "_loaded"), withBattery(leaf, "_loaded_dirty"));
+        ItemModel.Unbaked empty = dirtySelect(withBattery(leaf, ""), withBattery(leaf, "_dirty"));
+        return ItemModelUtils.conditional(ItemModelUtils.hasComponent(ModDataComponents.VAPORIZER_CHAMBER),
+                ItemModelUtils.conditional(ItemModelUtils.isUsingItem(), loadedUsing, loaded),
+                empty);
+    }
+
+    // Residue is capped at the dirty threshold, so the pen looks dirty exactly when it smokes dirty
+    private static ItemModel.Unbaked dirtySelect(ItemModel.Unbaked clean, ItemModel.Unbaked dirty) {
+        return ItemModelUtils.select(new ComponentContents<>(ModDataComponents.VAPORIZER_RESIDUE), clean,
+                ItemModelUtils.when(VaporizerItem.PUFFS_UNTIL_DIRTY, dirty));
+    }
+
+    private static ItemModel.Unbaked withBattery(BiFunction<String, String, ItemModel.Unbaked> leaf, String look) {
+        return ItemModelUtils.rangeSelect(new BatteryProperty(), leaf.apply(look, "red"),
+                ItemModelUtils.override(leaf.apply(look, "amber"), BATTERY_AMBER),
+                ItemModelUtils.override(leaf.apply(look, "green"), BATTERY_GREEN));
+    }
+
+    // item/vaporizer<look>_<led>: textures item/vaporizer<look> and item/vaporizer_led_<led>
+    private static ItemModel.Unbaked vaporizerFlat(ItemModelGenerators itemModels, String look, String led) {
+        Item item = ModItems.VAPORIZER;
+        return ItemModelUtils.plainModel(ModelTemplates.TWO_LAYERED_ITEM.create(
+                ModelLocationUtils.getModelLocation(item, look + "_" + led),
+                TextureMapping.layered(TextureMapping.getItemTexture(item, look), TextureMapping.getItemTexture(item, "_led_" + led)),
+                itemModels.modelOutput));
+    }
+
+    // item/vaporizer_held<look>_<led>: body sheet, clear or dirty glass, the LED colour and, when loaded, buds inside
+    private static ItemModel.Unbaked vaporizerHeld(ItemModelGenerators itemModels, String look, String led) {
+        Item item = ModItems.VAPORIZER;
+        boolean loaded = look.startsWith("_loaded");
+        TextureMapping textures = new TextureMapping()
+                .put(BODY, TextureMapping.getItemTexture(item, "_held"))
+                .put(WINDOW, TextureMapping.getItemTexture(item, look.contains("dirty") ? "_glass_dirty" : "_glass"))
+                .put(LED, TextureMapping.getItemTexture(item, "_led_" + led));
+        if (loaded) {
+            textures.put(HERB, TextureMapping.getItemTexture(item, look.endsWith("_glow") ? "_herb_glow" : "_herb"));
+        }
+        ModelTemplate template = loaded ? VAPORIZER_HELD_LOADED_TEMPLATE : VAPORIZER_HELD_TEMPLATE;
+        return ItemModelUtils.plainModel(template.create(
+                ModelLocationUtils.getModelLocation(item, "_held" + look + "_" + led), textures, itemModels.modelOutput));
     }
 
     // Each strain item looks like its strain: a select on the hemp_strain component, plains as fallback

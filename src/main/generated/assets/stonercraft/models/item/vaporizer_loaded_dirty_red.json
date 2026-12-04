@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "stonercraft:item/vaporizer_loaded_dirty",
+    "layer1": "stonercraft:item/vaporizer_led_red"
+  }
+}

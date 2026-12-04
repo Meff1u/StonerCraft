@@ -1,0 +1,6 @@
+{
+  "parent": "stonercraft:item/template_joint_held",
+  "textures": {
+    "joint": "stonercraft:item/joint_held"
+  }
+}

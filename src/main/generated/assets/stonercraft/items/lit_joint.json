@@ -1,6 +1,174 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "stonercraft:item/lit_joint"
+    "type": "minecraft:select",
+    "cases": [
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:condition",
+                "on_false": {
+                  "type": "minecraft:model",
+                  "model": "stonercraft:item/lit_joint_0"
+                },
+                "on_true": {
+                  "type": "minecraft:model",
+                  "model": "stonercraft:item/lit_joint_0_puffing"
+                },
+                "property": "minecraft:using_item"
+              },
+              "when": 0
+            },
+            {
+              "model": {
+                "type": "minecraft:condition",
+                "on_false": {
+                  "type": "minecraft:model",
+                  "model": "stonercraft:item/lit_joint_1"
+                },
+                "on_true": {
+                  "type": "minecraft:model",
+                  "model": "stonercraft:item/lit_joint_1_puffing"
+                },
+                "property": "minecraft:using_item"
+              },
+              "when": 1
+            },
+            {
+              "model": {
+                "type": "minecraft:condition",
+                "on_false": {
+                  "type": "minecraft:model",
+                  "model": "stonercraft:item/lit_joint_2"
+                },
+                "on_true": {
+                  "type": "minecraft:model",
+                  "model": "stonercraft:item/lit_joint_2_puffing"
+                },
+                "property": "minecraft:using_item"
+              },
+              "when": 2
+            },
+            {
+              "model": {
+                "type": "minecraft:condition",
+                "on_false": {
+                  "type": "minecraft:model",
+                  "model": "stonercraft:item/lit_joint_3"
+                },
+                "on_true": {
+                  "type": "minecraft:model",
+                  "model": "stonercraft:item/lit_joint_3_puffing"
+                },
+                "property": "minecraft:using_item"
+              },
+              "when": 3
+            }
+          ],
+          "component": "stonercraft:joint_puffs",
+          "fallback": {
+            "type": "minecraft:condition",
+            "on_false": {
+              "type": "minecraft:model",
+              "model": "stonercraft:item/lit_joint_0"
+            },
+            "on_true": {
+              "type": "minecraft:model",
+              "model": "stonercraft:item/lit_joint_0_puffing"
+            },
+            "property": "minecraft:using_item"
+          },
+          "property": "minecraft:component"
+        },
+        "when": [
+          "gui",
+          "ground",
+          "fixed",
+          "on_shelf"
+        ]
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:select",
+      "cases": [
+        {
+          "model": {
+            "type": "minecraft:condition",
+            "on_false": {
+              "type": "minecraft:model",
+              "model": "stonercraft:item/lit_joint_held_0"
+            },
+            "on_true": {
+              "type": "minecraft:model",
+              "model": "stonercraft:item/lit_joint_held_0_puffing"
+            },
+            "property": "minecraft:using_item"
+          },
+          "when": 0
+        },
+        {
+          "model": {
+            "type": "minecraft:condition",
+            "on_false": {
+              "type": "minecraft:model",
+              "model": "stonercraft:item/lit_joint_held_1"
+            },
+            "on_true": {
+              "type": "minecraft:model",
+              "model": "stonercraft:item/lit_joint_held_1_puffing"
+            },
+            "property": "minecraft:using_item"
+          },
+          "when": 1
+        },
+        {
+          "model": {
+            "type": "minecraft:condition",
+            "on_false": {
+              "type": "minecraft:model",
+              "model": "stonercraft:item/lit_joint_held_2"
+            },
+            "on_true": {
+              "type": "minecraft:model",
+              "model": "stonercraft:item/lit_joint_held_2_puffing"
+            },
+            "property": "minecraft:using_item"
+          },
+          "when": 2
+        },
+        {
+          "model": {
+            "type": "minecraft:condition",
+            "on_false": {
+              "type": "minecraft:model",
+              "model": "stonercraft:item/lit_joint_held_3"
+            },
+            "on_true": {
+              "type": "minecraft:model",
+              "model": "stonercraft:item/lit_joint_held_3_puffing"
+            },
+            "property": "minecraft:using_item"
+          },
+          "when": 3
+        }
+      ],
+      "component": "stonercraft:joint_puffs",
+      "fallback": {
+        "type": "minecraft:condition",
+        "on_false": {
+          "type": "minecraft:model",
+          "model": "stonercraft:item/lit_joint_held_0"
+        },
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "stonercraft:item/lit_joint_held_0_puffing"
+        },
+        "property": "minecraft:using_item"
+      },
+      "property": "minecraft:component"
+    },
+    "property": "minecraft:display_context"
   }
 }

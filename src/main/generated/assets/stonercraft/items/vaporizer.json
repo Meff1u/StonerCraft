@@ -1,6 +1,382 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "stonercraft:item/vaporizer"
+    "type": "minecraft:select",
+    "cases": [
+      {
+        "model": {
+          "type": "minecraft:condition",
+          "component": "stonercraft:vaporizer_chamber",
+          "on_false": {
+            "type": "minecraft:select",
+            "cases": [
+              {
+                "model": {
+                  "type": "minecraft:range_dispatch",
+                  "entries": [
+                    {
+                      "model": {
+                        "type": "minecraft:model",
+                        "model": "stonercraft:item/vaporizer_dirty_amber"
+                      },
+                      "threshold": 0.25
+                    },
+                    {
+                      "model": {
+                        "type": "minecraft:model",
+                        "model": "stonercraft:item/vaporizer_dirty_green"
+                      },
+                      "threshold": 0.6
+                    }
+                  ],
+                  "fallback": {
+                    "type": "minecraft:model",
+                    "model": "stonercraft:item/vaporizer_dirty_red"
+                  },
+                  "property": "stonercraft:battery"
+                },
+                "when": 18
+              }
+            ],
+            "component": "stonercraft:vaporizer_residue",
+            "fallback": {
+              "type": "minecraft:range_dispatch",
+              "entries": [
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "stonercraft:item/vaporizer_amber"
+                  },
+                  "threshold": 0.25
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "stonercraft:item/vaporizer_green"
+                  },
+                  "threshold": 0.6
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "stonercraft:item/vaporizer_red"
+              },
+              "property": "stonercraft:battery"
+            },
+            "property": "minecraft:component"
+          },
+          "on_true": {
+            "type": "minecraft:condition",
+            "on_false": {
+              "type": "minecraft:select",
+              "cases": [
+                {
+                  "model": {
+                    "type": "minecraft:range_dispatch",
+                    "entries": [
+                      {
+                        "model": {
+                          "type": "minecraft:model",
+                          "model": "stonercraft:item/vaporizer_loaded_dirty_amber"
+                        },
+                        "threshold": 0.25
+                      },
+                      {
+                        "model": {
+                          "type": "minecraft:model",
+                          "model": "stonercraft:item/vaporizer_loaded_dirty_green"
+                        },
+                        "threshold": 0.6
+                      }
+                    ],
+                    "fallback": {
+                      "type": "minecraft:model",
+                      "model": "stonercraft:item/vaporizer_loaded_dirty_red"
+                    },
+                    "property": "stonercraft:battery"
+                  },
+                  "when": 18
+                }
+              ],
+              "component": "stonercraft:vaporizer_residue",
+              "fallback": {
+                "type": "minecraft:range_dispatch",
+                "entries": [
+                  {
+                    "model": {
+                      "type": "minecraft:model",
+                      "model": "stonercraft:item/vaporizer_loaded_amber"
+                    },
+                    "threshold": 0.25
+                  },
+                  {
+                    "model": {
+                      "type": "minecraft:model",
+                      "model": "stonercraft:item/vaporizer_loaded_green"
+                    },
+                    "threshold": 0.6
+                  }
+                ],
+                "fallback": {
+                  "type": "minecraft:model",
+                  "model": "stonercraft:item/vaporizer_loaded_red"
+                },
+                "property": "stonercraft:battery"
+              },
+              "property": "minecraft:component"
+            },
+            "on_true": {
+              "type": "minecraft:select",
+              "cases": [
+                {
+                  "model": {
+                    "type": "minecraft:range_dispatch",
+                    "entries": [
+                      {
+                        "model": {
+                          "type": "minecraft:model",
+                          "model": "stonercraft:item/vaporizer_loaded_dirty_glow_amber"
+                        },
+                        "threshold": 0.25
+                      },
+                      {
+                        "model": {
+                          "type": "minecraft:model",
+                          "model": "stonercraft:item/vaporizer_loaded_dirty_glow_green"
+                        },
+                        "threshold": 0.6
+                      }
+                    ],
+                    "fallback": {
+                      "type": "minecraft:model",
+                      "model": "stonercraft:item/vaporizer_loaded_dirty_glow_red"
+                    },
+                    "property": "stonercraft:battery"
+                  },
+                  "when": 18
+                }
+              ],
+              "component": "stonercraft:vaporizer_residue",
+              "fallback": {
+                "type": "minecraft:range_dispatch",
+                "entries": [
+                  {
+                    "model": {
+                      "type": "minecraft:model",
+                      "model": "stonercraft:item/vaporizer_loaded_glow_amber"
+                    },
+                    "threshold": 0.25
+                  },
+                  {
+                    "model": {
+                      "type": "minecraft:model",
+                      "model": "stonercraft:item/vaporizer_loaded_glow_green"
+                    },
+                    "threshold": 0.6
+                  }
+                ],
+                "fallback": {
+                  "type": "minecraft:model",
+                  "model": "stonercraft:item/vaporizer_loaded_glow_red"
+                },
+                "property": "stonercraft:battery"
+              },
+              "property": "minecraft:component"
+            },
+            "property": "minecraft:using_item"
+          },
+          "property": "minecraft:has_component"
+        },
+        "when": [
+          "gui",
+          "ground",
+          "fixed",
+          "on_shelf"
+        ]
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:condition",
+      "component": "stonercraft:vaporizer_chamber",
+      "on_false": {
+        "type": "minecraft:select",
+        "cases": [
+          {
+            "model": {
+              "type": "minecraft:range_dispatch",
+              "entries": [
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "stonercraft:item/vaporizer_held_dirty_amber"
+                  },
+                  "threshold": 0.25
+                },
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "stonercraft:item/vaporizer_held_dirty_green"
+                  },
+                  "threshold": 0.6
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "stonercraft:item/vaporizer_held_dirty_red"
+              },
+              "property": "stonercraft:battery"
+            },
+            "when": 18
+          }
+        ],
+        "component": "stonercraft:vaporizer_residue",
+        "fallback": {
+          "type": "minecraft:range_dispatch",
+          "entries": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "stonercraft:item/vaporizer_held_amber"
+              },
+              "threshold": 0.25
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "stonercraft:item/vaporizer_held_green"
+              },
+              "threshold": 0.6
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "stonercraft:item/vaporizer_held_red"
+          },
+          "property": "stonercraft:battery"
+        },
+        "property": "minecraft:component"
+      },
+      "on_true": {
+        "type": "minecraft:condition",
+        "on_false": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:range_dispatch",
+                "entries": [
+                  {
+                    "model": {
+                      "type": "minecraft:model",
+                      "model": "stonercraft:item/vaporizer_held_loaded_dirty_amber"
+                    },
+                    "threshold": 0.25
+                  },
+                  {
+                    "model": {
+                      "type": "minecraft:model",
+                      "model": "stonercraft:item/vaporizer_held_loaded_dirty_green"
+                    },
+                    "threshold": 0.6
+                  }
+                ],
+                "fallback": {
+                  "type": "minecraft:model",
+                  "model": "stonercraft:item/vaporizer_held_loaded_dirty_red"
+                },
+                "property": "stonercraft:battery"
+              },
+              "when": 18
+            }
+          ],
+          "component": "stonercraft:vaporizer_residue",
+          "fallback": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "stonercraft:item/vaporizer_held_loaded_amber"
+                },
+                "threshold": 0.25
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "stonercraft:item/vaporizer_held_loaded_green"
+                },
+                "threshold": 0.6
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "stonercraft:item/vaporizer_held_loaded_red"
+            },
+            "property": "stonercraft:battery"
+          },
+          "property": "minecraft:component"
+        },
+        "on_true": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:range_dispatch",
+                "entries": [
+                  {
+                    "model": {
+                      "type": "minecraft:model",
+                      "model": "stonercraft:item/vaporizer_held_loaded_dirty_glow_amber"
+                    },
+                    "threshold": 0.25
+                  },
+                  {
+                    "model": {
+                      "type": "minecraft:model",
+                      "model": "stonercraft:item/vaporizer_held_loaded_dirty_glow_green"
+                    },
+                    "threshold": 0.6
+                  }
+                ],
+                "fallback": {
+                  "type": "minecraft:model",
+                  "model": "stonercraft:item/vaporizer_held_loaded_dirty_glow_red"
+                },
+                "property": "stonercraft:battery"
+              },
+              "when": 18
+            }
+          ],
+          "component": "stonercraft:vaporizer_residue",
+          "fallback": {
+            "type": "minecraft:range_dispatch",
+            "entries": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "stonercraft:item/vaporizer_held_loaded_glow_amber"
+                },
+                "threshold": 0.25
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "stonercraft:item/vaporizer_held_loaded_glow_green"
+                },
+                "threshold": 0.6
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "stonercraft:item/vaporizer_held_loaded_glow_red"
+            },
+            "property": "stonercraft:battery"
+          },
+          "property": "minecraft:component"
+        },
+        "property": "minecraft:using_item"
+      },
+      "property": "minecraft:has_component"
+    },
+    "property": "minecraft:display_context"
   }
 }

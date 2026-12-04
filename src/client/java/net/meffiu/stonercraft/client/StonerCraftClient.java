@@ -9,6 +9,7 @@ import net.meffiu.stonercraft.client.config.SyncedServerConfig;
 import net.meffiu.stonercraft.client.effect.HighVisuals;
 import net.meffiu.stonercraft.client.entity.BadTripGuyModel;
 import net.meffiu.stonercraft.client.entity.BadTripGuyRenderer;
+import net.meffiu.stonercraft.client.item.BatteryProperty;
 import net.meffiu.stonercraft.client.network.ModClientNetworking;
 import net.meffiu.stonercraft.client.renderer.ChargerRenderer;
 import net.meffiu.stonercraft.client.renderer.DryingRackRenderer;
@@ -30,6 +31,7 @@ public class StonerCraftClient implements ClientModInitializer {
         BlockEntityRenderers.register(ModBlockEntities.GROWBOX, GrowboxRenderer::new);
         ModelLayerRegistry.registerModelLayer(BadTripGuyModel.LAYER, BadTripGuyModel::createBodyLayer);
         EntityRendererRegistry.register(ModEntities.BAD_TRIP_GUY, BadTripGuyRenderer::new);
+        BatteryProperty.register();
         ModClientNetworking.initialize();
         HighVisuals.initialize();
         NirvanaAbilities.setClientJumpInput(

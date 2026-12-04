@@ -6,6 +6,7 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 
 ### Changed
 - Retouched hemp plants, wild hemp and flowers. Dried buds are now a matte olive-brown that is easy to tell apart from fresh ones, seeds are larger with a marbled shell, and pollen comes in a small corked vial.
+- Redrew the smoking gear. Rolling papers come in a kraft booklet, and the joint is a slimmer cone. Joints and the vaporizer are held as small 3D models in hand. A lit joint's ember glows, flares while you take a puff and burns the joint shorter with every puff. Bong water ripples and a lit bowl glows. The vaporizer shows its chamber (empty, loaded or dirty), glows while in use and has a battery light (green, amber, red).
 
 ## [1.0.0-beta.14+26.3] - 2026-12-04
 
