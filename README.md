@@ -11,7 +11,7 @@ StonerCraft is a Fabric mod that leans towards realism where it adds depth, whil
 **Download** from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/meffius-stonercraft) or [GitHub Releases](https://github.com/Meff1u/StonerCraft/releases). StonerCraft is in beta: back up your world before adding or updating it.
 
 <p align="center">
-  <img src=".github/images/indoor.jpg" alt="An indoor grow room with growboxes, grow pots, a climate cabinet and a curing jar">
+  <img src=".github/images/indoor_2.jpg" alt="A greenhouse with grow pots, curing jars and drying racks">
 </p>
 
 ## Features
@@ -43,9 +43,13 @@ StonerCraft is a Fabric mod that leans towards realism where it adds depth, whil
 ## Screenshots
 <p align="center">
   <img src=".github/images/field.jpg" width="49%" alt="Four hemp strains growing side by side">
-  <img src=".github/images/kitchen.jpg" width="49%" alt="The hemp kitchen">
+  <img src=".github/images/outdoor.jpg" width="49%" alt="A camp with a cooking pot over the campfire and drying racks">
+  <img src=".github/images/indoor_3.jpg" width="49%" alt="A basement grow with growboxes, climate cabinets and electric dryers">
+  <img src=".github/images/automation.jpg" width="49%" alt="A growbox fed by item, water and energy pipes">
+  <img src=".github/images/kitchen_2.jpg" width="49%" alt="The hemp kitchen">
   <img src=".github/images/smoking.jpg" width="49%" alt="Sharing a joint by the campfire">
-  <img src=".github/images/growbox.jpg" width="49%" alt="A row of automated growboxes">
+  <img src=".github/images/bongs_2.jpg" width="49%" alt="Bongs in every glass colour">
+  <img src=".github/images/wild.jpg" width="49%" alt="Wild hemp in the highlands">
 </p>
 
 More on the [website](https://meff1u.github.io/StonerCraft/#gallery).
