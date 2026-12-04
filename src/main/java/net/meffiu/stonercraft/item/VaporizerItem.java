@@ -3,8 +3,8 @@ package net.meffiu.stonercraft.item;
 import java.util.function.Consumer;
 import net.meffiu.stonercraft.effect.HighEffects;
 import net.meffiu.stonercraft.effect.Smoking;
+import net.meffiu.stonercraft.particle.ModParticles;
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -116,8 +116,8 @@ public class VaporizerItem extends Item implements SimpleEnergyItem {
         if (!(level instanceof ServerLevel serverLevel) || ticksRemaining % HEAT_INTERVAL != 0) {
             return;
         }
-        Vec3 tip = Smoking.mouth(user).add(user.getLookAngle().scale(0.2));
-        serverLevel.sendParticles(ParticleTypes.WHITE_SMOKE, tip.x, tip.y, tip.z, 1, 0.01, 0.01, 0.01, 0.002);
+        Vec3 tip = Smoking.tipAtMouth(user, user.getUsedItemHand());
+        serverLevel.sendParticles(ModParticles.VAPOUR, tip.x, tip.y, tip.z, 1, 0.01, 0.01, 0.01, 0.002);
         serverLevel.playSound(null, user.getX(), user.getY(), user.getZ(),
                 SoundEvents.FIRE_EXTINGUISH, user.getSoundSource(), 0.08f, 1.8f + serverLevel.getRandom().nextFloat() * 0.2f);
     }
@@ -137,7 +137,7 @@ public class VaporizerItem extends Item implements SimpleEnergyItem {
             // Vapour instead of smoke; only a dirty chamber makes it harsh
             Smoking.puff(serverLevel, user, chamber.createFlower(),
                     isDirty(stack) ? Smoking.Tool.DIRTY_VAPORIZER : Smoking.Tool.VAPORIZER,
-                    VAPOR_PARTICLES, COUGH_PARTICLES, ParticleTypes.CLOUD);
+                    VAPOR_PARTICLES, COUGH_PARTICLES, ModParticles.VAPOUR);
             stack.set(ModDataComponents.VAPORIZER_RESIDUE, Math.min(PUFFS_UNTIL_DIRTY, residue(stack) + 1));
             stack.set(ModDataComponents.VAPORIZER_CHAMBER, chamber.puffsLeft() > 1
                     ? new VaporizerChamber(chamber.flower(), chamber.puffsLeft() - 1)

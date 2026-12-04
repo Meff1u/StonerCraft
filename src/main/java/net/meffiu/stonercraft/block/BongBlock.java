@@ -5,10 +5,10 @@ import net.meffiu.stonercraft.block.entity.BongBlockEntity;
 import net.meffiu.stonercraft.item.JointItem;
 import net.meffiu.stonercraft.item.ModItems;
 import net.meffiu.stonercraft.item.RollingPaperItem;
+import net.meffiu.stonercraft.particle.ModParticles;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -191,7 +191,7 @@ public class BongBlock extends BaseEntityBlock {
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
         if (state.getValue(BOWL) == Bowl.LIT && random.nextInt(3) == 0) {
             Vec3 bowl = bowlTop(state, pos);
-            level.addParticle(ParticleTypes.SMOKE, bowl.x, bowl.y, bowl.z, 0.0, 0.01, 0.0);
+            level.addParticle(ModParticles.SMOKE, bowl.x, bowl.y, bowl.z, 0.0, 0.01, 0.0);
         }
     }
 

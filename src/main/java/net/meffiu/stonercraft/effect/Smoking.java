@@ -11,14 +11,17 @@ import net.meffiu.stonercraft.item.ModDataComponents;
 import net.meffiu.stonercraft.item.StrainTraits;
 import net.meffiu.stonercraft.item.VaporizerItem;
 import net.meffiu.stonercraft.network.CoughPayload;
+import net.meffiu.stonercraft.particle.ModParticles;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -164,11 +167,11 @@ public final class Smoking {
         long now = level.getGameTime();
         if (fit == null || now >= fit.next()) {
             interrupt(user);
-            smoke(level, user, FIT_PARTICLES, true, ParticleTypes.WHITE_SMOKE);
+            smoke(level, user, FIT_PARTICLES, true, ModParticles.SMOKE);
             fit(level, user, amplifier);
         } else if (fit.coughsLeft() > 0 && now >= fit.coughAt()) {
             coughOnce(level, user, fit.pitch(), fit.volume());
-            smoke(level, user, FIT_PARTICLES / 2, true, ParticleTypes.WHITE_SMOKE);
+            smoke(level, user, FIT_PARTICLES / 2, true, ModParticles.SMOKE);
             user.setAttached(ModAttachments.COUGH_FIT, new ModAttachments.CoughFit(fit.time(), fit.next(),
                     fit.coughsLeft() - 1, now + coughGap(level.getRandom()),
                     fit.pitch() * RUN_PITCH_STEP, fit.volume() * RUN_VOLUME_STEP));
@@ -247,5 +250,26 @@ public final class Smoking {
 
     public static Vec3 mouth(LivingEntity user) {
         return user.getEyePosition().add(user.getLookAngle().scale(0.3)).add(0.0, -0.1, 0.0);
+    }
+
+    private static double side(LivingEntity user, InteractionHand hand) {
+        HumanoidArm arm = hand == InteractionHand.MAIN_HAND ? user.getMainArm() : user.getMainArm().getOpposite();
+        return arm == HumanoidArm.RIGHT ? 1.0 : -1.0;
+    }
+
+    /** Roughly the tip of something held in that hand while the arm hangs in front of the body. */
+    public static Vec3 heldTip(LivingEntity user, InteractionHand hand) {
+        float yaw = user.yBodyRot * Mth.DEG_TO_RAD;
+        Vec3 forward = new Vec3(-Mth.sin(yaw), 0.0, Mth.cos(yaw));
+        Vec3 right = new Vec3(-Mth.cos(yaw), 0.0, -Mth.sin(yaw));
+        return user.position().add(forward.scale(0.5)).add(right.scale(0.38 * side(user, hand)))
+                .add(0.0, user.getBbHeight() * 0.62, 0.0);
+    }
+
+    /** The tip of something held to the mouth (a joint during a puff): in front of the face, a little to its side. */
+    public static Vec3 tipAtMouth(LivingEntity user, InteractionHand hand) {
+        float yaw = user.getYRot() * Mth.DEG_TO_RAD;
+        Vec3 right = new Vec3(-Mth.cos(yaw), 0.0, -Mth.sin(yaw));
+        return mouth(user).add(user.getLookAngle().scale(0.2)).add(right.scale(0.12 * side(user, hand)));
     }
 }

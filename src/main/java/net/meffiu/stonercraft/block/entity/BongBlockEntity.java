@@ -7,9 +7,9 @@ import net.meffiu.stonercraft.advancement.ModCriteria;
 import net.meffiu.stonercraft.block.BongBlock;
 import net.meffiu.stonercraft.effect.HighEffects;
 import net.meffiu.stonercraft.effect.Smoking;
+import net.meffiu.stonercraft.particle.ModParticles;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -157,9 +157,10 @@ public class BongBlockEntity extends BlockEntity {
 
         boolean dirty = isWaterDirty();
         Smoking.puff(level, player, load, dirty ? Smoking.Tool.DIRTY_BONG : Smoking.Tool.BONG,
-                EXHALE_PARTICLES, COUGH_PARTICLES, smokeParticle(dirty));
+                EXHALE_PARTICLES, COUGH_PARTICLES, dirty ? ModParticles.HUGE_DIRTY_SMOKE : ModParticles.HUGE_SMOKE);
         Vec3 mouth = Smoking.mouth(player);
-        level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, mouth.x, mouth.y, mouth.z, 2, 0.1, 0.05, 0.1, 0.005);
+        level.sendParticles(dirty ? ModParticles.HUGE_DIRTY_SMOKE : ModParticles.HUGE_SMOKE,
+                mouth.x, mouth.y, mouth.z, 4, 0.1, 0.05, 0.1, 0.005);
         shareHit(level, player, now);
 
         hitsLeft--;
@@ -204,10 +205,10 @@ public class BongBlockEntity extends BlockEntity {
         double z = worldPosition.getZ() + 0.5;
         level.playSound(null, worldPosition, SoundEvents.BUBBLE_COLUMN_BUBBLE_POP, SoundSource.BLOCKS,
                 0.5f + progress * 0.4f, basePitch + progress * 0.6f + random.nextFloat() * 0.1f);
-        level.sendParticles(ParticleTypes.BUBBLE_POP, x, y + 3.5 / 16.0, z, 2, 0.08, 0.0, 0.08, 0.0);
+        level.sendParticles(ModParticles.BUBBLE, x, y + 2.0 / 16.0, z, 3, 0.08, 0.04, 0.08, 0.0);
         level.sendParticles(smokeParticle(dirty), x, y + (5.0 + progress * 9.0) / 16.0, z, 1, 0.03, 0.05, 0.03, 0.002);
         Vec3 bowl = BongBlock.bowlTop(getBlockState(), worldPosition);
-        level.sendParticles(ParticleTypes.SMOKE, bowl.x, bowl.y, bowl.z, 1, 0.02, 0.0, 0.02, 0.005);
+        level.sendParticles(ModParticles.SMOKE, bowl.x, bowl.y, bowl.z, 1, 0.02, 0.0, 0.02, 0.005);
     }
 
     private boolean isWaterDirty() {
@@ -215,7 +216,7 @@ public class BongBlockEntity extends BlockEntity {
     }
 
     private static SimpleParticleType smokeParticle(boolean dirty) {
-        return dirty ? ParticleTypes.SMOKE : ParticleTypes.WHITE_SMOKE;
+        return dirty ? ModParticles.DIRTY_SMOKE : ModParticles.SMOKE;
     }
 
     private void markUpdated() {

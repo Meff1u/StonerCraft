@@ -19,6 +19,7 @@ import net.meffiu.stonercraft.loot.ModChestLoot;
 import net.meffiu.stonercraft.loot.ModLootConditions;
 import net.meffiu.stonercraft.loot.ModLootFunctions;
 import net.meffiu.stonercraft.network.ModNetworking;
+import net.meffiu.stonercraft.particle.ModParticles;
 import net.meffiu.stonercraft.worldgen.ModWorldGen;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
@@ -37,6 +38,7 @@ public class StonerCraft implements ModInitializer {
         ModEntities.initialize();
         ModAttachments.initialize();
         ModSounds.initialize();
+        ModParticles.initialize();
         NirvanaAbilities.initialize();
         ModItems.initialize();
         ModBlocks.initialize();

@@ -3,7 +3,7 @@ package net.meffiu.stonercraft.item;
 import java.util.function.Consumer;
 import net.meffiu.stonercraft.effect.HighEffects;
 import net.meffiu.stonercraft.effect.Smoking;
-import net.minecraft.core.particles.ParticleTypes;
+import net.meffiu.stonercraft.particle.ModParticles;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -64,8 +64,8 @@ public class LitJointItem extends Item {
         if (!(level instanceof ServerLevel serverLevel) || ticksRemaining % INHALE_INTERVAL != 0) {
             return;
         }
-        Vec3 tip = Smoking.mouth(user).add(user.getLookAngle().scale(0.2));
-        serverLevel.sendParticles(ParticleTypes.SMOKE, tip.x, tip.y, tip.z, 1, 0.02, 0.02, 0.02, 0.005);
+        Vec3 tip = Smoking.tipAtMouth(user, user.getUsedItemHand());
+        serverLevel.sendParticles(ModParticles.SMOKE, tip.x, tip.y, tip.z, 1, 0.02, 0.02, 0.02, 0.005);
         serverLevel.playSound(null, user.getX(), user.getY(), user.getZ(),
                 SoundEvents.CAMPFIRE_CRACKLE, user.getSoundSource(), 0.4f, 1.4f + serverLevel.getRandom().nextFloat() * 0.3f);
     }
@@ -74,7 +74,7 @@ public class LitJointItem extends Item {
     public boolean releaseUsing(ItemStack stack, Level level, LivingEntity user, int remainingTime) {
         if (level instanceof ServerLevel serverLevel) {
             Vec3 mouth = Smoking.mouth(user);
-            serverLevel.sendParticles(ParticleTypes.SMOKE, mouth.x, mouth.y, mouth.z, 3, 0.05, 0.05, 0.05, 0.01);
+            serverLevel.sendParticles(ModParticles.SMOKE, mouth.x, mouth.y, mouth.z, 3, 0.05, 0.05, 0.05, 0.01);
         }
         return false;
     }
@@ -85,7 +85,7 @@ public class LitJointItem extends Item {
         if (level instanceof ServerLevel serverLevel) {
             HighEffects.applyPuff(user, stack);
             Smoking.puff(serverLevel, user, stack, Smoking.Tool.JOINT,
-                    EXHALE_PARTICLES, COUGH_PARTICLES, ParticleTypes.WHITE_SMOKE);
+                    EXHALE_PARTICLES, COUGH_PARTICLES, ModParticles.LARGE_SMOKE);
         }
         if (user instanceof Player player) {
             player.getCooldowns().addCooldown(stack, PUFF_COOLDOWN);
@@ -112,10 +112,10 @@ public class LitJointItem extends Item {
         if (!stack.has(ModDataComponents.LAST_PUFF)) {
             stack.set(ModDataComponents.LAST_PUFF, level.getGameTime());
         }
-        if ((slot == EquipmentSlot.MAINHAND || slot == EquipmentSlot.OFFHAND)
+        if (owner instanceof LivingEntity living && (slot == EquipmentSlot.MAINHAND || slot == EquipmentSlot.OFFHAND)
                 && (level.getGameTime() + owner.getId()) % IDLE_SMOKE_INTERVAL == 0) {
-            Vec3 hand = owner.getEyePosition().add(owner.getLookAngle().scale(0.4)).add(0.0, -0.45, 0.0);
-            level.sendParticles(ParticleTypes.SMOKE, hand.x, hand.y, hand.z, 0, 0.0, 1.0, 0.0, 0.02);
+            Vec3 hand = Smoking.heldTip(living, slot == EquipmentSlot.MAINHAND ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND);
+            level.sendParticles(ModParticles.SMOKE, hand.x, hand.y, hand.z, 0, 0.0, 1.0, 0.0, 0.02);
         }
     }
 
