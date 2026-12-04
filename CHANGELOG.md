@@ -4,6 +4,9 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 
 ## [Unreleased]
 
+### Added
+- Fresh hemp flowers can be composted, with a better chance than dried ones.
+
 ### Fixed
 - Sleeping through the night, or through the day on Couch-Lock, now sleeps off the high: strain effects, Munchies, Nirvana, the cough and food that has not kicked in yet are gone when you wake up. Cottonmouth stays.
 

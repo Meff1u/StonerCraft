@@ -23,6 +23,8 @@ public class ModItems {
             new Item.Properties()
                     .component(ModDataComponents.HEMP_STRAIN, HempStrain.DEFAULT)
                     .component(ModDataComponents.HEMP_QUALITY, HempQuality.LOW)
+                    // Fresh plant matter, like vanilla flowers; the dried one is worth less
+                    .compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)
     );
     public static final Item DRIED_HEMP_FLOWER = register(
             "dried_hemp_flower",
