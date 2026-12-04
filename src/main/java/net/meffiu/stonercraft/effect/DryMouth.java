@@ -2,6 +2,7 @@ package net.meffiu.stonercraft.effect;
 
 import net.meffiu.stonercraft.advancement.DeedTrigger;
 import net.meffiu.stonercraft.advancement.ModCriteria;
+import net.meffiu.stonercraft.config.ServerConfig;
 import net.meffiu.stonercraft.item.HempQuality;
 import net.meffiu.stonercraft.item.ModDataComponents;
 import net.minecraft.core.component.DataComponentGetter;
@@ -45,7 +46,7 @@ public final class DryMouth {
 
     /** Called after {@link BadTrips#onDose}, which has already counted the dose. */
     static void onDose(ServerLevel level, LivingEntity user, DataComponentGetter flower) {
-        if (!(user instanceof ServerPlayer player) || !level.getGameRules().get(ModGameRules.DRY_MOUTH)
+        if (!(user instanceof ServerPlayer player) || !ServerConfig.get().dryMouth()
                 || player.hasEffect(ModEffects.NIRVANA)) {
             return;
         }

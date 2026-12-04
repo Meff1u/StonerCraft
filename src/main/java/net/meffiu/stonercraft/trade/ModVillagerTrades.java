@@ -10,6 +10,7 @@ import java.util.stream.Stream;
 
 import net.meffiu.stonercraft.StonerCraft;
 import net.meffiu.stonercraft.item.HempStrain;
+import net.meffiu.stonercraft.loot.ConfigOptionCondition;
 import net.meffiu.stonercraft.item.ModDataComponents;
 import net.meffiu.stonercraft.item.ModItems;
 import net.meffiu.stonercraft.worldgen.ModWorldGen;
@@ -28,6 +29,7 @@ import net.minecraft.world.item.trading.TradeCost;
 import net.minecraft.world.item.trading.TradeSet;
 import net.minecraft.world.item.trading.VillagerTrade;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.storage.loot.predicates.AllOfCondition;
 import net.minecraft.world.level.storage.loot.predicates.InvertedLootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.LocationCheck;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
@@ -81,8 +83,10 @@ public class ModVillagerTrades {
                     DataComponentPatch.builder().set(ModDataComponents.HEMP_STRAIN, strain).build());
             context.register(HEMP_SEEDS_TRADES.get(strain), VillagerTrade
                     .builder(new TradeCost(Items.EMERALD, EMERALD_PRICE), seeds, MAX_USES, TRADER_XP, REPUTATION_DISCOUNT)
-                    .merchantPredicate(Holder.direct(InvertedLootItemCondition.invert(LocationCheck.checkLocation(
-                            LocationPredicate.Builder.location().setBiomes(HolderSet.direct(homeBiomes)))).build()))
+                    .merchantPredicate(Holder.direct(AllOfCondition.allOf(
+                            ConfigOptionCondition.enabled(ConfigOptionCondition.Option.WANDERING_TRADER_SEEDS),
+                            InvertedLootItemCondition.invert(LocationCheck.checkLocation(
+                                    LocationPredicate.Builder.location().setBiomes(HolderSet.direct(homeBiomes))))).build()))
                     .build());
         }
     }
@@ -92,6 +96,8 @@ public class ModVillagerTrades {
         context.register(key, VillagerTrade
                 .builder(new TradeCost(Items.EMERALD, price), new ItemStackTemplate(fertilizer, FERTILIZER_COUNT),
                         FERTILIZER_MAX_USES, xp, REPUTATION_DISCOUNT)
+                .merchantPredicate(Holder.direct(
+                        ConfigOptionCondition.enabled(ConfigOptionCondition.Option.FARMER_TRADES).build()))
                 .build());
     }
 

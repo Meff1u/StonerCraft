@@ -463,7 +463,11 @@ export function allTrades(): Trade[] {
         const json = readJson(file);
         const who = offeredBy.get(id);
         if (!who) throw new Error(`[wiki] Trade ${id} is not in any trade set or profession tag`);
-        const predicate = json.merchant_predicate;
+        // The server config toggle in front of every offer does not change what the wiki shows
+        const terms = json.merchant_predicate?.type === 'minecraft:all_of' ? json.merchant_predicate.terms : asArray(json.merchant_predicate);
+        const rest = terms.filter((term: any) => term?.type !== 'stonercraft:config_option');
+        if (rest.length > 1) throw new Error(`[wiki] Unknown merchant predicate in trade ${id}`);
+        const predicate = rest[0];
         let notIn: string[] = [];
         if (predicate) {
             if (predicate.type !== 'minecraft:inverted' || predicate.term?.type !== 'minecraft:location_check') {

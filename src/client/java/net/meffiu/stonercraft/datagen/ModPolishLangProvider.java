@@ -31,9 +31,9 @@ import net.meffiu.stonercraft.client.compat.jade.PowerComponentProvider;
 import net.meffiu.stonercraft.client.compat.jade.WildHempComponentProvider;
 import net.meffiu.stonercraft.client.compat.jei.JeiTexts;
 import net.meffiu.stonercraft.client.screen.StonerCraftConfigScreen;
+import net.meffiu.stonercraft.command.ModCommands;
 import net.meffiu.stonercraft.effect.ModEffects;
 import net.meffiu.stonercraft.entity.ModEntities;
-import net.meffiu.stonercraft.effect.ModGameRules;
 import net.meffiu.stonercraft.item.Fertilizer;
 import net.meffiu.stonercraft.item.HempCured;
 import net.meffiu.stonercraft.item.HempHybrid;
@@ -237,12 +237,6 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
         translations.add(ModEntities.BAD_TRIP_GUY, "Bad Trip Guy");
         translations.add(ModEffects.DRY_MOUTH.value(), "Susza");
         translations.add(DryMouth.DRY_KEY, "Zaschło ci w gardle. Napij się wody");
-        translations.add(ModGameRules.DRY_MOUTH.getDescriptionId(), "Susza");
-        translations.add(ModGameRules.DRY_MOUTH.getDescriptionId() + ".description",
-                "Przesada z paleniem może zostawić suchość w gardle, dopóki nie napijesz się wody");
-        translations.add(ModGameRules.BAD_TRIPS.getDescriptionId(), "Bad tripy");
-        translations.add(ModGameRules.BAD_TRIPS.getDescriptionId() + ".description",
-                "Przesada z paleniem może wywołać bad trip");
         translations.add("subtitles.stonercraft.cough", "Ktoś kaszle");
         translations.add("subtitles.stonercraft.nirvana_ambient", "Szumi Nirwana");
         translations.add("subtitles.stonercraft.heartbeat", "Serce ci wali");
@@ -372,10 +366,35 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
                 "Szum w tle, który słychać w Nirwanie.");
         clientOption(translations, "reduceFlashing", "Mniej migania",
                 "Łagodniejsze pulsowanie: słabsze bicie serca na brzegach ekranu, krótsze smugi Nirwany i słabszy kalejdoskop.");
+
+        translations.add(StonerCraftConfigScreen.SERVER_TAB_KEY, "Serwer");
+        translations.add(StonerCraftConfigScreen.SET_BY_SERVER_KEY, "Ustawione przez serwer");
+        translations.add(ModCommands.RELOAD_SUCCESS_KEY, "Wczytano ponownie konfigurację serwera StonerCraft");
+        serverOption(translations, "badTrips", "Bad tripy",
+                "Przesada z paleniem może wywołać Niepokój i bad trip.");
+        serverOption(translations, "dryMouth", "Susza",
+                "Przesada z paleniem może zostawić suchość w gardle, dopóki nie napijesz się wody.");
+        serverOption(translations, "nirvana", "Nirwana",
+                "Cztery efekty odmian na poziomie III łączą się w Nirwanę.");
+        serverOption(translations, "coughing", "Kaszel",
+                "Buchy mogą wywołać kaszel. Wyłączone: bez nowych napadów kaszlu.");
+        serverOption(translations, "wanderingTraderSeeds", "Nasiona u wędrownego handlarza",
+                "Wędrowny handlarz sprzedaje nasiona odmiany z dalekich stron. Dotyczy nowych handlarzy.");
+        serverOption(translations, "chestLoot", "Nawozy w skrzyniach",
+                "W domach w wiosce, wrakach statków i świątyniach w dżungli mogą leżeć nawozy. Dotyczy skrzyń otwieranych od teraz.");
+        serverOption(translations, "farmerTrades", "Handel u rolnika",
+                "Rolnik może sprzedawać nawozy. Dotyczy ofert losowanych od teraz.");
+        serverOption(translations, "wildHempWorldgen", "Dzika konopia",
+                "Dzika konopia rośnie w świecie. Działa od następnego wczytania świata, tylko w nowych chunkach.");
     }
 
     private static void clientOption(TranslationBuilder translations, String option, String name, String tooltip) {
         translations.add(StonerCraftConfigScreen.clientOptionKey(option), name);
         translations.add(StonerCraftConfigScreen.clientOptionKey(option) + ".tooltip", tooltip);
+    }
+
+    private static void serverOption(TranslationBuilder translations, String option, String name, String tooltip) {
+        translations.add(StonerCraftConfigScreen.serverOptionKey(option), name);
+        translations.add(StonerCraftConfigScreen.serverOptionKey(option) + ".tooltip", tooltip);
     }
 }

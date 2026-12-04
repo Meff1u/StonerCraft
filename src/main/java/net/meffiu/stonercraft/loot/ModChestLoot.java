@@ -57,7 +57,9 @@ public class ModChestLoot {
     }
 
     private static LootPool.Builder pool(ChestLoot loot) {
-        LootPool.Builder pool = LootPool.lootPool().when(LootItemRandomChanceCondition.randomChance(loot.chance()));
+        LootPool.Builder pool = LootPool.lootPool()
+                .when(ConfigOptionCondition.enabled(ConfigOptionCondition.Option.CHEST_LOOT))
+                .when(LootItemRandomChanceCondition.randomChance(loot.chance()));
         for (Entry entry : loot.entries()) {
             pool.add(LootItem.lootTableItem(entry.item())
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.between(entry.min(), entry.max())))

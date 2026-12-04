@@ -3,6 +3,7 @@ package net.meffiu.stonercraft.effect;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.meffiu.stonercraft.advancement.DeedTrigger;
 import net.meffiu.stonercraft.advancement.ModCriteria;
+import net.meffiu.stonercraft.config.ServerConfig;
 import net.meffiu.stonercraft.item.HempQuality;
 import net.meffiu.stonercraft.item.HempStrain;
 import net.meffiu.stonercraft.item.LitJointItem;
@@ -121,7 +122,7 @@ public final class Smoking {
         float intensity = intensity(user, now);
         user.setAttached(ModAttachments.SMOKE_INTENSITY, new ModAttachments.SmokeIntensity(intensity + tool.intensity(), now));
 
-        boolean cough = random.nextFloat() < coughChance(flower, tool, intensity);
+        boolean cough = ServerConfig.get().coughing() && random.nextFloat() < coughChance(flower, tool, intensity);
         exhale(level, user, cough ? coughParticles : particles, cough, smoke);
         if (cough) {
             int duration = Math.min(COUGH_MAX_TICKS, COUGH_BASE_TICKS

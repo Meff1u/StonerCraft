@@ -1,5 +1,6 @@
 package net.meffiu.stonercraft.effect;
 
+import net.meffiu.stonercraft.config.ServerConfig;
 import net.meffiu.stonercraft.item.HempQuality;
 import net.meffiu.stonercraft.item.HempStrain;
 import net.meffiu.stonercraft.item.ModDataComponents;
@@ -80,6 +81,9 @@ public final class HighEffects {
 
     /** All four strain effects at level III merge into Nirvana. */
     private static void tryReachNirvana(LivingEntity user) {
+        if (!ServerConfig.get().nirvana()) {
+            return;
+        }
         for (HempStrain strain : HempStrain.values()) {
             MobEffectInstance effect = user.getEffect(effectOf(strain));
             if (effect == null || effect.getAmplifier() < NIRVANA_AMPLIFIER) {

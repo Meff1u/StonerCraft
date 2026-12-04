@@ -7,17 +7,26 @@
   },
   "max_uses": 3,
   "merchant_predicate": {
-    "type": "minecraft:inverted",
-    "term": {
-      "type": "minecraft:location_check",
-      "predicate": {
-        "biomes": [
-          "minecraft:savanna",
-          "minecraft:savanna_plateau",
-          "minecraft:windswept_savanna"
-        ]
+    "type": "minecraft:all_of",
+    "terms": [
+      {
+        "type": "stonercraft:config_option",
+        "option": "wandering_trader_seeds"
+      },
+      {
+        "type": "minecraft:inverted",
+        "term": {
+          "type": "minecraft:location_check",
+          "predicate": {
+            "biomes": [
+              "minecraft:savanna",
+              "minecraft:savanna_plateau",
+              "minecraft:windswept_savanna"
+            ]
+          }
+        }
       }
-    }
+    ]
   },
   "reputation_discount": 0.05,
   "wants": {

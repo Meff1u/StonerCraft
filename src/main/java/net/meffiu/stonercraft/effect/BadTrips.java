@@ -2,6 +2,7 @@ package net.meffiu.stonercraft.effect;
 
 import net.meffiu.stonercraft.advancement.DeedTrigger;
 import net.meffiu.stonercraft.advancement.ModCriteria;
+import net.meffiu.stonercraft.config.ServerConfig;
 import net.meffiu.stonercraft.item.HempQuality;
 import net.meffiu.stonercraft.item.HempStrain;
 import net.meffiu.stonercraft.item.ModDataComponents;
@@ -72,7 +73,7 @@ public final class BadTrips {
         long now = level.getGameTime();
         float excess = excess(player, now) + intensity;
         player.setAttached(ModAttachments.SMOKE_EXCESS, new ModAttachments.SmokeExcess(excess, now));
-        if (!level.getGameRules().get(ModGameRules.BAD_TRIPS) || player.hasEffect(ModEffects.NIRVANA)) {
+        if (!ServerConfig.get().badTrips() || player.hasEffect(ModEffects.NIRVANA)) {
             return;
         }
         HempStrain strain = flower.getOrDefault(ModDataComponents.HEMP_STRAIN, HempStrain.DEFAULT);
@@ -144,7 +145,7 @@ public final class BadTrips {
 
     /** Called when Unease runs out on its own: nothing was eaten in time. */
     public static void onWarningRanOut(ServerPlayer player) {
-        if (player.level().getGameRules().get(ModGameRules.BAD_TRIPS) && !player.hasEffect(ModEffects.NIRVANA)) {
+        if (ServerConfig.get().badTrips() && !player.hasEffect(ModEffects.NIRVANA)) {
             startTrip(player);
         }
     }

@@ -4,6 +4,10 @@
     "id": "stonercraft:grow_fertilizer"
   },
   "max_uses": 12,
+  "merchant_predicate": {
+    "type": "stonercraft:config_option",
+    "option": "farmer_trades"
+  },
   "reputation_discount": 0.05,
   "wants": {
     "count": 2,

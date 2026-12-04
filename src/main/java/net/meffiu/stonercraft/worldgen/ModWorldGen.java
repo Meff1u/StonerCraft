@@ -4,6 +4,7 @@ import java.util.List;
 
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
+import net.meffiu.stonercraft.config.ServerConfig;
 import net.meffiu.stonercraft.item.HempStrain;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biome;
@@ -31,7 +32,9 @@ public class ModWorldGen {
 
     public static void initialize() {
         for (WildHempPlacement placement : WILD_HEMP) {
-            BiomeModifications.addFeature(BiomeSelectors.includeByKey(placement.biomes()),
+            // Fabric tests selectors whenever a server starts, so the toggle applies from the next world load
+            BiomeModifications.addFeature(BiomeSelectors.includeByKey(placement.biomes())
+                            .and(context -> ServerConfig.get().wildHempWorldgen()),
                     GenerationStep.Decoration.VEGETAL_DECORATION, placement.feature());
         }
     }

@@ -1,9 +1,12 @@
 package net.meffiu.stonercraft.client.network;
 
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.meffiu.stonercraft.client.config.ClientConfig;
+import net.meffiu.stonercraft.client.config.SyncedServerConfig;
 import net.meffiu.stonercraft.network.CoughPayload;
+import net.meffiu.stonercraft.network.ServerConfigPayload;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.util.Mth;
@@ -26,6 +29,9 @@ public class ModClientNetworking {
             coughJerked = 0.0f;
         });
         ClientTickEvents.END_CLIENT_TICK.register(ModClientNetworking::tickCough);
+        ClientPlayNetworking.registerGlobalReceiver(ServerConfigPayload.TYPE,
+                (payload, context) -> SyncedServerConfig.set(payload.config()));
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> SyncedServerConfig.reset());
     }
 
     private static void tickCough(Minecraft minecraft) {

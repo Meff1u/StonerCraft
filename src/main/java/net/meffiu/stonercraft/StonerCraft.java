@@ -3,10 +3,11 @@ package net.meffiu.stonercraft;
 import net.fabricmc.api.ModInitializer;
 import net.meffiu.stonercraft.advancement.ModCriteria;
 import net.meffiu.stonercraft.block.ModBlocks;
+import net.meffiu.stonercraft.command.ModCommands;
+import net.meffiu.stonercraft.config.ServerConfig;
 import net.meffiu.stonercraft.block.entity.ModBlockEntities;
 import net.meffiu.stonercraft.effect.ModAttachments;
 import net.meffiu.stonercraft.effect.ModEffects;
-import net.meffiu.stonercraft.effect.ModGameRules;
 import net.meffiu.stonercraft.effect.ModSounds;
 import net.meffiu.stonercraft.effect.NirvanaAbilities;
 import net.meffiu.stonercraft.entity.ModEntities;
@@ -15,6 +16,7 @@ import net.meffiu.stonercraft.item.ModDataComponents;
 import net.meffiu.stonercraft.item.ModItems;
 import net.meffiu.stonercraft.item.crafting.ModRecipeSerializers;
 import net.meffiu.stonercraft.loot.ModChestLoot;
+import net.meffiu.stonercraft.loot.ModLootConditions;
 import net.meffiu.stonercraft.loot.ModLootFunctions;
 import net.meffiu.stonercraft.network.ModNetworking;
 import net.meffiu.stonercraft.worldgen.ModWorldGen;
@@ -28,11 +30,12 @@ public class StonerCraft implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        // First: worldgen and loot read it
+        ServerConfig.load();
         ModDataComponents.initialize();
         ModEffects.initialize();
         ModEntities.initialize();
         ModAttachments.initialize();
-        ModGameRules.initialize();
         ModSounds.initialize();
         NirvanaAbilities.initialize();
         ModItems.initialize();
@@ -42,9 +45,11 @@ public class StonerCraft implements ModInitializer {
         ModCreativeTabs.initialize();
         ModWorldGen.initialize();
         ModLootFunctions.initialize();
+        ModLootConditions.initialize();
         ModCriteria.initialize();
         ModChestLoot.initialize();
         ModNetworking.initialize();
+        ModCommands.initialize();
     }
 
     public static Identifier id(String path) {

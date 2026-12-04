@@ -31,9 +31,9 @@ import net.meffiu.stonercraft.client.compat.jade.PowerComponentProvider;
 import net.meffiu.stonercraft.client.compat.jade.WildHempComponentProvider;
 import net.meffiu.stonercraft.client.compat.jei.JeiTexts;
 import net.meffiu.stonercraft.client.screen.StonerCraftConfigScreen;
+import net.meffiu.stonercraft.command.ModCommands;
 import net.meffiu.stonercraft.effect.ModEffects;
 import net.meffiu.stonercraft.entity.ModEntities;
-import net.meffiu.stonercraft.effect.ModGameRules;
 import net.meffiu.stonercraft.item.Fertilizer;
 import net.meffiu.stonercraft.item.HempCured;
 import net.meffiu.stonercraft.item.HempHybrid;
@@ -236,12 +236,6 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         translations.add(ModEntities.BAD_TRIP_GUY, "Bad Trip Guy");
         translations.add(ModEffects.DRY_MOUTH.value(), "Cottonmouth");
         translations.add(DryMouth.DRY_KEY, "Your mouth is dry. Drink some water");
-        translations.add(ModGameRules.DRY_MOUTH.getDescriptionId(), "Cottonmouth");
-        translations.add(ModGameRules.DRY_MOUTH.getDescriptionId() + ".description",
-                "Smoking too much can leave you with a dry mouth until you drink water");
-        translations.add(ModGameRules.BAD_TRIPS.getDescriptionId(), "Bad trips");
-        translations.add(ModGameRules.BAD_TRIPS.getDescriptionId() + ".description",
-                "Smoking too much can cause a bad trip");
         translations.add("subtitles.stonercraft.cough", "Someone coughs");
         translations.add("subtitles.stonercraft.nirvana_ambient", "Nirvana hums");
         translations.add("subtitles.stonercraft.heartbeat", "Your heart pounds");
@@ -371,10 +365,35 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
                 "The ambient hum you hear in Nirvana.");
         clientOption(translations, "reduceFlashing", "Reduce Flashing",
                 "Gentler pulsing: a softer heartbeat on the screen edges, shorter Nirvana trails and a fainter kaleidoscope.");
+
+        translations.add(StonerCraftConfigScreen.SERVER_TAB_KEY, "Server");
+        translations.add(StonerCraftConfigScreen.SET_BY_SERVER_KEY, "Set by the server");
+        translations.add(ModCommands.RELOAD_SUCCESS_KEY, "Reloaded the StonerCraft server config");
+        serverOption(translations, "badTrips", "Bad Trips",
+                "Smoking too much can bring Unease and a bad trip.");
+        serverOption(translations, "dryMouth", "Cottonmouth",
+                "Smoking too much can leave you with a dry mouth until you drink water.");
+        serverOption(translations, "nirvana", "Nirvana",
+                "All four strain effects at level III merge into Nirvana.");
+        serverOption(translations, "coughing", "Coughing",
+                "Puffs can make you cough. Off: no new coughing fits.");
+        serverOption(translations, "wanderingTraderSeeds", "Wandering Trader Seeds",
+                "The Wandering Trader sells hemp seeds of a strain from far away. Applies to new traders.");
+        serverOption(translations, "chestLoot", "Fertilizers in Chests",
+                "Village houses, shipwrecks and jungle temples can hold fertilizers. Applies to chests opened from now on.");
+        serverOption(translations, "farmerTrades", "Farmer Trades",
+                "Farmers can sell fertilizers. Applies to offers rolled from now on.");
+        serverOption(translations, "wildHempWorldgen", "Wild Hemp",
+                "Wild hemp grows in the world. Applies the next time the world loads, only in new chunks.");
     }
 
     private static void clientOption(TranslationBuilder translations, String option, String name, String tooltip) {
         translations.add(StonerCraftConfigScreen.clientOptionKey(option), name);
         translations.add(StonerCraftConfigScreen.clientOptionKey(option) + ".tooltip", tooltip);
+    }
+
+    private static void serverOption(TranslationBuilder translations, String option, String name, String tooltip) {
+        translations.add(StonerCraftConfigScreen.serverOptionKey(option), name);
+        translations.add(StonerCraftConfigScreen.serverOptionKey(option) + ".tooltip", tooltip);
     }
 }
