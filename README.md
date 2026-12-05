@@ -30,6 +30,7 @@ StonerCraft is a Fabric mod that leans towards realism where it adds depth, whil
 - Grow Pot, Watering Can, Grow Fertilizer and Bloom Fertilizer. Fertilizers can also be bought from farmers or found in some chests.
 - Copper, Iron and Golden Grow Lamps, the LED Grow Panel and the Growbox. Better equipment gives better and faster results.
 - Electric equipment runs on a redstone signal or on energy (E) from other mods.
+- Machines show their state at a glance: fans spin while they work, the charger's coil glows and the cooking pot bubbles.
 
 **Drying and curing**
 - Dry flowers on the Drying Rack or in the Electric Dryer.
@@ -37,7 +38,7 @@ StonerCraft is a Fabric mod that leans towards realism where it adds depth, whil
 
 **Smoking and effects**
 - Roll joints by hand, carry a Bong around and smoke it from your hand, or load the battery-powered Vaporizer and charge it on a Charger.
-- Smoking is animated in first and third person: you light up, raise it to your mouth, exhale and cough, and other players see it too.
+- Smoking is animated in first and third person: you light up, raise it to your mouth, exhale and cough, and other players see it too. Joints, bongs and the vaporizer are 3D in your hand, with their own smoke and vapour.
 - Every strain has its own effect, with screen visuals that follow the vanilla accessibility sliders.
 - Munchies, of course.
 
