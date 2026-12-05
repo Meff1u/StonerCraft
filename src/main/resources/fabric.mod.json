@@ -52,7 +52,8 @@
         "java": ">=25",
         "fabric-api": "*",
         "team_reborn_energy": ">=5.0.0",
-        "cloth-config": ">=26.3.161"
+        "cloth-config": ">=26.3.161",
+        "player_animation_library": ">=1.2.10"
     },
     "suggests": {
         "jade": "*",

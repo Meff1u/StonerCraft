@@ -59,7 +59,7 @@ More on the [website](https://meff1u.github.io/StonerCraft/#gallery).
 - [Fabric Loader](https://fabricmc.net/use/) 0.20.1+
 - [Fabric API](https://modrinth.com/mod/fabric-api)
 
-[Team Reborn Energy](https://github.com/TechReborn/Energy) and [Cloth Config API](https://modrinth.com/mod/cloth-config) are bundled with the mod, there is nothing extra to install.
+[Team Reborn Energy](https://github.com/TechReborn/Energy), [Cloth Config API](https://modrinth.com/mod/cloth-config) and [Player Animation Library](https://github.com/PlayerAnimationLibrary/PlayerAnimationLibrary) are bundled with the mod, there is nothing extra to install.
 
 ## Compatibility
 All optional:

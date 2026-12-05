@@ -65,6 +65,10 @@ dependencies {
     }
     include "me.shedaniel.cloth:cloth-config-fabric:${project.cloth_config_version}"
 
+    // Player animations; bundled. Modrinth's merged jar is the same file players download, so a second copy dedupes by mod id
+    implementation "maven.modrinth:player-animation-library:${project.pal_version}"
+    include "maven.modrinth:player-animation-library:${project.pal_version}"
+
     // Optional integrations: compiled against, loaded only when the player has Jade, JEI or Mod Menu installed
     compileOnly "maven.modrinth:jade:${project.jade_version}"
     compileOnly "maven.modrinth:jei:${project.jei_version}"
