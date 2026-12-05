@@ -25,7 +25,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 import team.reborn.energy.api.base.SimpleEnergyItem;
 
@@ -111,14 +110,12 @@ public class VaporizerItem extends Item implements SimpleEnergyItem {
         return ItemUseAnimation.NONE;
     }
 
-    // A quiet hiss and a wisp of vapour while the chamber heats; no crackle, nothing burns
+    // Only a quiet hiss while the chamber heats: nothing burns, and the vapour shows when it is breathed out
     @Override
     public void onUseTick(Level level, LivingEntity user, ItemStack stack, int ticksRemaining) {
         if (!(level instanceof ServerLevel serverLevel) || ticksRemaining % HEAT_INTERVAL != 0) {
             return;
         }
-        Vec3 tip = Smoking.tipAtMouth(user, user.getUsedItemHand());
-        serverLevel.sendParticles(ModParticles.VAPOUR, tip.x, tip.y, tip.z, 1, 0.01, 0.01, 0.01, 0.002);
         serverLevel.playSound(null, user.getX(), user.getY(), user.getZ(),
                 SoundEvents.FIRE_EXTINGUISH, user.getSoundSource(), 0.08f, 1.8f + serverLevel.getRandom().nextFloat() * 0.2f);
     }
