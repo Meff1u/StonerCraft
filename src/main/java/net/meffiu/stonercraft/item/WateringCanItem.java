@@ -8,6 +8,7 @@ import net.meffiu.stonercraft.block.entity.ModBlockEntities;
 import net.meffiu.stonercraft.block.HempPlantBlock;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -122,6 +123,9 @@ public class WateringCanItem extends Item {
             if (player == null || !player.hasInfiniteMaterials()) {
                 can.set(ModDataComponents.WATERING_CAN_WATER, water(can) - 1);
             }
+            // On the soil tray, 3 px above the bottom (models/block/template_growbox_lower.json)
+            serverLevel.sendParticles(ParticleTypes.SPLASH, lowerPos.getX() + 0.5, lowerPos.getY() + 3.0 / 16.0 + 0.05,
+                    lowerPos.getZ() + 0.5, 12, 0.25, 0.0, 0.25, 0.0);
             serverLevel.playSound(null, lowerPos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.3f, 1.4f);
             serverLevel.gameEvent(player, GameEvent.BLOCK_CHANGE, lowerPos);
         }

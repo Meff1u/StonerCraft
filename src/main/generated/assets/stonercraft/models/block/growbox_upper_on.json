@@ -4,6 +4,6 @@
     "glass": "stonercraft:block/growbox_glass",
     "hood": "stonercraft:block/growbox_hood",
     "lamp": "stonercraft:block/growbox_lamp_on",
-    "top": "stonercraft:block/growbox_top"
+    "top": "stonercraft:block/growbox_top_on"
   }
 }

@@ -4,6 +4,9 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 
 ## [Unreleased]
 
+### Changed
+- Redrew the growing gear. The grow pot's soil is clearly dry, damp or wet, the watering can shows how much water is left, and fertilizer bags carry a bold colour for their kind. Grow lamps glow a warm orange under the shade, unlike the purple LED panel, which has new full-spectrum diodes. The growbox gets corner posts, a mirror-foil ceiling and an exhaust fan that spins while it has power; watering it with the can splashes the soil.
+
 ## [1.0.0-beta.15+26.3] - 2026-12-05
 
 ### Changed

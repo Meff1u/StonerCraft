@@ -31,6 +31,7 @@ import net.meffiu.stonercraft.item.JointItem;
 import net.meffiu.stonercraft.item.ModDataComponents;
 import net.meffiu.stonercraft.item.ModItems;
 import net.meffiu.stonercraft.item.VaporizerItem;
+import net.meffiu.stonercraft.item.WateringCanItem;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ItemModelOutput;
@@ -210,13 +211,27 @@ public class ModModelProvider extends FabricModelProvider {
                 pollen, ItemModelUtils.constantTint(0xFFFFFF), ItemModelUtils.constantTint(POLLEN_COLORS.get(strain))));
         itemModels.generateFlatItem(ModItems.GROW_FERTILIZER, ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.BLOOM_FERTILIZER, ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(ModItems.WATERING_CAN, ModelTemplates.FLAT_ITEM);
+        createWateringCan(itemModels);
         itemModels.generateFlatItem(ModItems.HEMP_BUTTER, ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.HEMP_COOKIE, ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.HEMP_BROWNIE, ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.ROLLING_PAPER, ModelTemplates.FLAT_ITEM);
         createJoints(itemModels);
         createVaporizer(itemModels);
+    }
+
+    // Water shows in the can's opening: empty, about half (the fallback) or more than half full
+    private static void createWateringCan(ItemModelGenerators itemModels) {
+        Item can = ModItems.WATERING_CAN;
+        List<Integer> full = new ArrayList<>();
+        for (int water = WateringCanItem.CAPACITY / 2 + 1; water <= WateringCanItem.CAPACITY; water++) {
+            full.add(water);
+        }
+        itemModels.itemModelOutput.accept(can, ItemModelUtils.select(
+                new ComponentContents<>(ModDataComponents.WATERING_CAN_WATER),
+                ItemModelUtils.plainModel(itemModels.createFlatItemModel(can, ModelTemplates.FLAT_ITEM)),
+                ItemModelUtils.when(0, ItemModelUtils.plainModel(itemModels.createFlatItemModel(can, "_empty", ModelTemplates.FLAT_ITEM))),
+                ItemModelUtils.when(full, ItemModelUtils.plainModel(itemModels.createFlatItemModel(can, "_full", ModelTemplates.FLAT_ITEM)))));
     }
 
     // Flat icon in the inventory, on the ground and in frames; a small 3D joint in hand. The lit joint burns down
@@ -672,8 +687,8 @@ public class ModModelProvider extends FabricModelProvider {
         Block block = ModBlocks.GROWBOX;
         Identifier lower = growboxLower(blockModels, block, "_lower", "_front");
         Identifier lowerOn = growboxLower(blockModels, block, "_lower_on", "_front_on");
-        Identifier upper = growboxUpper(blockModels, block, "_upper", "_lamp");
-        Identifier upperOn = growboxUpper(blockModels, block, "_upper_on", "_lamp_on");
+        Identifier upper = growboxUpper(blockModels, block, "_upper", "");
+        Identifier upperOn = growboxUpper(blockModels, block, "_upper_on", "_on");
 
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block).with(
                 PropertyDispatch.initial(GrowboxBlock.FACING, GrowboxBlock.HALF, GrowboxBlock.LIT).generate(
@@ -692,12 +707,13 @@ public class ModModelProvider extends FabricModelProvider {
         return GROWBOX_LOWER_TEMPLATE.createWithSuffix(block, suffix, textures, blockModels.modelOutput);
     }
 
-    private static Identifier growboxUpper(BlockModelGenerators blockModels, Block block, String suffix, String lamp) {
+    // Powered: the lamp glows and the exhaust fan on top turns (animated texture)
+    private static Identifier growboxUpper(BlockModelGenerators blockModels, Block block, String suffix, String power) {
         TextureMapping textures = new TextureMapping()
                 .put(GLASS, TextureMapping.getBlockTexture(block, "_glass"))
                 .put(HOOD, TextureMapping.getBlockTexture(block, "_hood"))
-                .put(TOP, TextureMapping.getBlockTexture(block, "_top"))
-                .put(LAMP, TextureMapping.getBlockTexture(block, lamp));
+                .put(TOP, TextureMapping.getBlockTexture(block, "_top" + power))
+                .put(LAMP, TextureMapping.getBlockTexture(block, "_lamp" + power));
         return GROWBOX_UPPER_TEMPLATE.createWithSuffix(block, suffix, textures, blockModels.modelOutput);
     }
 
