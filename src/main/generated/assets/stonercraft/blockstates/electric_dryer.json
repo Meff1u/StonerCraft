@@ -10,6 +10,17 @@
     },
     {
       "apply": {
+        "model": "stonercraft:block/electric_dryer_fan_on"
+      },
+      "when": {
+        "done": "false",
+        "facing": "north",
+        "fill": "1|2|3|4",
+        "powered": "true"
+      }
+    },
+    {
+      "apply": {
         "model": "stonercraft:block/electric_dryer_led"
       },
       "when": {
@@ -124,6 +135,18 @@
       },
       "when": {
         "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/electric_dryer_fan_on",
+        "y": 180
+      },
+      "when": {
+        "done": "false",
+        "facing": "south",
+        "fill": "1|2|3|4",
+        "powered": "true"
       }
     },
     {
@@ -257,6 +280,18 @@
     },
     {
       "apply": {
+        "model": "stonercraft:block/electric_dryer_fan_on",
+        "y": 270
+      },
+      "when": {
+        "done": "false",
+        "facing": "west",
+        "fill": "1|2|3|4",
+        "powered": "true"
+      }
+    },
+    {
+      "apply": {
         "model": "stonercraft:block/electric_dryer_led",
         "y": 270
       },
@@ -382,6 +417,18 @@
       },
       "when": {
         "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "stonercraft:block/electric_dryer_fan_on",
+        "y": 90
+      },
+      "when": {
+        "done": "false",
+        "facing": "east",
+        "fill": "1|2|3|4",
+        "powered": "true"
       }
     },
     {

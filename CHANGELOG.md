@@ -6,6 +6,7 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 
 ### Changed
 - Redrew the growing gear. The grow pot's soil is clearly dry, damp or wet, the watering can shows how much water is left, and fertilizer bags carry a bold colour for their kind. Grow lamps glow a warm orange under the shade, unlike the purple LED panel, which has new full-spectrum diodes. The growbox gets corner posts, a mirror-foil ceiling and an exhaust fan that spins while it has power; watering it with the can splashes the soil.
+- Redrew the drying, storage and power gear. The drying rack is oak with proper grain, and the curing jar has thick glass, a turned wooden lid and a paper label. The electric dryer is a steel cabinet with an exhaust fan on the back that spins while it dries. The climate cabinet is a cedar humidor with brass fittings and a hygrometer on the front. The charger's copper coil glows and its light pulses while it charges.
 
 ### Fixed
 - The vaporizer no longer puffs out vapour while you inhale; it only shows when you breathe out.

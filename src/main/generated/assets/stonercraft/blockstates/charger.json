@@ -7,6 +7,14 @@
     },
     {
       "apply": {
+        "model": "stonercraft:block/charger_coil_lit"
+      },
+      "when": {
+        "charging": "true"
+      }
+    },
+    {
+      "apply": {
         "model": "stonercraft:block/charger_led"
       },
       "when": {

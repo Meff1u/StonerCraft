@@ -21,7 +21,7 @@
                     "texture": "#inside"
                 },
                 "south": {
-                    "texture": "#side",
+                    "texture": "#back",
                     "cullface": "south"
                 },
                 "east": {

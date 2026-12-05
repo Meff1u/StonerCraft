@@ -1,0 +1,6 @@
+{
+    "textures": {"particle": "#coil"},
+    "elements": [
+        {"name": "coil", "from": [3, 4.01, 3], "to": [13, 4.01, 13], "light_emission": 12, "faces": {"up": {"uv": [3, 3, 13, 13], "texture": "#coil"}}}
+    ]
+}

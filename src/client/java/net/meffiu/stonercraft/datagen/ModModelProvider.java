@@ -145,6 +145,14 @@ public class ModModelProvider extends FabricModelProvider {
             Optional.of(StonerCraft.id("block/template_charger_led")), Optional.empty(), LED);
     private static final ModelTemplate CHARGER_LED_LIT_TEMPLATE = new ModelTemplate(
             Optional.of(StonerCraft.id("block/template_charger_led_lit")), Optional.empty(), LED);
+    // Overlays written by docs/art/drying.py: the glowing coil while charging, the spinning dryer fan
+    private static final TextureSlot COIL = TextureSlot.create("coil");
+    private static final ModelTemplate CHARGER_COIL_TEMPLATE = new ModelTemplate(
+            Optional.of(StonerCraft.id("block/template_charger_coil")), Optional.empty(), COIL);
+    private static final TextureSlot FAN = TextureSlot.create("fan");
+    private static final TextureSlot BACK = TextureSlot.create("back");
+    private static final ModelTemplate ELECTRIC_DRYER_FAN_TEMPLATE = new ModelTemplate(
+            Optional.of(StonerCraft.id("block/template_electric_dryer_fan")), Optional.empty(), FAN);
     private static final TextureSlot FRONT = TextureSlot.create("front");
     private static final TextureSlot INSIDE = TextureSlot.create("inside");
     private static final TextureSlot TRAY = TextureSlot.create("tray");
@@ -186,8 +194,8 @@ public class ModModelProvider extends FabricModelProvider {
         createGrowPot(blockModels);
         createCookingPot(blockModels);
         createCharger(blockModels);
-        createDryingCabinet(blockModels, ModBlocks.ELECTRIC_DRYER, "electric_dryer", "_tray");
-        createDryingCabinet(blockModels, ModBlocks.CLIMATE_CABINET, "climate_cabinet", "_shelf");
+        createDryingCabinet(blockModels, ModBlocks.ELECTRIC_DRYER, "electric_dryer", "_tray", true);
+        createDryingCabinet(blockModels, ModBlocks.CLIMATE_CABINET, "climate_cabinet", "_shelf", false);
         ModBlocks.GROW_LAMPS.forEach(lamp -> createGrowLamp(blockModels, lamp));
         createLedGrowPanel(blockModels);
         createGrowbox(blockModels);
@@ -575,7 +583,12 @@ public class ModModelProvider extends FabricModelProvider {
         Identifier ledLit = CHARGER_LED_LIT_TEMPLATE.createWithSuffix(block, "_led_lit",
                 TextureMapping.singleSlot(LED, TextureMapping.getBlockTexture(block, "_led_lit")), blockModels.modelOutput);
 
-        MultiPartGenerator generator = MultiPartGenerator.multiPart(block).with(BlockModelGenerators.plainVariant(body));
+        Identifier coil = CHARGER_COIL_TEMPLATE.createWithSuffix(block, "_coil_lit",
+                TextureMapping.singleSlot(COIL, TextureMapping.getBlockTexture(block, "_coil_lit")), blockModels.modelOutput);
+
+        // The coil is symmetric, so it needs no rotation
+        MultiPartGenerator generator = MultiPartGenerator.multiPart(block).with(BlockModelGenerators.plainVariant(body))
+                .with(BlockModelGenerators.condition().term(ChargerBlock.CHARGING, true), BlockModelGenerators.plainVariant(coil));
         HORIZONTAL_ROTATION.forEach((facing, rotation) -> {
             for (boolean charging : new boolean[] {false, true}) {
                 generator.with(BlockModelGenerators.condition().term(ChargerBlock.FACING, facing).term(ChargerBlock.CHARGING, charging),
@@ -587,14 +600,17 @@ public class ModModelProvider extends FabricModelProvider {
     }
 
     // Multipart: the cabinet and its LED turned with the facing, plus flowers on the filled trays,
-    // which take the dried colour once everything is done. Geometry: template_<name>*.json
-    private static void createDryingCabinet(BlockModelGenerators blockModels, Block block, String name, String traySuffix) {
+    // which take the dried colour once everything is done. Geometry: template_<name>*.json.
+    // With a fan, the back of the casing has its own texture with a still fan, and a spinning one covers it while it dries.
+    private static void createDryingCabinet(BlockModelGenerators blockModels, Block block, String name, String traySuffix,
+            boolean fan) {
         String template = "block/template_" + name;
         ModelTemplate bodyTemplate = new ModelTemplate(
-                Optional.of(StonerCraft.id(template)), Optional.empty(), FRONT, SIDE, TOP, INSIDE, GLASS, TRAY);
+                Optional.of(StonerCraft.id(template)), Optional.empty(), FRONT, SIDE, BACK, TOP, INSIDE, GLASS, TRAY);
         ModelTemplate ledTemplate = new ModelTemplate(Optional.of(StonerCraft.id(template + "_led")), Optional.empty(), LED);
         TextureMapping bodyTextures = new TextureMapping();
-        Map.of(FRONT, "_front", SIDE, "_side", TOP, "_top", INSIDE, "_inside", GLASS, "_glass", TRAY, traySuffix)
+        Map.of(FRONT, "_front", SIDE, "_side", BACK, fan ? "_back" : "_side", TOP, "_top", INSIDE, "_inside",
+                        GLASS, "_glass", TRAY, traySuffix)
                 .forEach((slot, suffix) -> bodyTextures.put(slot, TextureMapping.getBlockTexture(block, suffix)));
         Identifier body = bodyTemplate.create(block, bodyTextures, blockModels.modelOutput);
         Identifier ledOff = cabinetLedModel(blockModels, block, ledTemplate, "_led");
@@ -612,10 +628,20 @@ public class ModModelProvider extends FabricModelProvider {
                             TextureMapping.singleSlot(FLOWER, TextureMapping.getBlockTexture(block, "_flower_dried")), blockModels.modelOutput)));
         }
 
+        Identifier fanOn = fan ? ELECTRIC_DRYER_FAN_TEMPLATE.createWithSuffix(block, "_fan_on",
+                TextureMapping.singleSlot(FAN, TextureMapping.getBlockTexture(block, "_fan_on")), blockModels.modelOutput) : null;
+
         MultiPartGenerator generator = MultiPartGenerator.multiPart(block);
         HORIZONTAL_ROTATION.forEach((facing, rotation) -> {
             generator.with(BlockModelGenerators.condition().term(AbstractElectricDryingBlock.FACING, facing),
                     BlockModelGenerators.plainVariant(body).with(rotation));
+            if (fanOn != null) {
+                // Dries only with power, something on the trays and something still fresh
+                generator.with(BlockModelGenerators.condition().term(AbstractElectricDryingBlock.FACING, facing)
+                                .term(AbstractElectricDryingBlock.POWERED, true).term(AbstractElectricDryingBlock.DONE, false)
+                                .term(AbstractElectricDryingBlock.FILL, 1, 2, 3, 4),
+                        BlockModelGenerators.plainVariant(fanOn).with(rotation));
+            }
             generator.with(BlockModelGenerators.condition().term(AbstractElectricDryingBlock.FACING, facing).term(AbstractElectricDryingBlock.POWERED, false),
                     BlockModelGenerators.plainVariant(ledOff).with(rotation));
             for (boolean done : new boolean[] {false, true}) {
