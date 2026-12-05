@@ -37,7 +37,6 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentExactPredicate;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.DyeColor;
@@ -73,7 +72,7 @@ public class ModAdvancementProvider extends FabricAdvancementProvider {
 
         AdvancementHolder root = Advancement.Builder.advancement()
                 .rootDisplay(ModItems.HEMP_SEEDS, title("root"), description("root"),
-                        Identifier.withDefaultNamespace("gui/advancements/backgrounds/husbandry"),
+                        StonerCraft.id("gui/advancements/backgrounds/stonercraft"),
                         AdvancementType.TASK, false, false, false)
                 .addCriterion("seeds", has(ModItems.HEMP_SEEDS))
                 .build(StonerCraft.id("root"));
