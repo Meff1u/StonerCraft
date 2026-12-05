@@ -2,6 +2,8 @@ package net.meffiu.stonercraft.item;
 
 import java.util.function.Consumer;
 import net.meffiu.stonercraft.StonerCraft;
+import net.meffiu.stonercraft.network.ModNetworking;
+import net.meffiu.stonercraft.network.PlayerAnimationPayload;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -53,8 +55,8 @@ public class JointItem extends Item {
             igniter.consume(1, player);
         }
         ItemStack joint = player.getItemInHand(hand);
-        return InteractionResult.SUCCESS.heldItemTransformedTo(
-                light(level, player, joint, fireCharge ? SoundEvents.FIRECHARGE_USE : SoundEvents.FLINTANDSTEEL_USE));
+        return InteractionResult.SUCCESS.heldItemTransformedTo(light(level, player, hand, joint,
+                fireCharge ? SoundEvents.FIRECHARGE_USE : SoundEvents.FLINTANDSTEEL_USE, PlayerAnimationPayload.Animation.LIGHT_IGNITER));
     }
 
     @Override
@@ -66,7 +68,8 @@ public class JointItem extends Item {
                 || !(isFireSource(level, pos) || isFireSource(level, pos.relative(context.getClickedFace())))) {
             return InteractionResult.PASS;
         }
-        player.setItemInHand(context.getHand(), light(level, player, context.getItemInHand(), SoundEvents.FIRECHARGE_USE));
+        player.setItemInHand(context.getHand(), light(level, player, context.getHand(), context.getItemInHand(),
+                SoundEvents.FIRECHARGE_USE, PlayerAnimationPayload.Animation.LIGHT_FIRE));
         return InteractionResult.SUCCESS;
     }
 
@@ -95,12 +98,16 @@ public class JointItem extends Item {
     }
 
     /** Splits one joint off the stack and returns what the hand holds afterwards. */
-    private static ItemStack light(Level level, Player player, ItemStack joint, SoundEvent sound) {
+    private static ItemStack light(Level level, Player player, InteractionHand hand, ItemStack joint,
+            SoundEvent sound, PlayerAnimationPayload.Animation animation) {
         ItemStack lit = joint.transmuteCopy(ModItems.LIT_JOINT, 1);
         lit.set(ModDataComponents.LAST_PUFF, level.getGameTime());
         // Passing the player: the server skips them, their client plays it at once
         level.playSound(player, player.getX(), player.getY(), player.getZ(),
                 sound, player.getSoundSource(), 0.8f, 0.9f + level.getRandom().nextFloat() * 0.3f);
+        if (!level.isClientSide()) {
+            ModNetworking.sendAnimation(player, animation, hand);
+        }
         return ItemUtils.createFilledResult(joint, player, lit, false);
     }
 

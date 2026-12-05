@@ -107,7 +107,8 @@ public class VaporizerItem extends Item implements SimpleEnergyItem {
 
     @Override
     public ItemUseAnimation getUseAnimation(ItemStack stack) {
-        return ItemUseAnimation.TOOT_HORN;
+        // The body animation comes from the client (client.animation)
+        return ItemUseAnimation.NONE;
     }
 
     // A quiet hiss and a wisp of vapour while the chamber heats; no crackle, nothing burns

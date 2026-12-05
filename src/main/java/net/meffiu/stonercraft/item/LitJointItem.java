@@ -56,7 +56,8 @@ public class LitJointItem extends Item {
 
     @Override
     public ItemUseAnimation getUseAnimation(ItemStack stack) {
-        return ItemUseAnimation.TOOT_HORN;
+        // The body animation comes from the client (client.animation)
+        return ItemUseAnimation.NONE;
     }
 
     @Override

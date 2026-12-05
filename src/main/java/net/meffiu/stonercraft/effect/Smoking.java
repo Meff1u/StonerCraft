@@ -11,6 +11,8 @@ import net.meffiu.stonercraft.item.ModDataComponents;
 import net.meffiu.stonercraft.item.StrainTraits;
 import net.meffiu.stonercraft.item.VaporizerItem;
 import net.meffiu.stonercraft.network.CoughPayload;
+import net.meffiu.stonercraft.network.ModNetworking;
+import net.meffiu.stonercraft.network.PlayerAnimationPayload;
 import net.meffiu.stonercraft.particle.ModParticles;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.particles.ParticleOptions;
@@ -226,6 +228,7 @@ public final class Smoking {
         level.playSound(null, user.getX(), user.getY(), user.getZ(), ModSounds.COUGH, user.getSoundSource(), volume, pitch);
         if (user instanceof ServerPlayer player) {
             ServerPlayNetworking.send(player, CoughPayload.INSTANCE);
+            ModNetworking.sendAnimation(player, PlayerAnimationPayload.Animation.COUGH, InteractionHand.MAIN_HAND);
         }
     }
 

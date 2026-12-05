@@ -6,6 +6,7 @@ import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.meffiu.stonercraft.block.entity.ModBlockEntities;
+import net.meffiu.stonercraft.client.animation.ModPlayerAnimations;
 import net.meffiu.stonercraft.client.config.ClientConfig;
 import net.meffiu.stonercraft.client.config.SyncedServerConfig;
 import net.meffiu.stonercraft.client.effect.HighVisuals;
@@ -41,6 +42,7 @@ public class StonerCraftClient implements ClientModInitializer {
         registerParticles();
         ModClientNetworking.initialize();
         HighVisuals.initialize();
+        ModPlayerAnimations.initialize();
         NirvanaAbilities.setClientJumpInput(
                 player -> player instanceof LocalPlayer local && local.input.keyPresses.jump());
     }

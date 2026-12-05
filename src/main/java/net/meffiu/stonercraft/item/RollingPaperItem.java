@@ -55,7 +55,8 @@ public class RollingPaperItem extends Item {
 
     @Override
     public ItemUseAnimation getUseAnimation(ItemStack stack) {
-        return ItemUseAnimation.BRUSH;
+        // The body animation comes from the client (client.animation)
+        return ItemUseAnimation.NONE;
     }
 
     @Override

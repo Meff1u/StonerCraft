@@ -1,0 +1,192 @@
+package net.meffiu.stonercraft.client.animation;
+
+import com.zigythebird.playeranim.animation.PlayerAnimationController;
+import com.zigythebird.playeranim.api.PlayerAnimationAccess;
+import com.zigythebird.playeranim.api.PlayerAnimationFactory;
+import com.zigythebird.playeranimcore.animation.layered.modifier.AbstractFadeModifier;
+import com.zigythebird.playeranimcore.animation.layered.modifier.MirrorModifier;
+import com.zigythebird.playeranimcore.api.firstPerson.FirstPersonConfiguration;
+import com.zigythebird.playeranimcore.api.firstPerson.FirstPersonMode;
+import com.zigythebird.playeranimcore.easing.EasingType;
+import com.zigythebird.playeranimcore.enums.PlayState;
+import java.util.Map;
+import java.util.WeakHashMap;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.meffiu.stonercraft.StonerCraft;
+import net.meffiu.stonercraft.item.LitJointItem;
+import net.meffiu.stonercraft.item.ModItems;
+import net.meffiu.stonercraft.item.RollingPaperItem;
+import net.meffiu.stonercraft.item.VaporizerItem;
+import net.meffiu.stonercraft.network.PlayerAnimationPayload;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Avatar;
+import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import org.jspecify.annotations.Nullable;
+
+/**
+ * Body animations of smoking, played with Player Animation Library.
+ * Animations are written for the right hand and mirrored when the left one does the work.
+ */
+public final class ModPlayerAnimations {
+    // Held-use animations, driven by the item in use, which vanilla syncs for every player
+    private static final Identifier USE_LAYER = StonerCraft.id("use");
+    // One-off animations from PlayerAnimationPayload; above USE so a cough cuts into a puff
+    private static final Identifier ACTION_LAYER = StonerCraft.id("action");
+    // PAL: 1000 is emotes, 1500 and up gameplay
+    private static final int USE_PRIORITY = 1500;
+    private static final int ACTION_PRIORITY = 1600;
+
+    private static final Identifier JOINT_PUFF = StonerCraft.id("joint_puff");
+    private static final Identifier JOINT_EXHALE = StonerCraft.id("joint_exhale");
+    private static final Identifier VAPORIZER_PUFF = StonerCraft.id("vaporizer_puff");
+    private static final Identifier VAPORIZER_EXHALE = StonerCraft.id("vaporizer_exhale");
+    private static final Identifier ROLLING = StonerCraft.id("rolling");
+    private static final Identifier LIGHT_IGNITER = StonerCraft.id("light_igniter");
+    private static final Identifier LIGHT_FIRE = StonerCraft.id("light_fire");
+    private static final Identifier COUGH = StonerCraft.id("cough");
+    // Every animated bone at rest: fading into it eases the body back after an interrupted use
+    private static final Identifier REST = StonerCraft.id("rest");
+
+    private static final int FADE_TICKS = 3;
+    private static final int REST_FADE_TICKS = 5;
+
+    // First person shows the third-person arms during an animation; only the ones doing something
+    private static final FirstPersonConfiguration ONE_HAND = new FirstPersonConfiguration(true, false, true, false, false);
+    private static final FirstPersonConfiguration BOTH_HANDS = new FirstPersonConfiguration(true, true, true, true, false);
+
+    private static final Map<Avatar, UseState> USE_STATES = new WeakHashMap<>();
+
+    private ModPlayerAnimations() {
+    }
+
+    public static void initialize() {
+        PlayerAnimationFactory.ANIMATION_DATA_FACTORY.registerFactory(USE_LAYER, USE_PRIORITY, ModPlayerAnimations::controller);
+        PlayerAnimationFactory.ANIMATION_DATA_FACTORY.registerFactory(ACTION_LAYER, ACTION_PRIORITY, ModPlayerAnimations::controller);
+        ClientTickEvents.END_LEVEL_TICK.register(ModPlayerAnimations::tick);
+    }
+
+    /** Plays a one-off animation the server sent. */
+    public static void play(AbstractClientPlayer player, PlayerAnimationPayload.Animation animation, InteractionHand hand) {
+        PlayerAnimationController controller = layer(player, ACTION_LAYER);
+        if (controller == null) {
+            return;
+        }
+        Identifier id = switch (animation) {
+            case LIGHT_IGNITER -> LIGHT_IGNITER;
+            case LIGHT_FIRE -> LIGHT_FIRE;
+            case COUGH -> COUGH;
+        };
+        start(controller, id, isLeft(player, hand), BOTH_HANDS, FADE_TICKS);
+    }
+
+    private static PlayerAnimationController controller(Avatar avatar) {
+        // Only triggered animations: the state handler never picks one itself
+        PlayerAnimationController controller = new PlayerAnimationController(avatar, (c, state, setter) -> PlayState.STOP);
+        controller.setFirstPersonMode(FirstPersonMode.THIRD_PERSON_MODEL);
+        // First, so it mirrors the fades added after it as well
+        controller.addModifierLast(new MirrorModifier());
+        return controller;
+    }
+
+    private static void tick(ClientLevel level) {
+        for (AbstractClientPlayer player : level.players()) {
+            UseState state = USE_STATES.computeIfAbsent(player, p -> new UseState());
+            Use use = Use.of(player);
+            if (use != state.use) {
+                PlayerAnimationController controller = layer(player, USE_LAYER);
+                if (controller != null) {
+                    if (use != null) {
+                        state.left = isLeft(player, player.getUsedItemHand());
+                        start(controller, use.hold, state.left, use.firstPerson, FADE_TICKS);
+                    } else {
+                        finish(controller, state);
+                    }
+                }
+                state.use = use;
+            }
+            if (use != null) {
+                state.ticks = player.getTicksUsingItem();
+            }
+        }
+    }
+
+    /** The use stopped: a finished puff exhales, anything cut short eases back to rest. */
+    private static void finish(PlayerAnimationController controller, UseState state) {
+        boolean completed = state.ticks >= state.use.duration - 1;
+        if (completed && state.use.done == null) {
+            // Rolling ends at rest by itself
+            return;
+        }
+        Identifier next = completed ? state.use.done : REST;
+        start(controller, next, state.left, state.use.firstPerson, completed ? FADE_TICKS : REST_FADE_TICKS);
+    }
+
+    private static void start(PlayerAnimationController controller, Identifier animation, boolean left,
+            FirstPersonConfiguration firstPerson, int fadeTicks) {
+        if (controller.getModifier(0) instanceof MirrorModifier mirror) {
+            mirror.enabled = left;
+        }
+        // PAL reads this straight from the controller, past the mirror modifier, so swap the sides here
+        controller.setFirstPersonConfiguration(left ? mirrored(firstPerson) : firstPerson);
+        controller.replaceAnimationWithFade(AbstractFadeModifier.standardFadeIn(fadeTicks, EasingType.EASE_IN_OUT_SINE), animation);
+    }
+
+    private static FirstPersonConfiguration mirrored(FirstPersonConfiguration config) {
+        return new FirstPersonConfiguration(config.isShowLeftArm(), config.isShowRightArm(),
+                config.isShowLeftItem(), config.isShowRightItem(), config.isShowArmor());
+    }
+
+    private static @Nullable PlayerAnimationController layer(AbstractClientPlayer player, Identifier id) {
+        return PlayerAnimationAccess.getPlayerAnimationLayer(player, id) instanceof PlayerAnimationController controller
+                ? controller : null;
+    }
+
+    private static boolean isLeft(AbstractClientPlayer player, InteractionHand hand) {
+        HumanoidArm arm = hand == InteractionHand.MAIN_HAND ? player.getMainArm() : player.getMainArm().getOpposite();
+        return arm == HumanoidArm.LEFT;
+    }
+
+    private enum Use {
+        JOINT(ModItems.LIT_JOINT, LitJointItem.PUFF_TICKS, JOINT_PUFF, JOINT_EXHALE, ONE_HAND),
+        VAPORIZER(ModItems.VAPORIZER, VaporizerItem.PUFF_TICKS, VAPORIZER_PUFF, VAPORIZER_EXHALE, ONE_HAND),
+        ROLLING_PAPER(ModItems.ROLLING_PAPER, RollingPaperItem.ROLL_TICKS, ROLLING, null, BOTH_HANDS);
+
+        private final Item item;
+        private final int duration;
+        private final Identifier hold;
+        private final @Nullable Identifier done;
+        private final FirstPersonConfiguration firstPerson;
+
+        Use(Item item, int duration, Identifier hold, @Nullable Identifier done, FirstPersonConfiguration firstPerson) {
+            this.item = item;
+            this.duration = duration;
+            this.hold = hold;
+            this.done = done;
+            this.firstPerson = firstPerson;
+        }
+
+        private static @Nullable Use of(AbstractClientPlayer player) {
+            if (!player.isUsingItem()) {
+                return null;
+            }
+            ItemStack used = player.getUseItem();
+            for (Use use : values()) {
+                if (used.is(use.item)) {
+                    return use;
+                }
+            }
+            return null;
+        }
+    }
+
+    private static final class UseState {
+        private @Nullable Use use;
+        private int ticks;
+        private boolean left;
+    }
+}
