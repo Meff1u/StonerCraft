@@ -36,7 +36,8 @@ StonerCraft is a Fabric mod that leans towards realism where it adds depth, whil
 - Cure them in a Curing Jar for a smoother smoke, or let the Climate Cabinet dry and cure in one go.
 
 **Smoking and effects**
-- Roll joints by hand, pack a Bong, or load the battery-powered Vaporizer and charge it on a Charger.
+- Roll joints by hand, carry a Bong around and smoke it from your hand, or load the battery-powered Vaporizer and charge it on a Charger.
+- Smoking is animated in first and third person: you light up, raise it to your mouth, exhale and cough, and other players see it too.
 - Every strain has its own effect, with screen visuals that follow the vanilla accessibility sliders.
 - Munchies, of course.
 
