@@ -1,6 +1,7 @@
 package net.meffiu.stonercraft.block;
 
 import java.util.List;
+import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.function.UnaryOperator;
 import java.util.stream.Stream;
@@ -9,6 +10,7 @@ import net.meffiu.stonercraft.StonerCraft;
 import net.meffiu.stonercraft.block.entity.ClimateCabinetBlockEntity;
 import net.meffiu.stonercraft.block.entity.ElectricDryerBlockEntity;
 import net.meffiu.stonercraft.block.entity.GrowboxBlockEntity;
+import net.meffiu.stonercraft.item.BongItem;
 import net.meffiu.stonercraft.item.HempStrain;
 import net.meffiu.stonercraft.item.ModDataComponents;
 import net.meffiu.stonercraft.power.PowerUse;
@@ -207,7 +209,10 @@ public class ModBlocks {
                         .sound(SoundType.GLASS)
                         .noOcclusion()
                         .lightLevel(state -> state.getValue(BongBlock.BOWL) == BongBlock.Bowl.LIT ? BongBlock.LIT_LIGHT : 0)
-                        .pushReaction(PushReaction.POPPED));
+                        .pushReaction(PushReaction.POPPED),
+                // Glass with water and a packed bowl: one per slot
+                item -> item.stacksTo(1),
+                BongItem::new);
     }
 
     private static Block registerGrowLamp(String name, GrowLampBlock.Tier tier, MapColor color) {
@@ -245,12 +250,18 @@ public class ModBlocks {
     private static Block registerWithItem(
             String name, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties properties,
             UnaryOperator<Item.Properties> itemProperties) {
+        return registerWithItem(name, factory, properties, itemProperties, BlockItem::new);
+    }
+
+    private static Block registerWithItem(
+            String name, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties properties,
+            UnaryOperator<Item.Properties> itemProperties, BiFunction<Block, Item.Properties, Item> itemFactory) {
         Identifier id = StonerCraft.id(name);
         BlockItemId ids = BlockItemId.create(id, id);
 
         Block block = Registry.register(BuiltInRegistries.BLOCK, ids.block(), factory.apply(properties.setId(ids.block())));
         Item.Properties item = itemProperties.apply(new Item.Properties().useBlockDescriptionPrefix().setId(ids.item()));
-        Registry.register(BuiltInRegistries.ITEM, ids.item(), new BlockItem(block, item));
+        Registry.register(BuiltInRegistries.ITEM, ids.item(), itemFactory.apply(block, item));
         return block;
     }
 

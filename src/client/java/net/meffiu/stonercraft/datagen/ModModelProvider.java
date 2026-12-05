@@ -46,6 +46,7 @@ import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.client.renderer.block.dispatch.VariantMutator;
+import net.minecraft.client.renderer.item.EmptyModel;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.renderer.item.SelectItemModel;
 import net.minecraft.client.renderer.item.properties.select.ComponentContents;
@@ -451,7 +452,23 @@ public class ModModelProvider extends FabricModelProvider {
         });
 
         blockModels.blockStateOutput.accept(generator);
-        blockModels.registerSimpleItemModel(block, body);
+        blockModels.itemModelOutput.accept(block.asItem(), bongItemModel(body, waters, loads));
+    }
+
+    // The carried bong shows what is in it, from its components; the ember glows while it is smoked
+    private static ItemModel.Unbaked bongItemModel(Identifier body,
+            Map<BongBlock.Water, Identifier> waters, Map<BongBlock.Bowl, Identifier> loads) {
+        ItemModel.Unbaked none = new EmptyModel.Unbaked();
+        List<SelectItemModel.SwitchCase<BongBlock.Water>> waterCases = new ArrayList<>();
+        waters.forEach((water, model) -> waterCases.add(ItemModelUtils.when(water, ItemModelUtils.plainModel(model))));
+        return ItemModelUtils.composite(
+                ItemModelUtils.plainModel(body),
+                ItemModelUtils.select(new ComponentContents<>(ModDataComponents.BONG_WATER), none, waterCases),
+                ItemModelUtils.conditional(ItemModelUtils.hasComponent(ModDataComponents.BONG_LOAD),
+                        ItemModelUtils.conditional(ItemModelUtils.isUsingItem(),
+                                ItemModelUtils.plainModel(loads.get(BongBlock.Bowl.LIT)),
+                                ItemModelUtils.plainModel(loads.get(BongBlock.Bowl.PACKED))),
+                        none));
     }
 
     // Multipart: the empty jar, the flowers up to the fill level, and a label once they are cured

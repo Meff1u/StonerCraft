@@ -13,6 +13,7 @@ import java.util.Map;
 import java.util.WeakHashMap;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.meffiu.stonercraft.StonerCraft;
+import net.meffiu.stonercraft.item.BongItem;
 import net.meffiu.stonercraft.item.LitJointItem;
 import net.meffiu.stonercraft.item.ModItems;
 import net.meffiu.stonercraft.item.RollingPaperItem;
@@ -49,6 +50,9 @@ public final class ModPlayerAnimations {
     private static final Identifier LIGHT_IGNITER = StonerCraft.id("light_igniter");
     private static final Identifier LIGHT_FIRE = StonerCraft.id("light_fire");
     private static final Identifier COUGH = StonerCraft.id("cough");
+    private static final Identifier BONG_HIT = StonerCraft.id("bong_hit");
+    private static final Identifier BONG_EXHALE = StonerCraft.id("bong_exhale");
+    private static final Identifier BONG_PACK = StonerCraft.id("bong_pack");
     // Every animated bone at rest: fading into it eases the body back after an interrupted use
     private static final Identifier REST = StonerCraft.id("rest");
 
@@ -154,15 +158,18 @@ public final class ModPlayerAnimations {
     private enum Use {
         JOINT(ModItems.LIT_JOINT, LitJointItem.PUFF_TICKS, JOINT_PUFF, JOINT_EXHALE, ONE_HAND),
         VAPORIZER(ModItems.VAPORIZER, VaporizerItem.PUFF_TICKS, VAPORIZER_PUFF, VAPORIZER_EXHALE, ONE_HAND),
-        ROLLING_PAPER(ModItems.ROLLING_PAPER, RollingPaperItem.ROLL_TICKS, ROLLING, null, BOTH_HANDS);
+        ROLLING_PAPER(ModItems.ROLLING_PAPER, RollingPaperItem.ROLL_TICKS, ROLLING, null, BOTH_HANDS),
+        // Any of the bongs; which one of the two the other hand decides
+        BONG(null, BongItem.HIT_TICKS, BONG_HIT, BONG_EXHALE, BOTH_HANDS),
+        BONG_PACK(null, BongItem.PACK_TICKS, ModPlayerAnimations.BONG_PACK, null, BOTH_HANDS);
 
-        private final Item item;
+        private final @Nullable Item item;
         private final int duration;
         private final Identifier hold;
         private final @Nullable Identifier done;
         private final FirstPersonConfiguration firstPerson;
 
-        Use(Item item, int duration, Identifier hold, @Nullable Identifier done, FirstPersonConfiguration firstPerson) {
+        Use(@Nullable Item item, int duration, Identifier hold, @Nullable Identifier done, FirstPersonConfiguration firstPerson) {
             this.item = item;
             this.duration = duration;
             this.hold = hold;
@@ -175,8 +182,11 @@ public final class ModPlayerAnimations {
                 return null;
             }
             ItemStack used = player.getUseItem();
+            if (used.getItem() instanceof BongItem) {
+                return BongItem.actionOf(player, used) == BongItem.Action.PACK ? BONG_PACK : BONG;
+            }
             for (Use use : values()) {
-                if (used.is(use.item)) {
+                if (use.item != null && used.is(use.item)) {
                     return use;
                 }
             }

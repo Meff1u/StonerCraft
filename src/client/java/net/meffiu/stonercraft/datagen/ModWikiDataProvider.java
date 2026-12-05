@@ -40,6 +40,7 @@ import net.meffiu.stonercraft.effect.HighEffects;
 import net.meffiu.stonercraft.effect.ModEffects;
 import net.meffiu.stonercraft.effect.NirvanaAbilities;
 import net.meffiu.stonercraft.effect.Smoking;
+import net.meffiu.stonercraft.item.BongItem;
 import net.meffiu.stonercraft.item.Fertilizer;
 import net.meffiu.stonercraft.item.HempHybrid;
 import net.meffiu.stonercraft.item.HempPollen;
@@ -410,7 +411,8 @@ public class ModWikiDataProvider implements DataProvider {
         JsonObject bong = new JsonObject();
         bong.addProperty("hits", BongBlockEntity.HITS_PER_FLOWER);
         bong.addProperty("puffsPerHit", BongBlockEntity.PUFFS_PER_HIT);
-        bong.addProperty("inhaleTicks", BongBlockEntity.INHALE_TICKS);
+        // Raising the bong to the mouth, then the inhale
+        bong.addProperty("inhaleTicks", BongItem.HIT_TICKS);
         bong.addProperty("hitsUntilDirty", BongBlockEntity.HITS_UNTIL_DIRTY);
         bong.addProperty("coughMultiplier", Smoking.Tool.BONG.coughMultiplier());
         bong.addProperty("dirtyCoughMultiplier", Smoking.Tool.DIRTY_BONG.coughMultiplier());

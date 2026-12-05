@@ -9,6 +9,7 @@ import net.meffiu.stonercraft.block.ClimateCabinetBlock;
 import net.meffiu.stonercraft.block.CookingPotBlock;
 import net.meffiu.stonercraft.effect.DryMouth;
 import net.meffiu.stonercraft.effect.Edibles;
+import net.meffiu.stonercraft.item.BongItem;
 import net.meffiu.stonercraft.item.HempEdibleItem;
 import net.meffiu.stonercraft.block.CuringJarBlock;
 import net.meffiu.stonercraft.block.DryingRackBlock;
@@ -157,6 +158,12 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
                 "Light Gray Bong", "Cyan Bong", "Purple Bong", "Blue Bong",
                 "Brown Bong", "Green Bong", "Red Bong", "Black Bong"), translations::add);
         translations.add(BongBlock.NEEDS_WATER_KEY, "Fill the bong with a water bottle first");
+        translations.add(BongItem.TOOLTIP_KEY, "Hold an igniter in the other hand and hold use to take a hit. A dried flower or a water bottle in the other hand packs or fills it");
+        translations.add(BongItem.WATER_KEY, "Water: %s");
+        translations.add(BongItem.BOWL_KEY, "Bowl: %s");
+        translations.add(BongItem.BOWL_EMPTY_KEY, "empty");
+        translations.add(BongItem.HITS_LEFT_KEY, "hits %s/%s");
+        translations.add(BongItem.EMPTY_BOWL_MESSAGE_KEY, "The bowl is empty: hold dried hemp flower in the other hand to pack it");
         translations.add(BongBlock.Water.EMPTY.translationKey(), "None");
         translations.add(BongBlock.Water.CLEAN.translationKey(), "Clean");
         translations.add(BongBlock.Water.DIRTY.translationKey(), "Dirty");

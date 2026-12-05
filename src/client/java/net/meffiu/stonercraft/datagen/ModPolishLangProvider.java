@@ -9,6 +9,7 @@ import net.meffiu.stonercraft.block.ClimateCabinetBlock;
 import net.meffiu.stonercraft.block.CookingPotBlock;
 import net.meffiu.stonercraft.effect.DryMouth;
 import net.meffiu.stonercraft.effect.Edibles;
+import net.meffiu.stonercraft.item.BongItem;
 import net.meffiu.stonercraft.item.HempEdibleItem;
 import net.meffiu.stonercraft.block.CuringJarBlock;
 import net.meffiu.stonercraft.block.DryingRackBlock;
@@ -157,6 +158,12 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
                 "Jasnoszare bongo", "Błękitne bongo", "Fioletowe bongo", "Niebieskie bongo",
                 "Brązowe bongo", "Zielone bongo", "Czerwone bongo", "Czarne bongo"), translations::add);
         translations.add(BongBlock.NEEDS_WATER_KEY, "Najpierw napełnij bongo butelką wody");
+        translations.add(BongItem.TOOLTIP_KEY, "Trzymaj zapalniczkę w drugiej ręce i przytrzymaj PPM, żeby wziąć bucha. Susz albo butelka wody w drugiej ręce nabija je albo napełnia");
+        translations.add(BongItem.WATER_KEY, "Woda: %s");
+        translations.add(BongItem.BOWL_KEY, "Palenisko: %s");
+        translations.add(BongItem.BOWL_EMPTY_KEY, "puste");
+        translations.add(BongItem.HITS_LEFT_KEY, "buchy %s/%s");
+        translations.add(BongItem.EMPTY_BOWL_MESSAGE_KEY, "Palenisko jest puste: weź susz do drugiej ręki, żeby je nabić");
         translations.add(BongBlock.Water.EMPTY.translationKey(), "Brak");
         translations.add(BongBlock.Water.CLEAN.translationKey(), "Czysta");
         translations.add(BongBlock.Water.DIRTY.translationKey(), "Brudna");

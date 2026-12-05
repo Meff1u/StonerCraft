@@ -6,6 +6,7 @@ import net.meffiu.stonercraft.advancement.ModCriteria;
 import net.meffiu.stonercraft.config.ServerConfig;
 import net.meffiu.stonercraft.item.HempQuality;
 import net.meffiu.stonercraft.item.HempStrain;
+import net.meffiu.stonercraft.item.BongItem;
 import net.meffiu.stonercraft.item.LitJointItem;
 import net.meffiu.stonercraft.item.ModDataComponents;
 import net.meffiu.stonercraft.item.StrainTraits;
@@ -186,19 +187,12 @@ public final class Smoking {
             return;
         }
         ItemStack used = user.getUseItem();
-        if (used.getItem() instanceof LitJointItem || used.getItem() instanceof VaporizerItem) {
+        if (used.getItem() instanceof LitJointItem || used.getItem() instanceof VaporizerItem || used.getItem() instanceof BongItem) {
             if (user instanceof Player player) {
                 player.getCooldowns().addCooldown(used, FIT_BLOCK_TICKS);
             }
             user.stopUsingItem();
         }
-    }
-
-    /** Whether a fit just happened, for the bong, which is not an item in use. */
-    public static boolean isInCoughingFit(LivingEntity user) {
-        ModAttachments.CoughFit fit = user.getAttached(ModAttachments.COUGH_FIT);
-        return fit != null && user.hasEffect(ModEffects.COUGH)
-                && user.level().getGameTime() - fit.time() < FIT_BLOCK_TICKS;
     }
 
     /** Starts a fit with its first cough; {@link #tickCough} plays the others. */

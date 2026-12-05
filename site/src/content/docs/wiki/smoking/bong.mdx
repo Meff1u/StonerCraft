@@ -20,7 +20,7 @@ import Shot from '@components/Shot.astro';
 
 <ItemInfobox />
 
-A glass bong that stands on the ground. It takes more preparation than a joint, but each hit is much stronger, it gets more out of a flower and it can be shared.
+A glass bong you carry and smoke from your hand. It takes more preparation than a joint, but each hit is much stronger, it gets more out of a flower and it can be shared.
 
 <Shot name="bongs_2" alt="Bongs in many glass colours" caption="Bongs in every glass colour." />
 
@@ -46,25 +46,34 @@ The bong also comes in all sixteen stained glass colours: use stained glass of t
 
 ## Mechanics
 
+### Carrying it
+
+You smoke the bong from your hand. It does not stack, and it keeps everything inside it: the water, the packed flower with its strain and quality, the hits left and how dirty the water is.
+
+- Use a placed bong with an empty hand to pick it up.
+- Breaking it also keeps what is inside.
+- Use it on a block like any other block to put it down. A lit bowl keeps burning when you put it down.
+
 ### Preparing
 
-1. Use a water bottle on the bong to fill it. You get the empty bottle back.
-2. Use a <ItemLink id="stonercraft:dried_hemp_flower" /> on it to pack the bowl.
-3. Light the bowl with flint and steel or a fire charge. Without water it cannot be lit.
+You can prepare the bong on the ground or in your hand.
 
-Sneak and use it with an empty hand to take the flower back out, as long as nobody has taken a hit from it.
+- **On the ground:** use a water bottle on it to fill it (you get the empty bottle back) and a <ItemLink id="stonercraft:dried_hemp_flower" /> to pack the bowl. Sneak and use it with an empty hand to take the flower back out, as long as nobody has taken a hit from it.
+- **In your hand:** hold the bong in your main hand and a water bottle in the other, then press use to fill it. With a dried flower in the other hand, hold use to pack the bowl.
 
 ### Taking a hit
 
-- With an empty hand, hold use on the lit bong for <Value of="bong.inhaleTicks" as="time" />.
+- Hold the bong in your main hand and flint and steel or a fire charge in the other, then hold use for <Value of="bong.inhaleTicks" as="time" />. One hold is one hit. It needs water and a packed bowl.
+- The igniter is only used up when you light a cold bowl: the first hit from a new flower, or after the bowl went out. Hits from a lit bowl do not wear it.
 - A flower gives <Value of="bong.hits" /> hits, and each is as strong as <Value of="bong.puffsPerHit" /> joint puffs: the same effects and level limits as a <ItemLink id="stonercraft:joint" />.
 - A lit bowl goes out after <Value of="bong.burnOutTicks" as="time" /> without a hit. The flower stays in it and can be lit again.
+- To share it, hand the bong to a friend after your hit.
 
 <StrainEffects />
 
 ### Dirty water and coughing
 
-Every hit can make you cough, more often than a joint, and it builds up faster. After <Value of="bong.hitsUntilDirty" /> hits the water turns dirty: the smoke is grey and you cough even more, but the effects are not weaker. Use another water bottle to change the water. What a cough does is on the <EffectLink id="stonercraft:cough" /> page.
+Every hit can make you cough, more often than a joint, and it builds up faster. After <Value of="bong.hitsUntilDirty" /> hits the water turns dirty: the smoke is grey and you cough even more, but the effects are not weaker. Fill it with another water bottle, on the ground or in your hand, to change the water. What a cough does is on the <EffectLink id="stonercraft:cough" /> page.
 
 The chance on the first hit:
 

@@ -8,6 +8,17 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "modifier": {
+            "type": "minecraft:copy_components",
+            "include": [
+              "stonercraft:bong_water",
+              "stonercraft:bong_load",
+              "stonercraft:bong_residue",
+              "stonercraft:bong_lit_until",
+              "stonercraft:bong_last_hit"
+            ],
+            "source": "block_entity"
+          },
           "name": "stonercraft:black_bong"
         }
       ],

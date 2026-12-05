@@ -31,7 +31,7 @@
     "dirtyCoughMultiplier": 2.5,
     "hits": 3,
     "hitsUntilDirty": 6,
-    "inhaleTicks": 40,
+    "inhaleTicks": 48,
     "puffsPerHit": 2
   },
   "cough": {

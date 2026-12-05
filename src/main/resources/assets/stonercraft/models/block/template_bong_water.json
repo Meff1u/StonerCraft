@@ -1,4 +1,5 @@
 {
+    "parent": "stonercraft:block/template_bong_display",
     "textures": {
         "particle": "#water"
     },

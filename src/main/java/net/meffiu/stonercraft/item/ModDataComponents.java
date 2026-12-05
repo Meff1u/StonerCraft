@@ -3,6 +3,7 @@ package net.meffiu.stonercraft.item;
 import com.mojang.serialization.Codec;
 import net.fabricmc.fabric.api.item.v1.ItemComponentTooltipProviderRegistry;
 import net.meffiu.stonercraft.StonerCraft;
+import net.meffiu.stonercraft.block.BongBlock;
 import net.meffiu.stonercraft.power.PowerUse;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
@@ -106,6 +107,58 @@ public class ModDataComponents {
             DataComponentType.<Integer>builder()
                     .persistent(ExtraCodecs.NON_NEGATIVE_INT)
                     .networkSynchronized(ByteBufCodecs.VAR_INT)
+                    .ignoreSwapAnimation()
+                    .build()
+    );
+
+    // A bong carried as an item keeps what the placed one has; none of them replays the equip animation.
+    // Separate components so the item model can pick the water and the bowl by themselves.
+    // No component = empty bong
+    public static final DataComponentType<BongBlock.Water> BONG_WATER = Registry.register(
+            BuiltInRegistries.DATA_COMPONENT_TYPE,
+            StonerCraft.id("bong_water"),
+            DataComponentType.<BongBlock.Water>builder()
+                    .persistent(BongBlock.Water.CODEC)
+                    .networkSynchronized(BongBlock.Water.STREAM_CODEC)
+                    .ignoreSwapAnimation()
+                    .build()
+    );
+    // No component = empty bowl
+    public static final DataComponentType<BongLoad> BONG_LOAD = Registry.register(
+            BuiltInRegistries.DATA_COMPONENT_TYPE,
+            StonerCraft.id("bong_load"),
+            DataComponentType.<BongLoad>builder()
+                    .persistent(BongLoad.CODEC)
+                    .networkSynchronized(BongLoad.STREAM_CODEC)
+                    .ignoreSwapAnimation()
+                    .build()
+    );
+    // Hits since the water was changed; it turns dirty at BongBlockEntity.HITS_UNTIL_DIRTY
+    public static final DataComponentType<Integer> BONG_RESIDUE = Registry.register(
+            BuiltInRegistries.DATA_COMPONENT_TYPE,
+            StonerCraft.id("bong_residue"),
+            DataComponentType.<Integer>builder()
+                    .persistent(ExtraCodecs.NON_NEGATIVE_INT)
+                    .networkSynchronized(ByteBufCodecs.VAR_INT)
+                    .ignoreSwapAnimation()
+                    .build()
+    );
+    // Game time until which the bowl is still burning; a hit after that lights it again with the igniter
+    public static final DataComponentType<Long> BONG_LIT_UNTIL = Registry.register(
+            BuiltInRegistries.DATA_COMPONENT_TYPE,
+            StonerCraft.id("bong_lit_until"),
+            DataComponentType.<Long>builder()
+                    .persistent(Codec.LONG)
+                    .networkSynchronized(ByteBufCodecs.VAR_LONG)
+                    .ignoreSwapAnimation()
+                    .build()
+    );
+    public static final DataComponentType<BongLastHit> BONG_LAST_HIT = Registry.register(
+            BuiltInRegistries.DATA_COMPONENT_TYPE,
+            StonerCraft.id("bong_last_hit"),
+            DataComponentType.<BongLastHit>builder()
+                    .persistent(BongLastHit.CODEC)
+                    .networkSynchronized(BongLastHit.STREAM_CODEC)
                     .ignoreSwapAnimation()
                     .build()
     );

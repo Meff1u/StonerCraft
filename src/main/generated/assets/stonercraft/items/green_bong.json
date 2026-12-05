@@ -1,6 +1,55 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "stonercraft:block/green_bong"
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "stonercraft:block/green_bong"
+      },
+      {
+        "type": "minecraft:select",
+        "cases": [
+          {
+            "model": {
+              "type": "minecraft:model",
+              "model": "stonercraft:block/bong_water_clean"
+            },
+            "when": "clean"
+          },
+          {
+            "model": {
+              "type": "minecraft:model",
+              "model": "stonercraft:block/bong_water_dirty"
+            },
+            "when": "dirty"
+          }
+        ],
+        "component": "stonercraft:bong_water",
+        "fallback": {
+          "type": "minecraft:empty"
+        },
+        "property": "minecraft:component"
+      },
+      {
+        "type": "minecraft:condition",
+        "component": "stonercraft:bong_load",
+        "on_false": {
+          "type": "minecraft:empty"
+        },
+        "on_true": {
+          "type": "minecraft:condition",
+          "on_false": {
+            "type": "minecraft:model",
+            "model": "stonercraft:block/bong_bowl_packed"
+          },
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "stonercraft:block/bong_bowl_lit"
+          },
+          "property": "minecraft:using_item"
+        },
+        "property": "minecraft:has_component"
+      }
+    ]
   }
 }

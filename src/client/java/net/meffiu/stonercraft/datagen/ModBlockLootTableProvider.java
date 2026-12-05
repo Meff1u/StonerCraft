@@ -23,9 +23,11 @@ import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.EntryGroup;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction;
 import net.minecraft.world.level.storage.loot.functions.FunctionUserBuilder;
 import net.minecraft.world.level.storage.loot.functions.SetComponentsFunction;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.MatchBlock;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
@@ -41,7 +43,7 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
         generatePottedWildHemp();
         generateHempPlant();
         dropSelf(ModBlocks.DRYING_RACK);
-        ModBlocks.BONGS.forEach(this::dropSelf);
+        ModBlocks.BONGS.forEach(this::generateBong);
         dropSelf(ModBlocks.CURING_JAR);
         dropSelf(ModBlocks.GROW_POT);
         dropSelf(ModBlocks.COOKING_POT);
@@ -55,6 +57,19 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
     }
 
     // Shears keep the plant itself, otherwise it gives 1-2 seeds and maybe a flower; every drop keeps the strain
+    // A broken bong drops with its water, flower and dirt, like one picked up by hand
+    private void generateBong(Block bong) {
+        add(bong, LootTable.lootTable().withPool(applyExplosionCondition(bong, LootPool.lootPool()
+                .setRolls(ContextIntProviders.exactly(1))
+                .add(LootItem.lootTableItem(bong)
+                        .apply(CopyComponentsFunction.copyComponentsFromBlockEntity(LootContextParams.BLOCK_ENTITY)
+                                .include(ModDataComponents.BONG_WATER)
+                                .include(ModDataComponents.BONG_LOAD)
+                                .include(ModDataComponents.BONG_RESIDUE)
+                                .include(ModDataComponents.BONG_LIT_UNTIL)
+                                .include(ModDataComponents.BONG_LAST_HIT))))));
+    }
+
     private void generateWildHemp() {
         LootTable.Builder table = createShearsDispatchTable(ModBlocks.WILD_HEMP, EntryGroup.list(
                 countedItem(ModItems.HEMP_SEEDS, 1, 2),

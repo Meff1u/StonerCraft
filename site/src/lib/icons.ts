@@ -107,10 +107,20 @@ interface ItemModelRef {
 function itemModelRef(id: string, strain?: string): ItemModelRef | null {
     const file = readAsset(id, 'items', '.json');
     if (!file) return null;
-    let model = JSON.parse(file.toString('utf8')).model;
-    // Switches resolve to the look an item has in the inventory at rest: the GUI case of a display_context select,
-    // the strain's case (or the fallback) of other selects, the fullest state of a range_dispatch (a charged battery),
-    // the false branch of a condition (not in use)
+    const model = restModel(JSON.parse(file.toString('utf8')).model, strain);
+    if (!model?.model) return null;
+    const tints = (model.tints ?? []).map((tint: { type: string; value?: number }) =>
+        tint.type === 'minecraft:constant' && typeof tint.value === 'number' ? tint.value : -1,
+    );
+    return { model: model.model, tints };
+}
+
+/**
+ * Switches resolve to the look an item has in the inventory at rest: the GUI case of a display_context select,
+ * the strain's case (or the fallback) of other selects, the fullest state of a range_dispatch (a charged battery),
+ * the false branch of a condition (not in use, no component). Undefined when that look is empty.
+ */
+function restModel(model: any, strain?: string): any {
     while (model && model.type !== 'minecraft:model') {
         const gui = model.property === 'minecraft:display_context'
             && model.cases?.find((c: { when: string | string[] }) => [c.when].flat().includes('gui'));
@@ -118,11 +128,7 @@ function itemModelRef(id: string, strain?: string): ItemModelRef | null {
         model = (gui || match)?.model ?? (model.cases ? model.fallback ?? model.cases[0]?.model : undefined)
             ?? model.entries?.at(-1)?.model ?? model.on_false ?? model.fallback;
     }
-    if (!model?.model) return null;
-    const tints = (model.tints ?? []).map((tint: { type: string; value?: number }) =>
-        tint.type === 'minecraft:constant' && typeof tint.value === 'number' ? tint.value : -1,
-    );
-    return { model: model.model, tints };
+    return model;
 }
 
 /** Flat item: its layers (layer0, layer1, ...) drawn over each other, each multiplied by its tint. */
@@ -305,16 +311,18 @@ async function renderElements(model: Model, projection: Projection = project): P
 }
 
 /**
- * An item drawn as several block models side by side (vanilla beds: head and foot), as one model
- * whose elements are moved by each part's translation, or null for any other item.
+ * An item drawn as several block models side by side (vanilla beds: head and foot) or stacked (a bong
+ * and what is in it), as one model whose elements are moved by each part's translation, or null for any other item.
  */
 function compositeModel(id: string): Model | null {
     const file = readAsset(id, 'items', '.json');
     const root = file && JSON.parse(file.toString('utf8')).model;
     if (root?.type !== 'minecraft:composite') return null;
     const elements: Element[] = [];
-    for (const part of root.models) {
-        if (part.type !== 'minecraft:model') return null;
+    // Parts that switch (a carried bong's water and bowl) take their look at rest; an empty look adds nothing
+    for (const entry of root.models) {
+        const part = restModel(entry);
+        if (!part?.model) continue;
         const model = loadModel(part.model);
         const [dx, dy, dz] = (part.transformation?.translation ?? [0, 0, 0]).map((blocks: number) => blocks * 16);
         const move = ([x, y, z]: Vec3): Vec3 => [x + dx, y + dy, z + dz];

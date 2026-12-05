@@ -1,8 +1,12 @@
 package net.meffiu.stonercraft.block;
 
+import com.mojang.serialization.Codec;
+import io.netty.buffer.ByteBuf;
 import java.util.Map;
 import net.meffiu.stonercraft.block.entity.BongBlockEntity;
-import net.meffiu.stonercraft.item.JointItem;
+import net.meffiu.stonercraft.item.BongItem;
+import net.meffiu.stonercraft.item.BongLoad;
+import net.meffiu.stonercraft.item.ModDataComponents;
 import net.meffiu.stonercraft.item.ModItems;
 import net.meffiu.stonercraft.item.RollingPaperItem;
 import net.meffiu.stonercraft.particle.ModParticles;
@@ -10,6 +14,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -18,6 +24,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUtils;
@@ -46,8 +53,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 /**
- * A glass bong: fill it with a water bottle, pack a dried flower, light it with an igniter and
- * hold use to take a hit. Everything visible lives in the block state, so it needs no renderer.
+ * A glass bong standing somewhere: fill it with a water bottle and pack a dried flower, then pick it
+ * up with an empty hand and smoke it from the hand (BongItem). Picking up, placing and breaking keep
+ * what is in it. Everything visible lives in the block state, so it needs no renderer.
  */
 public class BongBlock extends BaseEntityBlock {
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
@@ -101,9 +109,6 @@ public class BongBlock extends BaseEntityBlock {
             }
             return InteractionResult.SUCCESS;
         }
-        if (stack.is(JointItem.IGNITERS) && state.getValue(BOWL) == Bowl.PACKED) {
-            return light(stack, state, level, pos, player, hand, bong);
-        }
         return InteractionResult.TRY_WITH_EMPTY_HAND;
     }
 
@@ -112,15 +117,10 @@ public class BongBlock extends BaseEntityBlock {
         if (!(level.getBlockEntity(pos) instanceof BongBlockEntity bong)) {
             return InteractionResult.PASS;
         }
-        Bowl bowl = state.getValue(BOWL);
-        if (bowl == Bowl.LIT && state.getValue(WATER) != Water.EMPTY) {
-            if (level instanceof ServerLevel serverLevel) {
-                bong.inhale(serverLevel, player);
+        if (player.isSecondaryUseActive()) {
+            if (state.getValue(BOWL) == Bowl.EMPTY || !bong.canUnpack()) {
+                return InteractionResult.PASS;
             }
-            // Repeats every few ticks while use is held, so no arm swing
-            return InteractionResult.CONSUME;
-        }
-        if (bowl == Bowl.PACKED && player.isSecondaryUseActive() && bong.canUnpack()) {
             if (level instanceof ServerLevel) {
                 ItemStack taken = bong.unpack();
                 if (!player.getInventory().add(taken)) {
@@ -132,7 +132,19 @@ public class BongBlock extends BaseEntityBlock {
             }
             return InteractionResult.SUCCESS;
         }
-        return InteractionResult.PASS;
+        // Also reached with an item in hand that the bong does not take; only an empty hand picks it up
+        if (!player.getMainHandItem().isEmpty()) {
+            return InteractionResult.PASS;
+        }
+        if (level instanceof ServerLevel) {
+            ItemStack item = new ItemStack(this);
+            item.applyComponents(bong.collectComponents());
+            level.removeBlock(pos, false);
+            player.setItemInHand(InteractionHand.MAIN_HAND, item);
+            level.playSound(null, pos, SoundEvents.GLASS_HIT, SoundSource.BLOCKS, 0.8f, 1.3f);
+            level.gameEvent(player, GameEvent.BLOCK_DESTROY, pos);
+        }
+        return InteractionResult.SUCCESS;
     }
 
     private static InteractionResult fill(
@@ -147,32 +159,7 @@ public class BongBlock extends BaseEntityBlock {
         return InteractionResult.SUCCESS;
     }
 
-    private InteractionResult light(
-            ItemStack igniter, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BongBlockEntity bong) {
-        if (state.getValue(WATER) == Water.EMPTY) {
-            if (!level.isClientSide()) {
-                player.sendOverlayMessage(Component.translatable(NEEDS_WATER_KEY));
-            }
-            return InteractionResult.SUCCESS;
-        }
-        if (level instanceof ServerLevel serverLevel) {
-            boolean fireCharge = igniter.is(Items.FIRE_CHARGE);
-            if (igniter.isDamageableItem()) {
-                igniter.hurtAndBreak(1, player, hand);
-            } else {
-                igniter.consume(1, player);
-            }
-            bong.markLit(serverLevel.getGameTime());
-            level.setBlock(pos, state.setValue(BOWL, Bowl.LIT), Block.UPDATE_ALL);
-            level.scheduleTick(pos, this, BURN_OUT_TICKS);
-            level.playSound(null, pos, fireCharge ? SoundEvents.FIRECHARGE_USE : SoundEvents.FLINTANDSTEEL_USE,
-                    SoundSource.BLOCKS, 1.0f, 0.9f + level.getRandom().nextFloat() * 0.3f);
-            level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
-        }
-        return InteractionResult.SUCCESS;
-    }
-
-    // Scheduled when lit; every hit pushes the burn-out back, so check the real time and wait the rest
+    // Scheduled when a lit bong is put down; check the real time and wait the rest
     @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (state.getValue(BOWL) != Bowl.LIT || !(level.getBlockEntity(pos) instanceof BongBlockEntity bong)) {
@@ -204,15 +191,31 @@ public class BongBlock extends BaseEntityBlock {
                 pos.getZ() + 0.5 + facing.getStepZ() * BOWL_OFFSET);
     }
 
-    private static boolean isWaterBottle(ItemStack stack) {
+    public static boolean isWaterBottle(ItemStack stack) {
         PotionContents potion = stack.get(DataComponents.POTION_CONTENTS);
         return stack.is(Items.POTION) && potion != null && potion.is(Potions.WATER);
     }
 
     @Override
     public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
-        // The bowl points at the player who placed it
-        return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
+        // The bowl points at the player who placed it; water and bowl come from the item
+        ItemStack item = context.getItemInHand();
+        BongLoad load = item.get(ModDataComponents.BONG_LOAD);
+        Bowl bowl = load == null ? Bowl.EMPTY
+                : BongItem.isLit(item, context.getLevel().getGameTime()) ? Bowl.LIT : Bowl.PACKED;
+        return defaultBlockState()
+                .setValue(FACING, context.getHorizontalDirection().getOpposite())
+                .setValue(WATER, item.getOrDefault(ModDataComponents.BONG_WATER, Water.EMPTY))
+                .setValue(BOWL, bowl);
+    }
+
+    // After the item's components reached the block entity
+    @Override
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
+        if (state.getValue(BOWL) == Bowl.LIT && level instanceof ServerLevel serverLevel
+                && level.getBlockEntity(pos) instanceof BongBlockEntity bong) {
+            level.scheduleTick(pos, this, (int) Math.max(1, BURN_OUT_TICKS - (serverLevel.getGameTime() - bong.getLastUse())));
+        }
     }
 
     @Override
@@ -249,6 +252,9 @@ public class BongBlock extends BaseEntityBlock {
         EMPTY("empty"),
         CLEAN("clean"),
         DIRTY("dirty");
+
+        public static final Codec<Water> CODEC = StringRepresentable.fromEnum(Water::values);
+        public static final StreamCodec<ByteBuf, Water> STREAM_CODEC = ByteBufCodecs.idMapper(i -> values()[i], Water::ordinal);
 
         private final String serializedName;
 
