@@ -61,6 +61,15 @@
                     ],
                     "texture": "#joint"
                 },
+                "up": {
+                    "uv": [
+                        8,
+                        4,
+                        10,
+                        6
+                    ],
+                    "texture": "#joint"
+                },
                 "down": {
                     "uv": [
                         8,
@@ -129,6 +138,24 @@
                         3.5
                     ],
                     "texture": "#joint"
+                },
+                "up": {
+                    "uv": [
+                        8,
+                        0,
+                        11,
+                        3
+                    ],
+                    "texture": "#joint"
+                },
+                "down": {
+                    "uv": [
+                        8,
+                        0,
+                        11,
+                        3
+                    ],
+                    "texture": "#joint"
                 }
             }
         },
@@ -187,6 +214,24 @@
                         0,
                         6.5,
                         3.5
+                    ],
+                    "texture": "#joint"
+                },
+                "up": {
+                    "uv": [
+                        8,
+                        0,
+                        11,
+                        3
+                    ],
+                    "texture": "#joint"
+                },
+                "down": {
+                    "uv": [
+                        8,
+                        0,
+                        11,
+                        3
                     ],
                     "texture": "#joint"
                 }
@@ -251,6 +296,15 @@
                     "texture": "#joint"
                 },
                 "up": {
+                    "uv": [
+                        8,
+                        0,
+                        11,
+                        3
+                    ],
+                    "texture": "#joint"
+                },
+                "down": {
                     "uv": [
                         8,
                         0,
