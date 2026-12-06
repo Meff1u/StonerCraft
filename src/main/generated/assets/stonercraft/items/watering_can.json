@@ -4,33 +4,81 @@
     "cases": [
       {
         "model": {
-          "type": "minecraft:model",
-          "model": "stonercraft:item/watering_can_empty"
-        },
-        "when": 0
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "stonercraft:item/watering_can_full"
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "stonercraft:item/watering_can_empty"
+              },
+              "when": 0
+            },
+            {
+              "model": {
+                "type": "minecraft:model",
+                "model": "stonercraft:item/watering_can_full"
+              },
+              "when": [
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16
+              ]
+            }
+          ],
+          "component": "stonercraft:watering_can_water",
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "stonercraft:item/watering_can"
+          },
+          "property": "minecraft:component"
         },
         "when": [
-          9,
-          10,
-          11,
-          12,
-          13,
-          14,
-          15,
-          16
+          "gui",
+          "ground",
+          "fixed",
+          "on_shelf"
         ]
       }
     ],
-    "component": "stonercraft:watering_can_water",
     "fallback": {
-      "type": "minecraft:model",
-      "model": "stonercraft:item/watering_can"
+      "type": "minecraft:select",
+      "cases": [
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "stonercraft:item/watering_can_held_empty"
+          },
+          "when": 0
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "stonercraft:item/watering_can_held_full"
+          },
+          "when": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        }
+      ],
+      "component": "stonercraft:watering_can_water",
+      "fallback": {
+        "type": "minecraft:model",
+        "model": "stonercraft:item/watering_can_held"
+      },
+      "property": "minecraft:component"
     },
-    "property": "minecraft:component"
+    "property": "minecraft:display_context"
   }
 }

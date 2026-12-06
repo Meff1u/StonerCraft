@@ -1560,6 +1560,73 @@
         }
       }
     },
+    "watering_pour": {
+      "loop": true,
+      "animation_length": 2.0,
+      "bones": {
+        "right_arm": {
+          "rotation": {
+            "0.0": {
+              "vector": [
+                -45,
+                -15,
+                0
+              ]
+            },
+            "0.5": {
+              "vector": [
+                -45,
+                -11,
+                0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "1.0": {
+              "vector": [
+                -45,
+                -15,
+                0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "1.5": {
+              "vector": [
+                -45,
+                -19,
+                0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "2.0": {
+              "vector": [
+                -45,
+                -15,
+                0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "right_item": {
+          "rotation": {
+            "0.0": {
+              "vector": [
+                110,
+                0,
+                15
+              ]
+            },
+            "2.0": {
+              "vector": [
+                110,
+                0,
+                15
+              ]
+            }
+          }
+        }
+      }
+    },
     "rest": {
       "loop": false,
       "animation_length": 0.3,

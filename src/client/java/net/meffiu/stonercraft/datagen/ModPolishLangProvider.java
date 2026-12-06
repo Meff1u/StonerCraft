@@ -127,7 +127,7 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
         translations.add(ModBlocks.GROW_POT, "Donica do uprawy");
         translations.add(ModItems.WATERING_CAN, "Konewka");
         translations.add(WateringCanItem.WATER_KEY, "Woda: %s/%s");
-        translations.add(WateringCanItem.TOOLTIP_KEY, "Napełnij ze źródła wody, potem podlewaj donice i grządki");
+        translations.add(WateringCanItem.TOOLTIP_KEY, "Napełnij ze źródła wody, potem przytrzymaj PPM, żeby podlewać donice i grządki");
         translations.add(WateringCanItem.EMPTY_KEY, "Konewka jest pusta");
         translations.add(GrowPotComponentProvider.WATER_KEY, "Woda: %s");
         translations.add(PowerComponentProvider.POWER_KEY, "Zasilanie: %s");
@@ -347,7 +347,7 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
         translations.add(JeiTexts.INFO_WILD_HEMP, "Rośnie dziko w trawiastych biomach, a każda grupa biomów ma swoją odmianę: Plains na równinach (rzadziej w lasach i nad rzekami), Highland na górskich łąkach, w wiśniowych gajach i na wyżynach, Savanna na sawannach, Jungle w dżunglach. Zniszcz ją, żeby dostać nasiona i czasem kwiat, albo zetnij nożycami, żeby zachować roślinę.");
         translations.add(JeiTexts.INFO_GROW_FERTILIZER, "Użyj na konopi od kiełkowania do późnej wegetacji: te fazy potrzebują mniej punktów wzrostu, a zbiór daje %s kwiat więcej. Działa raz na roślinę.");
         translations.add(JeiTexts.INFO_BLOOM_FERTILIZER, "Użyj na konopi od przedkwitnienia do późnego kwitnienia: te fazy potrzebują mniej punktów wzrostu, a zbiór daje %s kwiat więcej. Działa raz na roślinę.");
-        translations.add(JeiTexts.INFO_WATERING_CAN, "Napełnij przy dowolnym źródle wody (%s użyć). Każde użycie dodaje poziom wody w donicy albo growboxie albo nawadnia ziemię uprawną 3×3.");
+        translations.add(JeiTexts.INFO_WATERING_CAN, "Napełnij przy dowolnym źródle wody (%s porcji). Przytrzymaj PPM na donicy, growboxie albo ziemi uprawnej, żeby lać: co pół sekundy dodaje poziom wody w donicy albo growboxie albo nawadnia ziemię uprawną 3×3. Możesz przesuwać wzrok po kilku naraz; wodę zużywają tylko suche.");
         translations.add(JeiTexts.INFO_GROW_LAMP, "Oświetla rośliny pod sobą, gdy dostaje sygnał redstone albo prąd E. Do jakości liczy się tylko słońce i lampy do uprawy: inne światło pozwala rosnąć, ale nie da Premium. Lampa nie przyspiesza wzrostu.");
         translations.add(JeiTexts.INFO_LED_GROW_PANEL, "Wisi pod sufitem i oświetla obszar %s×%s do %s bloków w dół. Liczy się do jakości jak lampa i przyspiesza wzrost. Zasilanie: redstone albo %s E/t.");
 

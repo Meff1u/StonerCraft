@@ -16,6 +16,7 @@ import net.meffiu.stonercraft.client.item.BatteryProperty;
 import net.meffiu.stonercraft.client.network.ModClientNetworking;
 import net.meffiu.stonercraft.client.particle.BubbleParticle;
 import net.meffiu.stonercraft.client.particle.SmokePuffParticle;
+import net.meffiu.stonercraft.client.particle.WaterDropParticle;
 import net.meffiu.stonercraft.client.renderer.ChargerRenderer;
 import net.meffiu.stonercraft.client.renderer.DryingRackRenderer;
 import net.meffiu.stonercraft.client.renderer.GrowboxRenderer;
@@ -56,6 +57,7 @@ public class StonerCraftClient implements ClientModInitializer {
         smoke(particles, ModParticles.HUGE_DIRTY_SMOKE, SmokePuffParticle.Style.HUGE_DIRTY_SMOKE);
         smoke(particles, ModParticles.VAPOUR, SmokePuffParticle.Style.VAPOUR);
         particles.register(ModParticles.BUBBLE, (FabricSpriteSet sprites) -> new BubbleParticle.Provider(sprites));
+        particles.register(ModParticles.WATER_DROP, (FabricSpriteSet sprites) -> new WaterDropParticle.Provider(sprites));
     }
 
     private static void smoke(ParticleProviderRegistry particles, SimpleParticleType type, SmokePuffParticle.Style style) {

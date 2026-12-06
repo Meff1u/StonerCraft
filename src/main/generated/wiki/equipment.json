@@ -109,6 +109,7 @@
     "premiumMinTicks": 10
   },
   "wateringCan": {
+    "pourTicks": 10,
     "uses": 16
   }
 }

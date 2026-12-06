@@ -127,7 +127,7 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         translations.add(ModBlocks.GROW_POT, "Grow Pot");
         translations.add(ModItems.WATERING_CAN, "Watering Can");
         translations.add(WateringCanItem.WATER_KEY, "Water: %s/%s");
-        translations.add(WateringCanItem.TOOLTIP_KEY, "Fill at a water source, then water pots or farmland");
+        translations.add(WateringCanItem.TOOLTIP_KEY, "Fill at a water source, then hold use to water pots or farmland");
         translations.add(WateringCanItem.EMPTY_KEY, "The watering can is empty");
         translations.add(GrowPotComponentProvider.WATER_KEY, "Water: %s");
         translations.add(PowerComponentProvider.POWER_KEY, "Power: %s");
@@ -346,7 +346,7 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         translations.add(JeiTexts.INFO_WILD_HEMP, "Grows wild in grassy biomes, and each biome group has its own strain: Plains in plains (rarer in forests and by rivers), Highland in meadows, cherry groves and windswept hills, Savanna in savannas, Jungle in jungles. Break it for seeds and sometimes a flower, or use shears to keep the plant.");
         translations.add(JeiTexts.INFO_GROW_FERTILIZER, "Use on a hemp plant from germination to late vegetation: those stages need fewer growth points and the harvest gives %s more flower. Works once per plant.");
         translations.add(JeiTexts.INFO_BLOOM_FERTILIZER, "Use on a hemp plant from pre-flowering to late flowering: those stages need fewer growth points and the harvest gives %s more flower. Works once per plant.");
-        translations.add(JeiTexts.INFO_WATERING_CAN, "Fill it at any water source (%s uses). Each use adds a water level to a grow pot or a growbox, or wets 3×3 farmland.");
+        translations.add(JeiTexts.INFO_WATERING_CAN, "Fill it at any water source (%s pours). Hold use on a grow pot, a growbox or farmland to pour: every half second adds a water level to a pot or a growbox, or wets 3×3 farmland. Sweep across several while pouring; only the dry ones use water.");
         translations.add(JeiTexts.INFO_GROW_LAMP, "Lights the plants below it while it gets a redstone signal or E power. Only sunlight and grow lamps count for quality: other light lets plants grow, but not reach Premium. A lamp does not speed up growth.");
         translations.add(JeiTexts.INFO_LED_GROW_PANEL, "Hangs under the ceiling and lights a %s×%s area up to %s blocks down. Counts as grow light for quality and makes plants grow faster. Power: redstone or %s E/t.");
 

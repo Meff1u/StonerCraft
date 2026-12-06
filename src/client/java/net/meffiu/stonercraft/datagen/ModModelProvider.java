@@ -138,6 +138,13 @@ public class ModModelProvider extends FabricModelProvider {
     // Loaded: a block of buds inside the glass
     private static final ModelTemplate VAPORIZER_HELD_LOADED_TEMPLATE = new ModelTemplate(
             Optional.of(StonerCraft.id("item/template_vaporizer_held_loaded")), Optional.empty(), BODY, WINDOW, LED, HERB);
+    // 3D watering can in hand: empty (no water surface), about half and more than half full
+    private static final ModelTemplate WATERING_CAN_HELD_EMPTY_TEMPLATE = new ModelTemplate(
+            Optional.of(StonerCraft.id("item/template_watering_can_held_empty")), Optional.empty(), BODY);
+    private static final ModelTemplate WATERING_CAN_HELD_TEMPLATE = new ModelTemplate(
+            Optional.of(StonerCraft.id("item/template_watering_can_held")), Optional.empty(), BODY, WATER);
+    private static final ModelTemplate WATERING_CAN_HELD_FULL_TEMPLATE = new ModelTemplate(
+            Optional.of(StonerCraft.id("item/template_watering_can_held_full")), Optional.empty(), BODY, WATER);
     private static final ModelTemplate CHARGER_TEMPLATE = new ModelTemplate(
             Optional.of(StonerCraft.id("block/template_charger")), Optional.empty(), SIDE, TOP);
     // The lit LED glows on its own (light_emission in the template)
@@ -228,18 +235,35 @@ public class ModModelProvider extends FabricModelProvider {
         createVaporizer(itemModels);
     }
 
-    // Water shows in the can's opening: empty, about half (the fallback) or more than half full
+    // Water shows in the can's opening: empty, about half (the fallback) or more than half full.
+    // Flat icon in the inventory, on the ground and in frames; a 3D can in hand with the water at the same level.
     private static void createWateringCan(ItemModelGenerators itemModels) {
         Item can = ModItems.WATERING_CAN;
-        List<Integer> full = new ArrayList<>();
+        TextureMapping held = new TextureMapping()
+                .put(BODY, TextureMapping.getItemTexture(can, "_held"))
+                .put(WATER, TextureMapping.getItemTexture(can, "_water"));
+        itemModels.itemModelOutput.accept(can, inHand(
+                wateringCanLevels(
+                        itemModels.createFlatItemModel(can, "_empty", ModelTemplates.FLAT_ITEM),
+                        itemModels.createFlatItemModel(can, ModelTemplates.FLAT_ITEM),
+                        itemModels.createFlatItemModel(can, "_full", ModelTemplates.FLAT_ITEM)),
+                wateringCanLevels(
+                        WATERING_CAN_HELD_EMPTY_TEMPLATE.create(ModelLocationUtils.getModelLocation(can, "_held_empty"),
+                                new TextureMapping().put(BODY, TextureMapping.getItemTexture(can, "_held")), itemModels.modelOutput),
+                        WATERING_CAN_HELD_TEMPLATE.create(ModelLocationUtils.getModelLocation(can, "_held"), held, itemModels.modelOutput),
+                        WATERING_CAN_HELD_FULL_TEMPLATE.create(ModelLocationUtils.getModelLocation(can, "_held_full"), held,
+                                itemModels.modelOutput))));
+    }
+
+    private static ItemModel.Unbaked wateringCanLevels(Identifier empty, Identifier half, Identifier full) {
+        List<Integer> moreThanHalf = new ArrayList<>();
         for (int water = WateringCanItem.CAPACITY / 2 + 1; water <= WateringCanItem.CAPACITY; water++) {
-            full.add(water);
+            moreThanHalf.add(water);
         }
-        itemModels.itemModelOutput.accept(can, ItemModelUtils.select(
-                new ComponentContents<>(ModDataComponents.WATERING_CAN_WATER),
-                ItemModelUtils.plainModel(itemModels.createFlatItemModel(can, ModelTemplates.FLAT_ITEM)),
-                ItemModelUtils.when(0, ItemModelUtils.plainModel(itemModels.createFlatItemModel(can, "_empty", ModelTemplates.FLAT_ITEM))),
-                ItemModelUtils.when(full, ItemModelUtils.plainModel(itemModels.createFlatItemModel(can, "_full", ModelTemplates.FLAT_ITEM)))));
+        return ItemModelUtils.select(new ComponentContents<>(ModDataComponents.WATERING_CAN_WATER),
+                ItemModelUtils.plainModel(half),
+                ItemModelUtils.when(0, ItemModelUtils.plainModel(empty)),
+                ItemModelUtils.when(moreThanHalf, ItemModelUtils.plainModel(full)));
     }
 
     // Flat icon in the inventory, on the ground and in frames; a small 3D joint in hand. The lit joint burns down

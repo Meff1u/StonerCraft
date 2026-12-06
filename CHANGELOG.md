@@ -4,6 +4,9 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 
 ## [Unreleased]
 
+### Changed
+- The watering can is a 3D can in your hand, with the water level showing in its opening. To water, hold use: you tip the can and a stream of drops arcs from the spout to where you look, one pour every half second. Keep holding and look along a row of pots or beds to water them all; only the dry ones use water.
+
 ## [1.0.0-beta.16+26.3] - 2026-12-06
 
 ### Changed

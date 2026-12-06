@@ -19,6 +19,8 @@ public class ModParticles {
     public static final SimpleParticleType VAPOUR = register("vapour");
     /** A bubble rising in bong water that pops at the end of its life. */
     public static final SimpleParticleType BUBBLE = register("bubble");
+    /** A drop poured from the watering can; the speed passed in is its direction. */
+    public static final SimpleParticleType WATER_DROP = register("water_drop");
 
     private static SimpleParticleType register(String name) {
         return Registry.register(BuiltInRegistries.PARTICLE_TYPE, StonerCraft.id(name), FabricParticleTypes.simple());

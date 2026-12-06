@@ -21,14 +21,16 @@ Carries water for many waterings, so you do not need a bucket trip for every pot
 
 ## Usage
 
-- **Fill it** by using it on a water source. The source stays. A full can holds <Value of="wateringCan.uses" /> uses.
-- **Grow pot**: each use adds one water level. See <ItemLink id="stonercraft:grow_pot" />.
-- **Farmland**: one use fully waters a 3×3 area around the block you click.
-- **Growbox**: each use adds one level to the tank of a <ItemLink id="stonercraft:growbox" />.
+- **Fill it** by using it on a water source. The source stays. A full can holds <Value of="wateringCan.uses" /> pours.
+- **Pour** by holding use on what you want to water. You tip the can and water streams from the spout. Every <Value of="wateringCan.pourTicks" as="time" /> of pouring is one pour from the can.
+- **Grow pot**: each pour adds one water level. See <ItemLink id="stonercraft:grow_pot" />.
+- **Farmland**: one pour fully waters a 3×3 area around the block you look at.
+- **Growbox**: each pour adds one level to the tank of a <ItemLink id="stonercraft:growbox" />.
 
 ## Mechanics
 
-- Clicking a plant waters whatever it stands on.
+- Pouring onto a plant waters whatever it stands on.
+- Keep holding use and look from one pot or bed to the next to water a whole row. Pouring stops when you look at something the can cannot water, and starts again when you look back.
 - Nothing is used up when the pot, the tank or all the farmland is already full.
 - The bar under the icon and the tooltip show how much water is left. Cans do not stack.
-- The can itself shows it too: it looks empty, half full, or full while more than half of its water is left.
+- The can itself shows it too: it looks empty, half full, or full while more than half of its water is left. In your hand you see the water in the opening at the back of the can.

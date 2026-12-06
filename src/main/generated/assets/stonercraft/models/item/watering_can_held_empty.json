@@ -1,0 +1,6 @@
+{
+  "parent": "stonercraft:item/template_watering_can_held_empty",
+  "textures": {
+    "body": "stonercraft:item/watering_can_held"
+  }
+}

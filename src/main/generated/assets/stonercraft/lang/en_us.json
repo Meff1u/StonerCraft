@@ -258,7 +258,7 @@
   "jei.stonercraft.info.grow_fertilizer": "Use on a hemp plant from germination to late vegetation: those stages need fewer growth points and the harvest gives %s more flower. Works once per plant.",
   "jei.stonercraft.info.grow_lamp": "Lights the plants below it while it gets a redstone signal or E power. Only sunlight and grow lamps count for quality: other light lets plants grow, but not reach Premium. A lamp does not speed up growth.",
   "jei.stonercraft.info.led_grow_panel": "Hangs under the ceiling and lights a %s×%s area up to %s blocks down. Counts as grow light for quality and makes plants grow faster. Power: redstone or %s E/t.",
-  "jei.stonercraft.info.watering_can": "Fill it at any water source (%s uses). Each use adds a water level to a grow pot or a growbox, or wets 3×3 farmland.",
+  "jei.stonercraft.info.watering_can": "Fill it at any water source (%s pours). Hold use on a grow pot, a growbox or farmland to pour: every half second adds a water level to a pot or a growbox, or wets 3×3 farmland. Sweep across several while pouring; only the dry ones use water.",
   "jei.stonercraft.info.wild_hemp": "Grows wild in grassy biomes, and each biome group has its own strain: Plains in plains (rarer in forests and by rivers), Highland in meadows, cherry groves and windswept hills, Savanna in savannas, Jungle in jungles. Break it for seeds and sometimes a flower, or use shears to keep the plant.",
   "jei.stonercraft.no_power": "No power needed",
   "jei.stonercraft.pauses_in_rain": "Pauses in rain under the open sky",
@@ -345,6 +345,6 @@
   "tooltip.stonercraft.vaporizer.chamber_empty": "empty",
   "tooltip.stonercraft.vaporizer.dirty": "Dirty: brush it clean",
   "tooltip.stonercraft.vaporizer.puffs_left": "puffs %s/%s",
-  "tooltip.stonercraft.watering_can": "Fill at a water source, then water pots or farmland",
+  "tooltip.stonercraft.watering_can": "Fill at a water source, then hold use to water pots or farmland",
   "tooltip.stonercraft.watering_can_water": "Water: %s/%s"
 }

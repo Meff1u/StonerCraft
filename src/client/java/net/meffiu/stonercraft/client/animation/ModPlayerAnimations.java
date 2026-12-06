@@ -18,6 +18,7 @@ import net.meffiu.stonercraft.item.LitJointItem;
 import net.meffiu.stonercraft.item.ModItems;
 import net.meffiu.stonercraft.item.RollingPaperItem;
 import net.meffiu.stonercraft.item.VaporizerItem;
+import net.meffiu.stonercraft.item.WateringCanItem;
 import net.meffiu.stonercraft.network.PlayerAnimationPayload;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -30,7 +31,7 @@ import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Body animations of smoking, played with Player Animation Library.
+ * Body animations of smoking and watering, played with Player Animation Library.
  * Animations are written for the right hand and mirrored when the left one does the work.
  */
 public final class ModPlayerAnimations {
@@ -53,11 +54,14 @@ public final class ModPlayerAnimations {
     private static final Identifier BONG_HIT = StonerCraft.id("bong_hit");
     private static final Identifier BONG_EXHALE = StonerCraft.id("bong_exhale");
     private static final Identifier BONG_PACK = StonerCraft.id("bong_pack");
+    private static final Identifier WATERING_POUR = StonerCraft.id("watering_pour");
     // Every animated bone at rest: fading into it eases the body back after an interrupted use
     private static final Identifier REST = StonerCraft.id("rest");
 
     private static final int FADE_TICKS = 3;
     private static final int REST_FADE_TICKS = 5;
+    // The pouring animation is a loop that starts in the pose, so the fade is the whole lift
+    private static final int POUR_FADE_TICKS = 6;
 
     // First person shows the third-person arms during an animation; only the ones doing something
     private static final FirstPersonConfiguration ONE_HAND = new FirstPersonConfiguration(true, false, true, false, false);
@@ -106,7 +110,7 @@ public final class ModPlayerAnimations {
                 if (controller != null) {
                     if (use != null) {
                         state.left = isLeft(player, player.getUsedItemHand());
-                        start(controller, use.hold, state.left, use.firstPerson, FADE_TICKS);
+                        start(controller, use.hold, state.left, use.firstPerson, use.fadeTicks);
                     } else {
                         finish(controller, state);
                     }
@@ -156,25 +160,30 @@ public final class ModPlayerAnimations {
     }
 
     private enum Use {
-        JOINT(ModItems.LIT_JOINT, LitJointItem.PUFF_TICKS, JOINT_PUFF, JOINT_EXHALE, ONE_HAND),
-        VAPORIZER(ModItems.VAPORIZER, VaporizerItem.PUFF_TICKS, VAPORIZER_PUFF, VAPORIZER_EXHALE, ONE_HAND),
-        ROLLING_PAPER(ModItems.ROLLING_PAPER, RollingPaperItem.ROLL_TICKS, ROLLING, null, BOTH_HANDS),
+        JOINT(ModItems.LIT_JOINT, LitJointItem.PUFF_TICKS, JOINT_PUFF, JOINT_EXHALE, ONE_HAND, FADE_TICKS),
+        VAPORIZER(ModItems.VAPORIZER, VaporizerItem.PUFF_TICKS, VAPORIZER_PUFF, VAPORIZER_EXHALE, ONE_HAND, FADE_TICKS),
+        ROLLING_PAPER(ModItems.ROLLING_PAPER, RollingPaperItem.ROLL_TICKS, ROLLING, null, BOTH_HANDS, FADE_TICKS),
         // Any of the bongs; which one of the two the other hand decides
-        BONG(null, BongItem.HIT_TICKS, BONG_HIT, BONG_EXHALE, BOTH_HANDS),
-        BONG_PACK(null, BongItem.PACK_TICKS, ModPlayerAnimations.BONG_PACK, null, BOTH_HANDS);
+        BONG(null, BongItem.HIT_TICKS, BONG_HIT, BONG_EXHALE, BOTH_HANDS, FADE_TICKS),
+        BONG_PACK(null, BongItem.PACK_TICKS, ModPlayerAnimations.BONG_PACK, null, BOTH_HANDS, FADE_TICKS),
+        // Pouring never completes: letting go always eases back to rest
+        WATERING_CAN(ModItems.WATERING_CAN, WateringCanItem.USE_TICKS, WATERING_POUR, null, ONE_HAND, POUR_FADE_TICKS);
 
         private final @Nullable Item item;
         private final int duration;
         private final Identifier hold;
         private final @Nullable Identifier done;
         private final FirstPersonConfiguration firstPerson;
+        private final int fadeTicks;
 
-        Use(@Nullable Item item, int duration, Identifier hold, @Nullable Identifier done, FirstPersonConfiguration firstPerson) {
+        Use(@Nullable Item item, int duration, Identifier hold, @Nullable Identifier done, FirstPersonConfiguration firstPerson,
+                int fadeTicks) {
             this.item = item;
             this.duration = duration;
             this.hold = hold;
             this.done = done;
             this.firstPerson = firstPerson;
+            this.fadeTicks = fadeTicks;
         }
 
         private static @Nullable Use of(AbstractClientPlayer player) {

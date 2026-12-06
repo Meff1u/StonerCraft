@@ -628,6 +628,7 @@ public class ModWikiDataProvider implements DataProvider {
 
         JsonObject wateringCan = new JsonObject();
         wateringCan.addProperty("uses", WateringCanItem.CAPACITY);
+        wateringCan.addProperty("pourTicks", WateringCanItem.POUR_TICKS);
         equipment.add("wateringCan", wateringCan);
 
         JsonObject power = new JsonObject();
