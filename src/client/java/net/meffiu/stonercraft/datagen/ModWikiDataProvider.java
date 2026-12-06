@@ -422,6 +422,7 @@ public class ModWikiDataProvider implements DataProvider {
         JsonObject vaporizer = new JsonObject();
         vaporizer.addProperty("puffs", VaporizerItem.PUFFS_PER_FLOWER);
         vaporizer.addProperty("puffTicks", VaporizerItem.PUFF_TICKS);
+        vaporizer.addProperty("loadTicks", VaporizerItem.LOAD_TICKS);
         vaporizer.addProperty("capacity", VaporizerItem.CAPACITY);
         vaporizer.addProperty("energyPerPuff", VaporizerItem.ENERGY_PER_PUFF);
         vaporizer.addProperty("batteryPuffs", VaporizerItem.CAPACITY / VaporizerItem.ENERGY_PER_PUFF);

@@ -135,12 +135,12 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
         translations.add(PowerComponentProvider.ENERGY_KEY, "E");
         translations.add(PowerComponentProvider.NONE_KEY, "brak");
         translations.add(ModItems.VAPORIZER, "Waporyzator");
-        translations.add(VaporizerItem.TOOLTIP_KEY, "Upuść na niego susz, żeby załadować, potem przytrzymaj PPM, żeby zaciągnąć");
+        translations.add(VaporizerItem.TOOLTIP_KEY, "Ładowanie: upuść na niego susz albo trzymaj susz w drugiej ręce i przytrzymaj PPM. Potem przytrzymaj PPM, żeby zaciągnąć");
         translations.add(VaporizerItem.BATTERY_KEY, "Bateria: %s/%s E");
         translations.add(VaporizerItem.CHAMBER_KEY, "Komora: %s");
         translations.add(VaporizerItem.CHAMBER_EMPTY_KEY, "pusta");
         translations.add(VaporizerItem.PUFFS_LEFT_KEY, "buchy %s/%s");
-        translations.add(VaporizerItem.EMPTY_CHAMBER_MESSAGE_KEY, "Komora jest pusta: upuść susz na waporyzator");
+        translations.add(VaporizerItem.EMPTY_CHAMBER_MESSAGE_KEY, "Komora jest pusta: upuść susz na waporyzator albo weź go do drugiej ręki");
         translations.add(VaporizerItem.BATTERY_EMPTY_MESSAGE_KEY, "Bateria rozładowana, naładuj ją na ładowarce");
         translations.add(VaporizerItem.DIRTY_KEY, "Brudny: wyczyść go pędzlem");
         translations.add(ModBlocks.CHARGER, "Ładowarka");

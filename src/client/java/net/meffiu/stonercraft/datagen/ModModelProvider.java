@@ -50,6 +50,7 @@ import net.minecraft.client.renderer.block.dispatch.VariantMutator;
 import net.minecraft.client.renderer.item.EmptyModel;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.renderer.item.SelectItemModel;
+import net.minecraft.client.renderer.item.properties.numeric.UseDuration;
 import net.minecraft.client.renderer.item.properties.select.ComponentContents;
 import net.minecraft.client.renderer.item.properties.select.DisplayContext;
 import net.minecraft.client.resources.model.sprite.Material;
@@ -138,6 +139,11 @@ public class ModModelProvider extends FabricModelProvider {
     // Loaded: a block of buds inside the glass
     private static final ModelTemplate VAPORIZER_HELD_LOADED_TEMPLATE = new ModelTemplate(
             Optional.of(StonerCraft.id("item/template_vaporizer_held_loaded")), Optional.empty(), BODY, WINDOW, LED, HERB);
+    // Loading from the other hand: the mouthpiece pulled off, before and after the buds drop in
+    private static final ModelTemplate VAPORIZER_HELD_OPEN_TEMPLATE = new ModelTemplate(
+            Optional.of(StonerCraft.id("item/template_vaporizer_held_open")), Optional.empty(), BODY, WINDOW, LED);
+    private static final ModelTemplate VAPORIZER_HELD_OPEN_LOADED_TEMPLATE = new ModelTemplate(
+            Optional.of(StonerCraft.id("item/template_vaporizer_held_open_loaded")), Optional.empty(), BODY, WINDOW, LED, HERB);
     // 3D watering can in hand: empty (no water surface), about half and more than half full
     private static final ModelTemplate WATERING_CAN_HELD_EMPTY_TEMPLATE = new ModelTemplate(
             Optional.of(StonerCraft.id("item/template_watering_can_held_empty")), Optional.empty(), BODY);
@@ -304,20 +310,29 @@ public class ModModelProvider extends FabricModelProvider {
     }
 
     // Flat icon: the pen with its chamber window (empty, loaded, residue, glowing during a puff) under a battery LED layer.
-    // In hand: the 3D pen with the same window looks and LED.
+    // In hand: the 3D pen with the same window looks and LED, and the loading steps while flower goes in from the other hand.
     private static void createVaporizer(ItemModelGenerators itemModels) {
         itemModels.itemModelOutput.accept(ModItems.VAPORIZER, inHand(
-                vaporizerTree((look, led) -> vaporizerFlat(itemModels, look, led)),
-                vaporizerTree((look, led) -> vaporizerHeld(itemModels, look, led))));
+                vaporizerTree((look, led) -> vaporizerFlat(itemModels, look, led), false),
+                vaporizerTree((look, led) -> vaporizerHeld(itemModels, look, led), true)));
     }
 
-    private static ItemModel.Unbaked vaporizerTree(BiFunction<String, String, ItemModel.Unbaked> leaf) {
+    private static ItemModel.Unbaked vaporizerTree(BiFunction<String, String, ItemModel.Unbaked> leaf, boolean loadingSteps) {
         ItemModel.Unbaked loadedUsing = dirtySelect(withBattery(leaf, "_loaded_glow"), withBattery(leaf, "_loaded_dirty_glow"));
         ItemModel.Unbaked loaded = dirtySelect(withBattery(leaf, "_loaded"), withBattery(leaf, "_loaded_dirty"));
         ItemModel.Unbaked empty = dirtySelect(withBattery(leaf, ""), withBattery(leaf, "_dirty"));
+        // An empty chamber is only ever in use while it is being loaded
+        ItemModel.Unbaked emptyUsing = loadingSteps
+                ? ItemModelUtils.rangeSelect(new UseDuration(false), empty,
+                        ItemModelUtils.override(dirtySelect(withBattery(leaf, "_open"), withBattery(leaf, "_open_dirty")),
+                                VaporizerItem.LOAD_OPEN_TICK),
+                        ItemModelUtils.override(dirtySelect(withBattery(leaf, "_open_loaded"), withBattery(leaf, "_open_loaded_dirty")),
+                                VaporizerItem.LOAD_DROP_TICK),
+                        ItemModelUtils.override(loaded, VaporizerItem.LOAD_CLOSE_TICK))
+                : empty;
         return ItemModelUtils.conditional(ItemModelUtils.hasComponent(ModDataComponents.VAPORIZER_CHAMBER),
                 ItemModelUtils.conditional(ItemModelUtils.isUsingItem(), loadedUsing, loaded),
-                empty);
+                ItemModelUtils.conditional(ItemModelUtils.isUsingItem(), emptyUsing, empty));
     }
 
     // Residue is capped at the dirty threshold, so the pen looks dirty exactly when it smokes dirty
@@ -341,10 +356,12 @@ public class ModModelProvider extends FabricModelProvider {
                 itemModels.modelOutput));
     }
 
-    // item/vaporizer_held<look>_<led>: body sheet, clear or dirty glass, the LED colour and, when loaded, buds inside
+    // item/vaporizer_held<look>_<led>: body sheet, clear or dirty glass, the LED colour, buds inside when loaded,
+    // the mouthpiece off when open
     private static ItemModel.Unbaked vaporizerHeld(ItemModelGenerators itemModels, String look, String led) {
         Item item = ModItems.VAPORIZER;
-        boolean loaded = look.startsWith("_loaded");
+        boolean loaded = look.contains("_loaded");
+        boolean open = look.startsWith("_open");
         TextureMapping textures = new TextureMapping()
                 .put(BODY, TextureMapping.getItemTexture(item, "_held"))
                 .put(WINDOW, TextureMapping.getItemTexture(item, look.contains("dirty") ? "_glass_dirty" : "_glass"))
@@ -352,7 +369,9 @@ public class ModModelProvider extends FabricModelProvider {
         if (loaded) {
             textures.put(HERB, TextureMapping.getItemTexture(item, look.endsWith("_glow") ? "_herb_glow" : "_herb"));
         }
-        ModelTemplate template = loaded ? VAPORIZER_HELD_LOADED_TEMPLATE : VAPORIZER_HELD_TEMPLATE;
+        ModelTemplate template = open
+                ? (loaded ? VAPORIZER_HELD_OPEN_LOADED_TEMPLATE : VAPORIZER_HELD_OPEN_TEMPLATE)
+                : (loaded ? VAPORIZER_HELD_LOADED_TEMPLATE : VAPORIZER_HELD_TEMPLATE);
         return ItemModelUtils.plainModel(template.create(
                 ModelLocationUtils.getModelLocation(item, "_held" + look + "_" + led), textures, itemModels.modelOutput));
     }

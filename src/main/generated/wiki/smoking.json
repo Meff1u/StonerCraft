@@ -409,6 +409,7 @@
     "capacity": 8000,
     "dirtyCoughMultiplier": 1.0,
     "energyPerPuff": 200,
+    "loadTicks": 30,
     "puffTicks": 24,
     "puffs": 6,
     "puffsUntilDirty": 18

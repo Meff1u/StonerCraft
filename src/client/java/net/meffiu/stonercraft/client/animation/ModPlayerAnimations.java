@@ -47,6 +47,7 @@ public final class ModPlayerAnimations {
     private static final Identifier JOINT_EXHALE = StonerCraft.id("joint_exhale");
     private static final Identifier VAPORIZER_PUFF = StonerCraft.id("vaporizer_puff");
     private static final Identifier VAPORIZER_EXHALE = StonerCraft.id("vaporizer_exhale");
+    private static final Identifier VAPORIZER_LOAD = StonerCraft.id("vaporizer_load");
     private static final Identifier ROLLING = StonerCraft.id("rolling");
     private static final Identifier LIGHT_IGNITER = StonerCraft.id("light_igniter");
     private static final Identifier LIGHT_FIRE = StonerCraft.id("light_fire");
@@ -162,6 +163,8 @@ public final class ModPlayerAnimations {
     private enum Use {
         JOINT(ModItems.LIT_JOINT, LitJointItem.PUFF_TICKS, JOINT_PUFF, JOINT_EXHALE, ONE_HAND, FADE_TICKS),
         VAPORIZER(ModItems.VAPORIZER, VaporizerItem.PUFF_TICKS, VAPORIZER_PUFF, VAPORIZER_EXHALE, ONE_HAND, FADE_TICKS),
+        // Ends at rest by itself; the first puff may follow straight away
+        VAPORIZER_LOAD(null, VaporizerItem.LOAD_TICKS, ModPlayerAnimations.VAPORIZER_LOAD, null, BOTH_HANDS, FADE_TICKS),
         ROLLING_PAPER(ModItems.ROLLING_PAPER, RollingPaperItem.ROLL_TICKS, ROLLING, null, BOTH_HANDS, FADE_TICKS),
         // Any of the bongs; which one of the two the other hand decides
         BONG(null, BongItem.HIT_TICKS, BONG_HIT, BONG_EXHALE, BOTH_HANDS, FADE_TICKS),
@@ -193,6 +196,9 @@ public final class ModPlayerAnimations {
             ItemStack used = player.getUseItem();
             if (used.getItem() instanceof BongItem) {
                 return BongItem.actionOf(player, used) == BongItem.Action.PACK ? BONG_PACK : BONG;
+            }
+            if (used.is(ModItems.VAPORIZER) && VaporizerItem.isLoading(used)) {
+                return VAPORIZER_LOAD;
             }
             for (Use use : values()) {
                 if (use.item != null && used.is(use.item)) {

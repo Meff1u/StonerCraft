@@ -6,6 +6,7 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 
 ### Changed
 - The watering can is a 3D can in your hand, with the water level showing in its opening. To water, hold use: you tip the can and a stream of drops arcs from the spout to where you look, one pour every half second. Keep holding and look along a row of pots or beds to water them all; only the dry ones use water.
+- Loading the vaporizer from your other hand now takes a moment: hold use to pull off the mouthpiece, drop the flower in and put the mouthpiece back on. Let go early and you keep the flower; keep holding and the first puff follows. Dropping a flower onto it in the inventory still loads it at once.
 
 ## [1.0.0-beta.16+26.3] - 2026-12-06
 

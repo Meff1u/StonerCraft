@@ -1,0 +1,8 @@
+{
+  "parent": "stonercraft:item/template_vaporizer_held_open",
+  "textures": {
+    "body": "stonercraft:item/vaporizer_held",
+    "led": "stonercraft:item/vaporizer_led_red",
+    "window": "stonercraft:item/vaporizer_glass"
+  }
+}

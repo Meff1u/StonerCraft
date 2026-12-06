@@ -31,7 +31,7 @@ import team.reborn.energy.api.base.SimpleEnergyItem;
 /**
  * A battery vaporizer: one dried flower gives more puffs than a joint and a clean one never makes
  * the user cough, but every puff takes energy and leaves residue to brush out. The flower is loaded
- * like a bundle (dropped onto the item in the inventory). The battery lives in Team Reborn Energy's item component, so chargers from other
+ * like a bundle (dropped onto the item in the inventory), or from the other hand by holding use. The battery lives in Team Reborn Energy's item component, so chargers from other
  * mods fill it too.
  */
 public class VaporizerItem extends Item implements SimpleEnergyItem {
@@ -54,6 +54,14 @@ public class VaporizerItem extends Item implements SimpleEnergyItem {
     public static final String BATTERY_EMPTY_MESSAGE_KEY = "message.stonercraft.vaporizer_battery_empty";
 
     public static final int PUFF_TICKS = 24;
+    // Loading from the other hand: mouthpiece off, flower in, mouthpiece back on. The item model and the
+    // vaporizer_load animation follow these ticks
+    public static final int LOAD_TICKS = 30;
+    public static final int LOAD_OPEN_TICK = 3;
+    public static final int LOAD_DROP_TICK = 13;
+    public static final int LOAD_CLOSE_TICK = 20;
+    // Long enough to tell loading and the first puff apart; a held use key then goes on to the puff
+    private static final int LOAD_COOLDOWN = 10;
     private static final int PUFF_COOLDOWN = 20;
     private static final int HEAT_INTERVAL = 6;
     private static final int VAPOR_PARTICLES = 6;
@@ -76,12 +84,10 @@ public class VaporizerItem extends Item implements SimpleEnergyItem {
         }
         VaporizerChamber chamber = vaporizer.get(ModDataComponents.VAPORIZER_CHAMBER);
         if (chamber == null) {
-            // Dried flower in the other hand loads the empty chamber, like rolling paper
+            // Dried flower in the other hand loads the empty chamber while use is held, like rolling paper
             if (canLoad(other)) {
-                vaporizer.set(ModDataComponents.VAPORIZER_CHAMBER, VaporizerChamber.fresh(other));
-                other.consume(1, player);
-                player.playSound(SoundEvents.BUNDLE_INSERT, 0.8f, 1.0f);
-                return InteractionResult.SUCCESS;
+                player.startUsingItem(hand);
+                return InteractionResult.CONSUME;
             }
             return fail(level, player, EMPTY_CHAMBER_MESSAGE_KEY);
         }
@@ -99,9 +105,14 @@ public class VaporizerItem extends Item implements SimpleEnergyItem {
         return InteractionResult.FAIL;
     }
 
+    /** An empty chamber can only be in use while it is being loaded. */
+    public static boolean isLoading(ItemStack vaporizer) {
+        return !vaporizer.has(ModDataComponents.VAPORIZER_CHAMBER);
+    }
+
     @Override
     public int getUseDuration(ItemStack stack, LivingEntity user) {
-        return PUFF_TICKS;
+        return isLoading(stack) ? LOAD_TICKS : PUFF_TICKS;
     }
 
     @Override
@@ -113,17 +124,36 @@ public class VaporizerItem extends Item implements SimpleEnergyItem {
     // Only a quiet hiss while the chamber heats: nothing burns, and the vapour shows when it is breathed out
     @Override
     public void onUseTick(Level level, LivingEntity user, ItemStack stack, int ticksRemaining) {
-        if (!(level instanceof ServerLevel serverLevel) || ticksRemaining % HEAT_INTERVAL != 0) {
+        if (!(level instanceof ServerLevel serverLevel)) {
+            return;
+        }
+        if (isLoading(stack)) {
+            playLoadingSound(serverLevel, user, LOAD_TICKS - ticksRemaining);
+            return;
+        }
+        if (ticksRemaining % HEAT_INTERVAL != 0) {
             return;
         }
         serverLevel.playSound(null, user.getX(), user.getY(), user.getZ(),
                 SoundEvents.FIRE_EXTINGUISH, user.getSoundSource(), 0.08f, 1.8f + serverLevel.getRandom().nextFloat() * 0.2f);
     }
 
+    private static void playLoadingSound(ServerLevel level, LivingEntity user, int tick) {
+        if (tick == LOAD_OPEN_TICK) {
+            level.playSound(null, user.getX(), user.getY(), user.getZ(), SoundEvents.SPYGLASS_USE, user.getSoundSource(), 0.6f, 1.4f);
+        } else if (tick == LOAD_DROP_TICK) {
+            level.playSound(null, user.getX(), user.getY(), user.getZ(), SoundEvents.BUNDLE_INSERT, user.getSoundSource(), 0.8f,
+                    0.8f + level.getRandom().nextFloat() * 0.4f);
+        } else if (tick == LOAD_CLOSE_TICK) {
+            level.playSound(null, user.getX(), user.getY(), user.getZ(), SoundEvents.SPYGLASS_STOP_USING, user.getSoundSource(), 0.6f, 1.4f);
+        }
+    }
+
     @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity user) {
         VaporizerChamber chamber = stack.get(ModDataComponents.VAPORIZER_CHAMBER);
         if (chamber == null) {
+            finishLoading(stack, level, user);
             return stack;
         }
         boolean infinite = user instanceof Player player && player.hasInfiniteMaterials();
@@ -145,6 +175,19 @@ public class VaporizerItem extends Item implements SimpleEnergyItem {
             player.getCooldowns().addCooldown(stack, PUFF_COOLDOWN);
         }
         return stack;
+    }
+
+    private static void finishLoading(ItemStack vaporizer, Level level, LivingEntity user) {
+        if (!(user instanceof Player player)) {
+            return;
+        }
+        // Checked again: the other hand may have changed while use was held
+        ItemStack other = player.getItemInHand(JointItem.opposite(player.getUsedItemHand()));
+        if (!level.isClientSide() && canLoad(other)) {
+            vaporizer.set(ModDataComponents.VAPORIZER_CHAMBER, VaporizerChamber.fresh(other));
+            other.consume(1, player);
+        }
+        player.getCooldowns().addCooldown(vaporizer, LOAD_COOLDOWN);
     }
 
     /** A dried flower carried by the cursor dropped onto the vaporizer loads it; right-click with an empty cursor unloads. */

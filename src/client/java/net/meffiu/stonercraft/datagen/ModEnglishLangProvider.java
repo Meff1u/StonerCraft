@@ -135,12 +135,12 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         translations.add(PowerComponentProvider.ENERGY_KEY, "E");
         translations.add(PowerComponentProvider.NONE_KEY, "none");
         translations.add(ModItems.VAPORIZER, "Vaporizer");
-        translations.add(VaporizerItem.TOOLTIP_KEY, "Drop dried hemp flower onto it to load, then hold use to take a puff");
+        translations.add(VaporizerItem.TOOLTIP_KEY, "Load: drop dried hemp flower onto it, or hold the flower in the other hand and hold use. Then hold use to take a puff");
         translations.add(VaporizerItem.BATTERY_KEY, "Battery: %s/%s E");
         translations.add(VaporizerItem.CHAMBER_KEY, "Chamber: %s");
         translations.add(VaporizerItem.CHAMBER_EMPTY_KEY, "empty");
         translations.add(VaporizerItem.PUFFS_LEFT_KEY, "puffs %s/%s");
-        translations.add(VaporizerItem.EMPTY_CHAMBER_MESSAGE_KEY, "The chamber is empty: drop dried hemp flower onto the vaporizer");
+        translations.add(VaporizerItem.EMPTY_CHAMBER_MESSAGE_KEY, "The chamber is empty: drop dried hemp flower onto the vaporizer, or hold it in the other hand");
         translations.add(VaporizerItem.BATTERY_EMPTY_MESSAGE_KEY, "The battery is flat, charge it on a charger");
         translations.add(VaporizerItem.DIRTY_KEY, "Dirty: brush it clean");
         translations.add(ModBlocks.CHARGER, "Charger");
