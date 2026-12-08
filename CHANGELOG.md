@@ -4,6 +4,9 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 
 ## [Unreleased]
 
+### Added
+- A petrol lighter, made from flint and steel and two iron ingots. It lights joints, bongs and fires like flint and steel, but it never breaks: it holds petrol for 128 lightings, and blaze powder in a crafting grid fills it up again. To light a joint, hold the lighter in your other hand and hold use: you flick the lid open, strike the wheel and hold the flame to the tip. Lighting a cold bong bowl with it, you hold the flame over the bowl. A new advancement, Classy, is waiting for your first joint lit with it.
+
 ### Changed
 - The watering can is a 3D can in your hand, with the water level showing in its opening. To water, hold use: you tip the can and a stream of drops arcs from the spout to where you look, one pour every half second. Keep holding and look along a row of pots or beds to water them all; only the dry ones use water.
 - Loading the vaporizer from your other hand now takes a moment: hold use to pull off the mouthpiece, drop the flower in and put the mouthpiece back on. Let go early and you keep the flower; keep holding and the first puff follows. Dropping a flower onto it in the inventory still loads it at once.

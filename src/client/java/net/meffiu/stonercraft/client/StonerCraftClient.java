@@ -13,6 +13,7 @@ import net.meffiu.stonercraft.client.effect.HighVisuals;
 import net.meffiu.stonercraft.client.entity.BadTripGuyModel;
 import net.meffiu.stonercraft.client.entity.BadTripGuyRenderer;
 import net.meffiu.stonercraft.client.item.BatteryProperty;
+import net.meffiu.stonercraft.client.item.LighterProperty;
 import net.meffiu.stonercraft.client.network.ModClientNetworking;
 import net.meffiu.stonercraft.client.particle.BubbleParticle;
 import net.meffiu.stonercraft.client.particle.SmokePuffParticle;
@@ -40,6 +41,7 @@ public class StonerCraftClient implements ClientModInitializer {
         ModelLayerRegistry.registerModelLayer(BadTripGuyModel.LAYER, BadTripGuyModel::createBodyLayer);
         EntityRendererRegistry.register(ModEntities.BAD_TRIP_GUY, BadTripGuyRenderer::new);
         BatteryProperty.register();
+        LighterProperty.register();
         registerParticles();
         ModClientNetworking.initialize();
         HighVisuals.initialize();

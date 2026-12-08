@@ -32,7 +32,7 @@ public class ModItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 
         builder(ChargerBlockEntity.REDSTONE_CHARGEABLE).add(itemKey(ModItems.VAPORIZER));
 
-        builder(JointItem.IGNITERS).add(itemKey(Items.FLINT_AND_STEEL), itemKey(Items.FIRE_CHARGE));
+        builder(JointItem.IGNITERS).add(itemKey(Items.FLINT_AND_STEEL), itemKey(Items.FIRE_CHARGE), itemKey(ModItems.LIGHTER));
     }
 
     private static ResourceKey<Item> itemKey(Item item) {

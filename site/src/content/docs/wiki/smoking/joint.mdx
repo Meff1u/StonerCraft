@@ -8,6 +8,7 @@ sidebar:
 ---
 
 import ItemInfobox from '@components/wiki/ItemInfobox.astro';
+import ItemLink from '@components/wiki/ItemLink.astro';
 import Obtaining from '@components/wiki/Obtaining.astro';
 import UsedIn from '@components/wiki/UsedIn.astro';
 import Value from '@components/wiki/Value.astro';
@@ -36,6 +37,7 @@ The simplest way to smoke: roll it, light it and take a few puffs wherever you a
 ### Lighting
 
 - Hold flint and steel or a fire charge in the other hand and use the joint. This damages the flint and steel or uses up the fire charge.
+- Or hold a <ItemLink id="stonercraft:lighter" /> in the other hand and hold use for <Value of="lighter.lightTicks" as="time" />: you open the lid, strike the wheel and hold the flame to the tip. Let go early and nothing is used; otherwise it burns one lighting of petrol.
 - Or use the joint on fire, lava, a lit campfire or a lit candle (also one on a cake).
 - A joint cannot be lit under water.
 

@@ -24,6 +24,7 @@ function modNames(): Record<string, string> {
 // Only the vanilla items and tags our recipes use; extend when a recipe needs a new one.
 const VANILLA_NAMES: Record<string, string> = {
     'minecraft:amethyst_shard': 'Amethyst Shard',
+    'minecraft:blaze_powder': 'Blaze Powder',
     'minecraft:bone_meal': 'Bone Meal',
     'minecraft:brush': 'Brush',
     'minecraft:bucket': 'Bucket',
@@ -36,6 +37,7 @@ const VANILLA_NAMES: Record<string, string> = {
     'minecraft:dried_kelp': 'Dried Kelp',
     'minecraft:emerald': 'Emerald',
     'minecraft:farmland': 'Farmland',
+    'minecraft:flint_and_steel': 'Flint and Steel',
     'minecraft:glass': 'Glass',
     'minecraft:glass_pane': 'Glass Pane',
     'minecraft:glowstone': 'Glowstone',
@@ -125,8 +127,10 @@ export function recipe(id: string): Recipe {
     const grid: (string | null)[] = Array(9).fill(null);
     const ingredient = (value: string | string[]) => (Array.isArray(value) ? value[0] : value);
 
-    // hemp_food is the mod's shapeless recipe that carries the strain over
-    const shapeless = json.type === 'minecraft:crafting_shapeless' || json.type === 'stonercraft:hemp_food';
+    // hemp_food is the mod's shapeless recipe that carries the strain over; a transmute (the lighter refill)
+    // is an item plus a material
+    const transmute = json.type === 'minecraft:crafting_transmute';
+    const shapeless = json.type === 'minecraft:crafting_shapeless' || json.type === 'stonercraft:hemp_food' || transmute;
 
     if (json.type === 'minecraft:crafting_shaped') {
         (json.pattern as string[]).forEach((row, y) =>
@@ -134,6 +138,9 @@ export function recipe(id: string): Recipe {
                 if (key !== ' ') grid[y * 3 + x] = ingredient(json.key[key]);
             }),
         );
+    } else if (transmute) {
+        grid[0] = ingredient(json.input);
+        grid[1] = ingredient(json.material);
     } else if (shapeless) {
         (json.ingredients as (string | string[])[]).forEach((value, i) => (grid[i] = ingredient(value)));
     } else {

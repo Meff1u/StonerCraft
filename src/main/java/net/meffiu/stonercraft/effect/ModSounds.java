@@ -10,6 +10,9 @@ public class ModSounds {
     public static final SoundEvent COUGH = register("cough");
     public static final SoundEvent NIRVANA_AMBIENT = register("nirvana_ambient");
     public static final SoundEvent HEARTBEAT = register("heartbeat");
+    public static final SoundEvent LIGHTER_OPEN = register("lighter_open");
+    public static final SoundEvent LIGHTER_STRIKE = register("lighter_strike");
+    public static final SoundEvent LIGHTER_CLOSE = register("lighter_close");
 
     private static SoundEvent register(String name) {
         Identifier id = StonerCraft.id(name);

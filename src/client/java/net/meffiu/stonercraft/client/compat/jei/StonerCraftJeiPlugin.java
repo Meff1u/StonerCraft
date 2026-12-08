@@ -29,6 +29,7 @@ import net.meffiu.stonercraft.item.HempPollen;
 import net.meffiu.stonercraft.item.HempQuality;
 import net.meffiu.stonercraft.item.HempStrain;
 import net.meffiu.stonercraft.item.ModDataComponents;
+import net.meffiu.stonercraft.item.LighterItem;
 import net.meffiu.stonercraft.item.ModItems;
 import net.meffiu.stonercraft.item.RollingPaperItem;
 import net.meffiu.stonercraft.item.WateringCanItem;
@@ -80,6 +81,7 @@ public class StonerCraftJeiPlugin implements IModPlugin {
                 Component.translatable(JeiTexts.INFO_BLOOM_FERTILIZER, Fertilizer.BONUS_FLOWERS));
         registration.addIngredientInfo(ModItems.WATERING_CAN,
                 Component.translatable(JeiTexts.INFO_WATERING_CAN, WateringCanItem.CAPACITY));
+        registration.addIngredientInfo(ModItems.LIGHTER, Component.translatable(JeiTexts.INFO_LIGHTER, LighterItem.MAX_FUEL));
         registration.addItemStackInfo(ModBlocks.GROW_LAMPS.stream().map(ItemStack::new).toList(),
                 Component.translatable(JeiTexts.INFO_GROW_LAMP));
         registration.addIngredientInfo(ModBlocks.LED_GROW_PANEL, Component.translatable(JeiTexts.INFO_LED_GROW_PANEL,

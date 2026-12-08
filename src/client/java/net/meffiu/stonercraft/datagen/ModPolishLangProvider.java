@@ -47,6 +47,7 @@ import net.meffiu.stonercraft.item.ModCreativeTabs;
 import net.meffiu.stonercraft.item.ModItems;
 import net.meffiu.stonercraft.item.PollenItem;
 import net.meffiu.stonercraft.item.RollingPaperItem;
+import net.meffiu.stonercraft.item.LighterItem;
 import net.meffiu.stonercraft.item.VaporizerItem;
 import net.meffiu.stonercraft.item.WateringCanItem;
 import net.meffiu.stonercraft.power.PowerUse;
@@ -141,6 +142,15 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
         translations.add(VaporizerItem.CHAMBER_EMPTY_KEY, "pusta");
         translations.add(VaporizerItem.PUFFS_LEFT_KEY, "buchy %s/%s");
         translations.add(VaporizerItem.EMPTY_CHAMBER_MESSAGE_KEY, "Komora jest pusta: upuść susz na waporyzator albo weź go do drugiej ręki");
+        translations.add(ModItems.LIGHTER, "Zapalniczka benzynowa");
+        translations.add(LighterItem.TOOLTIP_KEY, "Zapala ogień, jointy i bonga jak krzesiwo. Żeby zapalić jointa, trzymaj zapalniczkę w drugiej ręce i przytrzymaj PPM");
+        translations.add(LighterItem.FUEL_KEY, "Benzyna: %s/%s");
+        translations.add(LighterItem.EMPTY_MESSAGE_KEY, "W zapalniczce skończyła się benzyna: dolej ją płomiennym proszkiem w siatce craftingu");
+        translations.add("subtitles.stonercraft.lighter_open", "Klapka zapalniczki odskakuje");
+        translations.add("subtitles.stonercraft.lighter_strike", "Zgrzyt zapalniczki");
+        translations.add("subtitles.stonercraft.lighter_close", "Klapka zapalniczki zatrzaskuje się");
+        translations.add("advancements.stonercraft.classy.title", "Z klasą");
+        translations.add("advancements.stonercraft.classy.description", "Zapal jointa zapalniczką benzynową");
         translations.add(VaporizerItem.BATTERY_EMPTY_MESSAGE_KEY, "Bateria rozładowana, naładuj ją na ładowarce");
         translations.add(VaporizerItem.DIRTY_KEY, "Brudny: wyczyść go pędzlem");
         translations.add(ModBlocks.CHARGER, "Ładowarka");
@@ -149,7 +159,7 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
         translations.add(ChargerComponentProvider.NEEDS_ENERGY_KEY, "Redstone nie naładuje tego przedmiotu, potrzebny prąd E");
         translations.add(ModItems.JOINT, "Joint");
         translations.add(ModItems.LIT_JOINT, "Zapalony joint");
-        translations.add(JointItem.TOOLTIP_KEY, "Odpal krzesiwem w drugiej ręce albo od ognia");
+        translations.add(JointItem.TOOLTIP_KEY, "Odpal krzesiwem lub zapalniczką w drugiej ręce albo od ognia");
         translations.add(JointItem.PUFFS_LEFT_KEY, "Zostało buchów: %s/%s");
         translations.add(ModBlocks.BONG, "Bongo");
         ColorCollection.zipApply(ModBlocks.DYED_BONGS, new ColorCollection<>(
@@ -348,6 +358,7 @@ public class ModPolishLangProvider extends FabricLanguageProvider {
         translations.add(JeiTexts.INFO_GROW_FERTILIZER, "Użyj na konopi od kiełkowania do późnej wegetacji: te fazy potrzebują mniej punktów wzrostu, a zbiór daje %s kwiat więcej. Działa raz na roślinę.");
         translations.add(JeiTexts.INFO_BLOOM_FERTILIZER, "Użyj na konopi od przedkwitnienia do późnego kwitnienia: te fazy potrzebują mniej punktów wzrostu, a zbiór daje %s kwiat więcej. Działa raz na roślinę.");
         translations.add(JeiTexts.INFO_WATERING_CAN, "Napełnij przy dowolnym źródle wody (%s porcji). Przytrzymaj PPM na donicy, growboxie albo ziemi uprawnej, żeby lać: co pół sekundy dodaje poziom wody w donicy albo growboxie albo nawadnia ziemię uprawną 3×3. Możesz przesuwać wzrok po kilku naraz; wodę zużywają tylko suche.");
+        translations.add(JeiTexts.INFO_LIGHTER, "Zapala jointy, bonga i ogień jak krzesiwo, ale się nie psuje: benzyny starcza na %s zapaleń. Z jointem w drugiej ręce przytrzymaj PPM, żeby go zapalić. Gdy benzyna się skończy, dolej ją płomiennym proszkiem w siatce craftingu.");
         translations.add(JeiTexts.INFO_GROW_LAMP, "Oświetla rośliny pod sobą, gdy dostaje sygnał redstone albo prąd E. Do jakości liczy się tylko słońce i lampy do uprawy: inne światło pozwala rosnąć, ale nie da Premium. Lampa nie przyspiesza wzrostu.");
         translations.add(JeiTexts.INFO_LED_GROW_PANEL, "Wisi pod sufitem i oświetla obszar %s×%s do %s bloków w dół. Liczy się do jakości jak lampa i przyspiesza wzrost. Zasilanie: redstone albo %s E/t.");
 

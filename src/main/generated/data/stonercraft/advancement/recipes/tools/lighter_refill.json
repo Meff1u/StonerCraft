@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_lighter": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stonercraft:lighter"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "stonercraft:lighter_refill"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_lighter"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "stonercraft:lighter_refill"
+    ]
+  }
+}

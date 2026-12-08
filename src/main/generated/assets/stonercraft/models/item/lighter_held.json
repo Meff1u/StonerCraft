@@ -1,0 +1,6 @@
+{
+  "parent": "stonercraft:item/template_lighter_held",
+  "textures": {
+    "body": "stonercraft:item/lighter_held"
+  }
+}

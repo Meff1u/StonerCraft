@@ -41,6 +41,11 @@ import org.jspecify.annotations.Nullable;
 public class BongItem extends BlockItem {
     public static final int HIT_TICKS = BongBlockEntity.LIFT_TICKS + BongBlockEntity.INHALE_TICKS;
     public static final int PACK_TICKS = 20;
+    // A cold bowl lit with a lighter: lid open, wheel and flame over the bowl (it catches on the lift tick), lid shut
+    public static final int LIGHTER_OPEN_TICK = 2;
+    public static final int LIGHTER_STRIKE_TICK = 5;
+    public static final int LIGHTER_FLAME_END_TICK = 14;
+    public static final int LIGHTER_CLOSE_TICK = 16;
     private static final int HIT_COOLDOWN = 20;
     // A hit this soon after another player's counts as passing the bong
     private static final int SHARE_WINDOW_TICKS = 30 * 20;
@@ -136,6 +141,9 @@ public class BongItem extends BlockItem {
                 if (player.isUnderWater()) {
                     yield InteractionResult.FAIL;
                 }
+                if (!isLit(bong, level.getGameTime()) && !Igniters.canIgnite(other)) {
+                    yield LighterItem.sparkEmpty(level, player);
+                }
                 player.startUsingItem(hand);
                 yield InteractionResult.CONSUME;
             }
@@ -193,6 +201,7 @@ public class BongItem extends BlockItem {
             return;
         }
         int held = HIT_TICKS - ticksRemaining;
+        lighterSounds(serverLevel, user, stack, held);
         if (held < BongBlockEntity.LIFT_TICKS) {
             return;
         }
@@ -209,16 +218,49 @@ public class BongItem extends BlockItem {
     private static void light(ServerLevel level, LivingEntity user, ItemStack bong) {
         InteractionHand igniterHand = otherHand(user, bong);
         ItemStack igniter = user.getItemInHand(igniterHand);
-        boolean fireCharge = igniter.is(Items.FIRE_CHARGE);
-        if (igniter.isDamageableItem()) {
-            igniter.hurtAndBreak(1, user, igniterHand);
-        } else {
-            igniter.consume(1, user);
+        if (!Igniters.canIgnite(igniter)) {
+            user.stopUsingItem();
+            return;
         }
+        Igniters.wear(igniter, user, igniterHand);
         bong.set(ModDataComponents.BONG_LIT_UNTIL, level.getGameTime() + BongBlock.BURN_OUT_TICKS);
-        level.playSound(null, user.getX(), user.getY(), user.getZ(),
-                fireCharge ? SoundEvents.FIRECHARGE_USE : SoundEvents.FLINTANDSTEEL_USE, user.getSoundSource(),
-                0.8f, 0.9f + level.getRandom().nextFloat() * 0.3f);
+        // The lighter's strike was heard already
+        if (!Igniters.isLighter(igniter)) {
+            level.playSound(null, user.getX(), user.getY(), user.getZ(), Igniters.sound(igniter), user.getSoundSource(),
+                    0.8f, 0.9f + level.getRandom().nextFloat() * 0.3f);
+        }
+    }
+
+    /**
+     * Whether this hit lights the bowl with a lighter: the lid, wheel and flame of the bong_hit_lighter
+     * animation and the item model follow LIGHTER_*_TICK. A bowl that is still lit needs no flame.
+     */
+    public static boolean lightsWithLighter(LivingEntity user, ItemStack bong, int held, long gameTime) {
+        if (!Igniters.isLighter(user.getItemInHand(otherHand(user, bong)))) {
+            return false;
+        }
+        if (held < BongBlockEntity.LIFT_TICKS) {
+            return !isLit(bong, gameTime);
+        }
+        // Lit on the lift tick of this very hit
+        Long litUntil = bong.get(ModDataComponents.BONG_LIT_UNTIL);
+        return litUntil != null && litUntil == gameTime - (held - BongBlockEntity.LIFT_TICKS) + BongBlock.BURN_OUT_TICKS;
+    }
+
+    private static void lighterSounds(ServerLevel level, LivingEntity user, ItemStack bong, int held) {
+        if (held != LIGHTER_OPEN_TICK && held != LIGHTER_STRIKE_TICK && held != LIGHTER_CLOSE_TICK) {
+            return;
+        }
+        if (!lightsWithLighter(user, bong, held, level.getGameTime())) {
+            return;
+        }
+        if (held == LIGHTER_OPEN_TICK) {
+            LighterItem.playOpen(level, user);
+        } else if (held == LIGHTER_STRIKE_TICK) {
+            LighterItem.playStrike(level, user);
+        } else {
+            LighterItem.playClose(level, user);
+        }
     }
 
     /** Bubbles in the water and smoke filling the neck, getting busier as the inhale goes on. */

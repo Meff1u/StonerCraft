@@ -48,6 +48,7 @@ import net.meffiu.stonercraft.item.HempQuality;
 import net.meffiu.stonercraft.item.HempStrain;
 import net.meffiu.stonercraft.item.JointItem;
 import net.meffiu.stonercraft.item.LitJointItem;
+import net.meffiu.stonercraft.item.LighterItem;
 import net.meffiu.stonercraft.item.ModItems;
 import net.meffiu.stonercraft.item.RollingPaperItem;
 import net.meffiu.stonercraft.item.StrainTraits;
@@ -429,6 +430,11 @@ public class ModWikiDataProvider implements DataProvider {
         vaporizer.addProperty("puffsUntilDirty", VaporizerItem.PUFFS_UNTIL_DIRTY);
         vaporizer.addProperty("dirtyCoughMultiplier", Smoking.Tool.DIRTY_VAPORIZER.coughMultiplier());
         smoking.add("vaporizer", vaporizer);
+
+        JsonObject lighter = new JsonObject();
+        lighter.addProperty("maxFuel", LighterItem.MAX_FUEL);
+        lighter.addProperty("lightTicks", JointItem.LIGHTER_TICKS);
+        smoking.add("lighter", lighter);
 
         JsonObject visuals = new JsonObject();
         visuals.addProperty("fadeInTicks", ModEffects.BLEND_IN_TICKS);

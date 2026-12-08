@@ -111,6 +111,17 @@ public class ModDataComponents {
                     .build()
     );
 
+    // Petrol left in a lighter; a full one has no component, so refilling only removes it
+    public static final DataComponentType<Integer> LIGHTER_FUEL = Registry.register(
+            BuiltInRegistries.DATA_COMPONENT_TYPE,
+            StonerCraft.id("lighter_fuel"),
+            DataComponentType.<Integer>builder()
+                    .persistent(ExtraCodecs.NON_NEGATIVE_INT)
+                    .networkSynchronized(ByteBufCodecs.VAR_INT)
+                    .ignoreSwapAnimation()
+                    .build()
+    );
+
     // A bong carried as an item keeps what the placed one has; none of them replays the equip animation.
     // Separate components so the item model can pick the water and the bowl by themselves.
     // No component = empty bong

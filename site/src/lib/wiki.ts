@@ -215,6 +215,7 @@ export interface SmokingData {
     joint: Record<string, number>;
     bong: Record<string, number>;
     vaporizer: Record<string, number>;
+    lighter: Record<string, number>;
     visuals: Record<string, number>;
     extras: { mellowExhaustionReduction: number; munchiesSaturationBonus: number; couchLockHeal: number; couchLockHealTicks: number[] };
     effects: EffectInfo[];

@@ -1,21 +1,26 @@
 package net.meffiu.stonercraft.datagen;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
+import net.meffiu.stonercraft.StonerCraft;
 import net.meffiu.stonercraft.block.ModBlocks;
+import net.meffiu.stonercraft.item.ModDataComponents;
 import net.meffiu.stonercraft.item.ModItems;
 import net.meffiu.stonercraft.item.crafting.HempFoodRecipe;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeBuilder;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.RecipeUnlockAdvancementBuilder;
+import net.minecraft.data.recipes.TransmuteRecipeBuilder;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.ItemTags;
@@ -24,6 +29,7 @@ import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.TransmuteResult;
 import net.minecraft.world.level.block.ColorCollection;
 
 public class ModRecipeProvider extends FabricRecipeProvider {
@@ -229,6 +235,21 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 hempFood(ModItems.HEMP_BROWNIE, 2,
                         Ingredient.of(ModItems.HEMP_BUTTER), Ingredient.of(Items.COCOA_BEANS), Ingredient.of(Items.SUGAR),
                         tag(ItemTags.EGGS), Ingredient.of(Items.WHEAT));
+
+                // Flint and steel in an iron case; it comes full of petrol
+                shapeless(RecipeCategory.TOOLS, ModItems.LIGHTER)
+                        .requires(Items.FLINT_AND_STEEL)
+                        .requires(Items.IRON_INGOT, 2)
+                        .unlockedBy(getHasName(Items.FLINT_AND_STEEL), has(Items.FLINT_AND_STEEL))
+                        .save(output);
+                // Blaze powder stands in for petrol: removing the fuel component makes the lighter full again.
+                // A full lighter does not match, so no powder is wasted
+                TransmuteRecipeBuilder.transmute(RecipeCategory.TOOLS, Ingredient.of(ModItems.LIGHTER),
+                                Ingredient.of(Items.BLAZE_POWDER),
+                                new TransmuteResult(Optional.of(ModItems.LIGHTER.builtInRegistryHolder()), 1,
+                                        DataComponentPatch.builder().remove(ModDataComponents.LIGHTER_FUEL).build()))
+                        .unlockedBy(getHasName(ModItems.LIGHTER), has(ModItems.LIGHTER))
+                        .save(output, ResourceKey.create(Registries.RECIPE, StonerCraft.id("lighter_refill")));
 
                 shapeless(RecipeCategory.MISC, ModItems.ROLLING_PAPER, 3)
                         .requires(Items.PAPER)

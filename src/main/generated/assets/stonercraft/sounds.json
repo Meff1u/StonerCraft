@@ -17,6 +17,33 @@
     ],
     "subtitle": "subtitles.stonercraft.heartbeat"
   },
+  "lighter_close": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:block.iron_trapdoor.close"
+      }
+    ],
+    "subtitle": "subtitles.stonercraft.lighter_close"
+  },
+  "lighter_open": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:block.iron_trapdoor.open"
+      }
+    ],
+    "subtitle": "subtitles.stonercraft.lighter_open"
+  },
+  "lighter_strike": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:item.flintandsteel.use"
+      }
+    ],
+    "subtitle": "subtitles.stonercraft.lighter_strike"
+  },
   "nirvana_ambient": {
     "sounds": [
       {

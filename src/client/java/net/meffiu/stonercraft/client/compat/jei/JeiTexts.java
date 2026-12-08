@@ -48,6 +48,7 @@ public final class JeiTexts {
     public static final String INFO_GROW_FERTILIZER = "jei.stonercraft.info.grow_fertilizer";
     public static final String INFO_BLOOM_FERTILIZER = "jei.stonercraft.info.bloom_fertilizer";
     public static final String INFO_WATERING_CAN = "jei.stonercraft.info.watering_can";
+    public static final String INFO_LIGHTER = "jei.stonercraft.info.lighter";
     public static final String INFO_GROW_LAMP = "jei.stonercraft.info.grow_lamp";
     public static final String INFO_LED_GROW_PANEL = "jei.stonercraft.info.led_grow_panel";
 

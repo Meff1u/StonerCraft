@@ -14,6 +14,7 @@ import java.util.WeakHashMap;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.meffiu.stonercraft.StonerCraft;
 import net.meffiu.stonercraft.item.BongItem;
+import net.meffiu.stonercraft.item.JointItem;
 import net.meffiu.stonercraft.item.LitJointItem;
 import net.meffiu.stonercraft.item.ModItems;
 import net.meffiu.stonercraft.item.RollingPaperItem;
@@ -26,6 +27,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Avatar;
 import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
@@ -51,9 +53,12 @@ public final class ModPlayerAnimations {
     private static final Identifier ROLLING = StonerCraft.id("rolling");
     private static final Identifier LIGHT_IGNITER = StonerCraft.id("light_igniter");
     private static final Identifier LIGHT_FIRE = StonerCraft.id("light_fire");
+    private static final Identifier LIGHT_LIGHTER = StonerCraft.id("light_lighter");
+    private static final Identifier LIGHT_LIGHTER_DONE = StonerCraft.id("light_lighter_done");
     private static final Identifier COUGH = StonerCraft.id("cough");
     private static final Identifier BONG_HIT = StonerCraft.id("bong_hit");
     private static final Identifier BONG_EXHALE = StonerCraft.id("bong_exhale");
+    private static final Identifier BONG_HIT_LIGHTER = StonerCraft.id("bong_hit_lighter");
     private static final Identifier BONG_PACK = StonerCraft.id("bong_pack");
     private static final Identifier WATERING_POUR = StonerCraft.id("watering_pour");
     // Every animated bone at rest: fading into it eases the body back after an interrupted use
@@ -63,12 +68,18 @@ public final class ModPlayerAnimations {
     private static final int REST_FADE_TICKS = 5;
     // The pouring animation is a loop that starts in the pose, so the fade is the whole lift
     private static final int POUR_FADE_TICKS = 6;
+    // After a joint is lit the flame burns on until the thumb shuts the lid (light_lighter_done)
+    private static final int LIGHTER_CLOSE_DELAY = 3;
 
     // First person shows the third-person arms during an animation; only the ones doing something
     private static final FirstPersonConfiguration ONE_HAND = new FirstPersonConfiguration(true, false, true, false, false);
     private static final FirstPersonConfiguration BOTH_HANDS = new FirstPersonConfiguration(true, true, true, true, false);
 
     private static final Map<Avatar, UseState> USE_STATES = new WeakHashMap<>();
+
+    public static final int LIGHTER_SHUT = 0;
+    public static final int LIGHTER_OPEN = 1;
+    public static final int LIGHTER_BURNING = 2;
 
     private ModPlayerAnimations() {
     }
@@ -106,6 +117,10 @@ public final class ModPlayerAnimations {
         for (AbstractClientPlayer player : level.players()) {
             UseState state = USE_STATES.computeIfAbsent(player, p -> new UseState());
             Use use = Use.of(player);
+            // A hit keeps the animation it started with: lighting the bowl changes what Use.of would pick
+            if (use != null && use.isBongHit() && state.use != null && state.use.isBongHit()) {
+                use = state.use;
+            }
             if (use != state.use) {
                 PlayerAnimationController controller = layer(player, USE_LAYER);
                 if (controller != null) {
@@ -116,12 +131,38 @@ public final class ModPlayerAnimations {
                         finish(controller, state);
                     }
                 }
+                if (use == null && state.use == Use.JOINT_LIGHT && state.ticks >= state.use.duration - 1) {
+                    state.flameUntil = level.getGameTime() + LIGHTER_CLOSE_DELAY;
+                }
                 state.use = use;
             }
             if (use != null) {
                 state.ticks = player.getTicksUsingItem();
             }
         }
+    }
+
+    /**
+     * The lighter's look for the item model (stonercraft:lighter): 0 shut, 1 lid open, 2 burning. Follows the
+     * held use of the other hand, which vanilla syncs for every player, so it needs no packets of its own.
+     */
+    public static int lighterPhase(LivingEntity owner, long gameTime) {
+        UseState state = owner instanceof Avatar avatar ? USE_STATES.get(avatar) : null;
+        if (state == null) {
+            return LIGHTER_SHUT;
+        }
+        if (owner.isUsingItem() && state.use == Use.JOINT_LIGHT) {
+            int ticks = owner.getTicksUsingItem();
+            return ticks < JointItem.LIGHTER_OPEN_TICK ? LIGHTER_SHUT : ticks < JointItem.LIGHTER_STRIKE_TICK ? LIGHTER_OPEN : LIGHTER_BURNING;
+        }
+        if (owner.isUsingItem() && state.use == Use.BONG_LIGHTER) {
+            int ticks = owner.getTicksUsingItem();
+            if (ticks < BongItem.LIGHTER_OPEN_TICK || ticks >= BongItem.LIGHTER_CLOSE_TICK) {
+                return LIGHTER_SHUT;
+            }
+            return ticks >= BongItem.LIGHTER_STRIKE_TICK && ticks <= BongItem.LIGHTER_FLAME_END_TICK ? LIGHTER_BURNING : LIGHTER_OPEN;
+        }
+        return gameTime < state.flameUntil ? LIGHTER_BURNING : LIGHTER_SHUT;
     }
 
     /** The use stopped: a finished puff exhales, anything cut short eases back to rest. */
@@ -161,6 +202,8 @@ public final class ModPlayerAnimations {
     }
 
     private enum Use {
+        // Lighting a joint with a lighter: the flame shows in the other hand (lighterPhase)
+        JOINT_LIGHT(ModItems.JOINT, JointItem.LIGHTER_TICKS, LIGHT_LIGHTER, LIGHT_LIGHTER_DONE, BOTH_HANDS, FADE_TICKS),
         JOINT(ModItems.LIT_JOINT, LitJointItem.PUFF_TICKS, JOINT_PUFF, JOINT_EXHALE, ONE_HAND, FADE_TICKS),
         VAPORIZER(ModItems.VAPORIZER, VaporizerItem.PUFF_TICKS, VAPORIZER_PUFF, VAPORIZER_EXHALE, ONE_HAND, FADE_TICKS),
         // Ends at rest by itself; the first puff may follow straight away
@@ -168,6 +211,8 @@ public final class ModPlayerAnimations {
         ROLLING_PAPER(ModItems.ROLLING_PAPER, RollingPaperItem.ROLL_TICKS, ROLLING, null, BOTH_HANDS, FADE_TICKS),
         // Any of the bongs; which one of the two the other hand decides
         BONG(null, BongItem.HIT_TICKS, BONG_HIT, BONG_EXHALE, BOTH_HANDS, FADE_TICKS),
+        // A cold bowl lit with a lighter: the free hand holds the flame over it
+        BONG_LIGHTER(null, BongItem.HIT_TICKS, BONG_HIT_LIGHTER, BONG_EXHALE, BOTH_HANDS, FADE_TICKS),
         BONG_PACK(null, BongItem.PACK_TICKS, ModPlayerAnimations.BONG_PACK, null, BOTH_HANDS, FADE_TICKS),
         // Pouring never completes: letting go always eases back to rest
         WATERING_CAN(ModItems.WATERING_CAN, WateringCanItem.USE_TICKS, WATERING_POUR, null, ONE_HAND, POUR_FADE_TICKS);
@@ -189,13 +234,21 @@ public final class ModPlayerAnimations {
             this.fadeTicks = fadeTicks;
         }
 
+        private boolean isBongHit() {
+            return this == BONG || this == BONG_LIGHTER;
+        }
+
         private static @Nullable Use of(AbstractClientPlayer player) {
             if (!player.isUsingItem()) {
                 return null;
             }
             ItemStack used = player.getUseItem();
             if (used.getItem() instanceof BongItem) {
-                return BongItem.actionOf(player, used) == BongItem.Action.PACK ? BONG_PACK : BONG;
+                if (BongItem.actionOf(player, used) == BongItem.Action.PACK) {
+                    return BONG_PACK;
+                }
+                return BongItem.lightsWithLighter(player, used, player.getTicksUsingItem(), player.level().getGameTime())
+                        ? BONG_LIGHTER : BONG;
             }
             if (used.is(ModItems.VAPORIZER) && VaporizerItem.isLoading(used)) {
                 return VAPORIZER_LOAD;
@@ -213,5 +266,6 @@ public final class ModPlayerAnimations {
         private @Nullable Use use;
         private int ticks;
         private boolean left;
+        private long flameUntil;
     }
 }

@@ -47,6 +47,7 @@ import net.meffiu.stonercraft.item.ModCreativeTabs;
 import net.meffiu.stonercraft.item.ModItems;
 import net.meffiu.stonercraft.item.PollenItem;
 import net.meffiu.stonercraft.item.RollingPaperItem;
+import net.meffiu.stonercraft.item.LighterItem;
 import net.meffiu.stonercraft.item.VaporizerItem;
 import net.meffiu.stonercraft.item.WateringCanItem;
 import net.meffiu.stonercraft.power.PowerUse;
@@ -141,6 +142,15 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         translations.add(VaporizerItem.CHAMBER_EMPTY_KEY, "empty");
         translations.add(VaporizerItem.PUFFS_LEFT_KEY, "puffs %s/%s");
         translations.add(VaporizerItem.EMPTY_CHAMBER_MESSAGE_KEY, "The chamber is empty: drop dried hemp flower onto the vaporizer, or hold it in the other hand");
+        translations.add(ModItems.LIGHTER, "Petrol Lighter");
+        translations.add(LighterItem.TOOLTIP_KEY, "Lights fires, joints and bongs like flint and steel. To light a joint, hold the lighter in the other hand and hold use");
+        translations.add(LighterItem.FUEL_KEY, "Petrol: %s/%s");
+        translations.add(LighterItem.EMPTY_MESSAGE_KEY, "The lighter is out of petrol: refill it with blaze powder in a crafting grid");
+        translations.add("subtitles.stonercraft.lighter_open", "Lighter lid clicks open");
+        translations.add("subtitles.stonercraft.lighter_strike", "Lighter sparks");
+        translations.add("subtitles.stonercraft.lighter_close", "Lighter lid snaps shut");
+        translations.add("advancements.stonercraft.classy.title", "Classy");
+        translations.add("advancements.stonercraft.classy.description", "Light a joint with a petrol lighter");
         translations.add(VaporizerItem.BATTERY_EMPTY_MESSAGE_KEY, "The battery is flat, charge it on a charger");
         translations.add(VaporizerItem.DIRTY_KEY, "Dirty: brush it clean");
         translations.add(ModBlocks.CHARGER, "Charger");
@@ -149,7 +159,7 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         translations.add(ChargerComponentProvider.NEEDS_ENERGY_KEY, "Redstone cannot charge this item, it needs E");
         translations.add(ModItems.JOINT, "Joint");
         translations.add(ModItems.LIT_JOINT, "Lit Joint");
-        translations.add(JointItem.TOOLTIP_KEY, "Light with flint and steel in the other hand, or from fire");
+        translations.add(JointItem.TOOLTIP_KEY, "Light with flint and steel or a lighter in the other hand, or from fire");
         translations.add(JointItem.PUFFS_LEFT_KEY, "Puffs left: %s/%s");
         translations.add(ModBlocks.BONG, "Bong");
         ColorCollection.zipApply(ModBlocks.DYED_BONGS, new ColorCollection<>(
@@ -347,6 +357,7 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         translations.add(JeiTexts.INFO_GROW_FERTILIZER, "Use on a hemp plant from germination to late vegetation: those stages need fewer growth points and the harvest gives %s more flower. Works once per plant.");
         translations.add(JeiTexts.INFO_BLOOM_FERTILIZER, "Use on a hemp plant from pre-flowering to late flowering: those stages need fewer growth points and the harvest gives %s more flower. Works once per plant.");
         translations.add(JeiTexts.INFO_WATERING_CAN, "Fill it at any water source (%s pours). Hold use on a grow pot, a growbox or farmland to pour: every half second adds a water level to a pot or a growbox, or wets 3×3 farmland. Sweep across several while pouring; only the dry ones use water.");
+        translations.add(JeiTexts.INFO_LIGHTER, "Lights joints, bongs and fires like flint and steel, but never breaks: it holds petrol for %s lightings. Hold use with a joint in the other hand to light it. When it runs dry, refill it with blaze powder in a crafting grid.");
         translations.add(JeiTexts.INFO_GROW_LAMP, "Lights the plants below it while it gets a redstone signal or E power. Only sunlight and grow lamps count for quality: other light lets plants grow, but not reach Premium. A lamp does not speed up growth.");
         translations.add(JeiTexts.INFO_LED_GROW_PANEL, "Hangs under the ceiling and lights a %s×%s area up to %s blocks down. Counts as grow light for quality and makes plants grow faster. Power: redstone or %s E/t.");
 

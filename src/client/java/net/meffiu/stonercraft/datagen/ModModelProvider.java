@@ -25,7 +25,9 @@ import net.meffiu.stonercraft.block.HempGrowthStage;
 import net.meffiu.stonercraft.block.HempPlantBlock;
 import net.meffiu.stonercraft.block.ModBlocks;
 import net.meffiu.stonercraft.block.WildHempBlock;
+import net.meffiu.stonercraft.client.animation.ModPlayerAnimations;
 import net.meffiu.stonercraft.client.item.BatteryProperty;
+import net.meffiu.stonercraft.client.item.LighterProperty;
 import net.meffiu.stonercraft.item.HempStrain;
 import net.meffiu.stonercraft.item.JointItem;
 import net.meffiu.stonercraft.item.ModDataComponents;
@@ -144,6 +146,14 @@ public class ModModelProvider extends FabricModelProvider {
             Optional.of(StonerCraft.id("item/template_vaporizer_held_open")), Optional.empty(), BODY, WINDOW, LED);
     private static final ModelTemplate VAPORIZER_HELD_OPEN_LOADED_TEMPLATE = new ModelTemplate(
             Optional.of(StonerCraft.id("item/template_vaporizer_held_open_loaded")), Optional.empty(), BODY, WINDOW, LED, HERB);
+    // 3D lighter in hand: shut, lid open, burning (the flame is animated and glows)
+    private static final TextureSlot FLAME = TextureSlot.create("flame");
+    private static final ModelTemplate LIGHTER_HELD_TEMPLATE = new ModelTemplate(
+            Optional.of(StonerCraft.id("item/template_lighter_held")), Optional.empty(), BODY);
+    private static final ModelTemplate LIGHTER_HELD_OPEN_TEMPLATE = new ModelTemplate(
+            Optional.of(StonerCraft.id("item/template_lighter_held_open")), Optional.empty(), BODY);
+    private static final ModelTemplate LIGHTER_HELD_LIT_TEMPLATE = new ModelTemplate(
+            Optional.of(StonerCraft.id("item/template_lighter_held_lit")), Optional.empty(), BODY, FLAME);
     // 3D watering can in hand: empty (no water surface), about half and more than half full
     private static final ModelTemplate WATERING_CAN_HELD_EMPTY_TEMPLATE = new ModelTemplate(
             Optional.of(StonerCraft.id("item/template_watering_can_held_empty")), Optional.empty(), BODY);
@@ -217,6 +227,7 @@ public class ModModelProvider extends FabricModelProvider {
     @Override
     public void generateItemModels(ItemModelGenerators itemModels) {
         BatteryProperty.register();
+        LighterProperty.register();
         // Untinted by default; the drying rack renderer sets the colour to show drying progress
         strainSelect(itemModels.itemModelOutput, ModItems.HEMP_FLOWER, strain -> ItemModelUtils.tintedModel(
                 flatStrainModel(itemModels, ModItems.HEMP_FLOWER, strain), new CustomModelDataSource(0, 0xFFFFFF)));
@@ -239,6 +250,25 @@ public class ModModelProvider extends FabricModelProvider {
         itemModels.generateFlatItem(ModItems.ROLLING_PAPER, ModelTemplates.FLAT_ITEM);
         createJoints(itemModels);
         createVaporizer(itemModels);
+        createLighter(itemModels);
+    }
+
+    // Flat icon (lid open) in the inventory, on the ground and in frames; in hand a 3D lighter whose lid and flame
+    // follow what the other hand is lighting (stonercraft:lighter)
+    private static void createLighter(ItemModelGenerators itemModels) {
+        Item lighter = ModItems.LIGHTER;
+        TextureMapping body = new TextureMapping().put(BODY, TextureMapping.getItemTexture(lighter, "_held"));
+        Identifier shut = LIGHTER_HELD_TEMPLATE.create(ModelLocationUtils.getModelLocation(lighter, "_held"), body,
+                itemModels.modelOutput);
+        Identifier open = LIGHTER_HELD_OPEN_TEMPLATE.create(ModelLocationUtils.getModelLocation(lighter, "_held_open"), body,
+                itemModels.modelOutput);
+        Identifier lit = LIGHTER_HELD_LIT_TEMPLATE.create(ModelLocationUtils.getModelLocation(lighter, "_held_lit"),
+                body.copyAndUpdate(FLAME, TextureMapping.getItemTexture(lighter, "_flame")), itemModels.modelOutput);
+        itemModels.itemModelOutput.accept(lighter, inHand(
+                ItemModelUtils.plainModel(itemModels.createFlatItemModel(lighter, ModelTemplates.FLAT_ITEM)),
+                ItemModelUtils.rangeSelect(new LighterProperty(), ItemModelUtils.plainModel(shut),
+                        ItemModelUtils.override(ItemModelUtils.plainModel(open), ModPlayerAnimations.LIGHTER_OPEN),
+                        ItemModelUtils.override(ItemModelUtils.plainModel(lit), ModPlayerAnimations.LIGHTER_BURNING))));
     }
 
     // Water shows in the can's opening: empty, about half (the fallback) or more than half full.

@@ -361,6 +361,10 @@
     "puffTicks": 24,
     "puffs": 4
   },
+  "lighter": {
+    "lightTicks": 24,
+    "maxFuel": 128
+  },
   "nirvana": {
     "exhaustionReduction": 0.45000002,
     "healTicks": 40,

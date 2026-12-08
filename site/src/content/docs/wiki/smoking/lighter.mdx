@@ -1,0 +1,39 @@
+---
+title: Petrol Lighter
+description: The petrol lighter - lighting joints, bongs and fires, and refilling it with blaze powder.
+item: stonercraft:lighter
+sidebar:
+  order: 5
+---
+
+import ItemInfobox from '@components/wiki/ItemInfobox.astro';
+import ItemLink from '@components/wiki/ItemLink.astro';
+import Obtaining from '@components/wiki/Obtaining.astro';
+import UsedIn from '@components/wiki/UsedIn.astro';
+import Value from '@components/wiki/Value.astro';
+
+<ItemInfobox />
+
+A refillable lighter with a hinged lid. It lights everything flint and steel lights, but it never breaks: it burns petrol, and when the petrol runs out you fill it up again.
+
+## Obtaining
+
+<Obtaining />
+
+## Usage
+
+<UsedIn />
+
+## Mechanics
+
+### Lighting
+
+- **A joint:** hold the <ItemLink id="stonercraft:joint" /> in one hand and the lighter in the other, then hold use for <Value of="lighter.lightTicks" as="time" />. You flip the lid open, strike the wheel and hold the flame to the tip until the joint catches. Let go early and the lid snaps shut with nothing used.
+- **A bong:** with the lighter in the other hand, a hit from a cold bowl is lit with the flame held over the bowl. Hits from a bowl that is still lit leave the lid closed. See <ItemLink id="stonercraft:bong" />.
+- **Blocks:** used on a block it works like flint and steel: it lights campfires, candles and fire, and opens a Nether portal.
+
+### Petrol
+
+- A full lighter holds petrol for <Value of="lighter.maxFuel" /> lightings, shown by the bar under its icon. A new lighter comes full.
+- Each lighting of a joint, a cold bong bowl or a block uses one. In creative mode it never runs out.
+- An empty lighter only sparks. It does not break: put it in a crafting grid with blaze powder to fill it up again. A full lighter cannot be refilled, so no powder is wasted.

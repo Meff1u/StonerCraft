@@ -81,6 +81,7 @@ public class ModItems {
     );
     // The battery is Team Reborn Energy's own component; the item starts empty
     public static final Item VAPORIZER = register("vaporizer", VaporizerItem::new, new Item.Properties().stacksTo(1));
+    public static final Item LIGHTER = register("lighter", LighterItem::new, new Item.Properties().stacksTo(1));
     public static final Item GROW_FERTILIZER = register(
             "grow_fertilizer", properties -> new FertilizerItem(Fertilizer.GROWTH, properties), new Item.Properties());
     public static final Item BLOOM_FERTILIZER = register(

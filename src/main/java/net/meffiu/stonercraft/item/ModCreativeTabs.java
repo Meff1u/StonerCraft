@@ -57,6 +57,7 @@ public class ModCreativeTabs {
                 output.accept(ModItems.ROLLING_PAPER);
                 output.accept(ModItems.JOINT);
                 output.accept(ModItems.LIT_JOINT);
+                output.accept(ModItems.LIGHTER);
                 output.accept(ModBlocks.BONG);
                 output.accept(ModItems.VAPORIZER);
                 output.accept(chargedVaporizer());

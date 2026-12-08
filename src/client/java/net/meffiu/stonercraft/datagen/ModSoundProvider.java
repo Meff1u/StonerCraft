@@ -25,6 +25,13 @@ public class ModSoundProvider extends FabricSoundsProvider {
         // Bad trip: the warden's heartbeat, until we have our own
         exporter.add(ModSounds.HEARTBEAT, SoundTypeBuilder.of(ModSounds.HEARTBEAT)
                 .sound(SoundTypeBuilder.RegistrationBuilder.ofEvent(SoundEvents.WARDEN_HEARTBEAT)));
+        // Lighter: an iron trapdoor's clack and flint and steel, pitched up where they are played
+        exporter.add(ModSounds.LIGHTER_OPEN, SoundTypeBuilder.of(ModSounds.LIGHTER_OPEN)
+                .sound(SoundTypeBuilder.RegistrationBuilder.ofEvent(SoundEvents.IRON_TRAPDOOR_OPEN)));
+        exporter.add(ModSounds.LIGHTER_STRIKE, SoundTypeBuilder.of(ModSounds.LIGHTER_STRIKE)
+                .sound(SoundTypeBuilder.RegistrationBuilder.ofEvent(SoundEvents.FLINTANDSTEEL_USE)));
+        exporter.add(ModSounds.LIGHTER_CLOSE, SoundTypeBuilder.of(ModSounds.LIGHTER_CLOSE)
+                .sound(SoundTypeBuilder.RegistrationBuilder.ofEvent(SoundEvents.IRON_TRAPDOOR_CLOSE)));
     }
 
     @Override

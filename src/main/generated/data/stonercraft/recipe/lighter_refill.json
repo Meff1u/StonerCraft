@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_transmute",
+  "category": "equipment",
+  "input": "stonercraft:lighter",
+  "material": "minecraft:blaze_powder",
+  "result": {
+    "components": {
+      "!stonercraft:lighter_fuel": {}
+    },
+    "id": "stonercraft:lighter"
+  }
+}

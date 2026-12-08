@@ -30,7 +30,9 @@ public class DeedTrigger extends SimpleCriterionTrigger<DeedTrigger.TriggerInsta
         // The Bad Trip Guy vanished because the player stared it down
         STARED_DOWN_GUY("stared_down_guy"),
         // Slept through the day on Couch Lock and woke up at nightfall
-        SLEPT_THROUGH_DAY("slept_through_day");
+        SLEPT_THROUGH_DAY("slept_through_day"),
+        // A joint lit with the petrol lighter
+        LIT_WITH_LIGHTER("lit_with_lighter");
 
         public static final Codec<Deed> CODEC = StringRepresentable.fromEnum(Deed::values);
 
