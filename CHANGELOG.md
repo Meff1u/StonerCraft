@@ -4,6 +4,10 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 
 ## [Unreleased]
 
+## [1.0.0+26.3] - 2026-12-08
+
+The first stable release. Worlds from the betas keep working; from now on, anything that would break a world or a save comes only with a new major version.
+
 ### Added
 - A petrol lighter, made from flint and steel and two iron ingots. It lights joints, bongs and fires like flint and steel, but it never breaks: it holds petrol for 128 lightings, and blaze powder in a crafting grid fills it up again. To light a joint, hold the lighter in your other hand and hold use: you flick the lid open, strike the wheel and hold the flame to the tip. Lighting a cold bong bowl with it, you hold the flame over the bowl. A new advancement, Classy, is waiting for your first joint lit with it.
 
@@ -195,7 +199,8 @@ First public beta: wild hemp with four strains and 12 hybrids, growing and quali
 - First version for Minecraft 26.3: wild hemp, hemp flower, joint and a StonerCraft creative tab.
 - English and Polish translations.
 
-[Unreleased]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.16+26.3...HEAD
+[Unreleased]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0+26.3...HEAD
+[1.0.0+26.3]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.16+26.3...v1.0.0+26.3
 [1.0.0-beta.16+26.3]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.15+26.3...v1.0.0-beta.16+26.3
 [1.0.0-beta.15+26.3]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.14+26.3...v1.0.0-beta.15+26.3
 [1.0.0-beta.14+26.3]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.13+26.3...v1.0.0-beta.14+26.3

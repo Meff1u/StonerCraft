@@ -8,7 +8,7 @@ StonerCraft is a Fabric mod that leans towards realism where it adds depth, whil
 
 **[Website and wiki](https://meff1u.github.io/StonerCraft/)**: guides, recipes, versions and the changelog.
 
-**Download** from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/meffius-stonercraft) or [GitHub Releases](https://github.com/Meff1u/StonerCraft/releases). StonerCraft is in beta: back up your world before adding or updating it.
+**Download** from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/meffius-stonercraft) or [GitHub Releases](https://github.com/Meff1u/StonerCraft/releases).
 
 <p align="center">
   <img src=".github/images/indoor_2.jpg" alt="A greenhouse with grow pots, curing jars and drying racks">
