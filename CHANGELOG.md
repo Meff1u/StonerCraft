@@ -4,6 +4,10 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 
 ## [Unreleased]
 
+## [1.0.0+26.4] - 2026-12-09
+
+The same mod as 1.0.0+26.3, now for Minecraft 26.4.
+
 ### Changed
 - Updated to Minecraft 26.4. The bundled Cloth Config API and Player Animation Library are updated too.
 
@@ -202,7 +206,8 @@ First public beta: wild hemp with four strains and 12 hybrids, growing and quali
 - First version for Minecraft 26.3: wild hemp, hemp flower, joint and a StonerCraft creative tab.
 - English and Polish translations.
 
-[Unreleased]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0+26.3...HEAD
+[Unreleased]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0+26.4...HEAD
+[1.0.0+26.4]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0+26.3...v1.0.0+26.4
 [1.0.0+26.3]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.16+26.3...v1.0.0+26.3
 [1.0.0-beta.16+26.3]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.15+26.3...v1.0.0-beta.16+26.3
 [1.0.0-beta.15+26.3]: https://github.com/Meff1u/StonerCraft/compare/v1.0.0-beta.14+26.3...v1.0.0-beta.15+26.3
