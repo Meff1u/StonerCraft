@@ -83,7 +83,7 @@ public final class HighVisuals {
                 level[i] = target;
                 levelO[i] = target;
             } else {
-                level[i] += Mth.clamp(target - level[i], -LEVEL_EASE_PER_TICK, LEVEL_EASE_PER_TICK);
+                level[i] += Math.clamp(target - level[i], -LEVEL_EASE_PER_TICK, LEVEL_EASE_PER_TICK);
             }
         }
         BadTripVisuals.tick(minecraft, player);

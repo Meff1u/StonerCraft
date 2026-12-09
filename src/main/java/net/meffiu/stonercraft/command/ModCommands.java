@@ -4,6 +4,7 @@ import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.meffiu.stonercraft.StonerCraft;
 import net.meffiu.stonercraft.config.ServerConfig;
 import net.meffiu.stonercraft.network.ModNetworking;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 
@@ -13,7 +14,7 @@ public class ModCommands {
     public static void initialize() {
         CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, selection) -> dispatcher.register(
                 Commands.literal(StonerCraft.MOD_ID)
-                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                         .then(Commands.literal("reload").executes(context -> {
                             ServerConfig.load();
                             ModNetworking.sendServerConfig(context.getSource().getServer());

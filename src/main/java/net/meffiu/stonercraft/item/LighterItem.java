@@ -9,7 +9,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -137,7 +136,7 @@ public class LighterItem extends Item {
 
     @Override
     public int getBarWidth(ItemStack stack) {
-        return Mth.clamp(Math.round(13.0f * fuel(stack) / MAX_FUEL), 0, 13);
+        return Math.clamp(Math.round(13.0f * fuel(stack) / MAX_FUEL), 0, 13);
     }
 
     @Override

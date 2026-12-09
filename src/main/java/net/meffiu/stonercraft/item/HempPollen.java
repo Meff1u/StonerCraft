@@ -46,7 +46,7 @@ public final class HempPollen {
         ItemStack pollen = new ItemStack(ModItems.HEMP_POLLEN);
         pollen.set(ModDataComponents.HEMP_STRAIN, source.takePollen(level, pos, state));
         Block.popResourceFromFace(level, pos, hit.getDirection(), pollen);
-        level.playSound(null, pos, SoundEvents.SPORE_BLOSSOM_HIT, SoundSource.BLOCKS, 1.0f, 1.2f);
+        level.playSound(null, pos, SoundEvents.SPORE_BLOSSOM.hitSound().orElseThrow(), SoundSource.BLOCKS, 1.0f, 1.2f);
         brush.hurtAndBreak(1, player, player.getUsedItemHand());
         return true;
     }

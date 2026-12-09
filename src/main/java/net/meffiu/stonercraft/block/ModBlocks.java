@@ -30,7 +30,7 @@ import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ColorCollection;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.material.MapColor;
@@ -45,7 +45,7 @@ public class ModBlocks {
                     .mapColor(MapColor.PLANT)
                     .noCollision()
                     .instabreak()
-                    .sound(SoundType.GRASS)
+                    .sound(BlockSoundSets.GRASS)
                     .offsetType(BlockBehaviour.OffsetType.XZ)
                     .ignitedByLava()
                     .pushReaction(PushReaction.POPPED),
@@ -68,7 +68,7 @@ public class ModBlocks {
                     .noCollision()
                     .randomTicks()
                     .instabreak()
-                    .sound(SoundType.CROP)
+                    .sound(BlockSoundSets.CROP)
                     .pushReaction(PushReaction.POPPED)
     );
 
@@ -78,7 +78,7 @@ public class ModBlocks {
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.WOOD)
                     .strength(1.0f)
-                    .sound(SoundType.WOOD)
+                    .sound(BlockSoundSets.WOOD)
                     .noOcclusion()
                     .ignitedByLava()
     );
@@ -86,7 +86,7 @@ public class ModBlocks {
     public static final Block BONG = registerBong("bong", MapColor.NONE);
     // Only the look differs: each is crafted with its stained glass instead of clear glass
     public static final ColorCollection<Block> DYED_BONGS =
-            ColorCollection.VALUES.map(color -> registerBong(color.getName() + "_bong", color.getMapColor()));
+            ColorCollection.VALUES.map(color -> registerBong(color.getName() + "_bong", MapColor.DYE_TO_DEFAULT_COLOR.pick(color)));
     public static final List<Block> BONGS = Stream.concat(Stream.of(BONG), DYED_BONGS.asList().stream()).toList();
 
     public static final Block CURING_JAR = registerWithItem(
@@ -95,7 +95,7 @@ public class ModBlocks {
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.NONE)
                     .strength(0.3f)
-                    .sound(SoundType.GLASS)
+                    .sound(BlockSoundSets.GLASS)
                     .noOcclusion()
                     .pushReaction(PushReaction.POPPED)
     );
@@ -108,7 +108,7 @@ public class ModBlocks {
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.METAL)
                     .strength(1.5f)
-                    .sound(SoundType.METAL)
+                    .sound(BlockSoundSets.METAL)
                     .noOcclusion(),
             item -> item.component(DataComponents.LORE, new ItemLore(List.of(
                     tooltipLine(Component.translatable(COOKING_POT_TOOLTIP_KEY))))));
@@ -119,7 +119,7 @@ public class ModBlocks {
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_ORANGE)
                     .strength(1.0f)
-                    .sound(SoundType.DECORATED_POT)
+                    .sound(BlockSoundSets.DECORATED_POT)
                     .noOcclusion()
     );
 
@@ -129,7 +129,7 @@ public class ModBlocks {
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.METAL)
                     .strength(1.5f)
-                    .sound(SoundType.COPPER)
+                    .sound(BlockSoundSets.COPPER)
                     .noOcclusion()
     );
 
@@ -140,7 +140,7 @@ public class ModBlocks {
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.METAL)
                     .strength(2.0f)
-                    .sound(SoundType.METAL)
+                    .sound(BlockSoundSets.METAL)
                     .noOcclusion()
                     .isRedstoneConductor((state, level, pos) -> false),
             item -> item.component(ModDataComponents.POWER_USE, new PowerUse(ElectricDryerBlockEntity.ENERGY_PER_TICK)));
@@ -151,7 +151,7 @@ public class ModBlocks {
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_BROWN)
                     .strength(2.0f)
-                    .sound(SoundType.WOOD)
+                    .sound(BlockSoundSets.WOOD)
                     .noOcclusion()
                     .isRedstoneConductor((state, level, pos) -> false),
             item -> item.component(ModDataComponents.POWER_USE, new PowerUse(ClimateCabinetBlockEntity.ENERGY_PER_TICK)));
@@ -171,7 +171,7 @@ public class ModBlocks {
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.METAL)
                     .strength(1.5f)
-                    .sound(SoundType.METAL)
+                    .sound(BlockSoundSets.METAL)
                     .noOcclusion()
                     .lightLevel(state -> state.getValue(ElectricLight.LIT) ? ElectricLight.LIGHT : 0)
                     .pushReaction(PushReaction.POPPED),
@@ -190,7 +190,7 @@ public class ModBlocks {
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.METAL)
                     .strength(2.0f)
-                    .sound(SoundType.GLASS)
+                    .sound(BlockSoundSets.GLASS)
                     .noOcclusion()
                     .isRedstoneConductor((state, level, pos) -> false)
                     .lightLevel(state -> state.getValue(GrowboxBlock.LIT)
@@ -206,7 +206,7 @@ public class ModBlocks {
                 BlockBehaviour.Properties.of()
                         .mapColor(color)
                         .strength(0.3f)
-                        .sound(SoundType.GLASS)
+                        .sound(BlockSoundSets.GLASS)
                         .noOcclusion()
                         .lightLevel(state -> state.getValue(BongBlock.BOWL) == BongBlock.Bowl.LIT ? BongBlock.LIT_LIGHT : 0)
                         .pushReaction(PushReaction.POPPED),
@@ -225,7 +225,7 @@ public class ModBlocks {
                 BlockBehaviour.Properties.of()
                         .mapColor(color)
                         .strength(1.5f)
-                        .sound(SoundType.LANTERN)
+                        .sound(BlockSoundSets.LANTERN)
                         .noOcclusion()
                         .lightLevel(state -> state.getValue(ElectricLight.LIT) ? ElectricLight.LIGHT : 0)
                         .pushReaction(PushReaction.POPPED),

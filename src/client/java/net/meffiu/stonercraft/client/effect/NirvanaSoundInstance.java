@@ -8,7 +8,6 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 
 /** Nirvana's looping hum, heard only by the affected player. */
 public class NirvanaSoundInstance extends AbstractTickableSoundInstance {
@@ -41,7 +40,7 @@ public class NirvanaSoundInstance extends AbstractTickableSoundInstance {
         }
         follow(player);
         float target = VOLUME * HighVisuals.nirvanaStrength(1.0f);
-        volume += Mth.clamp(target - volume, -MAX_STEP_PER_TICK, MAX_STEP_PER_TICK);
+        volume += Math.clamp(target - volume, -MAX_STEP_PER_TICK, MAX_STEP_PER_TICK);
         if (volume <= 0.0f && !player.hasEffect(ModEffects.NIRVANA)) {
             stop();
         }

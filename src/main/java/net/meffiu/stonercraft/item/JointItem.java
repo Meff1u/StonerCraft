@@ -23,7 +23,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.TagKey;
-import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -205,7 +204,7 @@ public class JointItem extends Item {
     }
 
     static int barWidth(ItemStack stack) {
-        return Mth.clamp(Math.round(13.0f * (MAX_PUFFS - puffs(stack)) / MAX_PUFFS), 0, 13);
+        return Math.clamp(Math.round(13.0f * (MAX_PUFFS - puffs(stack)) / MAX_PUFFS), 0, 13);
     }
 
     static Component puffsLeftLine(ItemStack stack) {

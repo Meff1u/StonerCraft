@@ -13,14 +13,14 @@ body:
     id: mod_version
     attributes:
       label: StonerCraft version
-      placeholder: 1.0.0+26.3
+      placeholder: 1.0.0+26.4
     validations:
       required: true
   - type: input
     id: minecraft_version
     attributes:
       label: Minecraft version
-      placeholder: "26.3"
+      placeholder: "26.4"
     validations:
       required: true
   - type: input
@@ -34,7 +34,7 @@ body:
     id: fabric_api_version
     attributes:
       label: Fabric API version
-      placeholder: 0.167.0+26.3
+      placeholder: 0.169.3+26.4
     validations:
       required: true
   - type: textarea

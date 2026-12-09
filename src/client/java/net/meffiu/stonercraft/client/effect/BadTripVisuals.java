@@ -50,7 +50,7 @@ public final class BadTripVisuals {
         beatsO = beats;
         boolean uneasy = player != null && player.hasEffect(ModEffects.UNEASE);
         boolean tripping = player != null && player.hasEffect(ModEffects.BAD_TRIP);
-        warning += Mth.clamp((uneasy ? 1.0f : 0.0f) - warning, -WARNING_EASE_PER_TICK, WARNING_EASE_PER_TICK);
+        warning += Math.clamp((uneasy ? 1.0f : 0.0f) - warning, -WARNING_EASE_PER_TICK, WARNING_EASE_PER_TICK);
         if (!uneasy && !tripping && warning == 0.0f) {
             beats = 0.0f;
             beatsO = 0.0f;

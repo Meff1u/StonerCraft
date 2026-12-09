@@ -15,7 +15,9 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
@@ -165,8 +167,10 @@ final class BadTripSounds {
     // Sounds like whatever the player is standing on, as if something were following them over it
     private static void step(Minecraft minecraft, LocalPlayer player) {
         BlockState ground = player.level().getBlockState(player.getOnPos());
-        SoundType type = ground.isAir() ? SoundType.STONE : ground.getSoundType();
-        play(minecraft, type.getStepSound(), SoundSource.PLAYERS, STEP_VOLUME * type.getVolume(), type.getPitch(), stepPos);
+        Level level = player.level();
+        BlockSoundSet sounds = (ground.isAir() ? Blocks.STONE.defaultBlockState() : ground).getSounds(level);
+        sounds.stepSound().ifPresent(sound -> play(minecraft, sound.value(), SoundSource.PLAYERS,
+                STEP_VOLUME * sounds.volume(), sounds.pitch(), stepPos));
         stepPos = stepPos.add(stepMove);
         stepsLeft--;
         untilStep = STEP_TICKS;

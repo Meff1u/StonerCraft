@@ -4,6 +4,9 @@ All notable changes to StonerCraft are listed here. The format is based on [Keep
 
 ## [Unreleased]
 
+### Changed
+- Updated to Minecraft 26.4. The bundled Cloth Config API and Player Animation Library are updated too.
+
 ## [1.0.0+26.3] - 2026-12-08
 
 The first stable release. Worlds from the betas keep working; from now on, anything that would break a world or a save comes only with a new major version.

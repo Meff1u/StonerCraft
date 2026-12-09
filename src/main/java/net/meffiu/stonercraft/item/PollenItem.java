@@ -58,7 +58,7 @@ public class PollenItem extends Item {
         BlockPos pos = context.getClickedPos();
         Vec3 hit = context.getClickLocation();
         serverLevel.sendParticles(ParticleTypes.SPORE_BLOSSOM_AIR, hit.x, hit.y, hit.z, 12, 0.3, 0.3, 0.3, 0.0);
-        level.playSound(null, pos, SoundEvents.SPORE_BLOSSOM_HIT, SoundSource.BLOCKS, 1.0f, 1.0f);
+        level.playSound(null, pos, SoundEvents.SPORE_BLOSSOM.hitSound().orElseThrow(), SoundSource.BLOCKS, 1.0f, 1.0f);
         return InteractionResult.SUCCESS_SERVER;
     }
 

@@ -7,7 +7,7 @@
     },
     "passes": [
         {
-            "vertex_shader": "minecraft:core/screenquad",
+            "vertex_shader": "minecraft:core/screentriangle",
             "fragment_shader": "stonercraft:post/high",
             "inputs": [
                 {
@@ -58,7 +58,7 @@
             }
         },
         {
-            "vertex_shader": "minecraft:core/screenquad",
+            "vertex_shader": "minecraft:core/screentriangle",
             "fragment_shader": "minecraft:post/blit",
             "inputs": [
                 {
@@ -78,7 +78,7 @@
             "output": "previous"
         },
         {
-            "vertex_shader": "minecraft:core/screenquad",
+            "vertex_shader": "minecraft:core/screentriangle",
             "fragment_shader": "minecraft:post/blit",
             "inputs": [
                 {

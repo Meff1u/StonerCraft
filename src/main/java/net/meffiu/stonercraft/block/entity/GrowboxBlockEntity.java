@@ -29,7 +29,7 @@ import net.meffiu.stonercraft.power.PowerSource;
 import net.meffiu.stonercraft.power.Powered;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -250,7 +250,7 @@ public class GrowboxBlockEntity extends BlockEntity implements HempPlantHolder, 
 
     /** What the plant would drop now: the loot table of a field plant in the same stage, read from this holder. */
     private List<ItemStack> plantDrops(ServerLevel level, BlockPos pos) {
-        return Block.getDrops(plantState(DoubleBlockHalf.LOWER), level, pos, this);
+        return Block.getDrops(plantState(DoubleBlockHalf.LOWER), level, pos, this, null, ItemStack.EMPTY);
     }
 
     /** The hemp plant block state this box's plant looks like, for the loot table and the renderer. */
@@ -583,7 +583,7 @@ public class GrowboxBlockEntity extends BlockEntity implements HempPlantHolder, 
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         try (ProblemReporter.ScopedCollector reporter = new ProblemReporter.ScopedCollector(problemPath(), LOGGER)) {
             TagValueOutput output = TagValueOutput.createWithContext(reporter, registries);
             savePlant(output, false);

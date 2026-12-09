@@ -3,7 +3,6 @@ package net.meffiu.stonercraft.client;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.particle.v1.FabricSpriteSet;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.meffiu.stonercraft.block.entity.ModBlockEntities;
 import net.meffiu.stonercraft.client.animation.ModPlayerAnimations;
@@ -25,8 +24,12 @@ import net.meffiu.stonercraft.config.ServerConfig;
 import net.meffiu.stonercraft.effect.NirvanaAbilities;
 import net.meffiu.stonercraft.entity.ModEntities;
 import net.meffiu.stonercraft.particle.ModParticles;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
+import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.core.WritableRegistry;
 import net.minecraft.core.particles.SimpleParticleType;
 
 public class StonerCraftClient implements ClientModInitializer {
@@ -35,11 +38,12 @@ public class StonerCraftClient implements ClientModInitializer {
         ClientConfig.load();
         // Shared code running on this client (tooltips, progress shown in Jade) uses the values the server sent
         ServerConfig.setClientView(SyncedServerConfig::get);
-        BlockEntityRenderers.register(ModBlockEntities.DRYING_RACK, DryingRackRenderer::new);
-        BlockEntityRenderers.register(ModBlockEntities.CHARGER, ChargerRenderer::new);
-        BlockEntityRenderers.register(ModBlockEntities.GROWBOX, GrowboxRenderer::new);
+        var blockEntities = (WritableRegistry<BlockEntityRendererProvider<?, ?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER;
+        BlockEntityRenderers.register(blockEntities, ModBlockEntities.DRYING_RACK, DryingRackRenderer::new);
+        BlockEntityRenderers.register(blockEntities, ModBlockEntities.CHARGER, ChargerRenderer::new);
+        BlockEntityRenderers.register(blockEntities, ModBlockEntities.GROWBOX, GrowboxRenderer::new);
         ModelLayerRegistry.registerModelLayer(BadTripGuyModel.LAYER, BadTripGuyModel::createBodyLayer);
-        EntityRendererRegistry.register(ModEntities.BAD_TRIP_GUY, BadTripGuyRenderer::new);
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.BAD_TRIP_GUY, BadTripGuyRenderer::new);
         BatteryProperty.register();
         LighterProperty.register();
         registerParticles();

@@ -62,7 +62,7 @@ public class ChargerBlock extends BaseEntityBlock {
         }
         if (level instanceof ServerLevel) {
             charger.place(player, stack);
-            level.playSound(null, pos, SoundEvents.COPPER_PLACE, SoundSource.BLOCKS, 1.0f, 1.2f);
+            level.playSound(null, pos, SoundEvents.COPPER.placeSound().orElseThrow(), SoundSource.BLOCKS, 1.0f, 1.2f);
         }
         return InteractionResult.SUCCESS;
     }

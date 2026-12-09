@@ -12,7 +12,6 @@ import net.meffiu.stonercraft.network.ServerConfigPayload;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.util.Mth;
 
 public class ModClientNetworking {
     // Pitch change per tick of a cough: a quick jerk up, then a slower settle back
@@ -52,7 +51,7 @@ public class ModClientNetworking {
         float change = coughTick < COUGH_JERK.length
                 ? COUGH_JERK[coughTick]
                 : -coughJerked * COUGH_SETTLE[coughTick - COUGH_JERK.length];
-        player.setXRot(Mth.clamp(before + change, -90.0f, 90.0f));
+        player.setXRot(Math.clamp(before + change, -90.0f, 90.0f));
         // Counts what was really applied, so looking straight up (the clamp) cannot leave the head tilted
         if (coughTick < COUGH_JERK.length) {
             coughJerked += player.getXRot() - before;

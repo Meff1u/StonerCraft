@@ -54,10 +54,10 @@ public class BadTripGuy extends Entity {
         float body = getYRot();
         float off = Mth.wrapDegrees(target - body);
         if (Math.abs(off) > MAX_HEAD_TURN) {
-            body += Mth.clamp(off - Math.copySign(MAX_HEAD_TURN, off), -BODY_TURN_PER_TICK, BODY_TURN_PER_TICK);
+            body += Math.clamp(off - Math.copySign(MAX_HEAD_TURN, off), -BODY_TURN_PER_TICK, BODY_TURN_PER_TICK);
             setYRot(body);
         }
-        headYRot = body + Mth.clamp(Mth.wrapDegrees(target - body), -MAX_HEAD_TURN, MAX_HEAD_TURN);
+        headYRot = body + Math.clamp(Mth.wrapDegrees(target - body), -MAX_HEAD_TURN, MAX_HEAD_TURN);
     }
 
     private float yawTowards(Entity target) {

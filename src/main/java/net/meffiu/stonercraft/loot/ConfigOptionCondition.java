@@ -8,7 +8,9 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.meffiu.stonercraft.config.ServerConfig;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Passes while a server config toggle is on. Checked each time a chest is filled or a villager rolls
@@ -43,6 +45,16 @@ public record ConfigOptionCondition(Option option) implements LootItemCondition 
     @Override
     public MapCodec<ConfigOptionCondition> codec() {
         return MAP_CODEC;
+    }
+
+    // The config can change at any time, so validation must not treat the value as fixed
+    @Override
+    public @Nullable Boolean constantValue(ConstantConditionEvaluationContext context) {
+        return null;
+    }
+
+    @Override
+    public void validate(ValidationContext context) {
     }
 
     @Override

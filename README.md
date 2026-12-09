@@ -57,7 +57,7 @@ StonerCraft is a Fabric mod that leans towards realism where it adds depth, whil
 More on the [website](https://meff1u.github.io/StonerCraft/#gallery).
 
 ## Requirements
-- Minecraft 26.3 (Java 25)
+- Minecraft 26.4 (Java 25)
 - [Fabric Loader](https://fabricmc.net/use/) 0.20.1+
 - [Fabric API](https://modrinth.com/mod/fabric-api)
 

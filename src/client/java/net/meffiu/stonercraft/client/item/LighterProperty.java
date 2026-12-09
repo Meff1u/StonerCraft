@@ -6,9 +6,10 @@ import com.mojang.serialization.MapCodec;
 
 import net.meffiu.stonercraft.StonerCraft;
 import net.meffiu.stonercraft.client.animation.ModPlayerAnimations;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperties;
 import net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperty;
+import net.minecraft.core.Registry;
 import net.minecraft.world.entity.ItemOwner;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -24,7 +25,7 @@ public record LighterProperty() implements RangeSelectItemModelProperty {
     /** Called by the client initializer and the datagen, which needs the codec to write item models. */
     public static void register() {
         if (!registered) {
-            RangeSelectItemModelProperties.ID_MAPPER.put(StonerCraft.id("lighter"), MAP_CODEC);
+            Registry.register(BuiltInClientRegistries.RANGE_SELECT_ITEM_MODEL_PROPERTY_TYPE, StonerCraft.id("lighter"), MAP_CODEC);
             registered = true;
         }
     }

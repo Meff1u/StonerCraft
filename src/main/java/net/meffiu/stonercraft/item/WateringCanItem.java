@@ -218,7 +218,7 @@ public class WateringCanItem extends Item {
         for (int i = 0; i < DROPS_PER_TICK; i++) {
             Vec3 land = target.add((random.nextDouble() - 0.5) * 0.3, 0.0, (random.nextDouble() - 0.5) * 0.3);
             Vec3 delta = land.subtract(rose);
-            int ticks = Mth.clamp((int) Math.round(delta.horizontalDistance() * 3.5), 4, 14);
+            int ticks = Math.clamp((int) Math.round(delta.horizontalDistance() * 3.5), 4, 14);
             // n ticks of falling cover n * v - g * n(n+1)/2
             level.addParticle(ModParticles.WATER_DROP, rose.x, rose.y, rose.z, delta.x / ticks,
                     (delta.y + DROP_GRAVITY * ticks * (ticks + 1) / 2.0) / ticks, delta.z / ticks);

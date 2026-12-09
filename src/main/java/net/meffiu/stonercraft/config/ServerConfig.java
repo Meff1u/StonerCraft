@@ -5,7 +5,6 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.function.Supplier;
 import net.meffiu.stonercraft.StonerCraft;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import org.jspecify.annotations.Nullable;
@@ -59,7 +58,7 @@ public record ServerConfig(
     /** The allowed values of a multiplier; the default is always 1. */
     public record Range(float min, float max) {
         public float clamp(float value) {
-            return Float.isNaN(value) ? 1f : Mth.clamp(value, min, max);
+            return Float.isNaN(value) ? 1f : Math.clamp(value, min, max);
         }
     }
 

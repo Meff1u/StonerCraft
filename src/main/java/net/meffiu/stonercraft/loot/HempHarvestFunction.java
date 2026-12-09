@@ -33,7 +33,7 @@ import org.jspecify.annotations.Nullable;
  * from the care and the plant's father. Seeds: the plant's father; a ripe pollinated plant gives more
  * seeds instead, fathered by the pollen (and gives one flower less, those buds went to seed).
  */
-public class HempHarvestFunction extends LootItemConditionalFunction {
+public class HempHarvestFunction extends LootItemConditionalFunction.ContextUser {
     public static final MapCodec<HempHarvestFunction> MAP_CODEC = RecordCodecBuilder.mapCodec(
             i -> commonFields(i)
                     .and(Part.CODEC.fieldOf("part").forGetter(function -> function.part))
@@ -67,7 +67,7 @@ public class HempHarvestFunction extends LootItemConditionalFunction {
     }
 
     @Override
-    public Set<ContextKey<?>> getReferencedContextParams() {
+    public Set<ContextKey<?>> getRequiredParams() {
         return Set.of(LootContextParams.BLOCK_STATE, LootContextParams.BLOCK_ENTITY);
     }
 

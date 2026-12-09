@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class FogRendererMixin {
     @Inject(method = "setupFog", at = @At("RETURN"))
     private void stonercraft$badTripFog(Camera camera, int renderDistanceInChunks, DeltaTracker deltaTracker,
-            float darkenWorldAmount, ClientLevel level, CallbackInfoReturnable<FogData> callback) {
+            float darkenWorldAmount, ClientLevel level, boolean shouldCreateBossFog, CallbackInfoReturnable<FogData> callback) {
         float fog = BadTripVisuals.fog(deltaTracker.getGameTimeDeltaPartialTick(false));
         if (fog <= 0.0f) {
             return;

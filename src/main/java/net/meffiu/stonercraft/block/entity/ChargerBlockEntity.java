@@ -10,7 +10,7 @@ import net.meffiu.stonercraft.block.ChargerBlock;
 import net.meffiu.stonercraft.power.PowerInput;
 import net.meffiu.stonercraft.power.Powered;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.tags.TagKey;
@@ -207,7 +207,7 @@ public class ChargerBlockEntity extends BlockEntity implements Powered, Clearabl
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         try (ProblemReporter.ScopedCollector reporter = new ProblemReporter.ScopedCollector(problemPath(), LOGGER)) {
             TagValueOutput output = TagValueOutput.createWithContext(reporter, registries);
             saveItem(output);

@@ -141,7 +141,7 @@ public class BongBlock extends BaseEntityBlock {
             item.applyComponents(bong.collectComponents());
             level.removeBlock(pos, false);
             player.setItemInHand(InteractionHand.MAIN_HAND, item);
-            level.playSound(null, pos, SoundEvents.GLASS_HIT, SoundSource.BLOCKS, 0.8f, 1.3f);
+            level.playSound(null, pos, SoundEvents.GLASS.hitSound().orElseThrow(), SoundSource.BLOCKS, 0.8f, 1.3f);
             level.gameEvent(player, GameEvent.BLOCK_DESTROY, pos);
         }
         return InteractionResult.SUCCESS;
